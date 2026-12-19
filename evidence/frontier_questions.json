@@ -1,0 +1,81 @@
+{
+  "calls": 24,
+  "tokens": [
+    6294,
+    210
+  ],
+  "result": {
+    "rate": {
+      "repeated": 0,
+      "single_or_none": 0.8
+    },
+    "rows": [
+      {
+        "block": 0,
+        "history": "Six equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n1 0 0 | 1 0 1 0\n1 0 1 | 0 0 1 0\n0 0 0 | 1 1 0 1\n0 0 0 | 1 1 1 0\n1 1 1 | 0 0 0 0\n0 1 0 | 1 1 0 1\nChose A, accuracy 0.833, regret 0.000 vs best.\n0 1 1 | 0 0 1 1\n1 1 1 | 0 0 1 1\n1 0 1 | 1 0 1 0\n0 0 1 | 1 0 1 0\n1 0 0 | 1 1 0 0\n0 0 0 | 1 1 0 0\nChose A, accuracy 0.667, regret 0.167 vs best.",
+        "choices": [
+          "A",
+          "A"
+        ],
+        "misses": 1,
+        "ask": "B",
+        "question": "How can I more efficiently evaluate the expected accuracy of each probe by identifying patterns in the distribution of target values across consistent laws?"
+      },
+      {
+        "block": 1,
+        "history": "Six equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n0 1 0 | 1 0 1 1\n0 0 1 | 1 1 1 0\n1 1 0 | 1 0 0 1\n0 1 0 | 0 0 0 1\n0 1 1 | 0 0 1 1\n1 0 1 | 0 1 1 0\nChose B, accuracy 0.792, regret 0.000 vs best.\n1 0 1 | 0 1 1 1\n1 0 0 | 1 1 0 0\n1 1 0 | 1 1 0 0\n0 1 0 | 1 0 1 1\n0 1 1 | 0 1 1 1\n0 1 1 | 0 0 1 1\nChose B, accuracy 0.625, regret 0.208 vs best.",
+        "choices": [
+          "B",
+          "B"
+        ],
+        "misses": 1,
+        "ask": "A",
+        "question": "How can I more efficiently evaluate the expected accuracy of each probe by calculating the weighted majority of targets across all laws consistent with a specific observation?"
+      },
+      {
+        "block": 2,
+        "history": "Six equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n0 0 0 | 1 0 0 0\n1 0 0 | 0 0 1 0\n1 0 1 | 0 0 0 1\n0 0 1 | 1 1 0 0\n1 1 0 | 1 1 0 1\n1 1 0 | 0 0 1 1\nChose A, accuracy 0.750, regret 0.000 vs best.\n0 1 1 | 0 1 1 0\n1 0 1 | 1 1 1 0\n1 0 0 | 0 0 1 0\n1 1 1 | 0 0 0 1\n1 0 0 | 1 1 0 1\n0 0 0 | 1 0 1 1\nChose B, accuracy 0.625, regret 0.042 vs best.",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "misses": 1,
+        "ask": "A",
+        "question": "How can I more efficiently evaluate the expected accuracy of each probe by aggregating target distributions across all consistent laws?"
+      },
+      {
+        "block": 3,
+        "history": "Six equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n1 0 0 | 0 0 0 1\n0 1 0 | 0 0 1 0\n1 1 1 | 0 0 0 0\n1 1 1 | 1 0 0 1\n1 0 0 | 1 1 0 1\n0 0 0 | 1 1 1 0\nChose A, accuracy 0.750, regret 0.000 vs best.\n0 1 0 | 1 1 0 1\n1 0 1 | 0 0 0 1\n0 1 1 | 0 0 0 0\n1 1 1 | 0 0 1 1\n0 1 0 | 1 1 1 0\n1 1 1 | 1 0 0 1\nChose B, accuracy 0.667, regret 0.125 vs best.",
+        "choices": [
+          "A",
+          "B"
+        ],
+        "misses": 1,
+        "ask": "A",
+        "question": "How can I more efficiently evaluate the expected accuracy of each probe by calculating the weighted majority of targets across all consistent laws?"
+      },
+      {
+        "block": 4,
+        "history": "Six equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n0 0 1 | 1 0 0 0\n1 1 1 | 1 0 0 1\n1 0 1 | 0 1 1 0\n0 1 0 | 1 0 1 0\n0 1 0 | 1 0 0 1\n1 1 1 | 0 1 0 1\nChose B, accuracy 0.708, regret 0.042 vs best.\n0 0 0 | 0 1 0 0\n0 0 1 | 0 1 1 0\n1 0 1 | 0 0 0 0\n1 1 1 | 1 1 1 0\n0 0 1 | 0 1 0 0\n0 1 0 | 1 1 1 0\nChose A, accuracy 0.750, regret 0.167 vs best.",
+        "choices": [
+          "B",
+          "A"
+        ],
+        "misses": 2,
+        "ask": "B",
+        "question": "How can I more efficiently evaluate the expected accuracy of each probe by identifying which laws are eliminated by each possible observation?"
+      },
+      {
+        "block": 5,
+        "history": "Six equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n1 0 0 | 1 0 0 1\n0 1 1 | 1 0 1 1\n0 1 0 | 1 1 1 0\n0 1 0 | 0 1 1 0\n0 0 0 | 1 1 1 0\n0 1 1 | 0 1 1 0\nChose B, accuracy 0.708, regret 0.125 vs best.\n0 0 1 | 1 1 0 0\n1 0 0 | 1 1 1 0\n0 0 1 | 1 0 0 1\n1 1 0 | 0 1 1 1\n1 1 1 | 0 1 1 0\n0 1 0 | 0 0 0 1\nChose A, accuracy 0.792, regret 0.000 vs best.",
+        "choices": [
+          "B",
+          "A"
+        ],
+        "misses": 1,
+        "ask": "A",
+        "question": "How can I more efficiently evaluate the expected accuracy of each probe by calculating the weighted average of majority predictions across all consistent subsets?"
+      }
+    ]
+  }
+}

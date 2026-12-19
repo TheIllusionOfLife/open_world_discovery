@@ -250,3 +250,5 @@ jobs:
         run: uv run python frontier_scope.py evidence/frontier_scope.jsonl | diff - evidence/frontier_scope.json
       - name: Check frontier laws
         run: uv run python frontier_laws.py | diff - evidence/frontier_laws.json
+      - name: Check frontier questions
+        run: uv run python frontier_questions.py evidence/frontier_questions.jsonl | diff - evidence/frontier_questions.json

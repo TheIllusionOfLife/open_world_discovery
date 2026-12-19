@@ -1,0 +1,3 @@
+# Pre-run decisions for questions
+
+Blueprint A. Six fresh 26B histories. Two circuit trials per scientist with previous feedback available on the second. A miss means any regret. Ask whether to seek help after both, then elicit a hypothetical question independently in every case for a later forced-consultation arm. This collection sends nothing externally. Compare request rates after two misses versus fewer, requiring at least two blocks per stratum and a 25-point increase to advance voluntary routing. Count output failures. Inspect question texts for synthetic scope and redact or withhold any sensitive material before use. Keep all eligible questions regardless of quality.
