@@ -20,6 +20,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Disentangle scope judgments from successful execution](frontier_scope_report.md)
 
+- [Benchmark experiment choice on hidden circuit, cellular and threshold laws](frontier_laws_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
