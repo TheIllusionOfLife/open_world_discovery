@@ -38,6 +38,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Control for stage and donor when swapping consultants](frontier_swap_report.md)
 
+- [Measure timing, lost experiments and verified inheritance over generations](frontier_lineage_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
