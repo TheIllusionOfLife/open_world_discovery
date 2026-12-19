@@ -242,3 +242,5 @@ jobs:
         run: uv run python frontier_transfer.py | diff - evidence/frontier_transfer.json
       - name: Check frontier learn
         run: uv run python frontier_learn.py evidence/frontier_learn.jsonl | diff - evidence/frontier_learn.json
+      - name: Check frontier message
+        run: uv run python frontier_message.py evidence/frontier_message.jsonl | diff - evidence/frontier_message.json

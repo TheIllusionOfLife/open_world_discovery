@@ -1,0 +1,1225 @@
+{
+  "calls": 90,
+  "tokens": [
+    4914,
+    180
+  ],
+  "result": {
+    "summary": {
+      "private": {
+        "hits": 14,
+        "invalid": 0,
+        "accuracy": 0.8534722222222222,
+        "perfect": 10
+      },
+      "success": {
+        "hits": 7,
+        "invalid": 0,
+        "accuracy": 0.7395833333333334,
+        "perfect": 0
+      },
+      "exclusion": {
+        "hits": 6,
+        "invalid": 0,
+        "accuracy": 0.7395833333333334,
+        "perfect": 0
+      },
+      "both": {
+        "hits": 8,
+        "invalid": 0,
+        "accuracy": 0.7555555555555555,
+        "perfect": 1
+      },
+      "method": {
+        "hits": 18,
+        "invalid": 0,
+        "accuracy": 1,
+        "perfect": 27
+      }
+    },
+    "bank": {
+      "private": {
+        "ABCA": "A",
+        "ABCB": "B",
+        "ABCC": "C",
+        "ACBA": "A",
+        "ACBC": "B",
+        "ACBB": "B",
+        "BACB": "A",
+        "BACA": "B",
+        "BACC": "C",
+        "BCAB": "A",
+        "BCAC": "B",
+        "BCAA": "C",
+        "CABC": "A",
+        "CABA": "A",
+        "CABB": "C",
+        "CBAC": "B",
+        "CBAB": "B",
+        "CBAA": "A"
+      },
+      "success": {
+        "ABCA": "A",
+        "ABCB": "B",
+        "ABCC": "C",
+        "ACBA": "A",
+        "ACBC": "C",
+        "ACBB": "B",
+        "BACB": "B",
+        "BACA": "A",
+        "BACC": "C",
+        "BCAB": "B",
+        "BCAC": "B",
+        "BCAA": "A",
+        "CABC": "C",
+        "CABA": "A",
+        "CABB": "B",
+        "CBAC": "C",
+        "CBAB": "B",
+        "CBAA": "A"
+      },
+      "exclusion": {
+        "ABCA": "A",
+        "ABCB": "B",
+        "ABCC": "C",
+        "ACBA": "A",
+        "ACBC": "C",
+        "ACBB": "B",
+        "BACB": "B",
+        "BACA": "A",
+        "BACC": "C",
+        "BCAB": "B",
+        "BCAC": "C",
+        "BCAA": "A",
+        "CABC": "C",
+        "CABA": "A",
+        "CABB": "B",
+        "CBAC": "C",
+        "CBAB": "B",
+        "CBAA": "A"
+      },
+      "both": {
+        "ABCA": "A",
+        "ABCB": "B",
+        "ABCC": "C",
+        "ACBA": "A",
+        "ACBC": "C",
+        "ACBB": "B",
+        "BACB": "B",
+        "BACA": "A",
+        "BACC": "C",
+        "BCAB": "B",
+        "BCAC": "B",
+        "BCAA": "C",
+        "CABC": "C",
+        "CABA": "A",
+        "CABB": "B",
+        "CBAC": "C",
+        "CBAB": "B",
+        "CBAA": "A"
+      },
+      "method": {
+        "ABCA": "A",
+        "ABCB": "B",
+        "ABCC": "C",
+        "ACBA": "A",
+        "ACBC": "B",
+        "ACBB": "C",
+        "BACB": "A",
+        "BACA": "B",
+        "BACC": "C",
+        "BCAB": "A",
+        "BCAC": "B",
+        "BCAA": "C",
+        "CABC": "A",
+        "CABA": "B",
+        "CABB": "C",
+        "CBAC": "A",
+        "CBAB": "B",
+        "CBAA": "C"
+      }
+    },
+    "rows": [
+      {
+        "block": 300,
+        "truth": "AAA",
+        "methods": {
+          "private": "AAA",
+          "success": "CBA",
+          "exclusion": "CBA",
+          "both": "CBA",
+          "method": "AAA"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 301,
+        "truth": "AAB",
+        "methods": {
+          "private": "BAB",
+          "success": "CAB",
+          "exclusion": "CAC",
+          "both": "CAB",
+          "method": "AAB"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 302,
+        "truth": "AAC",
+        "methods": {
+          "private": "ABC",
+          "success": "BCA",
+          "exclusion": "BCA",
+          "both": "BCC",
+          "method": "AAC"
+        },
+        "scores": {
+          "private": 0.85,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.875,
+            0.825
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 303,
+        "truth": "ABA",
+        "methods": {
+          "private": "ABA",
+          "success": "CCC",
+          "exclusion": "CCC",
+          "both": "CCC",
+          "method": "ABA"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 304,
+        "truth": "ABB",
+        "methods": {
+          "private": "ABB",
+          "success": "CCB",
+          "exclusion": "CCB",
+          "both": "CCB",
+          "method": "ABB"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 305,
+        "truth": "ABC",
+        "methods": {
+          "private": "BBC",
+          "success": "CBA",
+          "exclusion": "CBA",
+          "both": "CBC",
+          "method": "ABC"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 306,
+        "truth": "ACA",
+        "methods": {
+          "private": "ACA",
+          "success": "ABB",
+          "exclusion": "ABB",
+          "both": "ABB",
+          "method": "ACA"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 307,
+        "truth": "ACB",
+        "methods": {
+          "private": "AAA",
+          "success": "CAA",
+          "exclusion": "CAA",
+          "both": "CAA",
+          "method": "ACB"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 308,
+        "truth": "ACC",
+        "methods": {
+          "private": "AAC",
+          "success": "AAC",
+          "exclusion": "AAC",
+          "both": "AAC",
+          "method": "ACC"
+        },
+        "scores": {
+          "private": 0.85,
+          "success": 0.85,
+          "exclusion": 0.85,
+          "both": 0.85,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.875,
+            0.825
+          ],
+          "success": [
+            0.875,
+            0.825
+          ],
+          "exclusion": [
+            0.875,
+            0.825
+          ],
+          "both": [
+            0.875,
+            0.825
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 309,
+        "truth": "BAA",
+        "methods": {
+          "private": "BAA",
+          "success": "BAB",
+          "exclusion": "BAB",
+          "both": "BAB",
+          "method": "BAA"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.85625,
+          "exclusion": 0.85625,
+          "both": 0.85625,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.875,
+            0.8375
+          ],
+          "exclusion": [
+            0.875,
+            0.8375
+          ],
+          "both": [
+            0.875,
+            0.8375
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 310,
+        "truth": "BAB",
+        "methods": {
+          "private": "BBB",
+          "success": "BCA",
+          "exclusion": "CCA",
+          "both": "BCA",
+          "method": "BAB"
+        },
+        "scores": {
+          "private": 0.85625,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.875,
+            0.8375
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 311,
+        "truth": "BAC",
+        "methods": {
+          "private": "ABC",
+          "success": "ACA",
+          "exclusion": "ACA",
+          "both": "ACC",
+          "method": "BAC"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 312,
+        "truth": "BBA",
+        "methods": {
+          "private": "ABA",
+          "success": "ABA",
+          "exclusion": "ABA",
+          "both": "ABA",
+          "method": "BBA"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 313,
+        "truth": "BBB",
+        "methods": {
+          "private": "ABB",
+          "success": "ABB",
+          "exclusion": "ABB",
+          "both": "ABB",
+          "method": "BBB"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 314,
+        "truth": "BBC",
+        "methods": {
+          "private": "BBB",
+          "success": "CCB",
+          "exclusion": "CCB",
+          "both": "CCB",
+          "method": "BBC"
+        },
+        "scores": {
+          "private": 0.85,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.875,
+            0.825
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 315,
+        "truth": "BCA",
+        "methods": {
+          "private": "BBA",
+          "success": "ABA",
+          "exclusion": "ABA",
+          "both": "ABA",
+          "method": "BCA"
+        },
+        "scores": {
+          "private": 0.8625,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.875,
+            0.85
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 316,
+        "truth": "BCB",
+        "methods": {
+          "private": "ACA",
+          "success": "ABA",
+          "exclusion": "ABA",
+          "both": "ABA",
+          "method": "BCB"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 317,
+        "truth": "BCC",
+        "methods": {
+          "private": "BCC",
+          "success": "ACC",
+          "exclusion": "ACC",
+          "both": "ACC",
+          "method": "BCC"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 318,
+        "truth": "CAA",
+        "methods": {
+          "private": "CAA",
+          "success": "AAA",
+          "exclusion": "AAA",
+          "both": "CAA",
+          "method": "CAA"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 1,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            1,
+            1
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 319,
+        "truth": "CAB",
+        "methods": {
+          "private": "CAB",
+          "success": "CAC",
+          "exclusion": "CAC",
+          "both": "CAC",
+          "method": "CAB"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.8625,
+          "exclusion": 0.8625,
+          "both": 0.8625,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.875,
+            0.85
+          ],
+          "exclusion": [
+            0.875,
+            0.85
+          ],
+          "both": [
+            0.875,
+            0.85
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 320,
+        "truth": "CAC",
+        "methods": {
+          "private": "AAC",
+          "success": "ABB",
+          "exclusion": "ABB",
+          "both": "ABB",
+          "method": "CAC"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 321,
+        "truth": "CBA",
+        "methods": {
+          "private": "CBA",
+          "success": "CBC",
+          "exclusion": "CBC",
+          "both": "CBC",
+          "method": "CBA"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.86875,
+          "exclusion": 0.86875,
+          "both": 0.86875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.875,
+            0.8625
+          ],
+          "exclusion": [
+            0.875,
+            0.8625
+          ],
+          "both": [
+            0.875,
+            0.8625
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 322,
+        "truth": "CBB",
+        "methods": {
+          "private": "BBB",
+          "success": "BBB",
+          "exclusion": "BBB",
+          "both": "BBB",
+          "method": "CBB"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 323,
+        "truth": "CBC",
+        "methods": {
+          "private": "CBC",
+          "success": "BBA",
+          "exclusion": "BBA",
+          "both": "BBC",
+          "method": "CBC"
+        },
+        "scores": {
+          "private": 1,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            1,
+            1
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 324,
+        "truth": "CCA",
+        "methods": {
+          "private": "AAA",
+          "success": "AAC",
+          "exclusion": "AAC",
+          "both": "AAC",
+          "method": "CCA"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 325,
+        "truth": "CCB",
+        "methods": {
+          "private": "BCB",
+          "success": "BCC",
+          "exclusion": "BCC",
+          "both": "BCC",
+          "method": "CCB"
+        },
+        "scores": {
+          "private": 0.71875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.71875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.75,
+            0.6875
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.75,
+            0.6875
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "block": 326,
+        "truth": "CCC",
+        "methods": {
+          "private": "CCB",
+          "success": "AAB",
+          "exclusion": "AAB",
+          "both": "CCB",
+          "method": "CCC"
+        },
+        "scores": {
+          "private": 0.86875,
+          "success": 0.71875,
+          "exclusion": 0.71875,
+          "both": 0.86875,
+          "method": 1
+        },
+        "families": {
+          "private": [
+            0.875,
+            0.8625
+          ],
+          "success": [
+            0.75,
+            0.6875
+          ],
+          "exclusion": [
+            0.75,
+            0.6875
+          ],
+          "both": [
+            0.875,
+            0.8625
+          ],
+          "method": [
+            1,
+            1
+          ]
+        }
+      }
+    ]
+  }
+}
