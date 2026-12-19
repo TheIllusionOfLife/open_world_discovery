@@ -1,0 +1,3 @@
+# Pre-run decisions for formula
+
+Post-hoc system change. Compile all 36 notebooks including blank and fact, one capped call per history and condition, before generating ten untouched labs per block. A supplied loop sums contributions over outcome-target cells, so the scientist need only generate a scalar expression. No eval or tool use. Exact rational arithmetic, reject invalid syntax or undefined values on feasible groups to constant zero, tie by first. Report paired differences, complete optimal blocks, actual formulas. Require five optimal blocks and a three-point advantage over blank and private for a live-specific signal. Treat blank success as evidence of scaffolding. Test fragility under a changed prior next.
