@@ -1,0 +1,159 @@
+{
+  "total_calls": 1588,
+  "tokens": 307025,
+  "runs": {
+    "learn": {
+      "calls": 72,
+      "tokens": 9623
+    },
+    "message": {
+      "calls": 90,
+      "tokens": 5094
+    },
+    "factor": {
+      "calls": 88,
+      "tokens": 12289
+    },
+    "scope": {
+      "calls": 78,
+      "tokens": 4426
+    },
+    "questions": {
+      "calls": 24,
+      "tokens": 6504
+    },
+    "consult": {
+      "calls": 24,
+      "tokens": 9667
+    },
+    "cut": {
+      "calls": 360,
+      "tokens": 88682
+    },
+    "enum": {
+      "calls": 360,
+      "tokens": 84650
+    },
+    "formula": {
+      "calls": 36,
+      "tokens": 9395
+    },
+    "dialogue": {
+      "calls": 72,
+      "tokens": 12588
+    },
+    "swap": {
+      "calls": 36,
+      "tokens": 7143
+    },
+    "induce": {
+      "calls": 36,
+      "tokens": 4520
+    },
+    "second": {
+      "calls": 96,
+      "tokens": 18282
+    },
+    "audit": {
+      "calls": 216,
+      "tokens": 34162
+    }
+  },
+  "external": [
+    {
+      "run_id": "external",
+      "condition": "live",
+      "seed": null,
+      "model_version": "Fable 5.2 Medium",
+      "episode": "1",
+      "task_family": "consultation",
+      "task_id": "consultation",
+      "policy_version": "consultation",
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 0,
+      "cost": 0,
+      "external_interactions": 1,
+      "score": null,
+      "status": "received",
+      "kind": "batch",
+      "latency_upper_ms": 20796,
+      "words": 196
+    },
+    {
+      "run_id": "external",
+      "condition": "live",
+      "seed": null,
+      "model_version": "Fable 5.2 Medium",
+      "episode": "2",
+      "task_family": "consultation",
+      "task_id": "consultation2",
+      "policy_version": "consultation2",
+      "input_tokens": null,
+      "output_tokens": null,
+      "tool_calls": 0,
+      "cost": 0,
+      "external_interactions": 1,
+      "score": null,
+      "status": "received",
+      "kind": "batch",
+      "latency_upper_ms": 10249,
+      "words": 206
+    }
+  ],
+  "deployments": 660,
+  "standalone": {
+    "live2": {
+      "calls": 48,
+      "local_tokens": 12417,
+      "perfect": 21,
+      "unique_fit": 10,
+      "measurements": 300,
+      "local_tokens_per_perfect": 591.2857142857143,
+      "accuracy": 0.526,
+      "family": {
+        "quadratic": 0.5533333333333333,
+        "piecewise": 0.49866666666666665
+      }
+    },
+    "static2": {
+      "calls": 48,
+      "local_tokens": 12092,
+      "perfect": 21,
+      "unique_fit": 10,
+      "measurements": 300,
+      "local_tokens_per_perfect": 575.8095238095239,
+      "accuracy": 0.526,
+      "family": {
+        "quadratic": 0.5533333333333333,
+        "piecewise": 0.49866666666666665
+      }
+    },
+    "replay2": {
+      "calls": 48,
+      "local_tokens": 12414,
+      "perfect": 21,
+      "unique_fit": 10,
+      "measurements": 300,
+      "local_tokens_per_perfect": 591.1428571428571,
+      "accuracy": 0.526,
+      "family": {
+        "quadratic": 0.5533333333333333,
+        "piecewise": 0.49866666666666665
+      }
+    },
+    "private2": {
+      "calls": 48,
+      "local_tokens": 11916,
+      "perfect": 21,
+      "unique_fit": 10,
+      "measurements": 300,
+      "local_tokens_per_perfect": 567.4285714285714,
+      "accuracy": 0.526,
+      "family": {
+        "quadratic": 0.5533333333333333,
+        "piecewise": 0.49866666666666665
+      }
+    }
+  }
+}

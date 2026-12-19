@@ -1,0 +1,819 @@
+{
+  "calls": 216,
+  "tokens": [
+    33216,
+    946
+  ],
+  "result": {
+    "summary": {
+      "before": {
+        "accuracy": 0.6628888888888889,
+        "live_minus": [
+          0.0588888888888889,
+          0.0,
+          0.1766666666666667
+        ],
+        "letters": {
+          "A": 36
+        },
+        "stable": 0
+      },
+      "private2": {
+        "accuracy": 0.6628888888888889,
+        "live_minus": [
+          0.0588888888888889,
+          0.0,
+          0.1766666666666667
+        ],
+        "letters": {
+          "A": 36
+        },
+        "stable": 0
+      },
+      "static2": {
+        "accuracy": 0.6628888888888889,
+        "live_minus": [
+          0.0588888888888889,
+          0.0,
+          0.1766666666666667
+        ],
+        "letters": {
+          "A": 36
+        },
+        "stable": 0
+      },
+      "replay2": {
+        "accuracy": 0.6628888888888889,
+        "live_minus": [
+          0.0588888888888889,
+          0.0,
+          0.1766666666666667
+        ],
+        "letters": {
+          "A": 36
+        },
+        "stable": 0
+      },
+      "live2": {
+        "accuracy": 0.7217777777777777,
+        "live_minus": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "letters": {
+          "A": 33,
+          "C": 2,
+          "B": 1
+        },
+        "stable": 0
+      },
+      "facts2": {
+        "accuracy": 0.6628888888888889,
+        "live_minus": [
+          0.0588888888888889,
+          0.0,
+          0.1766666666666667
+        ],
+        "letters": {
+          "A": 36
+        },
+        "stable": 0
+      }
+    },
+    "blocks": [
+      {
+        "before": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6946666666666667,
+          "perfect": 34
+        },
+        "private2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6946666666666667,
+          "perfect": 34
+        },
+        "static2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6946666666666667,
+          "perfect": 34
+        },
+        "replay2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6946666666666667,
+          "perfect": 34
+        },
+        "live2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6946666666666667,
+          "perfect": 34
+        },
+        "facts2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6946666666666667,
+          "perfect": 34
+        }
+      },
+      {
+        "before": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6653333333333333,
+          "perfect": 32
+        },
+        "private2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6653333333333333,
+          "perfect": 32
+        },
+        "static2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6653333333333333,
+          "perfect": 32
+        },
+        "replay2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6653333333333333,
+          "perfect": 32
+        },
+        "live2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6653333333333333,
+          "perfect": 32
+        },
+        "facts2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6653333333333333,
+          "perfect": 32
+        }
+      },
+      {
+        "before": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.5786666666666667,
+          "perfect": 28
+        },
+        "private2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.5786666666666667,
+          "perfect": 28
+        },
+        "static2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.5786666666666667,
+          "perfect": 28
+        },
+        "replay2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.5786666666666667,
+          "perfect": 28
+        },
+        "live2": {
+          "letters": [
+            "C",
+            "B",
+            "C",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            2,
+            2,
+            2,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.932,
+          "perfect": 54
+        },
+        "facts2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.5786666666666667,
+          "perfect": 28
+        }
+      },
+      {
+        "before": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.7186666666666667,
+          "perfect": 34
+        },
+        "private2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.7186666666666667,
+          "perfect": 34
+        },
+        "static2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.7186666666666667,
+          "perfect": 34
+        },
+        "replay2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.7186666666666667,
+          "perfect": 34
+        },
+        "live2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.7186666666666667,
+          "perfect": 34
+        },
+        "facts2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.7186666666666667,
+          "perfect": 34
+        }
+      },
+      {
+        "before": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6453333333333333,
+          "perfect": 30
+        },
+        "private2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6453333333333333,
+          "perfect": 30
+        },
+        "static2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6453333333333333,
+          "perfect": 30
+        },
+        "replay2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6453333333333333,
+          "perfect": 30
+        },
+        "live2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6453333333333333,
+          "perfect": 30
+        },
+        "facts2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6453333333333333,
+          "perfect": 30
+        }
+      },
+      {
+        "before": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6746666666666666,
+          "perfect": 34
+        },
+        "private2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6746666666666666,
+          "perfect": 34
+        },
+        "static2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6746666666666666,
+          "perfect": 34
+        },
+        "replay2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6746666666666666,
+          "perfect": 34
+        },
+        "live2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6746666666666666,
+          "perfect": 34
+        },
+        "facts2": {
+          "letters": [
+            "A",
+            "A",
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "selected": [
+            0,
+            0,
+            1,
+            1,
+            2,
+            2
+          ],
+          "accuracy": 0.6746666666666666,
+          "perfect": 34
+        }
+      }
+    ]
+  }
+}

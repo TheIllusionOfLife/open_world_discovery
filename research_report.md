@@ -1,3 +1,5 @@
+> **20 December 2026 update** · [Integrated assessment in Japanese](frontier_review_ja.md) · [External follow-up](frontier_second_report.md) · [Final audit](frontier_audit_report.md). The dated pilot below preserves the original decision.
+
 # Different experience changed advice, but no revised method survived
 
 **Decision, 13 December 2026.** Continue with Blueprint B. First study whether an agent can convert a general principle into a repeatable action. Moving to A now would add variability in who responds while leaving the largest observed obstacle intact. [Blueprint comparison and literature](related_work.md) · [Frozen protocol](protocol.md) · [Reproduction](README.md)
