@@ -22,6 +22,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Benchmark experiment choice on hidden circuit, cellular and threshold laws](frontier_laws_report.md)
 
+- [Measure voluntary consultation after failed interventions](frontier_questions_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
