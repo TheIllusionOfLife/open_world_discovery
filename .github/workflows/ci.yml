@@ -262,3 +262,5 @@ jobs:
         run: uv run python frontier_formula.py evidence/frontier_formula.jsonl | diff - evidence/frontier_formula.json
       - name: Check frontier verify
         run: uv run python frontier_verify.py | diff - evidence/frontier_verify.json
+      - name: Check frontier dialogue
+        run: uv run python frontier_dialogue.py evidence/frontier_dialogue.jsonl | diff - evidence/frontier_dialogue.json
