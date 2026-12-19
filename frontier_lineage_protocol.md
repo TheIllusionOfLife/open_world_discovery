@@ -1,0 +1,7 @@
+# Pre-run decisions for lineage
+
+#48. Six real three-vote founder groups. Simulate three generations of four slots per member. A local slot compares incumbent and random menu proposal on a circuit lab, charging two interventions. Communication takes one slot per received method. Earlier or distributed unconditional copying of the same two founding neighbors in every generation, in the same order, using the same local proposals. All three generations replay fixed founder messages, independently of later inheritance. Idle matches the two lost opportunities. Isolation uses all four slots. Each successor receives exactly one method. Checked archives retain the best observed development score (earliest tie, different case difficulties), unchecked retain the last method. Both pay identical probes. No feedback from test panels.
+
+Report accuracy by generation, origins, distinct probe paths, minority method and persistence thereof. Compare final sharing with full isolation and verification with raw inheritance, descriptive paired intervals by group. Require three points and positive lower endpoint. No inferential selection across schedules. A numerical simulation of dissemination mechanisms using actual ballots, no fresh model decisions.
+
+The initial implementation recomputed donors after turnover. Its test for message equality failed and a chained command also printed preliminary contrasts. Discard that run. Freeze fixed donors and replace both development and evaluation streams before collecting results. Treat this as exploratory.
