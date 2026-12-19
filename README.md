@@ -26,6 +26,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Collect a live external consultation and isolate portable notebooks](frontier_consult_report.md)
 
+- [Test isolated cross-family performance after external consultation](frontier_cut_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
