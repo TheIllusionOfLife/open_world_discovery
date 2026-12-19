@@ -18,6 +18,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Cross peer size and retained calibration history under equal call caps](frontier_factor_report.md)
 
+- [Disentangle scope judgments from successful execution](frontier_scope_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
