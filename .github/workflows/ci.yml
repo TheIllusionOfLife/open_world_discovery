@@ -238,3 +238,5 @@ jobs:
         run: uv run python relay_timing.py evidence/relay_timing.jsonl | diff - evidence/relay_timing.json
       - name: Check frontier world
         run: uv run python frontier_world.py | diff - evidence/frontier_world.json
+      - name: Check frontier transfer
+        run: uv run python frontier_transfer.py | diff - evidence/frontier_transfer.json

@@ -10,6 +10,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Measure adaptive headroom in a lab with conditional instruments](frontier_world_report.md)
 
+- [Separate reusable procedures from local facts after instrument relabeling](frontier_transfer_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)

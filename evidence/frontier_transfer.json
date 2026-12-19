@@ -1,0 +1,22 @@
+{
+  "copy": {
+    "mean": 0.7965277777777777,
+    "perfect": 4
+  },
+  "retained": {
+    "mean": 0.9131944444444444,
+    "perfect": 10
+  },
+  "spread": {
+    "mean": 1,
+    "perfect": 27
+  },
+  "random": {
+    "mean": 0.8719907407407408,
+    "perfect": 10
+  },
+  "raw_badges": {
+    "mean": 0.7493055555555556,
+    "perfect": 0
+  }
+}
