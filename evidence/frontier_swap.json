@@ -1,0 +1,124 @@
+{
+  "calls": 36,
+  "tokens": [
+    6638,
+    505
+  ],
+  "result": {
+    "means": {
+      "old_live": 0.7631944444444445,
+      "old_replay": 0.7645833333333334,
+      "new_live": 0.7631944444444445,
+      "new_replay": 0.7361111111111112
+    },
+    "effects": {
+      "old": [
+        -0.001388888888888884,
+        -0.0708333333333333,
+        0.06666666666666665
+      ],
+      "new": [
+        0.02708333333333333,
+        0.0,
+        0.08124999999999999
+      ]
+    },
+    "interaction": [
+      0.028472222222222215,
+      -0.06180555555555554,
+      0.10138888888888886
+    ],
+    "rows": [
+      {
+        "block": 0,
+        "methods": {
+          "old_live": 2,
+          "old_replay": 1,
+          "new_live": 2,
+          "new_replay": 2
+        },
+        "scores": {
+          "old_live": 0.6416666666666667,
+          "old_replay": 0.7833333333333333,
+          "new_live": 0.6416666666666667,
+          "new_replay": 0.6416666666666667
+        }
+      },
+      {
+        "block": 1,
+        "methods": {
+          "old_live": 1,
+          "old_replay": 1,
+          "new_live": 1,
+          "new_replay": 1
+        },
+        "scores": {
+          "old_live": 0.7916666666666666,
+          "old_replay": 0.7916666666666666,
+          "new_live": 0.7916666666666666,
+          "new_replay": 0.7916666666666666
+        }
+      },
+      {
+        "block": 2,
+        "methods": {
+          "old_live": 1,
+          "old_replay": 1,
+          "new_live": 1,
+          "new_replay": 2
+        },
+        "scores": {
+          "old_live": 0.775,
+          "old_replay": 0.775,
+          "new_live": 0.775,
+          "new_replay": 0.6125
+        }
+      },
+      {
+        "block": 3,
+        "methods": {
+          "old_live": 1,
+          "old_replay": 2,
+          "new_live": 1,
+          "new_replay": 1
+        },
+        "scores": {
+          "old_live": 0.7875,
+          "old_replay": 0.6541666666666667,
+          "new_live": 0.7875,
+          "new_replay": 0.7875
+        }
+      },
+      {
+        "block": 4,
+        "methods": {
+          "old_live": 1,
+          "old_replay": 1,
+          "new_live": 1,
+          "new_replay": 1
+        },
+        "scores": {
+          "old_live": 0.7875,
+          "old_replay": 0.7875,
+          "new_live": 0.7875,
+          "new_replay": 0.7875
+        }
+      },
+      {
+        "block": 5,
+        "methods": {
+          "old_live": 1,
+          "old_replay": 1,
+          "new_live": 1,
+          "new_replay": 1
+        },
+        "scores": {
+          "old_live": 0.7958333333333334,
+          "old_replay": 0.7958333333333334,
+          "new_live": 0.7958333333333334,
+          "new_replay": 0.7958333333333334
+        }
+      }
+    ]
+  }
+}

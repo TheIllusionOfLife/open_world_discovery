@@ -36,6 +36,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Compare real critiques, replay, voting and partner exchange](frontier_dialogue_report.md)
 
+- [Control for stage and donor when swapping consultants](frontier_swap_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
