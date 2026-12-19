@@ -1,0 +1,3 @@
+# Pre-run decisions for induce
+
+Active discovery v1. Six calibration laws. The scientist receives two pairs and chooses a shuffled batch of three new inputs. It proposes a formula without seeing the law library. Controls override the proposed action with diagonal or asymmetric probes, with identical call budgets. Restrict the first line of completed proposals to the prior arithmetic interpreter on positive inputs 1 through 6. Invalid or unfinished counts as zero. Score exact predictions over 25 inputs excluded from every arm. A perfect discovery means all 25 correct. Audit identifiability only relative to the calibration library. Require at least two perfect cases and a 15-point spread-over-diagonal gap to proceed to method transfer. Use no test responses for revision.

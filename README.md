@@ -40,6 +40,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Measure timing, lost experiments and verified inheritance over generations](frontier_lineage_report.md)
 
+- [Ask the scientist to infer equations from chosen observations](frontier_induce_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)

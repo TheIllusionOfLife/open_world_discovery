@@ -268,3 +268,5 @@ jobs:
         run: uv run python frontier_swap.py evidence/frontier_swap.jsonl | diff - evidence/frontier_swap.json
       - name: Check frontier lineage
         run: uv run python frontier_lineage.py | diff - evidence/frontier_lineage.json
+      - name: Check frontier induce
+        run: uv run python frontier_induce.py evidence/frontier_induce.jsonl | diff - evidence/frontier_induce.json
