@@ -1,0 +1,5 @@
+# Pre-run decisions for consult
+
+Blueprint A. One manually relayed incognito Claude batch within existing subscription, no paid calls, tools, retry or personal data. Stop on unexpected actions or unsafe content. Publish only reviewed prompt and parsed answer strings, receipt window and model label. Each scientist has a specific response. This tests contingent replies inside one shared batch, with correlated provider behavior. Nonresponse stops this arm. Passive control cyclically reassigns exactly those replies. No external access in replay.
+
+Freeze four branches per prior history with identical one-call budgets for writing a portable method. Randomize ordering, drop all records except this text at evaluation. Keep empty notes. Check at least five nonempty per arm before measuring transfer. Static retrieval uses lexical overlap over two hand-summarized cards, drawing on [expected utility](https://pmc.ncbi.nlm.nih.gov/articles/PMC5584669/), [goal-oriented design](https://arxiv.org/abs/2609.08023) and [BoxingGym](https://arxiv.org/abs/2501.01540). It represents a very small literature index. Separate external costs and unknown compute from local calls.
