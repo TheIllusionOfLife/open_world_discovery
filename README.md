@@ -14,6 +14,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Test whether real calibration labels improve frozen Gemma procedures](frontier_learn_report.md)
 
+- [Compare success, rejection and reusable position messages](frontier_message_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
