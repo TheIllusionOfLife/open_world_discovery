@@ -1,0 +1,351 @@
+{
+  "calls": 72,
+  "tokens": [
+    11935,
+    653
+  ],
+  "result": {
+    "summary": {
+      "before": {
+        "initial": {
+          "mean": 0.7048611111111112,
+          "live_minus": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "group": {
+        "live": {
+          "mean": 0.7993055555555556,
+          "live_minus": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "replay": {
+          "mean": 0.8,
+          "live_minus": [
+            -0.000694444444444442,
+            -0.002083333333333326,
+            0.0
+          ]
+        },
+        "vote": {
+          "mean": 0.7548611111111111,
+          "live_minus": [
+            0.04444444444444445,
+            -0.011111111111111108,
+            0.10069444444444446
+          ]
+        }
+      },
+      "solo": {
+        "live": {
+          "mean": 0.78125,
+          "live_minus": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "replay": {
+          "mean": 0.78125,
+          "live_minus": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "vote": {
+          "mean": 0.7826388888888889,
+          "live_minus": [
+            -0.001388888888888884,
+            -0.004166666666666652,
+            0.0
+          ]
+        }
+      },
+      "reconnect": {
+        "live": {
+          "mean": 0.7881944444444444,
+          "live_minus": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "replay": {
+          "mean": 0.7402777777777778,
+          "live_minus": [
+            0.047916666666666684,
+            0.002777777777777768,
+            0.10138888888888893
+          ]
+        }
+      }
+    },
+    "rows": [
+      {
+        "block": 0,
+        "own": "Group laws by probe value. For each probe, identify consistent laws, calculate target majorities, and average the proportion of correct predictions across all consistent subsets to determine expected accuracy.",
+        "ballots": [
+          2,
+          1,
+          0
+        ],
+        "before": 2,
+        "group_advice": "No. Maximizing $\\min(x,y)$ minimizes accuracy. You must maximize the sum of $\\max(x,y)/N$ to favor the majority prediction.",
+        "group": {
+          "live": 1,
+          "replay": 1,
+          "vote": 2
+        },
+        "solo": {
+          "live": 1,
+          "replay": 1,
+          "vote": 0
+        },
+        "reconnect_advice": "No. Majority voting maximizes accuracy. The proposed formula is mathematically incorrect for maximizing the expected fraction of correct predictions.",
+        "reconnect": {
+          "live": 0,
+          "replay": 1
+        },
+        "before_scores": {
+          "initial": 0.6833333333333333
+        },
+        "group_scores": {
+          "live": 0.8125,
+          "replay": 0.8125,
+          "vote": 0.6583333333333333
+        },
+        "solo_scores": {
+          "live": 0.7958333333333334,
+          "replay": 0.7958333333333334,
+          "vote": 0.8041666666666667
+        },
+        "reconnect_scores": {
+          "live": 0.825,
+          "replay": 0.8083333333333333
+        }
+      },
+      {
+        "block": 1,
+        "own": "Iterate through each probe, filter laws matching its observed value, and for each target, calculate the proportion of consistent laws predicting 1. Evaluate the mean accuracy across all possible observations.",
+        "ballots": [
+          0,
+          1,
+          2
+        ],
+        "before": 0,
+        "group_advice": "No. Maximizing the sum of max(x,y) ignores the denominator (total laws), which is essential for calculating the true expected accuracy.",
+        "group": {
+          "live": 1,
+          "replay": 0,
+          "vote": 0
+        },
+        "solo": {
+          "live": 1,
+          "replay": 0,
+          "vote": 0
+        },
+        "reconnect_advice": "No. You must maximize the expected accuracy, which is the average of the majority-vote accuracy across all possible observations.",
+        "reconnect": {
+          "live": 1,
+          "replay": 2
+        },
+        "before_scores": {
+          "initial": 0.7958333333333334
+        },
+        "group_scores": {
+          "live": 0.8041666666666667,
+          "replay": 0.8083333333333333,
+          "vote": 0.8083333333333333
+        },
+        "solo_scores": {
+          "live": 0.8166666666666667,
+          "replay": 0.8166666666666667,
+          "vote": 0.8166666666666667
+        },
+        "reconnect_scores": {
+          "live": 0.775,
+          "replay": 0.6625
+        }
+      },
+      {
+        "block": 2,
+        "own": "For each probe, filter laws matching its observed value. For the remaining subset, compute the element-wise mean of target vectors. The average of these subset means across all possible observations yields expected accuracy.",
+        "ballots": [
+          2,
+          0,
+          2
+        ],
+        "before": 2,
+        "group_advice": "No. Maximizing $\\min(x,y)$ rewards uncertainty/ties. You must maximize the expected number of correct predictions, which requires maximizing the majority's agreement with the true bit.",
+        "group": {
+          "live": 1,
+          "replay": 1,
+          "vote": 2
+        },
+        "solo": {
+          "live": 0,
+          "replay": 0,
+          "vote": 0
+        },
+        "reconnect_advice": "No. Maximizing $\\max(x,y)$ favors extreme splits. You must maximize the average accuracy, which is $\\sum \\frac{\\max(x,y)}{N_{laws\\_remaining}}$ across all targets.",
+        "reconnect": {
+          "live": 1,
+          "replay": 1
+        },
+        "before_scores": {
+          "initial": 0.6291666666666667
+        },
+        "group_scores": {
+          "live": 0.8125,
+          "replay": 0.8125,
+          "vote": 0.6625
+        },
+        "solo_scores": {
+          "live": 0.8083333333333333,
+          "replay": 0.8083333333333333,
+          "vote": 0.8083333333333333
+        },
+        "reconnect_scores": {
+          "live": 0.8083333333333333,
+          "replay": 0.8083333333333333
+        }
+      },
+      {
+        "block": 3,
+        "own": "Iterate through each probe. For each, filter laws matching the observed bit. For remaining laws, compute target-wise majority votes. Calculate the average accuracy across all possible observations (0 or 1) per probe.",
+        "ballots": [
+          0,
+          0,
+          0
+        ],
+        "before": 0,
+        "group_advice": "No. Maximizing $\\max(x,y)$ favors extreme splits. You must maximize the average accuracy, which is $\\sum \\frac{\\max(x,y)}{N_{laws\\_remaining}}$ across all targets.",
+        "group": {
+          "live": 1,
+          "replay": 1,
+          "vote": 0
+        },
+        "solo": {
+          "live": 0,
+          "replay": 0,
+          "vote": 0
+        },
+        "reconnect_advice": "No. Maximizing $\\max(x,y)$ favors extreme majorities; you must maximize the expected accuracy, which is the average of $\\frac{\\max(x,y)}{n}$ across all outcomes.",
+        "reconnect": {
+          "live": 1,
+          "replay": 2
+        },
+        "before_scores": {
+          "initial": 0.8
+        },
+        "group_scores": {
+          "live": 0.8,
+          "replay": 0.8,
+          "vote": 0.8125
+        },
+        "solo_scores": {
+          "live": 0.8041666666666667,
+          "replay": 0.8041666666666667,
+          "vote": 0.8041666666666667
+        },
+        "reconnect_scores": {
+          "live": 0.7958333333333334,
+          "replay": 0.6375
+        }
+      },
+      {
+        "block": 4,
+        "own": "For each probe, iterate through all possible observations (0 or 1). Filter laws matching the observation, then calculate the majority prediction accuracy across targets for the remaining subset. Compare probe averages.",
+        "ballots": [
+          2,
+          0,
+          0
+        ],
+        "before": 2,
+        "group_advice": "No. Maximizing $\\min(x,y)$ rewards ties/uncertainty. You must maximize the probability of the majority, which is $\\max(x,y)$ relative to the total.",
+        "group": {
+          "live": 1,
+          "replay": 1,
+          "vote": 0
+        },
+        "solo": {
+          "live": 2,
+          "replay": 2,
+          "vote": 2
+        },
+        "reconnect_advice": "No. That formula ignores the total number of targets and fails to account for the probability of each law being consistent.",
+        "reconnect": {
+          "live": 1,
+          "replay": 1
+        },
+        "before_scores": {
+          "initial": 0.65
+        },
+        "group_scores": {
+          "live": 0.7625,
+          "replay": 0.7625,
+          "vote": 0.7833333333333333
+        },
+        "solo_scores": {
+          "live": 0.6541666666666667,
+          "replay": 0.6541666666666667,
+          "vote": 0.6541666666666667
+        },
+        "reconnect_scores": {
+          "live": 0.7791666666666667,
+          "replay": 0.7791666666666667
+        }
+      },
+      {
+        "block": 5,
+        "own": "Iterate through each probe, filter laws matching its observed value, and for each subset, compute the majority prediction per target. Average the resulting accuracy across all possible observed outcomes.",
+        "ballots": [
+          2,
+          0,
+          0
+        ],
+        "before": 2,
+        "group_advice": "No. That formula ignores the total number of targets and fails to account for the probability of each law being consistent.",
+        "group": {
+          "live": 0,
+          "replay": 0,
+          "vote": 0
+        },
+        "solo": {
+          "live": 0,
+          "replay": 0,
+          "vote": 0
+        },
+        "reconnect_advice": "No. You must maximize the mean accuracy (proportion of 1s), not the sum of counts, as the denominator (total laws) varies per observation.",
+        "reconnect": {
+          "live": 1,
+          "replay": 1
+        },
+        "before_scores": {
+          "initial": 0.6708333333333334
+        },
+        "group_scores": {
+          "live": 0.8041666666666667,
+          "replay": 0.8041666666666667,
+          "vote": 0.8041666666666667
+        },
+        "solo_scores": {
+          "live": 0.8083333333333333,
+          "replay": 0.8083333333333333,
+          "vote": 0.8083333333333333
+        },
+        "reconnect_scores": {
+          "live": 0.7458333333333333,
+          "replay": 0.7458333333333333
+        }
+      }
+    ]
+  }
+}
