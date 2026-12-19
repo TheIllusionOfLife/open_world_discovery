@@ -1,0 +1,77 @@
+{
+  "calls": 24,
+  "tokens": [
+    8718,
+    949
+  ],
+  "result": {
+    "nonempty": {
+      "private": 6,
+      "static": 6,
+      "live": 6,
+      "replay": 6
+    },
+    "rows": [
+      {
+        "block": 0,
+        "notes": {
+          "private": "Group laws by probe value. For each probe, identify consistent laws, calculate target majorities, and average the proportion of correct predictions across all consistent subsets to determine expected accuracy.",
+          "static": "Group laws by probe observation. For each probe, identify consistent laws, calculate target majorities, and average the proportion of correct predictions across all possible observation outcomes to find the maximum expected accuracy.",
+          "live": "Group laws by probe outcome. For each outcome, calculate target accuracy by summing $\\max(\\text{ones}, \\text{zeros})$ across targets, then average these accuracies across all possible probe outcomes to find the expected value.",
+          "replay": "For each probe, partition laws into two sets based on observed value. For each target, sum the majority counts from both sets. Divide the total sum by (2 $\\times$ number of targets $\\times$ laws)."
+        },
+        "ask": "B"
+      },
+      {
+        "block": 1,
+        "notes": {
+          "replay": "For each probe, partition laws by outcome. For each outcome, calculate the majority prediction per target. Sum the correct predictions across all outcomes and targets, then divide by (total laws $\\times$ targets).",
+          "live": "For each probe, partition laws into two sets based on observed value. For each target, sum the majority votes from both sets. Divide the total correct predictions by (2 $\\times$ number of laws $\\times$ targets).",
+          "private": "Iterate through each probe, filter laws matching its observed value, and for each target, calculate the proportion of consistent laws predicting 1. Evaluate the mean accuracy across all possible observations.",
+          "static": "Iterate through each probe, filter laws matching its observed value, compute target majorities for the resulting subset, and calculate the mean accuracy across all possible observations to identify the optimal probe."
+        },
+        "ask": "A"
+      },
+      {
+        "block": 2,
+        "notes": {
+          "live": "For each probe, group laws by outcome. For each group, sum target bits across laws. Accuracy is the average of the majority-vote success rate across all outcomes and targets.",
+          "static": "For each probe, filter laws matching the observation. For remaining laws, compute target majorities. Calculate the average accuracy across all possible observations, weighted by their occurrence probability, to find the optimal probe.",
+          "private": "For each probe, filter laws matching its observed value. For the remaining subset, compute the element-wise mean of target vectors. The average of these subset means across all possible observations yields expected accuracy.",
+          "replay": "For each probe, group laws by observed outcome. For each group, calculate target majorities, sum their correct predictions across all possible outcomes, and divide by the total number of laws."
+        },
+        "ask": "A"
+      },
+      {
+        "block": 3,
+        "notes": {
+          "private": "Iterate through each probe. For each, filter laws matching the observed bit. For remaining laws, compute target-wise majority votes. Calculate the average accuracy across all possible observations (0 or 1) per probe.",
+          "static": "Iterate through each probe, filter laws matching the observed bit, compute target majorities for consistent rows, and average the resulting accuracy across all possible observations to identify the maximum expected utility.",
+          "live": "For each probe, partition laws into outcome-consistent groups. For each group, calculate the majority prediction per target. Sum the number of correct predictions across all groups and divide by total laws.",
+          "replay": "For each probe, partition laws into two sets based on observed value. For each set, calculate target accuracy via majority vote. Compare average accuracies across partitions to identify the optimal probe."
+        },
+        "ask": "A"
+      },
+      {
+        "block": 4,
+        "notes": {
+          "static": "For each probe, iterate through all possible observations. For each observation, identify the subset of consistent laws, compute majority-vote predictions, and average the resulting accuracy across all possible observations.",
+          "replay": "For each probe, partition laws into subsets based on each possible observation (0 or 1). Calculate the majority prediction accuracy within each subset, then average these accuracies weighted by subset size.",
+          "private": "For each probe, iterate through all possible observations (0 or 1). Filter laws matching the observation, then calculate the majority prediction accuracy across targets for the remaining subset. Compare probe averages.",
+          "live": "Group laws into partitions based on each probe's possible outcomes. For each partition, calculate the target majority accuracy. Select the probe whose partitions yield the highest average accuracy across all resulting groups."
+        },
+        "ask": "B"
+      },
+      {
+        "block": 5,
+        "notes": {
+          "replay": "Iterate through each probe outcome. For each outcome, identify consistent laws, then for each target, calculate the majority prediction. Average the accuracy of these predictions across all possible probe outcomes.",
+          "private": "Iterate through each probe, filter laws matching its observed value, and for each subset, compute the majority prediction per target. Average the resulting accuracy across all possible observed outcomes.",
+          "static": "Iterate through each probe, identify all subsets of laws consistent with its observed outcome, compute majority-vote accuracy for each subset, and average these accuracies weighted by the probability of each outcome.",
+          "live": "Iterate through each probe, identify all subsets of laws consistent with its observed outcome, calculate the majority prediction accuracy for each subset, and average these accuracies weighted by subset size."
+        },
+        "ask": "A"
+      }
+    ]
+  }
+}

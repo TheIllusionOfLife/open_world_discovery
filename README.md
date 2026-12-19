@@ -24,6 +24,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Measure voluntary consultation after failed interventions](frontier_questions_report.md)
 
+- [Collect a live external consultation and isolate portable notebooks](frontier_consult_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
