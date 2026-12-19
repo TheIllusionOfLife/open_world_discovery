@@ -1,0 +1,5 @@
+# Pre-run decisions for laws
+
+Blueprint A/B intervention benchmark v1. Draw seven distinct five-bit inputs. Sample six distinct response vectors from AND/XOR circuits, two-step binary cellular automata on a five-site ring, or majority thresholds with signed weights. Uniform prior over the six displayed alternatives. A/B/C reveal columns 0–2, predict columns 3–6. Precommit majority forecasts for both possible observations (zero on ties). Integrate exactly over hidden law. Keep discriminating labs with at least 12 points between best and worst. Scores estimate this selected population.
+
+Use 80 development seeds per family. Proceed if every family has at least five points between uniform and oracle, and at least one has a three-point shortfall for balanced splitting (left tie). Calibration will use only circuits, exposure will never include transfer labs. Reserve separate streams for transfer and replication. Evaluate experiment design given candidate theories, no claim of autonomous theory generation.
