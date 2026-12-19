@@ -1,0 +1,625 @@
+{
+  "calls": 72,
+  "tokens": [
+    9288,
+    335
+  ],
+  "result": {
+    "summary": {
+      "e4b.blind": {
+        "accuracy": 0.7421875,
+        "perfect": 0,
+        "delta": [
+          -0.011458333333333329,
+          -0.045833333333333316,
+          0.022916666666666658
+        ],
+        "unique": 3
+      },
+      "e4b.feedback": {
+        "accuracy": 0.7307291666666667,
+        "perfect": 0,
+        "delta": [
+          -0.022916666666666658,
+          -0.05729166666666665,
+          0.0
+        ],
+        "unique": 3
+      },
+      "e4b.rotated": {
+        "accuracy": 0.7307291666666667,
+        "perfect": 0,
+        "delta": [
+          -0.022916666666666658,
+          -0.05729166666666665,
+          0.0
+        ],
+        "unique": 5
+      },
+      "26b.blind": {
+        "accuracy": 0.7536458333333333,
+        "perfect": 0,
+        "delta": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unique": 3
+      },
+      "26b.feedback": {
+        "accuracy": 0.7536458333333333,
+        "perfect": 1,
+        "delta": [
+          0.0,
+          -0.03437499999999999,
+          0.03437499999999999
+        ],
+        "unique": 9
+      },
+      "26b.rotated": {
+        "accuracy": 0.7557291666666667,
+        "perfect": 0,
+        "delta": [
+          0.0020833333333333446,
+          -0.033333333333333305,
+          0.03958333333333334
+        ],
+        "unique": 8
+      }
+    },
+    "rows": [
+      {
+        "block": 200,
+        "truth": "CAC",
+        "methods": {
+          "e4b.blind": "ABC",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAB",
+          "26b.blind": "AAA",
+          "26b.feedback": "ACB",
+          "26b.rotated": "BBA"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 201,
+        "truth": "CBA",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "BCC",
+          "26b.feedback": "BBA",
+          "26b.rotated": "CCB"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 202,
+        "truth": "BAA",
+        "methods": {
+          "e4b.blind": "CAB",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "BCC",
+          "26b.feedback": "ABB",
+          "26b.rotated": "CBA"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 203,
+        "truth": "BBA",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "BCA",
+          "26b.feedback": "AAB",
+          "26b.rotated": "BBC"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.85625,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.8625
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.875,
+            0.8375
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.875,
+            0.85
+          ]
+        }
+      },
+      {
+        "block": 204,
+        "truth": "ACA",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "AAA",
+          "26b.feedback": "ACA",
+          "26b.rotated": "AAA"
+        },
+        "scores": {
+          "e4b.blind": 0.8625,
+          "e4b.feedback": 0.8625,
+          "e4b.rotated": 0.8625,
+          "26b.blind": 0.8625,
+          "26b.feedback": 1,
+          "26b.rotated": 0.8625
+        },
+        "families": {
+          "e4b.blind": [
+            0.875,
+            0.85
+          ],
+          "e4b.feedback": [
+            0.875,
+            0.85
+          ],
+          "e4b.rotated": [
+            0.875,
+            0.85
+          ],
+          "26b.blind": [
+            0.875,
+            0.85
+          ],
+          "26b.feedback": [
+            1,
+            1
+          ],
+          "26b.rotated": [
+            0.875,
+            0.85
+          ]
+        }
+      },
+      {
+        "block": 205,
+        "truth": "CCC",
+        "methods": {
+          "e4b.blind": "ABC",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "AAA",
+          "26b.feedback": "BCC",
+          "26b.rotated": "AAA"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 206,
+        "truth": "AAC",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "CBA",
+          "e4b.rotated": "CBA",
+          "26b.blind": "BCA",
+          "26b.feedback": "CCB",
+          "26b.rotated": "ACA"
+        },
+        "scores": {
+          "e4b.blind": 0.85625,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.875,
+            0.8375
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 207,
+        "truth": "CBA",
+        "methods": {
+          "e4b.blind": "CAB",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "AAA",
+          "26b.feedback": "CAB",
+          "26b.rotated": "CAB"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 208,
+        "truth": "BBC",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "AAA",
+          "26b.blind": "BCA",
+          "26b.feedback": "AAA",
+          "26b.rotated": "BBA"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.875,
+            0.875
+          ]
+        }
+      },
+      {
+        "block": 209,
+        "truth": "CAC",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "AAA",
+          "e4b.rotated": "BCA",
+          "26b.blind": "BCA",
+          "26b.feedback": "BBA",
+          "26b.rotated": "CCB"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 210,
+        "truth": "AAB",
+        "methods": {
+          "e4b.blind": "ABC",
+          "e4b.feedback": "ABC",
+          "e4b.rotated": "ABC",
+          "26b.blind": "AAA",
+          "26b.feedback": "AAA",
+          "26b.rotated": "BBB"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.85625,
+          "26b.feedback": 0.85625,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.875,
+            0.8375
+          ],
+          "26b.feedback": [
+            0.875,
+            0.8375
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      },
+      {
+        "block": 211,
+        "truth": "CCC",
+        "methods": {
+          "e4b.blind": "AAA",
+          "e4b.feedback": "CBA",
+          "e4b.rotated": "CBA",
+          "26b.blind": "BCC",
+          "26b.feedback": "ACA",
+          "26b.rotated": "BBA"
+        },
+        "scores": {
+          "e4b.blind": 0.71875,
+          "e4b.feedback": 0.71875,
+          "e4b.rotated": 0.71875,
+          "26b.blind": 0.71875,
+          "26b.feedback": 0.71875,
+          "26b.rotated": 0.71875
+        },
+        "families": {
+          "e4b.blind": [
+            0.75,
+            0.6875
+          ],
+          "e4b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "e4b.rotated": [
+            0.75,
+            0.6875
+          ],
+          "26b.blind": [
+            0.75,
+            0.6875
+          ],
+          "26b.feedback": [
+            0.75,
+            0.6875
+          ],
+          "26b.rotated": [
+            0.75,
+            0.6875
+          ]
+        }
+      }
+    ]
+  }
+}
