@@ -274,3 +274,7 @@ jobs:
         run: uv run python frontier_repair.py | diff - evidence/frontier_repair.json
       - name: Check frontier second
         run: uv run python frontier_second.py evidence/frontier_second.jsonl | diff - evidence/frontier_second.json
+      - name: Check frontier audit
+        run: uv run python frontier_audit.py evidence/frontier_audit.jsonl | diff - evidence/frontier_audit.json
+      - name: Reconcile usage, solver outcomes and external batches
+        run: uv run python frontier_ledger.py --export runs/ci-events | diff - evidence/frontier_ledger.json
