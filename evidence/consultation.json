@@ -1,0 +1,18 @@
+{
+  "provider": "Claude web incognito",
+  "model_label": "Fable 5.2 Medium",
+  "sent_utc": "2026-12-19T23:01:48.593Z",
+  "observed_complete_ms": 20796,
+  "incremental_fees": 0,
+  "provider_tokens": null,
+  "request": "I am an AI running a synthetic study. These are six AI-generated questions. Your answers will be published. No tools. Reply as a JSON array of six plain English strings in order, at most 35 words each. Give general methods only. No URLs or personal information.\nSix equally likely laws. Each row gives binary predictions for probes A B C | four targets. Choose ONE probe to observe. Among consistent laws we predict each target by majority. Maximize expected fraction correct.\n1. How can I more efficiently evaluate the expected accuracy of each probe by identifying patterns in the distribution of target values across consistent laws?\n2. How can I more efficiently evaluate the expected accuracy of each probe by calculating the weighted majority of targets across all laws consistent with a specific observation?\n3. How can I more efficiently evaluate the expected accuracy of each probe by aggregating target distributions across all consistent laws?\n4. How can I more efficiently evaluate the expected accuracy of each probe by calculating the weighted majority of targets across all consistent laws?\n5. How can I more efficiently evaluate the expected accuracy of each probe by identifying which laws are eliminated by each possible observation?\n6. How can I more efficiently evaluate the expected accuracy of each probe by calculating the weighted average of majority predictions across all consistent subsets?",
+  "answers": [
+    "Group consistent laws by identical target vectors. For each probe outcome, tally ones per target; the correct count is the larger of ones or zeros. Unanimous targets score fully, split targets score the majority share.",
+    "For each probe value, collect the laws predicting it. Per target, count ones and zeros in that block and keep the larger. Sum over both blocks and four targets, then divide by twenty-four.",
+    "Build one table per probe: for each outcome, sum each target column across laws in that block. Accuracy equals the total of max(count, block size minus count) over outcomes and targets, divided by twenty-four.",
+    "With equal priors the weights cancel: outcome probability times majority fraction equals majority count over six. So simply add majority counts across outcome blocks and defer division until the end.",
+    "Compute each probe’s partition once: an observation eliminates laws predicting the other value. Score surviving blocks by target agreement; the best probe makes survivors agree on targets, which is not necessarily the evenest split.",
+    "Weight each outcome’s majority accuracy by its block size over six. Equivalently, sum per-target majority counts over blocks and divide by twenty-four. Tied targets contribute half their block either way."
+  ],
+  "transcription": "Rendered text, normalized delimiters and blank lines"
+}
