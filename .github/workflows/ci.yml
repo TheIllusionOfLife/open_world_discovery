@@ -256,3 +256,5 @@ jobs:
         run: uv run python frontier_consult.py evidence/frontier_consult.jsonl | diff - evidence/frontier_consult.json
       - name: Check frontier cut
         run: uv run python frontier_cut.py evidence/frontier_cut.jsonl | diff - evidence/frontier_cut.json
+      - name: Check frontier enum
+        run: uv run python frontier_enum.py evidence/frontier_enum.jsonl | diff - evidence/frontier_enum.json

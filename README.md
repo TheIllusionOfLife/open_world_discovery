@@ -28,6 +28,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Test isolated cross-family performance after external consultation](frontier_cut_report.md)
 
+- [Recheck all solo transfers with enforced probe choices](frontier_enum_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
