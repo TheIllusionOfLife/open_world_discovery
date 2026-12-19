@@ -44,6 +44,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Separate residual repair from search alone in 1435 hypotheses](frontier_repair_report.md)
 
+- [Test two episodes of consultation on unseen nonlinear laws](frontier_second_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)

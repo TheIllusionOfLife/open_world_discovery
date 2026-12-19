@@ -272,3 +272,5 @@ jobs:
         run: uv run python frontier_induce.py evidence/frontier_induce.jsonl | diff - evidence/frontier_induce.json
       - name: Check frontier repair
         run: uv run python frontier_repair.py | diff - evidence/frontier_repair.json
+      - name: Check frontier second
+        run: uv run python frontier_second.py evidence/frontier_second.jsonl | diff - evidence/frontier_second.json
