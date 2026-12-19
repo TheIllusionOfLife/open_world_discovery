@@ -30,6 +30,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Recheck all solo transfers with enforced probe choices](frontier_enum_report.md)
 
+- [Test model-written arithmetic policies under a bounded interpreter](frontier_formula_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
