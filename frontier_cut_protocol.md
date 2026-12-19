@@ -1,0 +1,5 @@
+# Pre-run decisions for cut
+
+Blueprint A primary pilot. Six fixed histories x ten new labs (five per transfer family), uniform prior, one intervention and one 26B call per case. Paired counterfactual before state has an empty notebook on the same labs. These stateless calls are interleaved randomly and cannot update memory. Compare private reflection, static retrieval, rotated replay and actual reply following one equally capped synthesis, plus a fresh factual-only control receiving the two practice logs. Deploy standalone without any chat, network access for the scientist or feedback between trials. Invalid falls back to A. Voluntary routing is a secondary recombination of the two potential choices.
+
+Require at least three points over before and every active comparator, positive descriptive paired lower endpoints (2,000 six-history bootstrap draws), and no loss versus private in either family. Report raw blocks. A single external batch and shared replay donors limit inference. If no pass, audit whether transferred advice is executable.
