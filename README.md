@@ -42,6 +42,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Ask the scientist to infer equations from chosen observations](frontier_induce_report.md)
 
+- [Separate residual repair from search alone in 1435 hypotheses](frontier_repair_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)

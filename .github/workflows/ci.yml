@@ -270,3 +270,5 @@ jobs:
         run: uv run python frontier_lineage.py | diff - evidence/frontier_lineage.json
       - name: Check frontier induce
         run: uv run python frontier_induce.py evidence/frontier_induce.jsonl | diff - evidence/frontier_induce.json
+      - name: Check frontier repair
+        run: uv run python frontier_repair.py | diff - evidence/frontier_repair.json
