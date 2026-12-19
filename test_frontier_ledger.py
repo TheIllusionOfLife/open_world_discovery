@@ -19,7 +19,10 @@ class Tests(unittest.TestCase):
             m.export(path, r)
             with sqlite3.connect(path / "events.sqlite") as db:
                 self.assertEqual(
-                    db.execute("select count(*) from events").fetchone(), (2,)
+                    db.execute(
+                        "select count(*) from events where kind='inference'"
+                    ).fetchone(),
+                    (2,),
                 )
             with self.assertRaises(FileExistsError):
                 m.export(path, r)
