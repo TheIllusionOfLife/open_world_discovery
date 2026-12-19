@@ -244,3 +244,5 @@ jobs:
         run: uv run python frontier_learn.py evidence/frontier_learn.jsonl | diff - evidence/frontier_learn.json
       - name: Check frontier message
         run: uv run python frontier_message.py evidence/frontier_message.jsonl | diff - evidence/frontier_message.json
+      - name: Check frontier factor
+        run: uv run python frontier_factor.py evidence/frontier_factor.jsonl | diff - evidence/frontier_factor.json

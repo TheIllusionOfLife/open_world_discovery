@@ -16,6 +16,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Compare success, rejection and reusable position messages](frontier_message_report.md)
 
+- [Cross peer size and retained calibration history under equal call caps](frontier_factor_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
