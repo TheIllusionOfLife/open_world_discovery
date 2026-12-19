@@ -135,7 +135,7 @@ def external():
 
 def export(path, rows):
     path.mkdir(parents=True, exist_ok=False)
-    columns = sorted(FIELDS)
+    columns = sorted(FIELDS | {"kind"})
     with (
         sqlite3.connect(path / "events.sqlite") as db,
         (path / "events.jsonl").open("x") as f,
