@@ -1,0 +1,3 @@
+# Pre-run decisions for swap
+
+Conditional robustness study, same six post-solo checkpoints. Regenerate old and new contacts with identical prompt templates and budgets (one 70-token critique and one constrained 24-token revision). Hold each final menu and fresh ten-task panel fixed. Rotate donor by two instead of one. Require new live minus replay above three points with positive descriptive lower endpoint and a positive lower endpoint on the interaction before attributing advantage to a changed contact. Single planned comparison chain, no hunting over offsets. New panels and choices, shared people and checkpoints. Not an independent population replication.
