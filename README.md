@@ -32,6 +32,8 @@ The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a voluntee
 
 - [Test model-written arithmetic policies under a bounded interpreter](frontier_formula_report.md)
 
+- [Validate recovered arithmetic and stress it with a prior shift](frontier_verify_report.md)
+
 ## Social learning experiments
 
 - [Calibrate sensor choice across two Gemma models and response formats](relay_report.md)
