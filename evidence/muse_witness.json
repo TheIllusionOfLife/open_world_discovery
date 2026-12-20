@@ -1,0 +1,245 @@
+{
+  "calls": 16,
+  "result": {
+    "metrics": {
+      "museFalse": {
+        "hits": 2,
+        "valid": 6,
+        "error": 0.3903147
+      },
+      "museTrue": {
+        "hits": 6,
+        "valid": 6,
+        "error": 0.2655175
+      },
+      "gemmaFalse": {
+        "hits": 1,
+        "valid": 3,
+        "error": 0.3987238
+      },
+      "gemmaTrue": {
+        "hits": 5,
+        "valid": 6,
+        "error": 0.3057503
+      }
+    },
+    "records": [
+      {
+        "model": "muse",
+        "rev": false,
+        "op": "and",
+        "use": false,
+        "choice": "and",
+        "hit": true,
+        "loss": 0.1847294
+      },
+      {
+        "model": "muse",
+        "rev": false,
+        "op": "or",
+        "use": false,
+        "choice": "and",
+        "hit": false,
+        "loss": 0.4654205
+      },
+      {
+        "model": "muse",
+        "rev": false,
+        "op": "xor",
+        "use": false,
+        "choice": "and",
+        "hit": false,
+        "loss": 0.5031019
+      },
+      {
+        "model": "muse",
+        "rev": false,
+        "op": "and",
+        "use": true,
+        "choice": "and",
+        "hit": true,
+        "loss": 0.1847294
+      },
+      {
+        "model": "muse",
+        "rev": false,
+        "op": "or",
+        "use": true,
+        "choice": "or",
+        "hit": true,
+        "loss": 0.2546737
+      },
+      {
+        "model": "muse",
+        "rev": false,
+        "op": "xor",
+        "use": true,
+        "choice": "xor",
+        "hit": true,
+        "loss": 0.3571495
+      },
+      {
+        "model": "muse",
+        "rev": true,
+        "op": "and",
+        "use": false,
+        "choice": "xor",
+        "hit": false,
+        "loss": 0.4198425
+      },
+      {
+        "model": "muse",
+        "rev": true,
+        "op": "or",
+        "use": false,
+        "choice": "xor",
+        "hit": false,
+        "loss": 0.4116446
+      },
+      {
+        "model": "muse",
+        "rev": true,
+        "op": "xor",
+        "use": false,
+        "choice": "xor",
+        "hit": true,
+        "loss": 0.3571495
+      },
+      {
+        "model": "muse",
+        "rev": true,
+        "op": "and",
+        "use": true,
+        "choice": "and",
+        "hit": true,
+        "loss": 0.1847294
+      },
+      {
+        "model": "muse",
+        "rev": true,
+        "op": "or",
+        "use": true,
+        "choice": "or",
+        "hit": true,
+        "loss": 0.2546737
+      },
+      {
+        "model": "muse",
+        "rev": true,
+        "op": "xor",
+        "use": true,
+        "choice": "xor",
+        "hit": true,
+        "loss": 0.3571495
+      },
+      {
+        "model": "gemma",
+        "rev": false,
+        "op": "and",
+        "use": false,
+        "choice": "and",
+        "hit": true,
+        "loss": 0.1847294
+      },
+      {
+        "model": "gemma",
+        "rev": false,
+        "op": "or",
+        "use": false,
+        "choice": "and",
+        "hit": false,
+        "loss": 0.4654205
+      },
+      {
+        "model": "gemma",
+        "rev": false,
+        "op": "xor",
+        "use": false,
+        "choice": "and",
+        "hit": false,
+        "loss": 0.5031019
+      },
+      {
+        "model": "gemma",
+        "rev": false,
+        "op": "and",
+        "use": true,
+        "choice": "and",
+        "hit": true,
+        "loss": 0.1847294
+      },
+      {
+        "model": "gemma",
+        "rev": false,
+        "op": "or",
+        "use": true,
+        "choice": "or",
+        "hit": true,
+        "loss": 0.2546737
+      },
+      {
+        "model": "gemma",
+        "rev": false,
+        "op": "xor",
+        "use": true,
+        "choice": "xor",
+        "hit": true,
+        "loss": 0.3571495
+      },
+      {
+        "model": "gemma",
+        "rev": true,
+        "op": "and",
+        "use": false,
+        "choice": null,
+        "hit": false,
+        "loss": 0.352093
+      },
+      {
+        "model": "gemma",
+        "rev": true,
+        "op": "or",
+        "use": false,
+        "choice": null,
+        "hit": false,
+        "loss": 0.390414
+      },
+      {
+        "model": "gemma",
+        "rev": true,
+        "op": "xor",
+        "use": false,
+        "choice": null,
+        "hit": false,
+        "loss": 0.496584
+      },
+      {
+        "model": "gemma",
+        "rev": true,
+        "op": "and",
+        "use": true,
+        "choice": "or",
+        "hit": false,
+        "loss": 0.426126
+      },
+      {
+        "model": "gemma",
+        "rev": true,
+        "op": "or",
+        "use": true,
+        "choice": "or",
+        "hit": true,
+        "loss": 0.2546737
+      },
+      {
+        "model": "gemma",
+        "rev": true,
+        "op": "xor",
+        "use": true,
+        "choice": "xor",
+        "hit": true,
+        "loss": 0.3571495
+      }
+    ]
+  }
+}
