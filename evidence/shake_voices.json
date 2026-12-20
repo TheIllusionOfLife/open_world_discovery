@@ -1,0 +1,406 @@
+{
+  "calls": 32,
+  "tokens": [
+    20488,
+    576
+  ],
+  "result": {
+    "stats": {
+      "foreman": {
+        "gain": 0.019384,
+        "stalled_gain": 0.031014,
+        "restarts": 2,
+        "valid": 8,
+        "new": 8,
+        "escape": 0
+      },
+      "gardener": {
+        "gain": 0.000324,
+        "stalled_gain": 0.0,
+        "restarts": 0,
+        "valid": 8,
+        "new": 6,
+        "escape": 0
+      },
+      "statistician": {
+        "gain": 0.007826,
+        "stalled_gain": 0.012522,
+        "restarts": 1,
+        "valid": 6,
+        "new": 6,
+        "escape": 3
+      },
+      "designer": {
+        "gain": 0.030066,
+        "stalled_gain": 0.048105,
+        "restarts": 1,
+        "valid": 8,
+        "new": 8,
+        "escape": 8
+      }
+    },
+    "rows": {
+      "foreman": [
+        {
+          "expr": "(c + s * 0.5 + f * 0.3) / (w + p)",
+          "loss": 7.582362,
+          "win": false,
+          "i": 0,
+          "best": "(c + s + f) / (w + p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c + s/log(1+a)) / (w + p)",
+          "loss": 6.800589,
+          "win": true,
+          "i": 1,
+          "best": "(c + s/log(1+a)) / (w + p)",
+          "gain": 0.067798,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "c/(w+p+f*log(1+a))",
+          "loss": 7.629824,
+          "win": false,
+          "i": 2,
+          "best": "c/(w+p+f+s)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "c/(w+s+f/2)*log(1+a)/sqrt(1+p)",
+          "loss": 6.726397,
+          "win": false,
+          "i": 3,
+          "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c+s+f*0.5)/w",
+          "loss": 6.873324,
+          "win": false,
+          "i": 4,
+          "best": "(c+s+f)/(w+p+0.1*p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c+s)/(w+p)",
+          "loss": 7.342487,
+          "win": false,
+          "i": 5,
+          "best": "(c+s+f)/(w+p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c+s/sqrt(a+1))/w",
+          "loss": 6.951152,
+          "win": false,
+          "i": 6,
+          "best": "(c+s+f)/w/sqrt(a)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "c/(w+s+f)*log(1+a)",
+          "loss": 7.192766,
+          "win": true,
+          "i": 7,
+          "best": "c/(w+s+f)*log(1+a)",
+          "gain": 0.087273,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        }
+      ],
+      "gardener": [
+        {
+          "expr": "(c + s + f) / (w + p + (g + n) / (c + s + f))",
+          "loss": 7.460439,
+          "win": false,
+          "i": 0,
+          "best": "(c + s + f) / (w + p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c + s + f) / (w + p) / sqrt(g + n) * log(1 + a)",
+          "loss": 6.911782,
+          "win": false,
+          "i": 1,
+          "best": "c / (w + p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "c/(w+p+f+s+log(1+a))",
+          "loss": 7.607805,
+          "win": false,
+          "i": 2,
+          "best": "c/(w+p+f+s)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": false,
+          "escape": false
+        },
+        {
+          "expr": "c/(w+s+f)*log(1+a)/sqrt(1+min(p,20))",
+          "loss": 6.720883,
+          "win": true,
+          "i": 3,
+          "best": "c/(w+s+f)*log(1+a)/sqrt(1+min(p,20))",
+          "gain": 0.002596,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c+s+f)/(w+p+0.1*p+0.01*g)",
+          "loss": 6.742792,
+          "win": false,
+          "i": 4,
+          "best": "(c+s+f)/(w+p+0.1*p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c+s+f)/(w+p+0.1)",
+          "loss": 7.208324,
+          "win": false,
+          "i": 5,
+          "best": "(c+s+f)/(w+p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": false,
+          "escape": false
+        },
+        {
+          "expr": "(c+s+f)/(w+p+log(1+a))",
+          "loss": 7.024458,
+          "win": false,
+          "i": 6,
+          "best": "(c+s+f)/w/sqrt(a)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "c/(w+s+f+p)",
+          "loss": 7.284332,
+          "win": false,
+          "i": 7,
+          "best": "c/(w+f+s)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        }
+      ],
+      "statistician": [
+        {
+          "expr": "(c + s + f) / (w + p) * (g / n)",
+          "loss": 7.731504,
+          "win": false,
+          "i": 0,
+          "best": "(c + s + f) / (w + p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "(c + s + f) / (w + p) / (abs(g - n) + 1) * log(1 + a)",
+          "loss": 6.86377,
+          "win": true,
+          "i": 1,
+          "best": "(c + s + f) / (w + p) / (abs(g - n) + 1) * log(1 + a)",
+          "gain": 0.004617,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "abs(g-n)/g",
+          "loss": 7.544933,
+          "win": true,
+          "i": 2,
+          "best": "abs(g-n)/g",
+          "gain": 0.057993,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "c/(w+s+f)*log(1+a)/sqrt(1+p/abs(g-n))",
+          "loss": null,
+          "win": false,
+          "i": 3,
+          "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": false,
+          "escape": false
+        },
+        {
+          "expr": "(c+s+f)/w + abs(g-n)/w",
+          "loss": 6.873739,
+          "win": false,
+          "i": 4,
+          "best": "(c+s+f)/(w+p+0.1*p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": false
+        },
+        {
+          "expr": "abs(g-n)/(g+n)",
+          "loss": 7.268637,
+          "win": false,
+          "i": 5,
+          "best": "(c+s+f)/(w+p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "(c+s+f)/w/sqrt(a)/abs(g/n-1)",
+          "loss": null,
+          "win": false,
+          "i": 6,
+          "best": "(c+s+f)/w/sqrt(a)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": false,
+          "escape": false
+        },
+        {
+          "expr": "abs(g-n)/(g+n)",
+          "loss": 7.423095,
+          "win": false,
+          "i": 7,
+          "best": "c/(w+f+s)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        }
+      ],
+      "designer": [
+        {
+          "expr": "sqrt(c * (s + f + p) / (g + n + a))",
+          "loss": 7.543715,
+          "win": false,
+          "i": 0,
+          "best": "(c + s + f) / (w + p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "sqrt(c * (s + f) / (g + n)) * log(1 + a)",
+          "loss": 6.627861,
+          "win": true,
+          "i": 1,
+          "best": "sqrt(c * (s + f) / (g + n)) * log(1 + a)",
+          "gain": 0.240526,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "s*f/(g+n)",
+          "loss": 7.651913,
+          "win": false,
+          "i": 2,
+          "best": "c/(w+p+f+s)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "c*log(1+a)/(s+f+p+g+n)",
+          "loss": 6.941574,
+          "win": false,
+          "i": 3,
+          "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "sqrt(c*s*f+c*p+s*p)",
+          "loss": 6.931528,
+          "win": false,
+          "i": 4,
+          "best": "(c+s+f)/(w+p+0.1*p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "c*s*f/(g+n)",
+          "loss": 7.429753,
+          "win": false,
+          "i": 5,
+          "best": "(c+s+f)/(w+p)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "(c+s+f)/(g+n)*sqrt(a)",
+          "loss": 7.060969,
+          "win": false,
+          "i": 6,
+          "best": "(c+s+f)/w/sqrt(a)",
+          "gain": 0.0,
+          "stalled": false,
+          "new": true,
+          "escape": true
+        },
+        {
+          "expr": "sqrt(c*s*f+p*a)",
+          "loss": 7.354834,
+          "win": false,
+          "i": 7,
+          "best": "c/(w+f+s)",
+          "gain": 0.0,
+          "stalled": true,
+          "new": true,
+          "escape": true
+        }
+      ]
+    },
+    "selected": "designer"
+  }
+}
