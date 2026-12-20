@@ -13,3 +13,7 @@ class TestStudy(unittest.TestCase):
         self.assertLess(d.risk(w, [0]), d.risk(w, []))
         self.assertEqual(d.risk(w, list(range(12))), 0)
         self.assertAlmostEqual(d.risk(w, [0]), d.risk(d.worlds(9, 0.5), [9]))
+
+    def test_retry(self):
+        self.assertTrue(d.instruction("query", True).startswith("Answer"))
+        self.assertEqual(d.instruction("query", False), "query")
