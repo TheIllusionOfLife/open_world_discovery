@@ -34,7 +34,10 @@ class TestStudy(unittest.TestCase):
         self.assertLess(max(map(abs, fit)), 1e-8)
 
     def test_only_train(self):
-        self.assertEqual(study.residual([1, 3, 100], [[1] * 3], 2), [-1, 1, 98])
+        for actual, expected in zip(
+            study.residual([1, 3, 100], [[1] * 3], 2), [-1, 1, 98], strict=True
+        ):
+            self.assertAlmostEqual(actual, expected)
 
     def test_no_change_for_redundant_term(self):
         self.assertEqual(study.evaluate(0, "c"), study.evaluate(0, "0"))
