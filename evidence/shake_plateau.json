@@ -1,0 +1,395 @@
+{
+  "calls": 48,
+  "tokens": [
+    24901,
+    658
+  ],
+  "result": {
+    "plateaus": [
+      1,
+      2,
+      4,
+      5,
+      7
+    ],
+    "valid": 48,
+    "trajectory": [
+      7.194272,
+      7.170512,
+      7.134805,
+      7.124758,
+      7.105868,
+      7.095594
+    ],
+    "traces": [
+      {
+        "i": 0,
+        "best": "(c + s + f) / (w + p)",
+        "loss": 7.453111,
+        "history": [
+          {
+            "expr": "c / (w / (c + s + f))",
+            "loss": 7.625229,
+            "win": true
+          },
+          {
+            "expr": "(c + s + f) / w",
+            "loss": 7.57467,
+            "win": true
+          },
+          {
+            "expr": "sqrt(c * (s + f) / (w * (g + n)))",
+            "loss": 7.533484,
+            "win": true
+          },
+          {
+            "expr": "(c + s + f) / (w + p)",
+            "loss": 7.453111,
+            "win": true
+          },
+          {
+            "expr": "(c + s + f) / (w + p + 0.1 * (g + n) / (c + s + f))",
+            "loss": 7.453799,
+            "win": false
+          },
+          {
+            "expr": "(c + s + f) / (w + p) * log(a)",
+            "loss": 7.624029,
+            "win": false
+          }
+        ],
+        "curve": [
+          7.625229,
+          7.57467,
+          7.533484,
+          7.453111,
+          7.453111,
+          7.453111
+        ],
+        "stalled": false
+      },
+      {
+        "i": 1,
+        "best": "c / (w + p)",
+        "loss": 6.868387,
+        "history": [
+          {
+            "expr": "c / (w + p)",
+            "loss": 6.868387,
+            "win": true
+          },
+          {
+            "expr": "(c + s + f) / (w + p)",
+            "loss": 6.914809,
+            "win": false
+          },
+          {
+            "expr": "(c + s + f) / (w + p)",
+            "loss": 6.914809,
+            "win": false
+          },
+          {
+            "expr": "(c + s + f) / (w + p) * log(1 + a)",
+            "loss": 6.902047,
+            "win": false
+          },
+          {
+            "expr": "(c + s + f) / (w + p) / (g + n) * log(1 + a)",
+            "loss": 6.923882,
+            "win": false
+          },
+          {
+            "expr": "(c + s + f) / (w + p) * log(1 + a) / (g + n)",
+            "loss": 6.923882,
+            "win": false
+          }
+        ],
+        "curve": [
+          6.868387,
+          6.868387,
+          6.868387,
+          6.868387,
+          6.868387,
+          6.868387
+        ],
+        "stalled": true
+      },
+      {
+        "i": 2,
+        "best": "c/(w+p+f+s)",
+        "loss": 7.602926,
+        "history": [
+          {
+            "expr": "c/(w+p)",
+            "loss": 7.684114,
+            "win": false
+          },
+          {
+            "expr": "c/(w+p+f)",
+            "loss": 7.649215,
+            "win": true
+          },
+          {
+            "expr": "c/(w+p+f+s)",
+            "loss": 7.602926,
+            "win": true
+          },
+          {
+            "expr": "c/(w+p+f+s+log(1+a))",
+            "loss": 7.607805,
+            "win": false
+          },
+          {
+            "expr": "c/(w+p+f+s+log(1+a))",
+            "loss": 7.607805,
+            "win": false
+          },
+          {
+            "expr": "c/(w+p+f+s+log(1+a))",
+            "loss": 7.607805,
+            "win": false
+          }
+        ],
+        "curve": [
+          7.651055,
+          7.649215,
+          7.602926,
+          7.602926,
+          7.602926,
+          7.602926
+        ],
+        "stalled": true
+      },
+      {
+        "i": 3,
+        "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+        "loss": 6.723479,
+        "history": [
+          {
+            "expr": "c/(w+f/2)",
+            "loss": 6.930813,
+            "win": true
+          },
+          {
+            "expr": "c/(w+f+s)",
+            "loss": 6.863652,
+            "win": true
+          },
+          {
+            "expr": "c/(w+s+f)",
+            "loss": 6.863652,
+            "win": false
+          },
+          {
+            "expr": "c/(w+p)",
+            "loss": 6.999268,
+            "win": false
+          },
+          {
+            "expr": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+            "loss": 6.723479,
+            "win": true
+          },
+          {
+            "expr": "c/(w+s+f)*log(1+a)/sqrt(1+p/g)",
+            "loss": 6.82117,
+            "win": false
+          }
+        ],
+        "curve": [
+          6.930813,
+          6.863652,
+          6.863652,
+          6.863652,
+          6.723479,
+          6.723479
+        ],
+        "stalled": false
+      },
+      {
+        "i": 4,
+        "best": "(c+s+f)/(w+p+0.1*p)",
+        "loss": 6.72926,
+        "history": [
+          {
+            "expr": "c/(w+s+f)",
+            "loss": 6.997017,
+            "win": false
+          },
+          {
+            "expr": "w/(c+s+f)",
+            "loss": 6.887409,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/(w+p)",
+            "loss": 6.740205,
+            "win": true
+          },
+          {
+            "expr": "(c+s+f)/w",
+            "loss": 6.902268,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/(w+p+0.1*p)",
+            "loss": 6.72926,
+            "win": true
+          },
+          {
+            "expr": "(c+s+f)/(w+p*0.5)",
+            "loss": 6.81517,
+            "win": false
+          }
+        ],
+        "curve": [
+          6.876685,
+          6.876685,
+          6.740205,
+          6.740205,
+          6.72926,
+          6.72926
+        ],
+        "stalled": true
+      },
+      {
+        "i": 5,
+        "best": "(c+s+f)/(w+p)",
+        "loss": 7.208292,
+        "history": [
+          {
+            "expr": "c/(w+s+f)",
+            "loss": 7.36163,
+            "win": false
+          },
+          {
+            "expr": "w/(c+s+f)",
+            "loss": 7.269994,
+            "win": true
+          },
+          {
+            "expr": "(c+s+f)/(w+p)",
+            "loss": 7.208292,
+            "win": true
+          },
+          {
+            "expr": "w/(c+s+f)",
+            "loss": 7.269994,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/(w+p+0.1)",
+            "loss": 7.208324,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/(w+p+0.1)",
+            "loss": 7.208324,
+            "win": false
+          }
+        ],
+        "curve": [
+          7.340511,
+          7.269994,
+          7.208292,
+          7.208292,
+          7.208292,
+          7.208292
+        ],
+        "stalled": true
+      },
+      {
+        "i": 6,
+        "best": "(c+s+f)/w/sqrt(a)",
+        "loss": 6.899257,
+        "history": [
+          {
+            "expr": "c/(w/((c+s+f)/g))",
+            "loss": 6.981454,
+            "win": true
+          },
+          {
+            "expr": "(c+s+f)/(w+p)",
+            "loss": 6.991858,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/(w+p+n/g)",
+            "loss": 6.990474,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/w",
+            "loss": 7.034125,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/(w+p)",
+            "loss": 6.991858,
+            "win": false
+          },
+          {
+            "expr": "(c+s+f)/w/sqrt(a)",
+            "loss": 6.899257,
+            "win": true
+          }
+        ],
+        "curve": [
+          6.981454,
+          6.981454,
+          6.981454,
+          6.981454,
+          6.981454,
+          6.899257
+        ],
+        "stalled": false
+      },
+      {
+        "i": 7,
+        "best": "c/(w+f+s)",
+        "loss": 7.280039,
+        "history": [
+          {
+            "expr": "c/(w+f+s)",
+            "loss": 7.280039,
+            "win": true
+          },
+          {
+            "expr": "(c+s+f)/(w+p)",
+            "loss": 7.389998,
+            "win": false
+          },
+          {
+            "expr": "c/(w+f+s+p)",
+            "loss": 7.284332,
+            "win": false
+          },
+          {
+            "expr": "c/(w+f+s+p)",
+            "loss": 7.284332,
+            "win": false
+          },
+          {
+            "expr": "c/(w+s+f)",
+            "loss": 7.280039,
+            "win": false
+          },
+          {
+            "expr": "c/(w+f+s+p)",
+            "loss": 7.284332,
+            "win": false
+          }
+        ],
+        "curve": [
+          7.280039,
+          7.280039,
+          7.280039,
+          7.280039,
+          7.280039,
+          7.280039
+        ],
+        "stalled": true
+      }
+    ]
+  }
+}
