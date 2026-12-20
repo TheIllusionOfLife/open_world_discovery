@@ -11,3 +11,10 @@ class TestStudy(unittest.TestCase):
         self.assertTrue(d.take("A", True))
         self.assertFalse(d.take("?", True))
         self.assertTrue(d.take("B", False))
+
+    def test_strict(self):
+        rows = [
+            dict(x=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1]], e=[4, 8, 7]),
+            dict(x=[[1, 0, 0, 0], [0, 1, 0, 0], [0, 0, 1, 1]], e=[3, 1, 2]),
+        ]
+        self.assertEqual(d.opposing("C", "D", rows), (0, 1))
