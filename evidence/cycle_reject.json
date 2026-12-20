@@ -1,0 +1,513 @@
+{
+  "calls": 48,
+  "tokens": [
+    5712,
+    668
+  ],
+  "result": {
+    "same": {
+      "detectable": 0,
+      "reject": 1,
+      "correct": 0,
+      "invalid": 0,
+      "always": 1.0,
+      "private": 0.8333333333333334,
+      "model": 0.8333333333333334,
+      "check": 1.0,
+      "cases": [
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.625,
+          "model": 0.625,
+          "check": 1.0
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 1.0,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 1.0
+        }
+      ]
+    },
+    "wrong": {
+      "detectable": 0.2916666666666667,
+      "reject": 1,
+      "correct": 0.2916666666666667,
+      "invalid": 0,
+      "always": 0.5,
+      "private": 0.8333333333333334,
+      "model": 0.8333333333333334,
+      "check": 0.609375,
+      "cases": [
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 0.5
+        },
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 0.5
+        },
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 0.5
+        },
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.75,
+          "model": 0.75,
+          "check": 0.5
+        },
+        {
+          "detectable": true,
+          "reject": true,
+          "correct": true,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.875
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.625,
+          "model": 0.625,
+          "check": 0.5
+        },
+        {
+          "detectable": false,
+          "reject": true,
+          "correct": false,
+          "invalid": false,
+          "always": 0.5,
+          "private": 0.875,
+          "model": 0.875,
+          "check": 0.5
+        }
+      ]
+    }
+  }
+}
