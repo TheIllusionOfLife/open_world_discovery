@@ -16,3 +16,13 @@ class TestStudy(unittest.TestCase):
         self.assertLessEqual(totals["calls"], 1200)
         self.assertEqual(totals["calibration"], 18)
         self.assertEqual(totals["paths"]["address"]["correct"], 29)
+
+    def test_fixed_middle_is_ambiguous(self):
+        menus = [("fixed", "branch", "first"), ("first", "branch", "fixed")]
+        self.assertEqual(study.invariant(menus), {"branch"})
+        self.assertEqual(study.invariant(menus + [("branch", "first", "fixed")]), set())
+
+    def test_order_sensitivity(self):
+        out = study.position_check(study.ledger()[1]["portability"])
+        self.assertEqual(out["unresolved"], {"practice": 6, "replay": 3})
+        self.assertEqual(out["separated"], {"practice": 0, "replay": 0})
