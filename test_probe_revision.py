@@ -20,3 +20,11 @@ class TestStudy(unittest.TestCase):
         self.assertEqual(study.alternate("A"), 0)
         self.assertEqual(study.alternate("P"), 15)
         self.assertIsNone(study.alternate("Q"))
+
+    def test_forced(self):
+        from relay import decode
+
+        self.assertIsNone(decode('"P"', "stop", "json"))
+        self.assertEqual(decode('"P"', "stop", "json", choices=study.LETTERS), "P")
+        for i in range(12):
+            self.assertEqual(sorted(study.order(i)), list(range(16)))
