@@ -15,3 +15,8 @@ class TestStudy(unittest.TestCase):
 
     def test_consistency(self):
         self.assertEqual(study.survive([(0, 0)], [0]), list(range(16)))
+
+    def test_alternate(self):
+        self.assertEqual(study.alternate("A"), 0)
+        self.assertEqual(study.alternate("P"), 15)
+        self.assertIsNone(study.alternate("Q"))
