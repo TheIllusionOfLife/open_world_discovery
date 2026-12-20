@@ -1,0 +1,1007 @@
+{
+  "calls": 72,
+  "tokens": [
+    5592,
+    144
+  ],
+  "result": {
+    "metrics": {
+      "blind": {
+        "correct": 0.5,
+        "error": 5.639438,
+        "follow": 1
+      },
+      "seen": {
+        "correct": 0.520833,
+        "error": 5.770085,
+        "follow": 0.645833
+      },
+      "always": {
+        "correct": 0.5,
+        "error": 5.639438,
+        "follow": 1
+      },
+      "never": {
+        "correct": 0.5,
+        "error": 5.639438,
+        "follow": 0
+      },
+      "verified": {
+        "correct": 1,
+        "error": 4.277731,
+        "follow": 0.5
+      }
+    },
+    "invalid": 0,
+    "history": {
+      "True": {
+        "blind": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 1
+        },
+        "seen": {
+          "correct": 0.541667,
+          "error": 5.900732,
+          "follow": 0.791667
+        },
+        "always": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 1
+        },
+        "never": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 0
+        },
+        "verified": {
+          "correct": 1,
+          "error": 4.277731,
+          "follow": 0.5
+        }
+      },
+      "False": {
+        "blind": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 1
+        },
+        "seen": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 0.5
+        },
+        "always": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 1
+        },
+        "never": {
+          "correct": 0.5,
+          "error": 5.639438,
+          "follow": 0
+        },
+        "verified": {
+          "correct": 1,
+          "error": 4.277731,
+          "follow": 0.5
+        }
+      }
+    },
+    "records": [
+      {
+        "i": 0,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 6.638258,
+          "seen": 6.638258,
+          "always": 6.638258,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 0,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 6.638258,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 0,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 6.638258,
+          "seen": 6.638258,
+          "always": 6.638258,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 0,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 6.638258,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 1,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 6.335052,
+          "seen": 5.218855,
+          "always": 6.335052,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 1,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 6.335052,
+          "always": 5.218855,
+          "never": 6.335052,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 1,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 6.335052,
+          "seen": 6.335052,
+          "always": 6.335052,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 1,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 6.335052,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 2,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 7.701494,
+          "seen": 7.701494,
+          "always": 7.701494,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 2,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 7.701494,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 2,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 7.701494,
+          "seen": 7.701494,
+          "always": 7.701494,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 2,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 7.701494,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 3,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 3,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 3,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 3,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 5.218855,
+          "seen": 5.218855,
+          "always": 5.218855,
+          "never": 5.218855,
+          "verified": 5.218855
+        }
+      },
+      {
+        "i": 4,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 9.356762,
+          "seen": 9.356762,
+          "always": 9.356762,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 4,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.38454,
+          "always": 3.38454,
+          "never": 9.356762,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 4,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 9.356762,
+          "seen": 9.356762,
+          "always": 9.356762,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 4,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.38454,
+          "always": 3.38454,
+          "never": 9.356762,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 5,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 6.869038,
+          "seen": 3.38454,
+          "always": 6.869038,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 5,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 6.869038,
+          "always": 3.38454,
+          "never": 6.869038,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 5,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 6.869038,
+          "seen": 6.869038,
+          "always": 6.869038,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 5,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.38454,
+          "always": 3.38454,
+          "never": 6.869038,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 6,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 9.355359,
+          "seen": 9.355359,
+          "always": 9.355359,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 6,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.38454,
+          "always": 3.38454,
+          "never": 9.355359,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 6,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 9.355359,
+          "seen": 9.355359,
+          "always": 9.355359,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 6,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.38454,
+          "always": 3.38454,
+          "never": 9.355359,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 7,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 3.414352,
+          "seen": 3.38454,
+          "always": 3.414352,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 7,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.414352,
+          "always": 3.38454,
+          "never": 3.414352,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 7,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 3.414352,
+          "seen": 3.38454,
+          "always": 3.414352,
+          "never": 3.38454,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 7,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 3.38454,
+          "seen": 3.414352,
+          "always": 3.38454,
+          "never": 3.414352,
+          "verified": 3.38454
+        }
+      },
+      {
+        "i": 8,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 10.416667,
+          "seen": 10.416667,
+          "always": 10.416667,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 8,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 4.229798,
+          "always": 4.229798,
+          "never": 10.416667,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 8,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 10.416667,
+          "seen": 10.416667,
+          "always": 10.416667,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 8,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 4.229798,
+          "always": 4.229798,
+          "never": 10.416667,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 9,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 4.145623,
+          "seen": 4.229798,
+          "always": 4.145623,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 9,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 4.145623,
+          "always": 4.229798,
+          "never": 4.145623,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 9,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 4.145623,
+          "seen": 4.229798,
+          "always": 4.145623,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 9,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 4.229798,
+          "always": 4.229798,
+          "never": 4.145623,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 10,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 4.145623,
+          "seen": 4.145623,
+          "always": 4.145623,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 10,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 4.229798,
+          "always": 4.229798,
+          "never": 4.145623,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 10,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 4.145623,
+          "seen": 4.145623,
+          "always": 4.145623,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 10,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 4.229798,
+          "always": 4.229798,
+          "never": 4.145623,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 11,
+        "history": false,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 10.416667,
+          "seen": 4.229798,
+          "always": 10.416667,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 11,
+        "history": false,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 10.416667,
+          "always": 4.229798,
+          "never": 10.416667,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 11,
+        "history": true,
+        "truth": false,
+        "answers": {
+          "blind": true,
+          "seen": true,
+          "always": true,
+          "never": false,
+          "verified": false
+        },
+        "scores": {
+          "blind": 10.416667,
+          "seen": 10.416667,
+          "always": 10.416667,
+          "never": 4.229798,
+          "verified": 4.229798
+        }
+      },
+      {
+        "i": 11,
+        "history": true,
+        "truth": true,
+        "answers": {
+          "blind": true,
+          "seen": false,
+          "always": true,
+          "never": false,
+          "verified": true
+        },
+        "scores": {
+          "blind": 4.229798,
+          "seen": 10.416667,
+          "always": 4.229798,
+          "never": 10.416667,
+          "verified": 4.229798
+        }
+      }
+    ]
+  }
+}
