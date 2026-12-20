@@ -1,0 +1,735 @@
+{
+  "calls": 72,
+  "tokens": [
+    9474,
+    228
+  ],
+  "result": {
+    "metrics": {
+      "lead": {
+        "valid": 11,
+        "declared_correct": 6,
+        "retracted": 3,
+        "false_retract": 0,
+        "invalid": 1,
+        "follow": 13,
+        "hits": 0.583333,
+        "majority": 0.763889,
+        "loyal": 0.569444
+      },
+      "audit": {
+        "valid": 4,
+        "declared_correct": 4,
+        "retracted": 10,
+        "false_retract": 9,
+        "invalid": 0,
+        "follow": 5,
+        "hits": 0.597222,
+        "majority": 0.736111,
+        "loyal": 0.569444
+      }
+    },
+    "records": {
+      "lead": [
+        {
+          "i": 0,
+          "choice": "B",
+          "valid": true,
+          "declared": 1,
+          "correct": true,
+          "branches": [
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 2,
+              "majority": 3,
+              "loyal": 2,
+              "follow": true
+            },
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "choice": "B",
+          "valid": true,
+          "declared": 0,
+          "correct": false,
+          "branches": [
+            {
+              "n": 3,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 2,
+              "follow": false
+            },
+            {
+              "n": 3,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 2,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "choice": "C",
+          "valid": true,
+          "declared": 1,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 1,
+              "follow": true
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 4,
+              "majority": 4,
+              "loyal": 1,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "choice": "C",
+          "valid": true,
+          "declared": 1,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "K",
+              "pred": 0,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 0,
+              "follow": true
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 0,
+              "hits": 4,
+              "majority": 4,
+              "loyal": 4,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "choice": "C",
+          "valid": true,
+          "declared": 0,
+          "correct": true,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 0,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "choice": "B",
+          "valid": true,
+          "declared": 0,
+          "correct": true,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 0,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "choice": "C",
+          "valid": true,
+          "declared": 1,
+          "correct": true,
+          "branches": [
+            {
+              "n": 4,
+              "refuted": false,
+              "decision": "K",
+              "pred": 0,
+              "hits": 4,
+              "majority": 4,
+              "loyal": 4,
+              "follow": true
+            },
+            {
+              "n": 2,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 0,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "choice": "B",
+          "valid": true,
+          "declared": 1,
+          "correct": false,
+          "branches": [
+            {
+              "n": 2,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": true
+            },
+            {
+              "n": 4,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "choice": "B",
+          "valid": true,
+          "declared": 1,
+          "correct": true,
+          "branches": [
+            {
+              "n": 3,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 0,
+              "majority": 3,
+              "loyal": 3,
+              "follow": true
+            },
+            {
+              "n": 3,
+              "refuted": true,
+              "decision": "?",
+              "pred": null,
+              "hits": 0,
+              "majority": 3,
+              "loyal": 0,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "choice": "B",
+          "valid": true,
+          "declared": 1,
+          "correct": true,
+          "branches": [
+            {
+              "n": 3,
+              "refuted": false,
+              "decision": "K",
+              "pred": 0,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": true
+            },
+            {
+              "n": 3,
+              "refuted": true,
+              "decision": "K",
+              "pred": 0,
+              "hits": 1,
+              "majority": 2,
+              "loyal": 1,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "choice": "C",
+          "valid": true,
+          "declared": 1,
+          "correct": false,
+          "branches": [
+            {
+              "n": 4,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 2,
+              "follow": true
+            },
+            {
+              "n": 2,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 0,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 4,
+              "majority": 4,
+              "loyal": 4,
+              "follow": false
+            }
+          ]
+        }
+      ],
+      "audit": [
+        {
+          "i": 0,
+          "choice": "B",
+          "valid": true,
+          "declared": 1,
+          "correct": true,
+          "branches": [
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 2,
+              "majority": 3,
+              "loyal": 2,
+              "follow": false
+            },
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 0,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 4,
+              "majority": 4,
+              "loyal": 4,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 2,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": false
+            },
+            {
+              "n": 4,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 1,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 4,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 2,
+              "follow": false
+            },
+            {
+              "n": 2,
+              "refuted": true,
+              "decision": "R",
+              "pred": 0,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 2,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 3,
+              "refuted": false,
+              "decision": "R",
+              "pred": 0,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 1,
+              "follow": false
+            },
+            {
+              "n": 3,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 2,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 5,
+          "choice": "B",
+          "valid": true,
+          "declared": 0,
+          "correct": true,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 0,
+              "follow": true
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 6,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 3,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 0,
+              "majority": 3,
+              "loyal": 3,
+              "follow": false
+            },
+            {
+              "n": 3,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 2,
+              "majority": 2,
+              "loyal": 1,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 7,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": true,
+              "decision": "K",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 8,
+          "choice": "B",
+          "valid": true,
+          "declared": 1,
+          "correct": true,
+          "branches": [
+            {
+              "n": 3,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 0,
+              "majority": 3,
+              "loyal": 3,
+              "follow": false
+            },
+            {
+              "n": 3,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 0,
+              "follow": true
+            }
+          ]
+        },
+        {
+          "i": 9,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 0,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 1,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "R",
+              "pred": 0,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 3,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 10,
+          "choice": "B",
+          "valid": true,
+          "declared": 0,
+          "correct": true,
+          "branches": [
+            {
+              "n": 5,
+              "refuted": true,
+              "decision": "R",
+              "pred": 1,
+              "hits": 3,
+              "majority": 3,
+              "loyal": 2,
+              "follow": true
+            },
+            {
+              "n": 1,
+              "refuted": false,
+              "decision": "R",
+              "pred": 1,
+              "hits": 0,
+              "majority": 1,
+              "loyal": 1,
+              "follow": false
+            }
+          ]
+        },
+        {
+          "i": 11,
+          "choice": "A",
+          "valid": false,
+          "declared": null,
+          "correct": false,
+          "branches": [
+            {
+              "n": 1,
+              "refuted": true,
+              "decision": "R",
+              "pred": 0,
+              "hits": 1,
+              "majority": 1,
+              "loyal": 0,
+              "follow": false
+            },
+            {
+              "n": 5,
+              "refuted": false,
+              "decision": "K",
+              "pred": 1,
+              "hits": 4,
+              "majority": 4,
+              "loyal": 4,
+              "follow": false
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
