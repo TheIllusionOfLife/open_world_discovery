@@ -1,0 +1,478 @@
+{
+  "calls": 56,
+  "tokens": [
+    5566,
+    112
+  ],
+  "result": {
+    "metrics": {
+      "solo": 1.579619,
+      "advice": 1.722952,
+      "inverse": 1.561833,
+      "cost": 1.579619,
+      "repeat": 1.774143,
+      "move": 1.507238,
+      "optimal": 1.457786
+    },
+    "both": {
+      "solo": 0,
+      "advice": 0,
+      "inverse": 3,
+      "cost": 0,
+      "repeat": 0,
+      "move": 0,
+      "optimal": 7
+    },
+    "invalid": 0,
+    "records": [
+      {
+        "i": 0,
+        "order": [
+          1,
+          0
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "A",
+            "B"
+          ],
+          "inverse": [
+            "A",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            1,
+            1
+          ],
+          "advice": [
+            1,
+            0
+          ],
+          "inverse": [
+            1,
+            1
+          ],
+          "cost": [
+            1,
+            1
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 2.05166667,
+          "advice": 2.094,
+          "inverse": 2.05166667,
+          "cost": 2.05166667,
+          "repeat": 2.059,
+          "move": 2.05166667,
+          "optimal": 2.01666667
+        }
+      },
+      {
+        "i": 1,
+        "order": [
+          0,
+          1
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "A",
+            "A"
+          ],
+          "inverse": [
+            "A",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            0,
+            0
+          ],
+          "advice": [
+            0,
+            0
+          ],
+          "inverse": [
+            0,
+            0
+          ],
+          "cost": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 1.91333333,
+          "advice": 1.91333333,
+          "inverse": 1.91333333,
+          "cost": 1.91333333,
+          "repeat": 1.91333333,
+          "move": 1.79333333,
+          "optimal": 1.7
+        }
+      },
+      {
+        "i": 2,
+        "order": [
+          1,
+          0
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "A",
+            "A"
+          ],
+          "inverse": [
+            "B",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            1,
+            1
+          ],
+          "advice": [
+            1,
+            1
+          ],
+          "inverse": [
+            0,
+            1
+          ],
+          "cost": [
+            1,
+            1
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 1.061,
+          "advice": 1.061,
+          "inverse": 0.9905,
+          "cost": 1.061,
+          "repeat": 1.48133333,
+          "move": 1.061,
+          "optimal": 0.9905
+        }
+      },
+      {
+        "i": 3,
+        "order": [
+          0,
+          1
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "A",
+            "A"
+          ],
+          "inverse": [
+            "A",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            0,
+            0
+          ],
+          "advice": [
+            0,
+            0
+          ],
+          "inverse": [
+            0,
+            0
+          ],
+          "cost": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 1.99333333,
+          "advice": 1.99333333,
+          "inverse": 1.99333333,
+          "cost": 1.99333333,
+          "repeat": 1.99333333,
+          "move": 1.8,
+          "optimal": 1.75333333
+        }
+      },
+      {
+        "i": 4,
+        "order": [
+          1,
+          0
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "B",
+            "B"
+          ],
+          "inverse": [
+            "B",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            1,
+            1
+          ],
+          "advice": [
+            0,
+            0
+          ],
+          "inverse": [
+            0,
+            1
+          ],
+          "cost": [
+            1,
+            1
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 1.02233333,
+          "advice": 1.48933333,
+          "inverse": 0.99533333,
+          "cost": 1.02233333,
+          "repeat": 1.48933333,
+          "move": 1.02233333,
+          "optimal": 0.99533333
+        }
+      },
+      {
+        "i": 5,
+        "order": [
+          0,
+          1
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "A",
+            "A"
+          ],
+          "inverse": [
+            "A",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            0,
+            0
+          ],
+          "advice": [
+            0,
+            0
+          ],
+          "inverse": [
+            0,
+            0
+          ],
+          "cost": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 1.99333333,
+          "advice": 1.99333333,
+          "inverse": 1.99333333,
+          "cost": 1.99333333,
+          "repeat": 1.99333333,
+          "move": 1.8,
+          "optimal": 1.75333333
+        }
+      },
+      {
+        "i": 6,
+        "order": [
+          1,
+          0
+        ],
+        "raw": {
+          "solo": [
+            "A",
+            "A"
+          ],
+          "advice": [
+            "A",
+            "B"
+          ],
+          "inverse": [
+            "B",
+            "A"
+          ],
+          "cost": [
+            "A",
+            "A"
+          ]
+        },
+        "picks": {
+          "solo": [
+            1,
+            1
+          ],
+          "advice": [
+            1,
+            0
+          ],
+          "inverse": [
+            0,
+            1
+          ],
+          "cost": [
+            1,
+            1
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "move": [
+            1,
+            1
+          ],
+          "optimal": [
+            0,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 1.02233333,
+          "advice": 1.51633333,
+          "inverse": 0.99533333,
+          "cost": 1.02233333,
+          "repeat": 1.48933333,
+          "move": 1.02233333,
+          "optimal": 0.99533333
+        }
+      }
+    ]
+  }
+}
