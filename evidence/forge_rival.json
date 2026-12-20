@@ -1,0 +1,343 @@
+{
+  "calls": 17,
+  "tokens": [
+    2286,
+    233
+  ],
+  "result": {
+    "metrics": {
+      "solo": {
+        "found": 0,
+        "broke": 0,
+        "checks": 2
+      },
+      "cross": {
+        "found": 0,
+        "broke": 0,
+        "checks": 1
+      },
+      "decoy": {
+        "found": 0,
+        "broke": 0,
+        "checks": 2
+      },
+      "names": {
+        "found": 2,
+        "broke": 0,
+        "checks": 3
+      }
+    },
+    "records": [
+      {
+        "h": 2,
+        "u": 8,
+        "plans": {
+          "solo": "",
+          "cross": "D*C*S*T+D*C*S*(1-T)",
+          "decoy": "D*C*S*T+D*C*S*(1-T)",
+          "names": ""
+        },
+        "new": {
+          "solo": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "decoy": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          }
+        },
+        "old": {
+          "solo": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "decoy": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "names": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          }
+        }
+      },
+      {
+        "h": 0,
+        "u": 9,
+        "plans": {
+          "solo": "D*C+S*T-S*T",
+          "cross": "D*C+S*T-S-T+1",
+          "decoy": "",
+          "names": "C * (1 - T) + C * T"
+        },
+        "new": {
+          "solo": {
+            "status": "same",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "cross": {
+            "status": "probe",
+            "j": 0,
+            "adopt": false,
+            "exact": false
+          },
+          "decoy": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "probe",
+            "j": 4,
+            "adopt": false,
+            "exact": false
+          }
+        },
+        "old": {
+          "solo": {
+            "status": "same",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "cross": {
+            "status": "probe",
+            "j": 0,
+            "adopt": false,
+            "exact": true
+          },
+          "decoy": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "names": {
+            "status": "probe",
+            "j": 4,
+            "adopt": false,
+            "exact": true
+          }
+        }
+      },
+      {
+        "h": 5,
+        "u": 10,
+        "plans": {
+          "solo": "D*(1-C)",
+          "cross": "D*(1-C)",
+          "decoy": "",
+          "names": "D*(1-S)"
+        },
+        "new": {
+          "solo": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "decoy": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "probe",
+            "j": 4,
+            "adopt": true,
+            "exact": true
+          }
+        },
+        "old": {
+          "solo": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "decoy": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "names": {
+            "status": "probe",
+            "j": 4,
+            "adopt": false,
+            "exact": true
+          }
+        }
+      },
+      {
+        "h": 6,
+        "u": 11,
+        "plans": {
+          "solo": "D*C*S*(1-T)",
+          "cross": "D*(1-S)",
+          "decoy": "D*C*S*(1-T)",
+          "names": "C*(1-T)"
+        },
+        "new": {
+          "solo": {
+            "status": "probe",
+            "j": 2,
+            "adopt": true,
+            "exact": false
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "decoy": {
+            "status": "probe",
+            "j": 2,
+            "adopt": true,
+            "exact": false
+          },
+          "names": {
+            "status": "probe",
+            "j": 2,
+            "adopt": true,
+            "exact": true
+          }
+        },
+        "old": {
+          "solo": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": true
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "decoy": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": true
+          },
+          "names": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": true
+          }
+        }
+      },
+      {
+        "h": 6,
+        "u": 12,
+        "plans": {
+          "solo": "D*C*S*(1-T)",
+          "cross": "D*(1-S)",
+          "decoy": "D*C*S*(1-T)",
+          "names": "D*S"
+        },
+        "new": {
+          "solo": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": false
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "decoy": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          }
+        },
+        "old": {
+          "solo": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": true
+          },
+          "cross": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          },
+          "decoy": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": true
+          },
+          "names": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": true
+          }
+        }
+      }
+    ]
+  }
+}
