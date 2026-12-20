@@ -1,0 +1,94 @@
+{
+  "calls": 4,
+  "result": {
+    "metrics": {
+      "valid": 8,
+      "consistent": 8,
+      "exact": 4,
+      "zero": 4,
+      "one": 4
+    },
+    "records": [
+      {
+        "rule": "0001",
+        "h": 3,
+        "pred": "0001",
+        "valid": true,
+        "consistent": true,
+        "exact": true,
+        "zero": false,
+        "one": true
+      },
+      {
+        "rule": "0010",
+        "h": 0,
+        "pred": "1010",
+        "valid": true,
+        "consistent": true,
+        "exact": false,
+        "zero": true,
+        "one": false
+      },
+      {
+        "rule": "0111",
+        "h": 1,
+        "pred": "0111",
+        "valid": true,
+        "consistent": true,
+        "exact": true,
+        "zero": false,
+        "one": true
+      },
+      {
+        "rule": "0100",
+        "h": 2,
+        "pred": "0110",
+        "valid": true,
+        "consistent": true,
+        "exact": false,
+        "zero": true,
+        "one": false
+      },
+      {
+        "rule": "0110",
+        "h": 0,
+        "pred": "0110",
+        "valid": true,
+        "consistent": true,
+        "exact": true,
+        "zero": true,
+        "one": false
+      },
+      {
+        "rule": "1101",
+        "h": 3,
+        "pred": "1100",
+        "valid": true,
+        "consistent": true,
+        "exact": false,
+        "zero": false,
+        "one": true
+      },
+      {
+        "rule": "1001",
+        "h": 1,
+        "pred": "1001",
+        "valid": true,
+        "consistent": true,
+        "exact": true,
+        "zero": true,
+        "one": false
+      },
+      {
+        "rule": "1011",
+        "h": 2,
+        "pred": "1001",
+        "valid": true,
+        "consistent": true,
+        "exact": false,
+        "zero": false,
+        "one": true
+      }
+    ]
+  }
+}
