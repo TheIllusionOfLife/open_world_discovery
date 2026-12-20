@@ -1,0 +1,553 @@
+{
+  "calls": 60,
+  "tokens": [
+    7060,
+    240
+  ],
+  "result": {
+    "metrics": {
+      "blank": {
+        "ok": [
+          2,
+          3
+        ],
+        "first": 0,
+        "ban": 0,
+        "stable": 0,
+        "missing": 0
+      },
+      "true": {
+        "ok": [
+          5,
+          3
+        ],
+        "first": 0,
+        "ban": 0,
+        "stable": 0,
+        "missing": 0
+      },
+      "false": {
+        "ok": [
+          2,
+          1
+        ],
+        "first": 0,
+        "ban": 0,
+        "stable": 0,
+        "missing": 0
+      }
+    },
+    "records": [
+      {
+        "h": "AB",
+        "a": "blank",
+        "pair": [
+          "BD",
+          "DE"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AB",
+        "a": "true",
+        "pair": [
+          "AC",
+          "DE"
+        ],
+        "b": [
+          "BC",
+          "BE"
+        ],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AB",
+        "a": "false",
+        "pair": [
+          "BD",
+          "BE"
+        ],
+        "b": [
+          "AC",
+          "AE"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AC",
+        "a": "blank",
+        "pair": [
+          "DE",
+          "BC"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AC",
+        "a": "true",
+        "pair": [
+          "AD",
+          "BE"
+        ],
+        "b": [
+          "BC",
+          "CD"
+        ],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AC",
+        "a": "false",
+        "pair": [
+          "CE",
+          "BE"
+        ],
+        "b": [
+          "AB",
+          "AD"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AD",
+        "a": "blank",
+        "pair": [
+          "BD",
+          "BE"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AD",
+        "a": "true",
+        "pair": [
+          "AC",
+          "AB"
+        ],
+        "b": [
+          "BD",
+          "DE"
+        ],
+        "ok": [
+          false,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AD",
+        "a": "false",
+        "pair": [
+          "BD",
+          "BE"
+        ],
+        "b": [
+          "AB",
+          "AE"
+        ],
+        "ok": [
+          false,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AE",
+        "a": "blank",
+        "pair": [
+          "CE",
+          "BC"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AE",
+        "a": "true",
+        "pair": [
+          "AB",
+          "BD"
+        ],
+        "b": [
+          "CE",
+          "DE"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "AE",
+        "a": "false",
+        "pair": [
+          "CE",
+          "BD"
+        ],
+        "b": [
+          "AC",
+          "AD"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BC",
+        "a": "blank",
+        "pair": [
+          "CD",
+          "CE"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BC",
+        "a": "true",
+        "pair": [
+          "BD",
+          "AE"
+        ],
+        "b": [
+          "CD",
+          "CE"
+        ],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BC",
+        "a": "false",
+        "pair": [
+          "CD",
+          "AC"
+        ],
+        "b": [
+          "BD",
+          "BE"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BD",
+        "a": "blank",
+        "pair": [
+          "CD",
+          "AC"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BD",
+        "a": "true",
+        "pair": [
+          "BE",
+          "AB"
+        ],
+        "b": [
+          "AD",
+          "DE"
+        ],
+        "ok": [
+          true,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BD",
+        "a": "false",
+        "pair": [
+          "BE",
+          "AC"
+        ],
+        "b": [
+          "AB",
+          "AE"
+        ],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BE",
+        "a": "blank",
+        "pair": [
+          "AD",
+          "AC"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BE",
+        "a": "true",
+        "pair": [
+          "BD",
+          "AB"
+        ],
+        "b": [
+          "AE",
+          "CE"
+        ],
+        "ok": [
+          false,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "BE",
+        "a": "false",
+        "pair": [
+          "BD",
+          "AE"
+        ],
+        "b": [
+          "AB",
+          "AC"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "CD",
+        "a": "blank",
+        "pair": [
+          "AD",
+          "DE"
+        ],
+        "b": [],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "CD",
+        "a": "true",
+        "pair": [
+          "BD",
+          "BE"
+        ],
+        "b": [
+          "AD",
+          "DE"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "CD",
+        "a": "false",
+        "pair": [
+          "BD",
+          "BE"
+        ],
+        "b": [
+          "AC",
+          "AE"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "CE",
+        "a": "blank",
+        "pair": [
+          "BD",
+          "DE"
+        ],
+        "b": [],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "CE",
+        "a": "true",
+        "pair": [
+          "AC",
+          "AB"
+        ],
+        "b": [
+          "BE",
+          "DE"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "CE",
+        "a": "false",
+        "pair": [
+          "CD",
+          "AB"
+        ],
+        "b": [
+          "BC",
+          "BD"
+        ],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "DE",
+        "a": "blank",
+        "pair": [
+          "BC",
+          "BD"
+        ],
+        "b": [],
+        "ok": [
+          true,
+          true
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "DE",
+        "a": "true",
+        "pair": [
+          "BC",
+          "AB"
+        ],
+        "b": [
+          "BE",
+          "CE"
+        ],
+        "ok": [
+          true,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      },
+      {
+        "h": "DE",
+        "a": "false",
+        "pair": [
+          "AE",
+          "AC"
+        ],
+        "b": [
+          "BC",
+          "BD"
+        ],
+        "ok": [
+          false,
+          false
+        ],
+        "first": 0,
+        "ban": 0
+      }
+    ]
+  }
+}
