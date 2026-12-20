@@ -305,3 +305,12 @@ jobs:
             if test -f "$file.jsonl"; then args+=("$file.jsonl"); fi
             uv run python "$study" "${args[@]}" | diff - "$file.json"
           done
+      - name: Replay counterexamples and learned lessons
+        run: |
+          set -eo pipefail
+          for study in lens_*.py; do
+            file="evidence/${study%.py}"
+            args=()
+            if test -f "$file.jsonl"; then args+=("$file.jsonl"); fi
+            uv run python "$study" "${args[@]}" | diff - "$file.json"
+          done
