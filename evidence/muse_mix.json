@@ -1,0 +1,2230 @@
+{
+  "metrics": {
+    "model": {
+      "chosen": "normal/conflict",
+      "front": {
+        "0": "normal/base",
+        "0.1": "normal/conflict",
+        "0.25": "normal/conflict",
+        "0.5": "diag/ratio",
+        "1": "diag/always"
+      },
+      "cross": {
+        "normal/base": null,
+        "normal/conflict": 0,
+        "normal/ratio": 0.179328,
+        "normal/always": 0.46621,
+        "diag/base": 0.902067,
+        "diag/conflict": 0.300749,
+        "diag/ratio": 0.336768,
+        "diag/always": 0.424599
+      },
+      "errors": {
+        "normal/base": [
+          0.0703125,
+          0.41213
+        ],
+        "normal/conflict": [
+          0.0703125,
+          0.383819
+        ],
+        "normal/ratio": [
+          0.0781973,
+          0.3760462
+        ],
+        "normal/always": [
+          0.2104311,
+          0.2517005
+        ],
+        "diag/base": [
+          0.1148003,
+          0.4073002
+        ],
+        "diag/conflict": [
+          0.1148003,
+          0.3086946
+        ],
+        "diag/ratio": [
+          0.1323785,
+          0.2898968
+        ],
+        "diag/always": [
+          0.1915509,
+          0.2478323
+        ]
+      }
+    },
+    "machine": {
+      "chosen": "normal/conflict",
+      "front": {
+        "0": "normal/base",
+        "0.1": "normal/conflict",
+        "0.25": "normal/conflict",
+        "0.5": "diag/ratio",
+        "1": "diag/always"
+      },
+      "cross": {
+        "normal/base": null,
+        "normal/conflict": 0,
+        "normal/ratio": 0.183344,
+        "normal/always": 0.449246,
+        "diag/base": 0.883283,
+        "diag/conflict": 0.293395,
+        "diag/ratio": 0.327184,
+        "diag/always": 0.410322
+      },
+      "errors": {
+        "normal/base": [
+          0.0703125,
+          0.41213
+        ],
+        "normal/conflict": [
+          0.0703125,
+          0.3828697
+        ],
+        "normal/ratio": [
+          0.0789931,
+          0.3734646
+        ],
+        "normal/always": [
+          0.2149884,
+          0.2347643
+        ],
+        "diag/base": [
+          0.1157407,
+          0.4061271
+        ],
+        "diag/conflict": [
+          0.1157407,
+          0.3027219
+        ],
+        "diag/ratio": [
+          0.1342593,
+          0.2806308
+        ],
+        "diag/always": [
+          0.1953125,
+          0.2324909
+        ]
+      }
+    }
+  },
+  "records": {
+    "model": [
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1458333,
+          "normal/always": 0.3159722,
+          "diag/base": 0.1736111,
+          "diag/conflict": 0.1736111,
+          "diag/ratio": 0.2291666,
+          "diag/always": 0.2951389
+        },
+        {
+          "normal/base": 0.5163279,
+          "normal/conflict": 0.4885501,
+          "normal/ratio": 0.4658228,
+          "normal/always": 0.2763661,
+          "diag/base": 0.5056622,
+          "diag/conflict": 0.4426878,
+          "diag/ratio": 0.3123628,
+          "diag/always": 0.2807971
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.2326389,
+          "diag/base": 0.0694445,
+          "diag/conflict": 0.0694445,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.2430556
+        },
+        {
+          "normal/base": 0.3686949,
+          "normal/conflict": 0.3607584,
+          "normal/ratio": 0.3607584,
+          "normal/always": 0.2189594,
+          "diag/base": 0.4037919,
+          "diag/conflict": 0.3253087,
+          "diag/ratio": 0.2936728,
+          "diag/always": 0.2157849
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.09375,
+          "normal/always": 0.2083334,
+          "diag/base": 0.1979166,
+          "diag/conflict": 0.1979166,
+          "diag/ratio": 0.2152778,
+          "diag/always": 0.2361111
+        },
+        {
+          "normal/base": 0.4407276,
+          "normal/conflict": 0.4327911,
+          "normal/ratio": 0.4033793,
+          "normal/always": 0.245116,
+          "diag/base": 0.3806651,
+          "diag/conflict": 0.2773828,
+          "diag/ratio": 0.2619227,
+          "diag/always": 0.2386698
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0104167,
+          "normal/always": 0.1909722,
+          "diag/base": 0.0277778,
+          "diag/conflict": 0.0277778,
+          "diag/ratio": 0.0555556,
+          "diag/always": 0.1215278
+        },
+        {
+          "normal/base": 0.4532164,
+          "normal/conflict": 0.4452799,
+          "normal/ratio": 0.4360206,
+          "normal/always": 0.2261208,
+          "diag/base": 0.3570036,
+          "diag/conflict": 0.2723475,
+          "diag/ratio": 0.2513924,
+          "diag/always": 0.2123364
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1631944,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.125,
+          "diag/always": 0.2083334
+        },
+        {
+          "normal/base": 0.4104555,
+          "normal/conflict": 0.4104555,
+          "normal/ratio": 0.4104555,
+          "normal/always": 0.2957212,
+          "diag/base": 0.4370255,
+          "diag/conflict": 0.3793996,
+          "diag/ratio": 0.3793996,
+          "diag/always": 0.2927881
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.28125,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.1840278
+        },
+        {
+          "normal/base": 0.5487125,
+          "normal/conflict": 0.5487125,
+          "normal/ratio": 0.5487125,
+          "normal/always": 0.2727529,
+          "diag/base": 0.5268686,
+          "diag/conflict": 0.4086687,
+          "diag/ratio": 0.4086687,
+          "diag/always": 0.2973119
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1319444,
+          "diag/base": 0.0902778,
+          "diag/conflict": 0.0902778,
+          "diag/ratio": 0.125,
+          "diag/always": 0.1423611
+        },
+        {
+          "normal/base": 0.3910157,
+          "normal/conflict": 0.362797,
+          "normal/ratio": 0.362797,
+          "normal/always": 0.264654,
+          "diag/base": 0.4208943,
+          "diag/conflict": 0.3361863,
+          "diag/ratio": 0.2744579,
+          "diag/always": 0.2588443
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1736111,
+          "diag/base": 0.1041667,
+          "diag/conflict": 0.1041667,
+          "diag/ratio": 0.1041667,
+          "diag/always": 0.1319445
+        },
+        {
+          "normal/base": 0.4029982,
+          "normal/conflict": 0.4029982,
+          "normal/ratio": 0.4029982,
+          "normal/always": 0.2904321,
+          "diag/base": 0.4095679,
+          "diag/conflict": 0.2921737,
+          "diag/ratio": 0.2921737,
+          "diag/always": 0.2677469
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.125,
+          "normal/always": 0.2916666,
+          "diag/base": 0.1666667,
+          "diag/conflict": 0.1666667,
+          "diag/ratio": 0.2048611,
+          "diag/always": 0.2743055
+        },
+        {
+          "normal/base": 0.4233766,
+          "normal/conflict": 0.3618146,
+          "normal/ratio": 0.3618146,
+          "normal/always": 0.2151876,
+          "diag/base": 0.3890152,
+          "diag/conflict": 0.3325036,
+          "diag/ratio": 0.3001804,
+          "diag/always": 0.2565296
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.2708334,
+          "diag/base": 0.1493056,
+          "diag/conflict": 0.1493056,
+          "diag/ratio": 0.1493056,
+          "diag/always": 0.1770833
+        },
+        {
+          "normal/base": 0.5288889,
+          "normal/conflict": 0.5288889,
+          "normal/ratio": 0.5288889,
+          "normal/always": 0.2525397,
+          "diag/base": 0.439127,
+          "diag/conflict": 0.2829266,
+          "diag/ratio": 0.2829266,
+          "diag/always": 0.2465476
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.2083333,
+          "diag/base": 0.0625,
+          "diag/conflict": 0.0625,
+          "diag/ratio": 0.0625,
+          "diag/always": 0.1944444
+        },
+        {
+          "normal/base": 0.4324194,
+          "normal/conflict": 0.4324194,
+          "normal/ratio": 0.4324194,
+          "normal/always": 0.267316,
+          "diag/base": 0.4482925,
+          "diag/conflict": 0.4024771,
+          "diag/ratio": 0.4024771,
+          "diag/always": 0.2805435
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.2916667,
+          "diag/base": 0.1631944,
+          "diag/conflict": 0.1631944,
+          "diag/ratio": 0.1805556,
+          "diag/always": 0.2569444
+        },
+        {
+          "normal/base": 0.4777778,
+          "normal/conflict": 0.4472222,
+          "normal/ratio": 0.4472222,
+          "normal/always": 0.2821428,
+          "diag/base": 0.4734127,
+          "diag/conflict": 0.3523809,
+          "diag/ratio": 0.3412698,
+          "diag/always": 0.2789682
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.1006944,
+          "normal/always": 0.21875,
+          "diag/base": 0.1215278,
+          "diag/conflict": 0.1215278,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.1493056
+        },
+        {
+          "normal/base": 0.3262323,
+          "normal/conflict": 0.3182957,
+          "normal/ratio": 0.3124478,
+          "normal/always": 0.2583543,
+          "diag/base": 0.4024645,
+          "diag/conflict": 0.2635756,
+          "diag/ratio": 0.2577277,
+          "diag/always": 0.2489558
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.2152778,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.1458333
+        },
+        {
+          "normal/base": 0.3754601,
+          "normal/conflict": 0.3331321,
+          "normal/ratio": 0.3331321,
+          "normal/always": 0.2491948,
+          "diag/base": 0.3859846,
+          "diag/conflict": 0.273637,
+          "diag/ratio": 0.273637,
+          "diag/always": 0.2389579
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.15625,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.1006944,
+          "diag/always": 0.125
+        },
+        {
+          "normal/base": 0.3683354,
+          "normal/conflict": 0.3365893,
+          "normal/ratio": 0.3365893,
+          "normal/always": 0.2207914,
+          "diag/base": 0.3687487,
+          "diag/conflict": 0.2276022,
+          "diag/ratio": 0.2122444,
+          "diag/always": 0.1965367
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0694445,
+          "normal/always": 0.1631944,
+          "diag/base": 0.0416667,
+          "diag/conflict": 0.0416667,
+          "diag/ratio": 0.0416667,
+          "diag/always": 0.0694445
+        },
+        {
+          "normal/base": 0.3693827,
+          "normal/conflict": 0.3382716,
+          "normal/ratio": 0.3293827,
+          "normal/always": 0.231358,
+          "diag/base": 0.3601235,
+          "diag/conflict": 0.2601235,
+          "diag/ratio": 0.2601235,
+          "diag/always": 0.2379012
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0590278,
+          "normal/always": 0.1493056,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.125,
+          "diag/always": 0.2083334
+        },
+        {
+          "normal/base": 0.3870092,
+          "normal/conflict": 0.3826232,
+          "normal/ratio": 0.3552442,
+          "normal/always": 0.2709805,
+          "diag/base": 0.410401,
+          "diag/conflict": 0.3694653,
+          "diag/ratio": 0.3245424,
+          "diag/always": 0.2609554
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.1006944,
+          "normal/always": 0.2708333,
+          "diag/base": 0.2083333,
+          "diag/conflict": 0.2083333,
+          "diag/ratio": 0.2083333,
+          "diag/always": 0.2777778
+        },
+        {
+          "normal/base": 0.3919234,
+          "normal/conflict": 0.3919234,
+          "normal/ratio": 0.3679164,
+          "normal/always": 0.2321877,
+          "diag/base": 0.4503878,
+          "diag/conflict": 0.3041371,
+          "diag/ratio": 0.3041371,
+          "diag/always": 0.2522624
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0659722,
+          "normal/always": 0.25,
+          "diag/base": 0.0555556,
+          "diag/conflict": 0.0555556,
+          "diag/ratio": 0.0659722,
+          "diag/always": 0.1701389
+        },
+        {
+          "normal/base": 0.4880952,
+          "normal/conflict": 0.459707,
+          "normal/ratio": 0.4408577,
+          "normal/always": 0.2460572,
+          "diag/base": 0.420406,
+          "diag/conflict": 0.3166209,
+          "diag/ratio": 0.3096765,
+          "diag/always": 0.2471001
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1736111,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.15625,
+          "diag/always": 0.2152778
+        },
+        {
+          "normal/base": 0.3125552,
+          "normal/conflict": 0.2858886,
+          "normal/ratio": 0.2858886,
+          "normal/always": 0.1901089,
+          "diag/base": 0.3665608,
+          "diag/conflict": 0.3000373,
+          "diag/ratio": 0.2577497,
+          "diag/always": 0.2290009
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.1840278,
+          "diag/base": 0.1319444,
+          "diag/conflict": 0.1319444,
+          "diag/ratio": 0.1319444,
+          "diag/always": 0.2013889
+        },
+        {
+          "normal/base": 0.3977839,
+          "normal/conflict": 0.3869143,
+          "normal/ratio": 0.3869143,
+          "normal/always": 0.3167702,
+          "diag/base": 0.3991258,
+          "diag/conflict": 0.3369182,
+          "diag/ratio": 0.3369182,
+          "diag/always": 0.2942834
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.2881944,
+          "diag/base": 0.1493056,
+          "diag/conflict": 0.1493056,
+          "diag/ratio": 0.1493056,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.522619,
+          "normal/conflict": 0.5186508,
+          "normal/ratio": 0.5186508,
+          "normal/always": 0.2526455,
+          "diag/base": 0.4715608,
+          "diag/conflict": 0.3293651,
+          "diag/ratio": 0.3293651,
+          "diag/always": 0.2578538
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.2673611,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.1319444
+        },
+        {
+          "normal/base": 0.4640608,
+          "normal/conflict": 0.42041,
+          "normal/ratio": 0.42041,
+          "normal/always": 0.2506266,
+          "diag/base": 0.4700533,
+          "diag/conflict": 0.3148738,
+          "diag/ratio": 0.3148738,
+          "diag/always": 0.2442645
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1527778,
+          "normal/always": 0.2743055,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.1631944,
+          "diag/always": 0.1909722
+        },
+        {
+          "normal/base": 0.5666667,
+          "normal/conflict": 0.4851852,
+          "normal/ratio": 0.4640212,
+          "normal/always": 0.3080688,
+          "diag/base": 0.5246693,
+          "diag/conflict": 0.3278439,
+          "diag/ratio": 0.2858465,
+          "diag/always": 0.2752645
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0590278,
+          "normal/always": 0.1979167,
+          "diag/base": 0.1215278,
+          "diag/conflict": 0.1215278,
+          "diag/ratio": 0.1493056,
+          "diag/always": 0.1701389
+        },
+        {
+          "normal/base": 0.4012435,
+          "normal/conflict": 0.4012435,
+          "normal/ratio": 0.3778517,
+          "normal/always": 0.2588683,
+          "diag/base": 0.4311901,
+          "diag/conflict": 0.3300238,
+          "diag/ratio": 0.2938115,
+          "diag/always": 0.2644592
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1354167,
+          "normal/always": 0.2604166,
+          "diag/base": 0.1388889,
+          "diag/conflict": 0.1388889,
+          "diag/ratio": 0.1597222,
+          "diag/always": 0.2083333
+        },
+        {
+          "normal/base": 0.3751045,
+          "normal/conflict": 0.3358396,
+          "normal/ratio": 0.3314536,
+          "normal/always": 0.2522974,
+          "diag/base": 0.3736424,
+          "diag/conflict": 0.2852966,
+          "diag/ratio": 0.2721387,
+          "diag/always": 0.2395572
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0520834,
+          "normal/always": 0.1770833,
+          "diag/base": 0.0555556,
+          "diag/conflict": 0.0555556,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.2013889
+        },
+        {
+          "normal/base": 0.3452381,
+          "normal/conflict": 0.3214286,
+          "normal/ratio": 0.3154762,
+          "normal/always": 0.234127,
+          "diag/base": 0.3621032,
+          "diag/conflict": 0.3224207,
+          "diag/ratio": 0.3065476,
+          "diag/always": 0.2509921
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0625,
+          "normal/always": 0.2152778,
+          "diag/base": 0.15625,
+          "diag/conflict": 0.15625,
+          "diag/ratio": 0.1875,
+          "diag/always": 0.2986111
+        },
+        {
+          "normal/base": 0.3993549,
+          "normal/conflict": 0.3834819,
+          "normal/ratio": 0.3557041,
+          "normal/always": 0.2480739,
+          "diag/base": 0.4587859,
+          "diag/conflict": 0.3531398,
+          "diag/ratio": 0.3114731,
+          "diag/always": 0.2533649
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.125,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.125
+        },
+        {
+          "normal/base": 0.2314119,
+          "normal/conflict": 0.1917293,
+          "normal/ratio": 0.1917293,
+          "normal/always": 0.1679198,
+          "diag/base": 0.2380256,
+          "diag/conflict": 0.2023113,
+          "diag/ratio": 0.2023113,
+          "diag/always": 0.1673629
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.1944445,
+          "diag/base": 0.1493056,
+          "diag/conflict": 0.1493056,
+          "diag/ratio": 0.1944445,
+          "diag/always": 0.1944445
+        },
+        {
+          "normal/base": 0.284151,
+          "normal/conflict": 0.263949,
+          "normal/ratio": 0.263949,
+          "normal/always": 0.2172439,
+          "diag/base": 0.307215,
+          "diag/conflict": 0.2759019,
+          "diag/ratio": 0.2347763,
+          "diag/always": 0.2222944
+        }
+      ],
+      [
+        {
+          "normal/base": 0.2083333,
+          "normal/conflict": 0.2083333,
+          "normal/ratio": 0.2430556,
+          "normal/always": 0.28125,
+          "diag/base": 0.1979166,
+          "diag/conflict": 0.1979166,
+          "diag/ratio": 0.2256944,
+          "diag/always": 0.2534722
+        },
+        {
+          "normal/base": 0.4021645,
+          "normal/conflict": 0.3652598,
+          "normal/ratio": 0.3262446,
+          "normal/always": 0.2873918,
+          "diag/base": 0.3956529,
+          "diag/conflict": 0.3446789,
+          "diag/ratio": 0.3267496,
+          "diag/always": 0.3046537
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1493056,
+          "diag/base": 0.0729166,
+          "diag/conflict": 0.0729166,
+          "diag/ratio": 0.0729166,
+          "diag/always": 0.1076389
+        },
+        {
+          "normal/base": 0.4063492,
+          "normal/conflict": 0.3957672,
+          "normal/ratio": 0.3957672,
+          "normal/always": 0.2074074,
+          "diag/base": 0.4289683,
+          "diag/conflict": 0.2562169,
+          "diag/ratio": 0.2562169,
+          "diag/always": 0.1941799
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.1006944,
+          "normal/always": 0.2777778,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.1354167,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.4328985,
+          "normal/conflict": 0.3751208,
+          "normal/ratio": 0.3596618,
+          "normal/always": 0.2385507,
+          "diag/base": 0.4040579,
+          "diag/conflict": 0.3007246,
+          "diag/ratio": 0.2546377,
+          "diag/always": 0.2074396
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.2083333,
+          "diag/base": 0.0902778,
+          "diag/conflict": 0.0902778,
+          "diag/ratio": 0.0902778,
+          "diag/always": 0.1423611
+        },
+        {
+          "normal/base": 0.5081423,
+          "normal/conflict": 0.4807027,
+          "normal/ratio": 0.4807027,
+          "normal/always": 0.2906236,
+          "diag/base": 0.462141,
+          "diag/conflict": 0.3114163,
+          "diag/ratio": 0.3114163,
+          "diag/always": 0.2809618
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1666667,
+          "diag/base": 0.1319444,
+          "diag/conflict": 0.1319444,
+          "diag/ratio": 0.1319444,
+          "diag/always": 0.1493056
+        },
+        {
+          "normal/base": 0.3881336,
+          "normal/conflict": 0.3703559,
+          "normal/ratio": 0.3703559,
+          "normal/always": 0.244557,
+          "diag/base": 0.3260494,
+          "diag/conflict": 0.2441104,
+          "diag/ratio": 0.2441104,
+          "diag/always": 0.2294953
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.09375,
+          "normal/always": 0.2048611,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.1354167,
+          "diag/always": 0.2291667
+        },
+        {
+          "normal/base": 0.3988889,
+          "normal/conflict": 0.3223602,
+          "normal/ratio": 0.318737,
+          "normal/always": 0.2326777,
+          "diag/base": 0.4275362,
+          "diag/conflict": 0.3315114,
+          "diag/ratio": 0.2943616,
+          "diag/always": 0.2378537
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1354167,
+          "normal/always": 0.1875,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.1458333,
+          "diag/always": 0.1736111
+        },
+        {
+          "normal/base": 0.3736386,
+          "normal/conflict": 0.3103053,
+          "normal/ratio": 0.303895,
+          "normal/always": 0.2185104,
+          "diag/base": 0.3991453,
+          "diag/conflict": 0.2903541,
+          "diag/ratio": 0.2647131,
+          "diag/always": 0.2477167
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.125,
+          "diag/base": 0.1006944,
+          "diag/conflict": 0.1006944,
+          "diag/ratio": 0.1006944,
+          "diag/always": 0.1284722
+        },
+        {
+          "normal/base": 0.3412263,
+          "normal/conflict": 0.2230968,
+          "normal/ratio": 0.2230968,
+          "normal/always": 0.1830968,
+          "diag/base": 0.3717958,
+          "diag/conflict": 0.2130314,
+          "diag/ratio": 0.2130314,
+          "diag/always": 0.1863648
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.125,
+          "normal/always": 0.1666667,
+          "diag/base": 0.1215278,
+          "diag/conflict": 0.1215278,
+          "diag/ratio": 0.1423611,
+          "diag/always": 0.1840278
+        },
+        {
+          "normal/base": 0.4039682,
+          "normal/conflict": 0.3507936,
+          "normal/ratio": 0.3507936,
+          "normal/always": 0.2550794,
+          "diag/base": 0.3446032,
+          "diag/conflict": 0.2953968,
+          "diag/ratio": 0.2753968,
+          "diag/always": 0.2601587
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.2083334,
+          "diag/base": 0.1319444,
+          "diag/conflict": 0.1319444,
+          "diag/ratio": 0.1493056,
+          "diag/always": 0.2118056
+        },
+        {
+          "normal/base": 0.4920635,
+          "normal/conflict": 0.4801587,
+          "normal/ratio": 0.4801587,
+          "normal/always": 0.3425926,
+          "diag/base": 0.4907407,
+          "diag/conflict": 0.3558201,
+          "diag/ratio": 0.3412699,
+          "diag/always": 0.3068783
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1666667,
+          "diag/base": 0.0694444,
+          "diag/conflict": 0.0694444,
+          "diag/ratio": 0.0694444,
+          "diag/always": 0.1666666
+        },
+        {
+          "normal/base": 0.4441138,
+          "normal/conflict": 0.4103836,
+          "normal/ratio": 0.4103836,
+          "normal/always": 0.2886905,
+          "diag/base": 0.3554894,
+          "diag/conflict": 0.2979497,
+          "diag/ratio": 0.2979497,
+          "diag/always": 0.2443783
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1458334,
+          "diag/base": 0.0555556,
+          "diag/conflict": 0.0555556,
+          "diag/ratio": 0.0555556,
+          "diag/always": 0.1527778
+        },
+        {
+          "normal/base": 0.2768441,
+          "normal/conflict": 0.2712885,
+          "normal/ratio": 0.2712885,
+          "normal/always": 0.2113445,
+          "diag/base": 0.3426237,
+          "diag/conflict": 0.2534547,
+          "diag/ratio": 0.2534547,
+          "diag/always": 0.2100373
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1875,
+          "normal/always": 0.2916667,
+          "diag/base": 0.1666667,
+          "diag/conflict": 0.1666667,
+          "diag/ratio": 0.1875,
+          "diag/always": 0.2465278
+        },
+        {
+          "normal/base": 0.4971578,
+          "normal/conflict": 0.4415056,
+          "normal/ratio": 0.4206723,
+          "normal/always": 0.2954751,
+          "diag/base": 0.484223,
+          "diag/conflict": 0.3182569,
+          "diag/ratio": 0.2974235,
+          "diag/always": 0.2560608
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.2465278,
+          "diag/base": 0.1909722,
+          "diag/conflict": 0.1909722,
+          "diag/ratio": 0.2256944,
+          "diag/always": 0.2534722
+        },
+        {
+          "normal/base": 0.4510582,
+          "normal/conflict": 0.3974868,
+          "normal/ratio": 0.3974868,
+          "normal/always": 0.2744709,
+          "diag/base": 0.4394841,
+          "diag/conflict": 0.3263889,
+          "diag/ratio": 0.2833995,
+          "diag/always": 0.2516534
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.3472222,
+          "diag/base": 0.15625,
+          "diag/conflict": 0.15625,
+          "diag/ratio": 0.2152778,
+          "diag/always": 0.2951389
+        },
+        {
+          "normal/base": 0.5168951,
+          "normal/conflict": 0.482684,
+          "normal/ratio": 0.4448052,
+          "normal/always": 0.2723665,
+          "diag/base": 0.4310967,
+          "diag/conflict": 0.3768639,
+          "diag/ratio": 0.3124699,
+          "diag/always": 0.2806638
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1041667,
+          "diag/base": 0.1076389,
+          "diag/conflict": 0.1076389,
+          "diag/ratio": 0.1180555,
+          "diag/always": 0.1875
+        },
+        {
+          "normal/base": 0.3448774,
+          "normal/conflict": 0.3210678,
+          "normal/ratio": 0.3210678,
+          "normal/always": 0.2386364,
+          "diag/base": 0.3181818,
+          "diag/conflict": 0.2435065,
+          "diag/ratio": 0.2397186,
+          "diag/always": 0.2043651
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.09375,
+          "normal/always": 0.1215278,
+          "diag/base": 0.09375,
+          "diag/conflict": 0.09375,
+          "diag/ratio": 0.09375,
+          "diag/always": 0.1145833
+        },
+        {
+          "normal/base": 0.3012566,
+          "normal/conflict": 0.2853836,
+          "normal/ratio": 0.2645503,
+          "normal/always": 0.2281746,
+          "diag/base": 0.2982804,
+          "diag/conflict": 0.2453704,
+          "diag/ratio": 0.2453704,
+          "diag/always": 0.2390873
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1597222,
+          "diag/base": 0.09375,
+          "diag/conflict": 0.09375,
+          "diag/ratio": 0.09375,
+          "diag/always": 0.2048611
+        },
+        {
+          "normal/base": 0.4013227,
+          "normal/conflict": 0.3616402,
+          "normal/ratio": 0.3616402,
+          "normal/always": 0.2589947,
+          "diag/base": 0.4375661,
+          "diag/conflict": 0.3145503,
+          "diag/ratio": 0.3145503,
+          "diag/always": 0.2457672
+        }
+      ]
+    ],
+    "machine": [
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1527778,
+          "normal/always": 0.3333333,
+          "diag/base": 0.1805555,
+          "diag/conflict": 0.1805555,
+          "diag/ratio": 0.2361111,
+          "diag/always": 0.3055555
+        },
+        {
+          "normal/base": 0.5163279,
+          "normal/conflict": 0.4885501,
+          "normal/ratio": 0.4582471,
+          "normal/always": 0.2536389,
+          "diag/base": 0.503137,
+          "diag/conflict": 0.4401625,
+          "diag/ratio": 0.2921607,
+          "diag/always": 0.2593324
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.2361111,
+          "diag/base": 0.0694445,
+          "diag/conflict": 0.0694445,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.25
+        },
+        {
+          "normal/base": 0.3686949,
+          "normal/conflict": 0.3607584,
+          "normal/ratio": 0.3607584,
+          "normal/always": 0.2022928,
+          "diag/base": 0.4093475,
+          "diag/conflict": 0.3308642,
+          "diag/ratio": 0.2950617,
+          "diag/always": 0.2102293
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0972222,
+          "normal/always": 0.2083334,
+          "diag/base": 0.1944444,
+          "diag/conflict": 0.1944444,
+          "diag/ratio": 0.2083333,
+          "diag/always": 0.2361111
+        },
+        {
+          "normal/base": 0.4407276,
+          "normal/conflict": 0.4327911,
+          "normal/ratio": 0.3935754,
+          "normal/always": 0.2271421,
+          "diag/base": 0.388835,
+          "diag/conflict": 0.2757488,
+          "diag/ratio": 0.2586547,
+          "diag/always": 0.2304999
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0138889,
+          "normal/always": 0.1944445,
+          "diag/base": 0.0277778,
+          "diag/conflict": 0.0277778,
+          "diag/ratio": 0.0555556,
+          "diag/always": 0.1111111
+        },
+        {
+          "normal/base": 0.4532164,
+          "normal/conflict": 0.4452799,
+          "normal/ratio": 0.4329342,
+          "normal/always": 0.2137752,
+          "diag/base": 0.36009,
+          "diag/conflict": 0.2630883,
+          "diag/ratio": 0.2390467,
+          "diag/always": 0.1999907
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1666667,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.125,
+          "diag/always": 0.2083334
+        },
+        {
+          "normal/base": 0.4104555,
+          "normal/conflict": 0.4104555,
+          "normal/ratio": 0.4104555,
+          "normal/always": 0.2763975,
+          "diag/base": 0.4346101,
+          "diag/conflict": 0.3769841,
+          "diag/ratio": 0.3769841,
+          "diag/always": 0.2758799
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.2916667,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.1944444
+        },
+        {
+          "normal/base": 0.5487125,
+          "normal/conflict": 0.5487125,
+          "normal/ratio": 0.5487125,
+          "normal/always": 0.2464371,
+          "diag/base": 0.5239447,
+          "diag/conflict": 0.4013588,
+          "diag/ratio": 0.4013588,
+          "diag/always": 0.2695341
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1388889,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.125,
+          "diag/always": 0.1388889
+        },
+        {
+          "normal/base": 0.3910157,
+          "normal/conflict": 0.362797,
+          "normal/ratio": 0.362797,
+          "normal/always": 0.2499481,
+          "diag/base": 0.4176263,
+          "diag/conflict": 0.3312843,
+          "diag/ratio": 0.2695559,
+          "diag/always": 0.2506743
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1805556,
+          "diag/base": 0.1111111,
+          "diag/conflict": 0.1111111,
+          "diag/ratio": 0.1111111,
+          "diag/always": 0.1388889
+        },
+        {
+          "normal/base": 0.4029982,
+          "normal/conflict": 0.4029982,
+          "normal/ratio": 0.4029982,
+          "normal/always": 0.2709876,
+          "diag/base": 0.4067901,
+          "diag/conflict": 0.2824515,
+          "diag/ratio": 0.2824515,
+          "diag/always": 0.2524691
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.125,
+          "normal/always": 0.2916666,
+          "diag/base": 0.1666667,
+          "diag/conflict": 0.1666667,
+          "diag/ratio": 0.2083333,
+          "diag/always": 0.2777778
+        },
+        {
+          "normal/base": 0.4233766,
+          "normal/conflict": 0.3576479,
+          "normal/ratio": 0.3576479,
+          "normal/always": 0.1901876,
+          "diag/base": 0.3848485,
+          "diag/conflict": 0.3241703,
+          "diag/ratio": 0.2807359,
+          "diag/always": 0.2370851
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.2777778,
+          "diag/base": 0.1527778,
+          "diag/conflict": 0.1527778,
+          "diag/ratio": 0.1527778,
+          "diag/always": 0.1805556
+        },
+        {
+          "normal/base": 0.5288889,
+          "normal/conflict": 0.5288889,
+          "normal/ratio": 0.5288889,
+          "normal/always": 0.2247619,
+          "diag/base": 0.4252381,
+          "diag/conflict": 0.2603571,
+          "diag/ratio": 0.2603571,
+          "diag/always": 0.2187698
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.2222222,
+          "diag/base": 0.0694444,
+          "diag/conflict": 0.0694444,
+          "diag/ratio": 0.0694444,
+          "diag/always": 0.2083333
+        },
+        {
+          "normal/base": 0.4324194,
+          "normal/conflict": 0.4324194,
+          "normal/ratio": 0.4324194,
+          "normal/always": 0.2382155,
+          "diag/base": 0.4469697,
+          "diag/conflict": 0.3971861,
+          "diag/ratio": 0.3971861,
+          "diag/always": 0.262025
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.2916667,
+          "diag/base": 0.1666667,
+          "diag/conflict": 0.1666667,
+          "diag/ratio": 0.1805556,
+          "diag/always": 0.2638889
+        },
+        {
+          "normal/base": 0.4777778,
+          "normal/conflict": 0.4452381,
+          "normal/ratio": 0.4452381,
+          "normal/always": 0.2642857,
+          "diag/base": 0.4674603,
+          "diag/conflict": 0.3444444,
+          "diag/ratio": 0.3333333,
+          "diag/always": 0.2611111
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0972222,
+          "normal/always": 0.2222222,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.1527778
+        },
+        {
+          "normal/base": 0.3262323,
+          "normal/conflict": 0.3182957,
+          "normal/ratio": 0.3065998,
+          "normal/always": 0.2437344,
+          "diag/base": 0.4141604,
+          "diag/conflict": 0.2591897,
+          "diag/ratio": 0.2474938,
+          "diag/always": 0.2357979
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.2222222,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.1527778
+        },
+        {
+          "normal/base": 0.3754601,
+          "normal/conflict": 0.3331321,
+          "normal/ratio": 0.3331321,
+          "normal/always": 0.2443639,
+          "diag/base": 0.3908155,
+          "diag/conflict": 0.2712216,
+          "diag/ratio": 0.2712216,
+          "diag/always": 0.2329193
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1666667,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.125
+        },
+        {
+          "normal/base": 0.3683354,
+          "normal/conflict": 0.3365893,
+          "normal/ratio": 0.3365893,
+          "normal/always": 0.2016941,
+          "diag/base": 0.3531237,
+          "diag/conflict": 0.2102411,
+          "diag/ratio": 0.1931471,
+          "diag/always": 0.1739672
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0694445,
+          "normal/always": 0.1666667,
+          "diag/base": 0.0416667,
+          "diag/conflict": 0.0416667,
+          "diag/ratio": 0.0416667,
+          "diag/always": 0.0694445
+        },
+        {
+          "normal/base": 0.3693827,
+          "normal/conflict": 0.3382716,
+          "normal/ratio": 0.3293827,
+          "normal/always": 0.2202469,
+          "diag/base": 0.3508642,
+          "diag/conflict": 0.2508642,
+          "diag/ratio": 0.2508642,
+          "diag/always": 0.228642
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0555556,
+          "normal/always": 0.1527778,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.125,
+          "diag/always": 0.2083334
+        },
+        {
+          "normal/base": 0.3870092,
+          "normal/conflict": 0.3811612,
+          "normal/ratio": 0.3508582,
+          "normal/always": 0.2475887,
+          "diag/base": 0.416249,
+          "diag/conflict": 0.3709273,
+          "diag/ratio": 0.3172325,
+          "diag/always": 0.2375636
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0972222,
+          "normal/always": 0.2638889,
+          "diag/base": 0.2083333,
+          "diag/conflict": 0.2083333,
+          "diag/ratio": 0.2083333,
+          "diag/always": 0.2777778
+        },
+        {
+          "normal/base": 0.3919234,
+          "normal/conflict": 0.3919234,
+          "normal/ratio": 0.3662824,
+          "normal/always": 0.2223838,
+          "diag/base": 0.4536558,
+          "diag/conflict": 0.3041371,
+          "diag/ratio": 0.3041371,
+          "diag/always": 0.2408245
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0694444,
+          "normal/always": 0.25,
+          "diag/base": 0.0555556,
+          "diag/conflict": 0.0555556,
+          "diag/ratio": 0.0694444,
+          "diag/always": 0.1666667
+        },
+        {
+          "normal/base": 0.4880952,
+          "normal/conflict": 0.459707,
+          "normal/ratio": 0.4385429,
+          "normal/always": 0.211335,
+          "diag/base": 0.4180912,
+          "diag/conflict": 0.3050468,
+          "diag/ratio": 0.2957876,
+          "diag/always": 0.2332112
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1666667,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.1666666,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.3125552,
+          "normal/conflict": 0.2858886,
+          "normal/ratio": 0.2858886,
+          "normal/always": 0.180305,
+          "diag/base": 0.3796327,
+          "diag/conflict": 0.3098412,
+          "diag/ratio": 0.2593837,
+          "diag/always": 0.225733
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.1944444,
+          "diag/base": 0.1388889,
+          "diag/conflict": 0.1388889,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.2083333
+        },
+        {
+          "normal/base": 0.3977839,
+          "normal/conflict": 0.3832912,
+          "normal/ratio": 0.3832912,
+          "normal/always": 0.3071083,
+          "diag/base": 0.4039567,
+          "diag/conflict": 0.3357105,
+          "diag/ratio": 0.3357105,
+          "diag/always": 0.2846216
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.2916667,
+          "diag/base": 0.1527778,
+          "diag/conflict": 0.1527778,
+          "diag/ratio": 0.1527778,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.522619,
+          "normal/conflict": 0.5186508,
+          "normal/ratio": 0.5186508,
+          "normal/always": 0.2179233,
+          "diag/base": 0.4646164,
+          "diag/conflict": 0.3085317,
+          "diag/ratio": 0.3085317,
+          "diag/always": 0.2318122
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.2638889,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.1388889
+        },
+        {
+          "normal/base": 0.4640608,
+          "normal/conflict": 0.42041,
+          "normal/ratio": 0.42041,
+          "normal/always": 0.2271223,
+          "diag/base": 0.4721901,
+          "diag/conflict": 0.3170105,
+          "diag/ratio": 0.3170105,
+          "diag/always": 0.2250337
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1527778,
+          "normal/always": 0.2777778,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.1666667,
+          "diag/always": 0.1944445
+        },
+        {
+          "normal/base": 0.5666667,
+          "normal/conflict": 0.4851852,
+          "normal/ratio": 0.4640212,
+          "normal/always": 0.2941799,
+          "diag/base": 0.5177249,
+          "diag/conflict": 0.3208995,
+          "diag/ratio": 0.2719576,
+          "diag/always": 0.2613756
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0555556,
+          "normal/always": 0.1944445,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.1527778,
+          "diag/always": 0.1805556
+        },
+        {
+          "normal/base": 0.4012435,
+          "normal/conflict": 0.4012435,
+          "normal/ratio": 0.3778517,
+          "normal/always": 0.2417743,
+          "diag/base": 0.4354636,
+          "diag/conflict": 0.3300238,
+          "diag/ratio": 0.289538,
+          "diag/always": 0.249502
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1388889,
+          "normal/always": 0.2638889,
+          "diag/base": 0.1388889,
+          "diag/conflict": 0.1388889,
+          "diag/ratio": 0.1666667,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.3751045,
+          "normal/conflict": 0.3358396,
+          "normal/ratio": 0.3299916,
+          "normal/always": 0.2435255,
+          "diag/base": 0.3809524,
+          "diag/conflict": 0.2867586,
+          "diag/ratio": 0.2692147,
+          "diag/always": 0.2337093
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0555556,
+          "normal/always": 0.1805556,
+          "diag/base": 0.0555556,
+          "diag/conflict": 0.0555556,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.2083333
+        },
+        {
+          "normal/base": 0.3452381,
+          "normal/conflict": 0.3214286,
+          "normal/ratio": 0.3134921,
+          "normal/always": 0.2242064,
+          "diag/base": 0.3541667,
+          "diag/conflict": 0.3065476,
+          "diag/ratio": 0.2847222,
+          "diag/always": 0.2251984
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0694445,
+          "normal/always": 0.2222222,
+          "diag/base": 0.1527778,
+          "diag/conflict": 0.1527778,
+          "diag/ratio": 0.1944445,
+          "diag/always": 0.3055556
+        },
+        {
+          "normal/base": 0.3993549,
+          "normal/conflict": 0.3834819,
+          "normal/ratio": 0.3464448,
+          "normal/always": 0.2295554,
+          "diag/base": 0.474218,
+          "diag/conflict": 0.3608558,
+          "diag/ratio": 0.3053003,
+          "diag/always": 0.2441056
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.125,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.125
+        },
+        {
+          "normal/base": 0.2314119,
+          "normal/conflict": 0.1917293,
+          "normal/ratio": 0.1917293,
+          "normal/always": 0.1679198,
+          "diag/base": 0.2367029,
+          "diag/conflict": 0.1996658,
+          "diag/ratio": 0.1996658,
+          "diag/always": 0.1620719
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.1944445,
+          "diag/base": 0.1527778,
+          "diag/conflict": 0.1527778,
+          "diag/ratio": 0.1944445,
+          "diag/always": 0.1944445
+        },
+        {
+          "normal/base": 0.284151,
+          "normal/conflict": 0.263949,
+          "normal/ratio": 0.263949,
+          "normal/always": 0.2098365,
+          "diag/base": 0.3090669,
+          "diag/conflict": 0.27405,
+          "diag/ratio": 0.2329245,
+          "diag/always": 0.214887
+        }
+      ],
+      [
+        {
+          "normal/base": 0.2083333,
+          "normal/conflict": 0.2083333,
+          "normal/ratio": 0.2361111,
+          "normal/always": 0.2777778,
+          "diag/base": 0.1944444,
+          "diag/conflict": 0.1944444,
+          "diag/ratio": 0.2222222,
+          "diag/always": 0.25
+        },
+        {
+          "normal/base": 0.4021645,
+          "normal/conflict": 0.3569264,
+          "normal/ratio": 0.3165224,
+          "normal/always": 0.2748918,
+          "diag/base": 0.3970418,
+          "diag/conflict": 0.3377345,
+          "diag/ratio": 0.3170274,
+          "diag/always": 0.2907648
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1527778,
+          "diag/base": 0.0694444,
+          "diag/conflict": 0.0694444,
+          "diag/ratio": 0.0694444,
+          "diag/always": 0.1111111
+        },
+        {
+          "normal/base": 0.4063492,
+          "normal/conflict": 0.3957672,
+          "normal/ratio": 0.3957672,
+          "normal/always": 0.1851852,
+          "diag/base": 0.4317461,
+          "diag/conflict": 0.2534391,
+          "diag/ratio": 0.2534391,
+          "diag/always": 0.1719577
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0972222,
+          "normal/always": 0.2777778,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.4328985,
+          "normal/conflict": 0.3751208,
+          "normal/ratio": 0.3584541,
+          "normal/always": 0.2276812,
+          "diag/base": 0.4088889,
+          "diag/conflict": 0.3055555,
+          "diag/ratio": 0.2510145,
+          "diag/always": 0.1965701
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.2222222,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.1527778
+        },
+        {
+          "normal/base": 0.5081423,
+          "normal/conflict": 0.4807027,
+          "normal/ratio": 0.4807027,
+          "normal/always": 0.2577953,
+          "diag/base": 0.4305753,
+          "diag/conflict": 0.2798507,
+          "diag/ratio": 0.2798507,
+          "diag/always": 0.2481335
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1805556,
+          "diag/base": 0.1388889,
+          "diag/conflict": 0.1388889,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.1527778
+        },
+        {
+          "normal/base": 0.3881336,
+          "normal/conflict": 0.3703559,
+          "normal/ratio": 0.3703559,
+          "normal/always": 0.2337545,
+          "diag/base": 0.3167901,
+          "diag/conflict": 0.2317647,
+          "diag/ratio": 0.2317647,
+          "diag/always": 0.2186928
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0972222,
+          "normal/always": 0.2083333,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.2361111
+        },
+        {
+          "normal/base": 0.3988889,
+          "normal/conflict": 0.3163216,
+          "normal/ratio": 0.3114907,
+          "normal/always": 0.2218081,
+          "diag/base": 0.4311594,
+          "diag/conflict": 0.3278882,
+          "diag/ratio": 0.2871153,
+          "diag/always": 0.2257764
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1388889,
+          "normal/always": 0.1944445,
+          "diag/base": 0.125,
+          "diag/conflict": 0.125,
+          "diag/ratio": 0.1527778,
+          "diag/always": 0.1805555
+        },
+        {
+          "normal/base": 0.3736386,
+          "normal/conflict": 0.3103053,
+          "normal/ratio": 0.3017583,
+          "normal/always": 0.2035531,
+          "diag/base": 0.3991453,
+          "diag/conflict": 0.2882173,
+          "diag/ratio": 0.2540293,
+          "diag/always": 0.2327595
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0833333,
+          "normal/always": 0.125,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.125
+        },
+        {
+          "normal/base": 0.3412263,
+          "normal/conflict": 0.2214628,
+          "normal/ratio": 0.2214628,
+          "normal/always": 0.1814628,
+          "diag/base": 0.3685279,
+          "diag/conflict": 0.2081295,
+          "diag/ratio": 0.2081295,
+          "diag/always": 0.1814628
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.125,
+          "normal/always": 0.1666667,
+          "diag/base": 0.1111111,
+          "diag/conflict": 0.1111111,
+          "diag/ratio": 0.1388889,
+          "diag/always": 0.1805556
+        },
+        {
+          "normal/base": 0.4039682,
+          "normal/conflict": 0.3396825,
+          "normal/ratio": 0.3396825,
+          "normal/always": 0.2384127,
+          "diag/base": 0.3434921,
+          "diag/conflict": 0.2831746,
+          "diag/ratio": 0.2565079,
+          "diag/always": 0.2390476
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.2222222,
+          "diag/base": 0.1388889,
+          "diag/conflict": 0.1388889,
+          "diag/ratio": 0.1527778,
+          "diag/always": 0.2222222
+        },
+        {
+          "normal/base": 0.4920635,
+          "normal/conflict": 0.478836,
+          "normal/ratio": 0.478836,
+          "normal/always": 0.3134921,
+          "diag/base": 0.4708995,
+          "diag/conflict": 0.3359788,
+          "diag/ratio": 0.3201058,
+          "diag/always": 0.2751323
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1805556,
+          "diag/base": 0.0694444,
+          "diag/conflict": 0.0694444,
+          "diag/ratio": 0.0694444,
+          "diag/always": 0.1666666
+        },
+        {
+          "normal/base": 0.4441138,
+          "normal/conflict": 0.4103836,
+          "normal/ratio": 0.4103836,
+          "normal/always": 0.2794312,
+          "diag/base": 0.3515212,
+          "diag/conflict": 0.2886905,
+          "diag/ratio": 0.2886905,
+          "diag/always": 0.235119
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0416667,
+          "normal/conflict": 0.0416667,
+          "normal/ratio": 0.0416667,
+          "normal/always": 0.1527778,
+          "diag/base": 0.0555556,
+          "diag/conflict": 0.0555556,
+          "diag/ratio": 0.0555556,
+          "diag/always": 0.1666667
+        },
+        {
+          "normal/base": 0.2768441,
+          "normal/conflict": 0.2712885,
+          "normal/ratio": 0.2712885,
+          "normal/always": 0.1999066,
+          "diag/base": 0.3442577,
+          "diag/conflict": 0.2518207,
+          "diag/ratio": 0.2518207,
+          "diag/always": 0.2018674
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1944445,
+          "normal/always": 0.3055556,
+          "diag/base": 0.1666667,
+          "diag/conflict": 0.1666667,
+          "diag/ratio": 0.1944445,
+          "diag/always": 0.25
+        },
+        {
+          "normal/base": 0.4971578,
+          "normal/conflict": 0.4415056,
+          "normal/ratio": 0.4137278,
+          "normal/always": 0.2723269,
+          "diag/base": 0.4819082,
+          "diag/conflict": 0.3113124,
+          "diag/ratio": 0.2835346,
+          "diag/always": 0.2363849
+        }
+      ],
+      [
+        {
+          "normal/base": 0.1666667,
+          "normal/conflict": 0.1666667,
+          "normal/ratio": 0.1666667,
+          "normal/always": 0.25,
+          "diag/base": 0.1944444,
+          "diag/conflict": 0.1944444,
+          "diag/ratio": 0.2222222,
+          "diag/always": 0.25
+        },
+        {
+          "normal/base": 0.4510582,
+          "normal/conflict": 0.3928571,
+          "normal/ratio": 0.3928571,
+          "normal/always": 0.2513227,
+          "diag/base": 0.4510582,
+          "diag/conflict": 0.3148148,
+          "diag/ratio": 0.2671958,
+          "diag/always": 0.2354497
+        }
+      ],
+      [
+        {
+          "normal/base": 0.125,
+          "normal/conflict": 0.125,
+          "normal/ratio": 0.1805556,
+          "normal/always": 0.3611111,
+          "diag/base": 0.1527778,
+          "diag/conflict": 0.1527778,
+          "diag/ratio": 0.2222222,
+          "diag/always": 0.3055555
+        },
+        {
+          "normal/base": 0.5168951,
+          "normal/conflict": 0.4814214,
+          "normal/ratio": 0.4309163,
+          "normal/always": 0.2458514,
+          "diag/base": 0.4323593,
+          "diag/conflict": 0.3781265,
+          "diag/ratio": 0.2998437,
+          "diag/always": 0.2617244
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1111111,
+          "diag/base": 0.1111111,
+          "diag/conflict": 0.1111111,
+          "diag/ratio": 0.125,
+          "diag/always": 0.1944444
+        },
+        {
+          "normal/base": 0.3448774,
+          "normal/conflict": 0.3210678,
+          "normal/ratio": 0.3210678,
+          "normal/always": 0.2323232,
+          "diag/base": 0.3131313,
+          "diag/conflict": 0.2334055,
+          "diag/ratio": 0.228355,
+          "diag/always": 0.1904762
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0833333,
+          "normal/conflict": 0.0833333,
+          "normal/ratio": 0.0972222,
+          "normal/always": 0.125,
+          "diag/base": 0.0972222,
+          "diag/conflict": 0.0972222,
+          "diag/ratio": 0.0972222,
+          "diag/always": 0.125
+        },
+        {
+          "normal/base": 0.3012566,
+          "normal/conflict": 0.2853836,
+          "normal/ratio": 0.2576058,
+          "normal/always": 0.2142857,
+          "diag/base": 0.291336,
+          "diag/conflict": 0.2384259,
+          "diag/ratio": 0.2384259,
+          "diag/always": 0.2113095
+        }
+      ],
+      [
+        {
+          "normal/base": 0.0,
+          "normal/conflict": 0.0,
+          "normal/ratio": 0.0,
+          "normal/always": 0.1527778,
+          "diag/base": 0.0833333,
+          "diag/conflict": 0.0833333,
+          "diag/ratio": 0.0833333,
+          "diag/always": 0.1944444
+        },
+        {
+          "normal/base": 0.4013227,
+          "normal/conflict": 0.3616402,
+          "normal/ratio": 0.3616402,
+          "normal/always": 0.242328,
+          "diag/base": 0.4357143,
+          "diag/conflict": 0.3126984,
+          "diag/ratio": 0.3126984,
+          "diag/always": 0.2383598
+        }
+      ]
+    ]
+  }
+}
