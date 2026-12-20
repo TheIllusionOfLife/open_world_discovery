@@ -1,0 +1,53 @@
+{
+  "spread": [
+    1435,
+    250
+  ],
+  "0": {
+    "total": 1,
+    "full": 0,
+    "targets": 0,
+    "best_target": 0,
+    "best_full": [
+      197,
+      0
+    ],
+    "example": []
+  },
+  "1": {
+    "total": 34,
+    "full": 0,
+    "targets": 0,
+    "best_target": 2,
+    "best_full": [
+      1020,
+      2
+    ],
+    "example": [
+      [
+        5,
+        6
+      ]
+    ]
+  },
+  "2": {
+    "total": 561,
+    "full": 98,
+    "targets": 159,
+    "best_target": 250,
+    "best_full": [
+      1435,
+      250
+    ],
+    "example": [
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        3
+      ]
+    ]
+  }
+}
