@@ -1,0 +1,283 @@
+{
+  "calls": 90,
+  "tokens": [
+    9852,
+    360
+  ],
+  "result": {
+    "counts": {
+      "practice": {
+        "branch": 6,
+        "first": 18
+      },
+      "replay": {
+        "first": 21,
+        "branch": 3
+      }
+    },
+    "discordant": {
+      "practice": 17,
+      "replay": 18
+    },
+    "folds": [
+      {
+        "size": 32,
+        "values": {
+          "fixed": 0.7948221916971917,
+          "branch": 0.795148427960928,
+          "first": 0.7444940476190476
+        },
+        "net": {
+          "practice": [
+            0.7571576427045177,
+            0.7546576427045177,
+            0.7446576427045177
+          ],
+          "replay": [
+            0.7508258451617826,
+            0.7495758451617827,
+            0.7445758451617827
+          ]
+        }
+      },
+      {
+        "size": 23,
+        "values": {
+          "fixed": 0.7953920475659606,
+          "branch": 0.7947443860487339,
+          "first": 0.7385093167701863
+        },
+        "net": {
+          "practice": [
+            0.7525680840898232,
+            0.7500680840898232,
+            0.7400680840898232
+          ],
+          "replay": [
+            0.7455387004300047,
+            0.7442887004300047,
+            0.7392887004300047
+          ]
+        }
+      },
+      {
+        "size": 22,
+        "values": {
+          "fixed": 0.8171023421023421,
+          "branch": 0.818006993006993,
+          "first": 0.7378787878787879
+        },
+        "net": {
+          "practice": [
+            0.7579108391608391,
+            0.7554108391608392,
+            0.7454108391608392
+          ],
+          "replay": [
+            0.7478948135198136,
+            0.7466448135198136,
+            0.7416448135198135
+          ]
+        }
+      }
+    ],
+    "pairs": {
+      "practice": [
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ]
+      ],
+      "replay": [
+        [
+          null,
+          null
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "first",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "fixed",
+          "branch"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "branch",
+          "first"
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "fixed",
+          "first"
+        ],
+        [
+          "branch",
+          "branch"
+        ],
+        [
+          "branch",
+          "first"
+        ]
+      ]
+    }
+  }
+}
