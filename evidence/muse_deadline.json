@@ -1,0 +1,994 @@
+{
+  "metrics": [
+    {
+      "model": "muse",
+      "t": 15,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 15
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 15
+        },
+        "concrete": {
+          "rate": 0.78125,
+          "loss": 0.0574338,
+          "seconds": 11.60395
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 15,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.9738
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    }
+  ],
+  "records": [
+    {
+      "model": "muse",
+      "t": 10,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 10
+        },
+        "abstract": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 10
+        },
+        "concrete": {
+          "rate": 0.25,
+          "loss": 0.75,
+          "seconds": 9.73275
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 10,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 10
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 10
+        },
+        "concrete": {
+          "rate": 0.34375,
+          "loss": 0.1723015,
+          "seconds": 9.73275
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 10,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 10
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 10
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 9.73275
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 15,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 15
+        },
+        "abstract": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 15
+        },
+        "concrete": {
+          "rate": 0.75,
+          "loss": 0.25,
+          "seconds": 11.60395
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 15,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 15
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 15
+        },
+        "concrete": {
+          "rate": 0.78125,
+          "loss": 0.0574338,
+          "seconds": 11.60395
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 15,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 15
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 15
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 11.60395
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 25,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 24.1138375
+        },
+        "abstract": {
+          "rate": 0.5,
+          "loss": 0.5,
+          "seconds": 20.9648
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 12.7027875
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 25,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 24.1138375
+        },
+        "abstract": {
+          "rate": 0.5625,
+          "loss": 0.1148677,
+          "seconds": 20.9648
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 12.7027875
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 25,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 24.1138375
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 20.9648
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 12.7027875
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 45,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 26.3519875
+        },
+        "abstract": {
+          "rate": 0.5,
+          "loss": 0.5,
+          "seconds": 20.9648
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 12.7027875
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 45,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 26.3519875
+        },
+        "abstract": {
+          "rate": 0.5625,
+          "loss": 0.1148677,
+          "seconds": 20.9648
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 12.7027875
+        }
+      },
+      "passes": true,
+      "loo": 8,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "muse",
+      "t": 45,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 26.3519875
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 20.9648
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0.0,
+          "seconds": 12.7027875
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0.5,
+          1
+        ],
+        "concrete": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 10,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 10
+        },
+        "abstract": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 10
+        },
+        "concrete": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 10
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 10,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 10
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 10
+        },
+        "concrete": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 10
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 10,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 10
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 10
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 10
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 15,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.9738
+        },
+        "abstract": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 15,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.9738
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 15,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.9738
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 25,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 14.2238
+        },
+        "abstract": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 25,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 14.2238
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 25,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 14.2238
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 45,
+      "a": "none",
+      "result": {
+        "goal": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 14.3036375
+        },
+        "abstract": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0,
+          "loss": 1,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 45,
+      "a": "random",
+      "result": {
+        "goal": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 14.3036375
+        },
+        "abstract": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 0.125,
+          "loss": 0.2297353,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "model": "gemma",
+      "t": 45,
+      "a": "count",
+      "result": {
+        "goal": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 14.3036375
+        },
+        "abstract": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.7870125
+        },
+        "concrete": {
+          "rate": 1,
+          "loss": 0,
+          "seconds": 12.784025
+        }
+      },
+      "passes": false,
+      "loo": 0,
+      "bounds": {
+        "goal": [
+          0,
+          1
+        ],
+        "abstract": [
+          0,
+          1
+        ],
+        "concrete": [
+          0,
+          1
+        ]
+      }
+    }
+  ]
+}
