@@ -1,0 +1,582 @@
+{
+  "calls": 48,
+  "tokens": [
+    4640,
+    240
+  ],
+  "result": {
+    "metrics": {
+      "solo": {
+        "error": 0.8125,
+        "local": 2.0125,
+        "exact": 0,
+        "invalid": 0
+      },
+      "quality": {
+        "error": 0.9,
+        "local": 1.790625,
+        "exact": 0,
+        "invalid": 0
+      },
+      "installer": {
+        "error": 0.570312,
+        "local": 1.742188,
+        "exact": 1,
+        "invalid": 0
+      },
+      "exact": {
+        "error": 0.1,
+        "local": 1.65,
+        "exact": 16,
+        "invalid": 0
+      }
+    },
+    "uniform": 1.036458,
+    "records": [
+      {
+        "h": 0,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            14
+          ],
+          "installer": [
+            1,
+            13
+          ],
+          "exact": [
+            1,
+            4
+          ]
+        },
+        "loss": {
+          "solo": 1.325,
+          "quality": 1.325,
+          "installer": 0.9,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 1.65,
+          "quality": 1.65,
+          "installer": 2.0375,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 1,
+        "plans": {
+          "solo": [
+            0,
+            2
+          ],
+          "quality": [
+            1,
+            13
+          ],
+          "installer": [
+            0,
+            2
+          ],
+          "exact": [
+            0,
+            5
+          ]
+        },
+        "loss": {
+          "solo": 0.5,
+          "quality": 0.625,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 1.875,
+          "quality": 1.4875,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 2,
+        "plans": {
+          "solo": [
+            0,
+            3
+          ],
+          "quality": [
+            2,
+            6
+          ],
+          "installer": [
+            3,
+            12
+          ],
+          "exact": [
+            3,
+            6
+          ]
+        },
+        "loss": {
+          "solo": 0.5,
+          "quality": 0.7,
+          "installer": 0.9,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 1.875,
+          "quality": 1.2625,
+          "installer": 2.0375,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 3,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            15
+          ],
+          "installer": [
+            2,
+            15
+          ],
+          "exact": [
+            2,
+            7
+          ]
+        },
+        "loss": {
+          "solo": 0.95,
+          "quality": 0.5,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.2625,
+          "quality": 2.1,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 4,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            14
+          ],
+          "installer": [
+            5,
+            4
+          ],
+          "exact": [
+            5,
+            0
+          ]
+        },
+        "loss": {
+          "solo": 0.9,
+          "quality": 0.9,
+          "installer": 0.7,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.0375,
+          "quality": 2.0375,
+          "installer": 1.2625,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 5,
+        "plans": {
+          "solo": [
+            1,
+            14
+          ],
+          "quality": [
+            1,
+            6
+          ],
+          "installer": [
+            4,
+            6
+          ],
+          "exact": [
+            4,
+            1
+          ]
+        },
+        "loss": {
+          "solo": 0.9,
+          "quality": 0.5,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.0375,
+          "quality": 1.875,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 6,
+        "plans": {
+          "solo": [
+            2,
+            13
+          ],
+          "quality": [
+            2,
+            12
+          ],
+          "installer": [
+            5,
+            7
+          ],
+          "exact": [
+            7,
+            2
+          ]
+        },
+        "loss": {
+          "solo": 0.9,
+          "quality": 0.9,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.0375,
+          "quality": 2.0375,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 7,
+        "plans": {
+          "solo": [
+            3,
+            12
+          ],
+          "quality": [
+            0,
+            7
+          ],
+          "installer": [
+            6,
+            7
+          ],
+          "exact": [
+            6,
+            3
+          ]
+        },
+        "loss": {
+          "solo": 0.9,
+          "quality": 1.325,
+          "installer": 0.7,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.0375,
+          "quality": 1.65,
+          "installer": 1.2625,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 8,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            8
+          ],
+          "installer": [
+            9,
+            11
+          ],
+          "exact": [
+            9,
+            12
+          ]
+        },
+        "loss": {
+          "solo": 0.95,
+          "quality": 0.625,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.2625,
+          "quality": 1.4875,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 9,
+        "plans": {
+          "solo": [
+            1,
+            14
+          ],
+          "quality": [
+            1,
+            6
+          ],
+          "installer": [
+            8,
+            10
+          ],
+          "exact": [
+            8,
+            13
+          ]
+        },
+        "loss": {
+          "solo": 0.95,
+          "quality": 0.95,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.2625,
+          "quality": 2.2625,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 10,
+        "plans": {
+          "solo": [
+            2,
+            14
+          ],
+          "quality": [
+            2,
+            12
+          ],
+          "installer": [
+            9,
+            11
+          ],
+          "exact": [
+            11,
+            14
+          ]
+        },
+        "loss": {
+          "solo": 0.5,
+          "quality": 0.95,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 1.875,
+          "quality": 2.2625,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 11,
+        "plans": {
+          "solo": [
+            3,
+            9
+          ],
+          "quality": [
+            0,
+            11
+          ],
+          "installer": [
+            10,
+            15
+          ],
+          "exact": [
+            10,
+            15
+          ]
+        },
+        "loss": {
+          "solo": 0.5,
+          "quality": 1.325,
+          "installer": 0.1,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.1,
+          "quality": 1.65,
+          "installer": 1.65,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 12,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            12
+          ],
+          "installer": [
+            13,
+            15
+          ],
+          "exact": [
+            13,
+            8
+          ]
+        },
+        "loss": {
+          "solo": 0.5,
+          "quality": 0.625,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.1,
+          "quality": 1.4875,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 13,
+        "plans": {
+          "solo": [
+            1,
+            15
+          ],
+          "quality": [
+            1,
+            15
+          ],
+          "installer": [
+            12,
+            14
+          ],
+          "exact": [
+            12,
+            9
+          ]
+        },
+        "loss": {
+          "solo": 0.5,
+          "quality": 0.5,
+          "installer": 0.5,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.1,
+          "quality": 2.1,
+          "installer": 1.875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 14,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            14
+          ],
+          "installer": [
+            12,
+            14
+          ],
+          "exact": [
+            15,
+            10
+          ]
+        },
+        "loss": {
+          "solo": 1.325,
+          "quality": 1.325,
+          "installer": 0.625,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 1.65,
+          "quality": 1.65,
+          "installer": 1.4875,
+          "exact": 1.65
+        }
+      },
+      {
+        "h": 15,
+        "plans": {
+          "solo": [
+            0,
+            14
+          ],
+          "quality": [
+            0,
+            15
+          ],
+          "installer": [
+            14,
+            15
+          ],
+          "exact": [
+            14,
+            11
+          ]
+        },
+        "loss": {
+          "solo": 0.9,
+          "quality": 1.325,
+          "installer": 0.7,
+          "exact": 0.1,
+          "uniform": 1.036458
+        },
+        "local": {
+          "solo": 2.0375,
+          "quality": 1.65,
+          "installer": 1.2625,
+          "exact": 1.65
+        }
+      }
+    ]
+  }
+}
