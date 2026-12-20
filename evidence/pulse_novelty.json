@@ -1,0 +1,54 @@
+{
+  "text": 40,
+  "effective": 37,
+  "rows": [
+    {
+      "i": 0,
+      "stalled": false,
+      "text": 6,
+      "effective": 6
+    },
+    {
+      "i": 1,
+      "stalled": true,
+      "text": 5,
+      "effective": 4
+    },
+    {
+      "i": 2,
+      "stalled": true,
+      "text": 4,
+      "effective": 4
+    },
+    {
+      "i": 3,
+      "stalled": false,
+      "text": 6,
+      "effective": 5
+    },
+    {
+      "i": 4,
+      "stalled": true,
+      "text": 6,
+      "effective": 6
+    },
+    {
+      "i": 5,
+      "stalled": true,
+      "text": 4,
+      "effective": 4
+    },
+    {
+      "i": 6,
+      "stalled": false,
+      "text": 5,
+      "effective": 5
+    },
+    {
+      "i": 7,
+      "stalled": true,
+      "text": 4,
+      "effective": 3
+    }
+  ]
+}
