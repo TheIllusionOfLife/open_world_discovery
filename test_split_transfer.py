@@ -25,3 +25,23 @@ class TestStudy(unittest.TestCase):
 
     def test_harm(self):
         self.assertEqual(d.parts([1, 2, 4], [3, 2, 1]), [0.666667, 1])
+
+    def test_dedup_requires_same_response(self):
+        def row(key, t, v):
+            return dict(
+                key=key,
+                body={"messages": [dict(role="user", content=t)]},
+                raw=v,
+                reason="stop",
+            )
+
+        rows = [row("a", "first", "x"), row("b", "first", "x"), row("c", "other", "x")]
+        self.assertEqual(d.distinct_requests(rows), ["a", "c"])
+        with self.assertRaises(ValueError):
+            d.distinct_requests(rows + [row("d", "other", "z")])
+
+    def test_recorded_design(self):
+        report = d.sensitivity()
+        self.assertEqual(report["inspector"]["indices"], [0, 1, 2, 3, 6, 8, 9])
+        self.assertEqual(report["author"]["indices"], [0, 1, 2, 3, 5])
+        self.assertEqual(len(report["selection"]), 6)
