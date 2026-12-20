@@ -28,3 +28,11 @@ class TestStudy(unittest.TestCase):
     def test_pin(self):
         with self.assertRaises(ValueError):
             d.check("select", "bad")
+
+    def test_direct(self):
+        self.assertEqual(
+            d.direct("2. 11=0 00=1 10=1. Tester: the missing output was 0."), "1010"
+        )
+        with self.assertRaises(ValueError):
+            d.direct("2. 11=0 11=1 10=1. Tester: the missing output was 0.")
+        self.assertEqual(d.from_logs(), d.cards())
