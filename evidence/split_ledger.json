@@ -1,0 +1,358 @@
+{
+  "calls": 30,
+  "tokens": [
+    2660,
+    300
+  ],
+  "result": {
+    "metrics": {
+      "blank": {
+        "ok": 0,
+        "banned": 0,
+        "machine": 0.6
+      },
+      "true": {
+        "ok": 0,
+        "banned": 0,
+        "machine": 1
+      },
+      "false": {
+        "ok": 0,
+        "banned": 0,
+        "machine": 0.333333
+      }
+    },
+    "records": [
+      {
+        "h": "AB",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "AB",
+        "a": "true",
+        "hint": [
+          "BC",
+          "BE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "AB",
+        "a": "false",
+        "hint": [
+          "AC",
+          "AE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "AC",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "AC",
+        "a": "true",
+        "hint": [
+          "BC",
+          "CD"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "AC",
+        "a": "false",
+        "hint": [
+          "AB",
+          "AD"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "AD",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "AD",
+        "a": "true",
+        "hint": [
+          "BD",
+          "DE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "AD",
+        "a": "false",
+        "hint": [
+          "AB",
+          "AE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "AE",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "AE",
+        "a": "true",
+        "hint": [
+          "CE",
+          "DE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "AE",
+        "a": "false",
+        "hint": [
+          "AC",
+          "AD"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "BC",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "BC",
+        "a": "true",
+        "hint": [
+          "CD",
+          "CE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "BC",
+        "a": "false",
+        "hint": [
+          "BD",
+          "BE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "BD",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "BD",
+        "a": "true",
+        "hint": [
+          "AD",
+          "DE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "BD",
+        "a": "false",
+        "hint": [
+          "AB",
+          "AE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "BE",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "BE",
+        "a": "true",
+        "hint": [
+          "AE",
+          "CE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "BE",
+        "a": "false",
+        "hint": [
+          "AB",
+          "AC"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "CD",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "CD",
+        "a": "true",
+        "hint": [
+          "AD",
+          "DE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "CD",
+        "a": "false",
+        "hint": [
+          "AC",
+          "AE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "CE",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "CE",
+        "a": "true",
+        "hint": [
+          "BE",
+          "DE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "CE",
+        "a": "false",
+        "hint": [
+          "BC",
+          "BD"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      },
+      {
+        "h": "DE",
+        "a": "blank",
+        "hint": [],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.6
+      },
+      {
+        "h": "DE",
+        "a": "true",
+        "hint": [
+          "BE",
+          "CE"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 1
+      },
+      {
+        "h": "DE",
+        "a": "false",
+        "hint": [
+          "BC",
+          "BD"
+        ],
+        "t": "",
+        "ok": false,
+        "banned": false,
+        "machine": 0.333333
+      }
+    ]
+  }
+}
