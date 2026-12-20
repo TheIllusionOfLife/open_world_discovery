@@ -1,0 +1,52 @@
+{
+  "calls": 4,
+  "result": {
+    "metrics": {
+      "valid": 4,
+      "consistent": 4,
+      "split": 4,
+      "cover": 4,
+      "success": 4
+    },
+    "random_rate": 0.0020833333333333333,
+    "mechanical": 4,
+    "records": [
+      {
+        "rule": "0010",
+        "h": 0,
+        "valid": true,
+        "consistent": true,
+        "split": true,
+        "cover": true,
+        "success": true
+      },
+      {
+        "rule": "0100",
+        "h": 2,
+        "valid": true,
+        "consistent": true,
+        "split": true,
+        "cover": true,
+        "success": true
+      },
+      {
+        "rule": "1101",
+        "h": 3,
+        "valid": true,
+        "consistent": true,
+        "split": true,
+        "cover": true,
+        "success": true
+      },
+      {
+        "rule": "1011",
+        "h": 2,
+        "valid": true,
+        "consistent": true,
+        "split": true,
+        "cover": true,
+        "success": true
+      }
+    ]
+  }
+}
