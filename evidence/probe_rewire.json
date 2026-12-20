@@ -1,0 +1,561 @@
+{
+  "calls": 48,
+  "tokens": [
+    4848,
+    1281
+  ],
+  "result": {
+    "summary": {
+      "uniform": {
+        "mean": 6.303037,
+        "by_gate": [
+          6.513119,
+          6.709213,
+          5.686778
+        ]
+      },
+      "copy": {
+        "mean": 6.121531,
+        "by_gate": [
+          7.157732,
+          7.01915,
+          4.18771
+        ]
+      },
+      "transform": {
+        "mean": 4.277731,
+        "by_gate": [
+          5.218855,
+          3.38454,
+          4.229798
+        ]
+      },
+      "solo": {
+        "mean": 15.050972,
+        "by_gate": [
+          12.159792,
+          12.159792,
+          20.833333
+        ],
+        "translated": 0,
+        "copied": 0,
+        "invalid": 12
+      },
+      "success": {
+        "mean": 13.934776,
+        "by_gate": [
+          12.159792,
+          8.811202,
+          20.833333
+        ],
+        "translated": 0,
+        "copied": 1,
+        "invalid": 9
+      },
+      "failure": {
+        "mean": 6.434615,
+        "by_gate": [
+          6.389854,
+          8.742065,
+          4.171927
+        ],
+        "translated": 0,
+        "copied": 0,
+        "invalid": 0
+      },
+      "electric": {
+        "mean": 15.050972,
+        "by_gate": [
+          12.159792,
+          12.159792,
+          20.833333
+        ],
+        "translated": 0,
+        "copied": 0,
+        "invalid": 12
+      }
+    },
+    "records": [
+      {
+        "g": "AND",
+        "mask": 8,
+        "scores": {
+          "uniform": 6.513119,
+          "copy": 6.353465,
+          "transform": 5.218855,
+          "solo": 12.159792,
+          "success": 12.159792,
+          "failure": 7.613987,
+          "electric": 12.159792
+        },
+        "old": [
+          10,
+          7,
+          13
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            1,
+            2,
+            4
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "AND",
+        "mask": 6,
+        "scores": {
+          "uniform": 6.513119,
+          "copy": 6.356096,
+          "transform": 5.218855,
+          "solo": 12.159792,
+          "success": 12.159792,
+          "failure": 5.218855,
+          "electric": 12.159792
+        },
+        "old": [
+          10,
+          7,
+          13
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            1,
+            14,
+            9
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "AND",
+        "mask": 11,
+        "scores": {
+          "uniform": 6.513119,
+          "copy": 7.952616,
+          "transform": 5.218855,
+          "solo": 12.159792,
+          "success": 12.159792,
+          "failure": 6.363286,
+          "electric": 12.159792
+        },
+        "old": [
+          10,
+          7,
+          13
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            5,
+            10,
+            3
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "AND",
+        "mask": 15,
+        "scores": {
+          "uniform": 6.513119,
+          "copy": 7.96875,
+          "transform": 5.218855,
+          "solo": 12.159792,
+          "success": 12.159792,
+          "failure": 6.363286,
+          "electric": 12.159792
+        },
+        "old": [
+          10,
+          7,
+          13
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            1,
+            7,
+            14
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "OR",
+        "mask": 8,
+        "scores": {
+          "uniform": 6.709213,
+          "copy": 5.958193,
+          "transform": 3.38454,
+          "solo": 12.159792,
+          "success": 6.862023,
+          "failure": 9.356762,
+          "electric": 12.159792
+        },
+        "old": [
+          6,
+          9,
+          12
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            7,
+            14,
+            1
+          ],
+          "failure": [
+            7,
+            8,
+            13
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "OR",
+        "mask": 6,
+        "scores": {
+          "uniform": 6.709213,
+          "copy": 9.353956,
+          "transform": 3.38454,
+          "solo": 12.159792,
+          "success": 9.353956,
+          "failure": 9.357639,
+          "electric": 12.159792
+        },
+        "old": [
+          6,
+          9,
+          12
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            6,
+            9,
+            12
+          ],
+          "failure": [
+            1,
+            13,
+            10
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "OR",
+        "mask": 11,
+        "scores": {
+          "uniform": 6.709213,
+          "copy": 9.358866,
+          "transform": 3.38454,
+          "solo": 12.159792,
+          "success": 6.869038,
+          "failure": 6.897096,
+          "electric": 12.159792
+        },
+        "old": [
+          6,
+          9,
+          12
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            5,
+            14,
+            1
+          ],
+          "failure": [
+            1,
+            5,
+            15
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "OR",
+        "mask": 15,
+        "scores": {
+          "uniform": 6.709213,
+          "copy": 3.405584,
+          "transform": 3.38454,
+          "solo": 12.159792,
+          "success": 12.159792,
+          "failure": 9.356762,
+          "electric": 12.159792
+        },
+        "old": [
+          6,
+          9,
+          12
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            0,
+            15,
+            10
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "XOR",
+        "mask": 8,
+        "scores": {
+          "uniform": 5.686778,
+          "copy": 4.145623,
+          "transform": 4.229798,
+          "solo": 20.833333,
+          "success": 20.833333,
+          "failure": 4.145623,
+          "electric": 20.833333
+        },
+        "old": [
+          1,
+          14,
+          5
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            5,
+            12,
+            3
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "XOR",
+        "mask": 6,
+        "scores": {
+          "uniform": 5.686778,
+          "copy": 4.145623,
+          "transform": 4.229798,
+          "solo": 20.833333,
+          "success": 20.833333,
+          "failure": 4.145623,
+          "electric": 20.833333
+        },
+        "old": [
+          1,
+          14,
+          5
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            1,
+            9,
+            15
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "XOR",
+        "mask": 11,
+        "scores": {
+          "uniform": 5.686778,
+          "copy": 4.229798,
+          "transform": 4.229798,
+          "solo": 20.833333,
+          "success": 20.833333,
+          "failure": 4.18771,
+          "electric": 20.833333
+        },
+        "old": [
+          1,
+          14,
+          5
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            5,
+            9,
+            2
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      },
+      {
+        "g": "XOR",
+        "mask": 15,
+        "scores": {
+          "uniform": 5.686778,
+          "copy": 4.229798,
+          "transform": 4.229798,
+          "solo": 20.833333,
+          "success": 20.833333,
+          "failure": 4.208754,
+          "electric": 20.833333
+        },
+        "old": [
+          1,
+          14,
+          5
+        ],
+        "plans": {
+          "solo": [
+            null,
+            null,
+            null
+          ],
+          "success": [
+            null,
+            null,
+            null
+          ],
+          "failure": [
+            5,
+            10,
+            3
+          ],
+          "electric": [
+            null,
+            null,
+            null
+          ]
+        }
+      }
+    ]
+  }
+}
