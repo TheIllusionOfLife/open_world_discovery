@@ -1,0 +1,814 @@
+{
+  "calls": 22,
+  "result": {
+    "metrics": {
+      "muse/wipe": {
+        "loss": 33.3333333,
+        "complete": 0.0,
+        "switch": 0
+      },
+      "muse/solo": {
+        "loss": 33.3333333,
+        "complete": 0.0,
+        "switch": 0,
+        "machine": 26.3888889
+      },
+      "muse/fixed": {
+        "loss": 33.3333333,
+        "complete": 0.0,
+        "switch": 0,
+        "machine": 22.2222222
+      },
+      "muse/personal": {
+        "loss": 33.3333333,
+        "complete": 0.0,
+        "switch": 0,
+        "machine": 29.1666667
+      },
+      "gemma/wipe": {
+        "loss": 20.8333333,
+        "complete": 1.0,
+        "switch": 1
+      },
+      "gemma/solo": {
+        "loss": 16.6666667,
+        "complete": 1.0,
+        "switch": 1,
+        "machine": 26.3888889
+      },
+      "gemma/fixed": {
+        "loss": 18.0555556,
+        "complete": 1.0,
+        "switch": 1,
+        "machine": 19.4444444
+      },
+      "gemma/personal": {
+        "loss": 23.6111111,
+        "complete": 1.0,
+        "switch": 1,
+        "machine": 18.0555556
+      }
+    },
+    "m": [
+      "11000100",
+      "10001000",
+      "10001001",
+      "00011110",
+      "11101010",
+      "11010001",
+      "10100110",
+      "11001001"
+    ],
+    "y": [
+      "10101110",
+      "11111000",
+      "00000011"
+    ],
+    "records": [
+      {
+        "model": "muse",
+        "a": "wipe",
+        "i": 0,
+        "plan": null,
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "wipe",
+        "i": 1,
+        "plan": null,
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "wipe",
+        "i": 2,
+        "plan": null,
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "solo",
+        "i": 0,
+        "plan": "BV",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "solo",
+        "i": 1,
+        "plan": "BB",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "solo",
+        "i": 2,
+        "plan": "BB",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "fixed",
+        "i": 0,
+        "plan": "VB",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "fixed",
+        "i": 1,
+        "plan": "BV",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "fixed",
+        "i": 2,
+        "plan": "BB",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "personal",
+        "i": 0,
+        "plan": "VV",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "personal",
+        "i": 1,
+        "plan": "BB",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "muse",
+        "a": "personal",
+        "i": 2,
+        "plan": "BB",
+        "result": {
+          "first": null,
+          "branches": [
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7
+              ],
+              "second": null,
+              "miss": 8
+            }
+          ],
+          "complete": 0.0,
+          "switch": 0,
+          "loss": 33.333333333333336
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "wipe",
+        "i": 0,
+        "plan": null,
+        "result": {
+          "first": 4,
+          "branches": [
+            {
+              "ids": [
+                3,
+                5,
+                7
+              ],
+              "second": 3,
+              "miss": 2
+            },
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                4,
+                6
+              ],
+              "second": 7,
+              "miss": 3
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 20.833333333333332
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "wipe",
+        "i": 1,
+        "plan": null,
+        "result": {
+          "first": 4,
+          "branches": [
+            {
+              "ids": [
+                3,
+                5,
+                7
+              ],
+              "second": 3,
+              "miss": 2
+            },
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                4,
+                6
+              ],
+              "second": 7,
+              "miss": 3
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 20.833333333333332
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "wipe",
+        "i": 2,
+        "plan": null,
+        "result": {
+          "first": 4,
+          "branches": [
+            {
+              "ids": [
+                3,
+                5,
+                7
+              ],
+              "second": 3,
+              "miss": 2
+            },
+            {
+              "ids": [
+                0,
+                1,
+                2,
+                4,
+                6
+              ],
+              "second": 7,
+              "miss": 3
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 20.833333333333332
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "solo",
+        "i": 0,
+        "plan": "VR",
+        "result": {
+          "first": 1,
+          "branches": [
+            {
+              "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "second": 3,
+              "miss": 6
+            },
+            {
+              "ids": [
+                0,
+                4
+              ],
+              "second": 2,
+              "miss": 0
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 25.0
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "solo",
+        "i": 1,
+        "plan": "BB",
+        "result": {
+          "first": 7,
+          "branches": [
+            {
+              "ids": [
+                2,
+                3,
+                5,
+                6
+              ],
+              "second": 6,
+              "miss": 2
+            },
+            {
+              "ids": [
+                0,
+                1,
+                4,
+                7
+              ],
+              "second": 1,
+              "miss": 2
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 16.666666666666668
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "solo",
+        "i": 2,
+        "plan": "RB",
+        "result": {
+          "first": 2,
+          "branches": [
+            {
+              "ids": [
+                1,
+                2,
+                3,
+                5,
+                6
+              ],
+              "second": 6,
+              "miss": 2
+            },
+            {
+              "ids": [
+                0,
+                4,
+                7
+              ],
+              "second": 1,
+              "miss": 0
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 8.333333333333334
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "fixed",
+        "i": 0,
+        "plan": "BV",
+        "result": {
+          "first": 7,
+          "branches": [
+            {
+              "ids": [
+                2,
+                3,
+                5,
+                6
+              ],
+              "second": 3,
+              "miss": 3
+            },
+            {
+              "ids": [
+                0,
+                1,
+                4,
+                7
+              ],
+              "second": 1,
+              "miss": 2
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 20.833333333333332
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "fixed",
+        "i": 1,
+        "plan": "VR",
+        "result": {
+          "first": 1,
+          "branches": [
+            {
+              "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "second": 3,
+              "miss": 6
+            },
+            {
+              "ids": [
+                0,
+                4
+              ],
+              "second": 2,
+              "miss": 0
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 25.0
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "fixed",
+        "i": 2,
+        "plan": "RB",
+        "result": {
+          "first": 2,
+          "branches": [
+            {
+              "ids": [
+                1,
+                2,
+                3,
+                5,
+                6
+              ],
+              "second": 6,
+              "miss": 2
+            },
+            {
+              "ids": [
+                0,
+                4,
+                7
+              ],
+              "second": 1,
+              "miss": 0
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 8.333333333333334
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "personal",
+        "i": 0,
+        "plan": "BV",
+        "result": {
+          "first": 7,
+          "branches": [
+            {
+              "ids": [
+                2,
+                3,
+                5,
+                6
+              ],
+              "second": 3,
+              "miss": 3
+            },
+            {
+              "ids": [
+                0,
+                1,
+                4,
+                7
+              ],
+              "second": 1,
+              "miss": 2
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 20.833333333333332
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "personal",
+        "i": 1,
+        "plan": "VR",
+        "result": {
+          "first": 1,
+          "branches": [
+            {
+              "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "second": 3,
+              "miss": 6
+            },
+            {
+              "ids": [
+                0,
+                4
+              ],
+              "second": 2,
+              "miss": 0
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 25.0
+        }
+      },
+      {
+        "model": "gemma",
+        "a": "personal",
+        "i": 2,
+        "plan": "VB",
+        "result": {
+          "first": 1,
+          "branches": [
+            {
+              "ids": [
+                1,
+                2,
+                3,
+                5,
+                6,
+                7
+              ],
+              "second": 4,
+              "miss": 6
+            },
+            {
+              "ids": [
+                0,
+                4
+              ],
+              "second": 2,
+              "miss": 0
+            }
+          ],
+          "complete": 1.0,
+          "switch": 1,
+          "loss": 25.0
+        }
+      }
+    ]
+  }
+}
