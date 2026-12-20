@@ -84,6 +84,66 @@ def evaluate(ps, rs):
     )
 
 
+def distinct_requests(rows):
+    seen = {}
+    keep = []
+    for r in rows:
+        key = json.dumps(r["body"], sort_keys=True)
+        response = (r["raw"], r["reason"])
+        if key not in seen:
+            keep.append(r["key"])
+            seen[key] = response
+        elif response != seen[key]:
+            raise ValueError("different responses to identical requests")
+    return keep
+
+
+def aligned_indices(name, arms, column):
+    rows = map(json.loads, (ROOT / f"split_{name}.jsonl").read_text().splitlines())
+    keys = distinct_requests(rows)
+    by_arm = [
+        [int(t.split("/")[column]) for t in keys if t.split("/")[1 - column] == a]
+        for a in arms
+    ]
+    if not by_arm[0] or any(v != by_arm[0] for v in by_arm):
+        raise ValueError("unpaired duplicate")
+    return by_arm[0]
+
+
+def sensitivity():
+    from split_inspector import value
+    from split_author import scores
+    from split_select import family, probs
+
+    panel = read("inspector")["records"]
+    ids = aligned_indices("inspector", panel[0]["outputs"], 0)
+    inspection = {
+        a: avg(value(panel[i]["errors"][a]) for i in ids) for a in panel[0]["errors"]
+    }
+    study = read("author")
+    order = aligned_indices("author", study["arms"], 1)
+    proposals = {k: [es[i] for i in order] for k, es in study["arms"].items()}
+    checks = {k: scores(es, study["records"]) for k, es in proposals.items()}
+    table = read("select")["scores"]
+
+    def selected(es, held):
+        seq = sorted(
+            es, key=lambda e: sum(z[0] for k, z in table[e].items() if k != held)
+        )
+        weights = probs(len(es), min(len(order), len(es)))
+        return sum(w * table[e][held][0] for e, w in zip(seq, weights, strict=True))
+
+    selection = {
+        a: avg(selected(es, k) for k in study["records"])
+        for a, es in (proposals | dict(linear=family(), fixed=["D"])).items()
+    }
+    return dict(
+        inspector=dict(indices=ids, loss=inspection),
+        author=dict(indices=order, scores=checks),
+        selection=selection,
+    )
+
+
 def run():
     if sha256((ROOT / "split_lock.json").read_bytes()).hexdigest() != LOCK:
         raise ValueError("changed policies")
@@ -99,6 +159,7 @@ def run():
                 )
     return dict(
         usage=ledger(),
+        sensitivity=sensitivity(),
         metrics={k: evaluate(ps, rs) for k, rs in records.items()},
         records=records,
     )

@@ -85,6 +85,87 @@
       2945
     ]
   },
+  "sensitivity": {
+    "inspector": {
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        8,
+        9
+      ],
+      "loss": {
+        "none": 0.111111,
+        "best": 0.0625,
+        "safe": 0.0625,
+        "random": 0.091146,
+        "solo": 0.108135,
+        "warn": 0.097222,
+        "guide": 0.074405
+      }
+    },
+    "author": {
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        5
+      ],
+      "scores": {
+        "solo": {
+          "valid": 4,
+          "distinct": 3,
+          "by": {
+            "auto": 21.374444,
+            "wine": 31.60319,
+            "concrete": 45.030235
+          },
+          "loss": 32.66929
+        },
+        "guard": {
+          "valid": 4,
+          "distinct": 3,
+          "by": {
+            "auto": 21.907083,
+            "wine": 32.26867,
+            "concrete": 44.737233
+          },
+          "loss": 32.970995
+        },
+        "scout": {
+          "valid": 1,
+          "distinct": 1,
+          "by": {
+            "auto": 21.659722,
+            "wine": 32.047739,
+            "concrete": 44.708867
+          },
+          "loss": 32.805443
+        },
+        "user": {
+          "valid": 4,
+          "distinct": 4,
+          "by": {
+            "auto": 20.146111,
+            "wine": 31.441805,
+            "concrete": 44.526702
+          },
+          "loss": 32.038206
+        }
+      }
+    },
+    "selection": {
+      "solo": 32.214076,
+      "guard": 32.277194,
+      "scout": 32.761627,
+      "user": 32.640653,
+      "linear": 31.580619,
+      "fixed": 31.746078
+    }
+  },
   "metrics": {
     "cpu": {
       "metrics": {
