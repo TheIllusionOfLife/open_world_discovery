@@ -24,7 +24,15 @@ def select(raw, order):
     return None
 
 
-def episode(s, i, old):
+def reformat(old, ids, order):
+    before = "".join(old[k] for k in order)
+    note = " ".join(f"{r}->{KEY[r]}" for r in ids)
+    return f"""Data only, no explanation. Each independent wire either always inverts or always passes through. Each triple gives calibration command, actual reading, desired output. Compute the command needed for that output. Old guesses in same order: {before}. Recorded solutions: {note}
+Rows in order: {" ".join(order)}
+Output exactly eight binary digits in that order."""
+
+
+def episode(s, i, old, previous=None):
     order = Random(f"review/{i}").sample(ROWS, 8)
     info = " ".join(
         f"{a}:{r}->{old[r]}" for a, r in zip("ABCDEFGH", order, strict=True)
@@ -33,14 +41,18 @@ def episode(s, i, old):
         "A wire always passes or always inverts. Triple = calibration input, reading, desired output. Arrow gives proposed next command. "
         + info
     )
-    raw = s.query(
-        "26b",
-        f"{i}/choose",
-        "No explanation. "
-        + msg
-        + " Choose two rows most likely incorrect to inspect. Only two letters.",
-        "note",
-        16,
+    raw = (
+        previous["raw"].replace(",", "")
+        if previous
+        else s.query(
+            "26b",
+            f"{i}/choose",
+            "No explanation. "
+            + msg
+            + " Choose two rows most likely incorrect to inspect. Only two letters.",
+            "note",
+            16,
+        )
     )
     ids = select(raw, order)
     inspected = dict(
@@ -58,7 +70,10 @@ def episode(s, i, old):
             + note
             + ". Return the corrected table as eight bits in order A to H, no spaces."
         )
-        text = "".join(s.query("26b", f"{i}/{a}", p, "note", 24).split())
+        if previous:
+            p = reformat(old, js, order)
+        key = ("again/" if previous else "") + f"{i}/{a}"
+        text = "".join(s.query("26b", key, p, "note", 24).split())
         ok = bool(re.fullmatch("[01]{8}", text))
         new = dict(zip(order, text, strict=True)) if ok else old
         repaired, broken = changes(old, new, js)
@@ -77,6 +92,7 @@ def episode(s, i, old):
         i=i,
         base=board(old),
         selection_invalid=ids is None,
+        raw=raw,
         uniform=avg(ps),
         best=max(ps),
         trials=trials,
@@ -84,8 +100,13 @@ def episode(s, i, old):
 
 
 def run(s):
+    strict = batch(s)
+    return dict(strict=strict, compact=batch(s, strict["records"]))
+
+
+def batch(s, previous=None):
     rows = [
-        episode(s, i, r["rules"]["bare"])
+        episode(s, i, r["rules"]["bare"], previous[i] if previous else None)
         for i, r in enumerate(read("compile")["records"])
     ]
     metrics = {}
