@@ -1,0 +1,230 @@
+{
+  "calls": 32,
+  "tokens": [
+    2992,
+    142
+  ],
+  "result": {
+    "metrics": {
+      "solo": {
+        "error": 96.0204,
+        "fallback": 6
+      },
+      "real": {
+        "error": 96.068634,
+        "fallback": 1
+      },
+      "reverse": {
+        "error": 95.916395,
+        "fallback": 1
+      },
+      "crew": {
+        "error": 96.048239,
+        "fallback": 7
+      },
+      "cover": {
+        "error": 96.020118,
+        "fallback": 8
+      },
+      "search": {
+        "error": 95.944882,
+        "fallback": 0
+      }
+    },
+    "uniform": 95.978729,
+    "records": [
+      {
+        "i": 0,
+        "gap": [
+          -0.064713,
+          -0.054865,
+          -0.044729
+        ],
+        "plans": {
+          "solo": "C",
+          "real": "4*C-D",
+          "reverse": "4*C+D*S",
+          "crew": "4*C-T*S",
+          "cover": "C",
+          "search": "4*C-S*T"
+        },
+        "loss": {
+          "solo": 96.020118,
+          "real": 96.036722,
+          "reverse": 95.89754,
+          "crew": 96.245084,
+          "cover": 96.020118,
+          "search": 96.245084
+        }
+      },
+      {
+        "i": 1,
+        "gap": [
+          -0.096988,
+          -0.047842,
+          -0.072067
+        ],
+        "plans": {
+          "solo": "4*C-S*D",
+          "real": "4*C-D",
+          "reverse": "4*C+D",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C-S*T"
+        },
+        "loss": {
+          "solo": 96.021246,
+          "real": 96.036722,
+          "reverse": 95.981157,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 96.245084
+        }
+      },
+      {
+        "i": 2,
+        "gap": [
+          -0.073919,
+          -0.003777,
+          -0.078165
+        ],
+        "plans": {
+          "solo": "C",
+          "real": "4*C-D",
+          "reverse": "4*C+D*S",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C+T"
+        },
+        "loss": {
+          "solo": 96.020118,
+          "real": 96.036722,
+          "reverse": 95.89754,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 95.869862
+        }
+      },
+      {
+        "i": 3,
+        "gap": [
+          -0.012203,
+          -0.072867,
+          -0.089762
+        ],
+        "plans": {
+          "solo": "4*C-D*S",
+          "real": "4*C-T",
+          "reverse": "4*C+T",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C+T"
+        },
+        "loss": {
+          "solo": 96.021246,
+          "real": 96.308619,
+          "reverse": 95.869862,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 95.869862
+        }
+      },
+      {
+        "i": 4,
+        "gap": [
+          -0.06037,
+          -0.021032,
+          -0.036526
+        ],
+        "plans": {
+          "solo": "C",
+          "real": "C",
+          "reverse": "C",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C+T"
+        },
+        "loss": {
+          "solo": 96.020118,
+          "real": 96.020118,
+          "reverse": 96.020118,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 95.869862
+        }
+      },
+      {
+        "i": 5,
+        "gap": [
+          -0.046691,
+          -0.075653,
+          -0.081979
+        ],
+        "plans": {
+          "solo": "C",
+          "real": "4*C-D",
+          "reverse": "4*C+D*S",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C+D*T"
+        },
+        "loss": {
+          "solo": 96.020118,
+          "real": 96.036722,
+          "reverse": 95.89754,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 95.719577
+        }
+      },
+      {
+        "i": 6,
+        "gap": [
+          -0.048754,
+          0.005319,
+          -0.051283
+        ],
+        "plans": {
+          "solo": "C",
+          "real": "4*C-D",
+          "reverse": "4*C+T",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C+T"
+        },
+        "loss": {
+          "solo": 96.020118,
+          "real": 96.036722,
+          "reverse": 95.869862,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 95.869862
+        }
+      },
+      {
+        "i": 7,
+        "gap": [
+          -0.075396,
+          -0.021409,
+          -0.027921
+        ],
+        "plans": {
+          "solo": "C",
+          "real": "4*C-D",
+          "reverse": "4*C+D*S",
+          "crew": "C",
+          "cover": "C",
+          "search": "4*C+T"
+        },
+        "loss": {
+          "solo": 96.020118,
+          "real": 96.036722,
+          "reverse": 95.89754,
+          "crew": 96.020118,
+          "cover": 96.020118,
+          "search": 95.869862
+        }
+      }
+    ]
+  }
+}
