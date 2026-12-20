@@ -15,3 +15,7 @@ class TestStudy(unittest.TestCase):
     def test_record(self):
         self.assertEqual(d.parse("C A", dict(C=4, A=1)), [4, 1])
         self.assertEqual(d.parse("C !", dict(C=4)), [4])
+
+    def test_contiguous(self):
+        self.assertEqual(d.compact("AC", dict(A=5, C=1)), [5, 1])
+        self.assertEqual(d.compact("B1 C2", dict(B=0, C=1)), [])
