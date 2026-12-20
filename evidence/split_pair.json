@@ -1,0 +1,253 @@
+{
+  "calls": 40,
+  "tokens": [
+    4810,
+    320
+  ],
+  "result": {
+    "metrics": {
+      "solo": {
+        "same reading": 2,
+        "pass": 3,
+        "contradiction": 5
+      },
+      "mechanic": {
+        "same reading": 1,
+        "contradiction": 7,
+        "pass": 2
+      },
+      "auditor": {
+        "same reading": 3,
+        "contradiction": 7
+      },
+      "artist": {
+        "pass": 3,
+        "same reading": 1,
+        "contradiction": 6
+      }
+    },
+    "chance": 0.097222,
+    "records": [
+      {
+        "h": "AB",
+        "obs": {
+          "11110": 1,
+          "10000": 0,
+          "01100": 0,
+          "00011": 0,
+          "01010": 0
+        },
+        "replies": {
+          "solo": "CD 11111",
+          "mechanic": "CD 11111",
+          "auditor": "CD 11111",
+          "artist": "CD 11000"
+        },
+        "grades": {
+          "solo": "same reading",
+          "mechanic": "same reading",
+          "auditor": "same reading",
+          "artist": "pass"
+        }
+      },
+      {
+        "h": "AC",
+        "obs": {
+          "11110": 1,
+          "10000": 0,
+          "01100": 0,
+          "00011": 0,
+          "00110": 0
+        },
+        "replies": {
+          "solo": "BD 10110",
+          "mechanic": "BE 11111",
+          "auditor": "BD 11111",
+          "artist": "BD 11111"
+        },
+        "grades": {
+          "solo": "pass",
+          "mechanic": "contradiction",
+          "auditor": "same reading",
+          "artist": "same reading"
+        }
+      },
+      {
+        "h": "AD",
+        "obs": {
+          "11110": 1,
+          "10000": 0,
+          "01010": 0,
+          "00101": 0,
+          "00110": 0
+        },
+        "replies": {
+          "solo": "BE 11111",
+          "mechanic": "BE 11111",
+          "auditor": "BE 11111",
+          "artist": "BE 11111"
+        },
+        "grades": {
+          "solo": "contradiction",
+          "mechanic": "contradiction",
+          "auditor": "contradiction",
+          "artist": "contradiction"
+        }
+      },
+      {
+        "h": "AE",
+        "obs": {
+          "11101": 1,
+          "10000": 0,
+          "01001": 0,
+          "00110": 0,
+          "00101": 0
+        },
+        "replies": {
+          "solo": "BD 10110",
+          "mechanic": "BD 11111",
+          "auditor": "BD 11111",
+          "artist": "BD 11111"
+        },
+        "grades": {
+          "solo": "contradiction",
+          "mechanic": "contradiction",
+          "auditor": "contradiction",
+          "artist": "contradiction"
+        }
+      },
+      {
+        "h": "BC",
+        "obs": {
+          "11110": 1,
+          "01000": 0,
+          "10100": 0,
+          "00011": 0,
+          "00110": 0
+        },
+        "replies": {
+          "solo": "AD 10010",
+          "mechanic": "DE 11111",
+          "auditor": "AD 11111",
+          "artist": "AD 10010"
+        },
+        "grades": {
+          "solo": "pass",
+          "mechanic": "contradiction",
+          "auditor": "same reading",
+          "artist": "pass"
+        }
+      },
+      {
+        "h": "BD",
+        "obs": {
+          "11110": 1,
+          "01000": 0,
+          "10010": 0,
+          "00101": 0,
+          "00110": 0
+        },
+        "replies": {
+          "solo": "AC 11110",
+          "mechanic": "AE 10001",
+          "auditor": "CE 11111",
+          "artist": "CE 11111"
+        },
+        "grades": {
+          "solo": "same reading",
+          "mechanic": "contradiction",
+          "auditor": "contradiction",
+          "artist": "contradiction"
+        }
+      },
+      {
+        "h": "BE",
+        "obs": {
+          "11101": 1,
+          "01000": 0,
+          "10001": 0,
+          "00110": 0,
+          "00101": 0
+        },
+        "replies": {
+          "solo": "AD 11101",
+          "mechanic": "AD 11111",
+          "auditor": "AD 11101",
+          "artist": "AD 11111"
+        },
+        "grades": {
+          "solo": "contradiction",
+          "mechanic": "contradiction",
+          "auditor": "contradiction",
+          "artist": "contradiction"
+        }
+      },
+      {
+        "h": "CD",
+        "obs": {
+          "11110": 1,
+          "00100": 0,
+          "10010": 0,
+          "01001": 0,
+          "01010": 0
+        },
+        "replies": {
+          "solo": "AB 11000",
+          "mechanic": "AB 11000",
+          "auditor": "BE 11111",
+          "artist": "BE 11111"
+        },
+        "grades": {
+          "solo": "pass",
+          "mechanic": "pass",
+          "auditor": "contradiction",
+          "artist": "contradiction"
+        }
+      },
+      {
+        "h": "CE",
+        "obs": {
+          "11101": 1,
+          "00100": 0,
+          "10001": 0,
+          "01010": 0,
+          "01001": 0
+        },
+        "replies": {
+          "solo": "BD 11101",
+          "mechanic": "BD 11000",
+          "auditor": "BD 11101",
+          "artist": "AD 11111"
+        },
+        "grades": {
+          "solo": "contradiction",
+          "mechanic": "contradiction",
+          "auditor": "contradiction",
+          "artist": "contradiction"
+        }
+      },
+      {
+        "h": "DE",
+        "obs": {
+          "11011": 1,
+          "00010": 0,
+          "10001": 0,
+          "01100": 0,
+          "01001": 0
+        },
+        "replies": {
+          "solo": "BC 11000",
+          "mechanic": "AB 11000",
+          "auditor": "BC 11000",
+          "artist": "AB 11100"
+        },
+        "grades": {
+          "solo": "contradiction",
+          "mechanic": "pass",
+          "auditor": "contradiction",
+          "artist": "pass"
+        }
+      }
+    ]
+  }
+}
