@@ -1,0 +1,624 @@
+{
+  "calls": 48,
+  "result": {
+    "metrics": {
+      "muse": {
+        "goal": {
+          "n": 8,
+          "hits": 0,
+          "rate": 0,
+          "complete": 0,
+          "conditional": null,
+          "wrong": 0,
+          "states": {
+            "length": 8
+          },
+          "loss": 1.0,
+          "seconds": 25.592950000000002
+        },
+        "abstract": {
+          "n": 8,
+          "hits": 4,
+          "rate": 0.5,
+          "complete": 4,
+          "conditional": 1,
+          "wrong": 0,
+          "states": {
+            "length": 4,
+            "ok": 4
+          },
+          "loss": 0.5,
+          "seconds": 21.74905
+        },
+        "concrete": {
+          "n": 8,
+          "hits": 8,
+          "rate": 1,
+          "complete": 8,
+          "conditional": 1,
+          "wrong": 0,
+          "states": {
+            "ok": 8
+          },
+          "loss": 0.0,
+          "seconds": 10.9844
+        }
+      },
+      "gemma": {
+        "goal": {
+          "n": 8,
+          "hits": 0,
+          "rate": 0,
+          "complete": 0,
+          "conditional": null,
+          "wrong": 0,
+          "states": {
+            "length": 8
+          },
+          "loss": 1.0,
+          "seconds": 12.81665
+        },
+        "abstract": {
+          "n": 8,
+          "hits": 0,
+          "rate": 0,
+          "complete": 0,
+          "conditional": null,
+          "wrong": 0,
+          "states": {
+            "length": 8
+          },
+          "loss": 1.0,
+          "seconds": 12.81165
+        },
+        "concrete": {
+          "n": 8,
+          "hits": 0,
+          "rate": 0,
+          "complete": 0,
+          "conditional": null,
+          "wrong": 0,
+          "states": {
+            "length": 8
+          },
+          "loss": 1.0,
+          "seconds": 12.8098
+        }
+      }
+    },
+    "passed": {
+      "muse": true,
+      "gemma": false
+    },
+    "records": [
+      {
+        "model": "muse",
+        "i": 0,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 36.2597,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 0,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 21.6533,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 0,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "D",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 9.4769,
+        "generated": 259
+      },
+      {
+        "model": "muse",
+        "i": 1,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 21.8448,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 1,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "A",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 22.5448,
+        "generated": 429
+      },
+      {
+        "model": "muse",
+        "i": 1,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 22.4643,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 2,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "E",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 12.4022,
+        "generated": 366
+      },
+      {
+        "model": "muse",
+        "i": 2,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 24.7572,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 2,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 19.6102,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 3,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 24.6351,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 3,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 18.4186,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 3,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "C",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 8.3851,
+        "generated": 241
+      },
+      {
+        "model": "muse",
+        "i": 4,
+        "a": "abstract",
+        "state": "ok",
+        "choice": "F",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 22.3033,
+        "generated": 503
+      },
+      {
+        "model": "muse",
+        "i": 4,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "F",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 16.2459,
+        "generated": 367
+      },
+      {
+        "model": "muse",
+        "i": 4,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 21.0541,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 5,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "G",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 10.5986,
+        "generated": 298
+      },
+      {
+        "model": "muse",
+        "i": 5,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 27.5962,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 5,
+        "a": "abstract",
+        "state": "ok",
+        "choice": "G",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 21.9796,
+        "generated": 459
+      },
+      {
+        "model": "muse",
+        "i": 6,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 26.4287,
+        "generated": 512
+      },
+      {
+        "model": "muse",
+        "i": 6,
+        "a": "abstract",
+        "state": "ok",
+        "choice": "B",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 18.1312,
+        "generated": 412
+      },
+      {
+        "model": "muse",
+        "i": 6,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "B",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 11.1801,
+        "generated": 319
+      },
+      {
+        "model": "muse",
+        "i": 7,
+        "a": "abstract",
+        "state": "ok",
+        "choice": "H",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 23.7774,
+        "generated": 508
+      },
+      {
+        "model": "muse",
+        "i": 7,
+        "a": "concrete",
+        "state": "ok",
+        "choice": "H",
+        "hit": true,
+        "loss": 0.0,
+        "seconds": 10.7887,
+        "generated": 305
+      },
+      {
+        "model": "muse",
+        "i": 7,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 27.6206,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 0,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 25.6387,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 0,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7025,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 0,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7122,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 1,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7013,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 1,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.5969,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 1,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.3886,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 2,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7757,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 2,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.3062,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 2,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7509,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 3,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8175,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 3,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8216,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 3,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8322,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 4,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8577,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 4,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8931,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 4,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8561,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 5,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7874,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 5,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8158,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 5,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8268,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 6,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8201,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 6,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8017,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 6,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8322,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 7,
+        "a": "abstract",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8336,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 7,
+        "a": "concrete",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.8425,
+        "generated": 512
+      },
+      {
+        "model": "gemma",
+        "i": 7,
+        "a": "goal",
+        "state": "length",
+        "choice": null,
+        "hit": false,
+        "loss": 1.0,
+        "seconds": 12.7861,
+        "generated": 512
+      }
+    ]
+  }
+}
