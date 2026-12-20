@@ -1,0 +1,315 @@
+{
+  "calls": 500,
+  "tokens": [
+    184302,
+    5916
+  ],
+  "reconstructed": 456,
+  "messages": {
+    "removed": 72,
+    "blank": 20,
+    "lesson": 96,
+    "field_report": 32
+  },
+  "field": {
+    "tester": {
+      "auto": [
+        -9.805432,
+        -6.575127
+      ],
+      "wine": [
+        -0.445393,
+        0.088724
+      ]
+    },
+    "tested": {
+      "auto": [
+        0.340742,
+        0.822488
+      ],
+      "wine": [
+        -0.959173,
+        -0.421383
+      ]
+    },
+    "direct_selected": {
+      "auto": [
+        -10.595991,
+        -6.07786
+      ],
+      "wine": [
+        0.338004,
+        0.667008
+      ]
+    }
+  },
+  "synthetic": {
+    "source/miss-hidden": {
+      "drop_task": [
+        -1.041825,
+        0.306413
+      ],
+      "drop_family": [
+        -1.134919,
+        0.118041
+      ]
+    },
+    "source/miss-sample": {
+      "drop_task": [
+        -14.699786,
+        -6.815124
+      ],
+      "drop_family": [
+        -17.709941,
+        -8.329596
+      ]
+    },
+    "target/tested-plain": {
+      "drop_task": [
+        1.207923,
+        1.938207
+      ],
+      "drop_family": [
+        1.004709,
+        2.19784
+      ]
+    },
+    "target/tested-blank": {
+      "drop_task": [
+        -0.1376,
+        1.248127
+      ],
+      "drop_family": [
+        -0.168178,
+        1.525488
+      ]
+    },
+    "source/corners_inspector-base": {
+      "drop_task": [
+        27.67929,
+        35.512416
+      ],
+      "drop_family": [
+        15.798771,
+        43.404064
+      ]
+    },
+    "source/corners_inspector-hidden": {
+      "drop_task": [
+        26.294676,
+        34.127802
+      ],
+      "drop_family": [
+        14.106465,
+        41.711758
+      ]
+    },
+    "source/corners_inspector-corners_random": {
+      "drop_task": [
+        19.611007,
+        27.444132
+      ],
+      "drop_family": [
+        5.937536,
+        33.542828
+      ]
+    },
+    "source/corners_inspector-corners_operator": {
+      "drop_task": [
+        14.753023,
+        22.48957
+      ],
+      "drop_family": [
+        0.0,
+        27.487252
+      ]
+    },
+    "source/corners_inspector-direct_table": {
+      "drop_task": [
+        -3.013241,
+        0.0
+      ],
+      "drop_family": [
+        -3.68285,
+        0.0
+      ]
+    },
+    "source/pairs_mechanic-base": {
+      "drop_task": [
+        10.654125,
+        18.328953
+      ],
+      "drop_family": [
+        13.021708,
+        22.109018
+      ]
+    },
+    "source/pairs_mechanic-pairs_operator": {
+      "drop_task": [
+        2.198088,
+        8.420943
+      ],
+      "drop_family": [
+        2.686552,
+        10.292264
+      ]
+    },
+    "source/after_inspector-corners_inspector": {
+      "drop_task": [
+        0.0,
+        0.0
+      ],
+      "drop_family": [
+        0.0,
+        0.0
+      ]
+    },
+    "source/after_mechanic-pairs_mechanic": {
+      "drop_task": [
+        0.108114,
+        0.789537
+      ],
+      "drop_family": [
+        0.13214,
+        0.964989
+      ]
+    },
+    "target/tested-shift_tested": {
+      "drop_task": [
+        -3.159295,
+        1.248127
+      ],
+      "drop_family": [
+        -3.86136,
+        1.525488
+      ]
+    },
+    "target/tested-none": {
+      "drop_task": [
+        -4.785215,
+        2.18578
+      ],
+      "drop_family": [
+        -5.537302,
+        1.667121
+      ]
+    },
+    "target/tested-direct_table": {
+      "drop_task": [
+        -35.871253,
+        -26.86767
+      ],
+      "drop_family": [
+        -43.842642,
+        -13.595016
+      ]
+    }
+  },
+  "costs": {
+    "limit": {
+      "calls": 8,
+      "tokens": [
+        4972,
+        359
+      ]
+    },
+    "length": {
+      "calls": 16,
+      "tokens": [
+        10200,
+        462
+      ]
+    },
+    "trace": {
+      "calls": 16,
+      "tokens": [
+        7532,
+        307
+      ]
+    },
+    "start": {
+      "calls": 48,
+      "tokens": [
+        13733,
+        612
+      ]
+    },
+    "reset": {
+      "calls": 24,
+      "tokens": [
+        7884,
+        339
+      ]
+    },
+    "miss": {
+      "calls": 12,
+      "tokens": [
+        5376,
+        143
+      ]
+    },
+    "sample": {
+      "calls": 12,
+      "tokens": [
+        5376,
+        105
+      ]
+    },
+    "shuffle": {
+      "calls": 48,
+      "tokens": [
+        21504,
+        402
+      ]
+    },
+    "pairs": {
+      "calls": 24,
+      "tokens": [
+        10848,
+        193
+      ]
+    },
+    "corners": {
+      "calls": 36,
+      "tokens": [
+        16488,
+        217
+      ]
+    },
+    "after": {
+      "calls": 72,
+      "tokens": [
+        27456,
+        1201
+      ]
+    },
+    "lesson": {
+      "calls": 36,
+      "tokens": [
+        9595,
+        618
+      ]
+    },
+    "transfer": {
+      "calls": 48,
+      "tokens": [
+        12626,
+        307
+      ]
+    },
+    "route": {
+      "calls": 36,
+      "tokens": [
+        9606,
+        238
+      ]
+    },
+    "field": {
+      "calls": 64,
+      "tokens": [
+        21106,
+        413
+      ]
+    }
+  }
+}
