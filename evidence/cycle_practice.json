@@ -1,0 +1,206 @@
+{
+  "calls": 48,
+  "tokens": [
+    7818,
+    1240
+  ],
+  "result": {
+    "accuracy": 0.8020833333333334,
+    "exact": 8,
+    "invalid": 0,
+    "cases": [
+      {
+        "block": 0,
+        "seen": 0,
+        "note": "For state 1, use **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (empirical probability) for the target state.",
+        "valid": true,
+        "policy": "RL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 0,
+        "seen": 1,
+        "note": "For state 0, use **sensor R**. It has a 50% success rate in the data, while sensor L has 100%, suggesting L is the reliable sensor for state 1.\n\n**Strategy:** Calculate the success rate for each sensor per state; always choose the sensor with the highest observed success rate.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.5
+      },
+      {
+        "block": 1,
+        "seen": 0,
+        "note": "For state 1, use **Sensor R**. It has a 100% success rate in the data, whereas Sensor L has 0%.\n\n**Strategy:** Calculate the success rate for each sensor per state; always choose the sensor with the highest observed frequency of success.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.75
+      },
+      {
+        "block": 1,
+        "seen": 1,
+        "note": "For state 0, use **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (Success=1) for the target state.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 2,
+        "seen": 0,
+        "note": "For state 1, use sensor **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (the most reliable).",
+        "valid": true,
+        "policy": "RL",
+        "accuracy": 1.0
+      },
+      {
+        "block": 2,
+        "seen": 1,
+        "note": "For state 0, use **Sensor R**. It has a 100% success rate in the data, whereas L is not present.\n\n**Strategy:** Calculate the success rate for each sensor per state; always choose the sensor with the highest observed frequency of success.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.75
+      },
+      {
+        "block": 3,
+        "seen": 0,
+        "note": "For state 1, use **Sensor L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (Success=1) for the target state.",
+        "valid": true,
+        "policy": "RL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 3,
+        "seen": 1,
+        "note": "For state 0, use **sensor R**. It has a 100% success rate in the data, whereas L has 50%.\n\n**Strategy:** Use the sensor with the highest success rate.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0
+      },
+      {
+        "block": 4,
+        "seen": 0,
+        "note": "For state 1, use **L**. It has a 100% success rate in the data, whereas R has 0%.\n\n**Strategy:** Calculate the success rate for each sensor per state; always choose the sensor with the highest observed frequency of success.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 1.0
+      },
+      {
+        "block": 4,
+        "seen": 1,
+        "note": "For state 0, use **L**. In state 0, L has 100% success (1/1), while R has 50% (1/2).\n\n**Strategy:** Use the sensor with the highest success rate for the current state.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 1.0
+      },
+      {
+        "block": 5,
+        "seen": 0,
+        "note": "For state 1, use **Sensor R**. It has a 100% success rate in the data, whereas Sensor L is not present.\n\n**Strategy:** Use the sensor with the highest success rate.",
+        "valid": true,
+        "policy": "LR",
+        "accuracy": 1.0
+      },
+      {
+        "block": 5,
+        "seen": 1,
+        "note": "For state 0, use **L**. In state 1, R is reliable. In state 0, L has a 100% success rate while R is 50%.\n\n**Strategy:** Use the sensor with the highest success frequency.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 6,
+        "seen": 0,
+        "note": "For state 1, use **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (Success=1) for the target state.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 6,
+        "seen": 1,
+        "note": "For state 0, use **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (Success=1) for that specific state.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 7,
+        "seen": 0,
+        "note": "For state 1, use **Sensor R**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest empirical success rate.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0
+      },
+      {
+        "block": 7,
+        "seen": 1,
+        "note": "For state 0, use **Sensor R**. It has a 100% success rate in the data, while L has 0%.\n\n**Strategy:** Calculate the success rate for each sensor per state; always choose the sensor with the highest observed frequency of success.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0
+      },
+      {
+        "block": 8,
+        "seen": 0,
+        "note": "For state 1, use **Sensor R**. It has a 66% success rate (2/3) compared to Sensor L's 0% (0/1) in the data.\n\n**Strategy:** Use the sensor with the highest observed success rate.",
+        "valid": true,
+        "policy": "LR",
+        "accuracy": 0.75
+      },
+      {
+        "block": 8,
+        "seen": 1,
+        "note": "For state 0, use sensor **R**. It has a 50% success rate in the data, whereas L is not tested.\n\n**Strategy:** Use the sensor with the highest success rate.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.5
+      },
+      {
+        "block": 9,
+        "seen": 0,
+        "note": "",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 9,
+        "seen": 1,
+        "note": "For state 0, use **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest observed frequency of success (Success=1).",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 10,
+        "seen": 0,
+        "note": "For state 1, use **L**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest empirical success rate for the target state.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75
+      },
+      {
+        "block": 10,
+        "seen": 1,
+        "note": "For state 0, use **sensor R**.\n\n**Strategy:** Calculate the success rate for each sensor per state. Choose the sensor with the highest frequency of successes (Success=1) for that specific state.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.75
+      },
+      {
+        "block": 11,
+        "seen": 0,
+        "note": "For state 1, use **Sensor L**. It has a 0% failure rate in the data, whereas R has a 50% failure rate.\n\n**Strategy:** Calculate the success rate for each sensor per state; always choose the sensor with the highest observed success rate.",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.5
+      },
+      {
+        "block": 11,
+        "seen": 1,
+        "note": "For state 0, use **Sensor R**. It has a 100% success rate in the data, whereas Sensor L is not present for state 0.\n\n**Strategy:** Use the sensor with the highest success rate for the target state.",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0
+      }
+    ]
+  }
+}
