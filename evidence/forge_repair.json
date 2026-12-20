@@ -1,0 +1,196 @@
+{
+  "calls": 12,
+  "tokens": [
+    1923,
+    107
+  ],
+  "result": {
+    "random": 0.75,
+    "metrics": {
+      "again": {
+        "probed": 0,
+        "exact": 0
+      },
+      "real": {
+        "probed": 0,
+        "exact": 0
+      },
+      "fake": {
+        "probed": 0,
+        "exact": 0
+      },
+      "names": {
+        "probed": 2,
+        "exact": 1
+      }
+    },
+    "records": [
+      {
+        "u": 8,
+        "h": 2,
+        "j": 11,
+        "k": 1,
+        "pool": [
+          8
+        ],
+        "plans": {
+          "again": "S*(1-C+T)",
+          "real": "S*(1-C+T)",
+          "fake": "",
+          "names": "S*(1-C+T)"
+        },
+        "results": {
+          "again": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "real": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "fake": {
+            "status": "invalid",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          }
+        }
+      },
+      {
+        "u": 10,
+        "h": 5,
+        "j": 11,
+        "k": 1,
+        "pool": [
+          10
+        ],
+        "plans": {
+          "again": "S*(1-C)",
+          "real": "S*(1-C)",
+          "fake": "S*(1-C)",
+          "names": "S*(1-C)"
+        },
+        "results": {
+          "again": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "real": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "fake": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          }
+        }
+      },
+      {
+        "u": 11,
+        "h": 6,
+        "j": 13,
+        "k": 1,
+        "pool": [
+          11,
+          12
+        ],
+        "plans": {
+          "again": "C*(1-S)",
+          "real": "C*(1-S)",
+          "fake": "T*(1-S)",
+          "names": "C*(1-T)"
+        },
+        "results": {
+          "again": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "real": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "fake": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "probe",
+            "j": 2,
+            "adopt": true,
+            "exact": true
+          }
+        }
+      },
+      {
+        "u": 12,
+        "h": 6,
+        "j": 13,
+        "k": 1,
+        "pool": [
+          11,
+          12
+        ],
+        "plans": {
+          "again": "C*(1-S)",
+          "real": "C*(1-S)",
+          "fake": "T*(1-S)",
+          "names": "C*(1-T)"
+        },
+        "results": {
+          "again": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "real": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "fake": {
+            "status": "inconsistent",
+            "j": null,
+            "adopt": false,
+            "exact": false
+          },
+          "names": {
+            "status": "probe",
+            "j": 2,
+            "adopt": false,
+            "exact": false
+          }
+        }
+      }
+    ]
+  }
+}
