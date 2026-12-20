@@ -26,7 +26,18 @@ def message(g, m, note):
 Only three four-bit commands separated by spaces."""
 
 
+def direct(g, m, note):
+    return (
+        "Output a single data row. No explanation. Exactly three strings of four binary digits separated by spaces.\n"
+        + message(g, m, note)
+    )
+
+
 def run(s):
+    return dict(original=batch(s, message, ""), direct=batch(s, direct, "direct/"))
+
+
+def batch(s, render, prefix):
     records = []
     for g in GATES:
         good, bad = donors(g)
@@ -49,7 +60,9 @@ def run(s):
                 electric=hint
                 + " As an electrician I flip each marked column in every old setting before typing it.",
             ).items():
-                p = plan(s.query("26b", f"{g}/{m}/{a}", message(g, m, n), "note", 32))
+                p = plan(
+                    s.query("26b", prefix + f"{g}/{m}/{a}", render(g, m, n), "note", 32)
+                )
                 scores[a] = loss(g, apply(p, m), test)
                 plans[a] = p
             records.append(dict(g=g, mask=m, scores=scores, old=good, plans=plans))
