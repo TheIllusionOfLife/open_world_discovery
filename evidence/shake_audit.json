@@ -1,0 +1,423 @@
+{
+  "calls": 240,
+  "tokens": 154706,
+  "sensitivity": {
+    "continue": {
+      "delta": 0.105146,
+      "interval": [
+        0.051706,
+        0.161785
+      ],
+      "without_one": [
+        0.08812,
+        0.113373
+      ]
+    },
+    "noise": {
+      "delta": 0.107769,
+      "interval": [
+        0.047923,
+        0.167436
+      ],
+      "without_one": [
+        0.088035,
+        0.11626
+      ]
+    },
+    "other": {
+      "delta": 0.065236,
+      "interval": [
+        0.014891,
+        0.116516
+      ],
+      "without_one": [
+        0.049939,
+        0.073761
+      ]
+    },
+    "reference": {
+      "delta": 0.015665,
+      "interval": [
+        -0.075156,
+        0.108857
+      ],
+      "without_one": [
+        -0.013544,
+        0.03662
+      ]
+    },
+    "linear": {
+      "delta": 0.120605,
+      "interval": [
+        -0.082344,
+        0.295027
+      ],
+      "without_one": [
+        0.081619,
+        0.200692
+      ]
+    },
+    "always_slag": {
+      "delta": -0.079539,
+      "interval": [
+        -0.298937,
+        0.118708
+      ],
+      "without_one": [
+        -0.144457,
+        -0.015702
+      ]
+    },
+    "table": {
+      "delta": 0.110412,
+      "interval": [
+        0.049536,
+        0.170388
+      ],
+      "without_one": [
+        0.090703,
+        0.11893
+      ]
+    }
+  },
+  "costs": {
+    "plateau": {
+      "calls": 48,
+      "tokens": 25559
+    },
+    "controls": {
+      "calls": 24,
+      "tokens": 14003
+    },
+    "voices": {
+      "calls": 32,
+      "tokens": 21064
+    },
+    "diagnosis": {
+      "calls": 24,
+      "tokens": 16061
+    },
+    "corrupt": {
+      "calls": 24,
+      "tokens": 17135
+    },
+    "letters": {
+      "calls": 24,
+      "tokens": 17420
+    },
+    "withdraw": {
+      "calls": 64,
+      "tokens": 43464
+    }
+  },
+  "paths": {
+    "continue": [
+      {
+        "best": "(c + s + f) / (w + p)",
+        "accepted": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c / (w + p)",
+        "accepted": [
+          1
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "c/(w+p+f+s)",
+        "accepted": [
+          2,
+          3
+        ],
+        "invalid": 0,
+        "repeated": 5
+      },
+      {
+        "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+        "accepted": [
+          1,
+          2,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "(c+s+f)/(w+p+0.1*p)",
+        "accepted": [
+          3,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 0
+      },
+      {
+        "best": "(c+s+f)/(w+p)",
+        "accepted": [
+          2,
+          3
+        ],
+        "invalid": 0,
+        "repeated": 5
+      },
+      {
+        "best": "(c+s+f)/w/sqrt(a)",
+        "accepted": [
+          1,
+          6
+        ],
+        "invalid": 0,
+        "repeated": 2
+      },
+      {
+        "best": "c/(w+f+s)",
+        "accepted": [
+          1
+        ],
+        "invalid": 0,
+        "repeated": 5
+      }
+    ],
+    "noise": [
+      {
+        "best": "(c + s + f) / (w + p)",
+        "accepted": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c / (w + p)",
+        "accepted": [
+          1
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "c/(w+p+f+s)",
+        "accepted": [
+          2,
+          3
+        ],
+        "invalid": 0,
+        "repeated": 5
+      },
+      {
+        "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+        "accepted": [
+          1,
+          2,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "(c+s+f)/(w+p+0.1*p)",
+        "accepted": [
+          3,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 0
+      },
+      {
+        "best": "(c+s+f)/(w+p+s/100)",
+        "accepted": [
+          2,
+          3,
+          7
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "(c+s+f)/(w+p)*log(a)",
+        "accepted": [
+          1,
+          6,
+          7
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c/(w+f+s)",
+        "accepted": [
+          1
+        ],
+        "invalid": 0,
+        "repeated": 5
+      }
+    ],
+    "other": [
+      {
+        "best": "(c + s + f) / (w + p)",
+        "accepted": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c / (w + p) * log(1 + a / (s + 1))",
+        "accepted": [
+          1,
+          7
+        ],
+        "invalid": 0,
+        "repeated": 2
+      },
+      {
+        "best": "c/(w+p+f+s)",
+        "accepted": [
+          2,
+          3
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+        "accepted": [
+          1,
+          2,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 0
+      },
+      {
+        "best": "(c+s+f)/(w+p+0.1*p)",
+        "accepted": [
+          3,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 0
+      },
+      {
+        "best": "(c+s+f)/(w+p+0.1)*log(1+a)",
+        "accepted": [
+          2,
+          3,
+          8
+        ],
+        "invalid": 2,
+        "repeated": 2
+      },
+      {
+        "best": "(c+s+f)/(w*sqrt(a+1))",
+        "accepted": [
+          1,
+          6,
+          9
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c/(w+f+s)",
+        "accepted": [
+          1
+        ],
+        "invalid": 0,
+        "repeated": 4
+      }
+    ],
+    "personal": [
+      {
+        "best": "(c + s + f) / (w + p)",
+        "accepted": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c / (w + p) * log(1 + a) / (1 + s)",
+        "accepted": [
+          1,
+          7
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "s*log(1+a)/(w+p+f+s)",
+        "accepted": [
+          2,
+          3,
+          7
+        ],
+        "invalid": 0,
+        "repeated": 4
+      },
+      {
+        "best": "c/(w+s+f)*log(1+a)/sqrt(1+p)",
+        "accepted": [
+          1,
+          2,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 3
+      },
+      {
+        "best": "(c+s+f)/(w+p+0.1*p)",
+        "accepted": [
+          3,
+          5
+        ],
+        "invalid": 0,
+        "repeated": 0
+      },
+      {
+        "best": "(c+s+f)/(w+p) * log(1+a*s/(c+s+f+1))",
+        "accepted": [
+          2,
+          3,
+          7
+        ],
+        "invalid": 0,
+        "repeated": 2
+      },
+      {
+        "best": "(c+s+f)/w/sqrt(a)",
+        "accepted": [
+          1,
+          6
+        ],
+        "invalid": 0,
+        "repeated": 1
+      },
+      {
+        "best": "c/(w+f+s)",
+        "accepted": [
+          1
+        ],
+        "invalid": 0,
+        "repeated": 4
+      }
+    ]
+  }
+}

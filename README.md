@@ -6,6 +6,8 @@ Our first question is how to choose an experiment that distinguishes competing e
 
 The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a volunteer's advice into this setting. The [two-episode external AI pilot](frontier_second_report.md) used six local histories and two approved batches of questions. It did not find a durable advantage over replay or reflection. Broader interaction with independently evolving communities remains untested.
 
+**[停滞したGemmaに異なる視点を与えた10実験](shake_review_ja.md)** · [Plan](shake_plan.md) · [Held-out results](shake_holdout_report.md) · [Attribution and uncertainty](shake_audit_report.md)
+
 **[Issue #80 研究総括・20件のレビュー順](cycle_review_ja.md)** · [Initial plan](cycle_plan.md) · [Independent checks](cycle_audit_report.md)
 
 **[日本語の総括と自己レビュー](frontier_review_ja.md)** · [Order audit and replication](frontier_audit_report.md) · [Cost ledger](evidence/frontier_ledger.json)
