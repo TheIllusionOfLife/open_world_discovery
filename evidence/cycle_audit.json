@@ -31,6 +31,16 @@
       "gain": 0.03125
     }
   },
+  "portability": {
+    "unresolved": {
+      "practice": 6,
+      "replay": 3
+    },
+    "separated": {
+      "practice": 0,
+      "replay": 0
+    }
+  },
   "usage": {
     "execute": {
       "calls": 160,

@@ -117,6 +117,40 @@ def paths(streams):
     return paths
 
 
+def invariant(menus):
+    return {col[0] for col in zip(*menus, strict=True) if len(set(col)) == 1}
+
+
+def position_check(stream):
+    """Audit the actual prompts. Agreement cannot resolve an unmoved option."""
+    separated = dict(practice=0, replay=0)
+    unresolved = separated.copy()
+    for arm in separated:
+        for i in range(24):
+            keys = [f"{arm}/{i}/{rev}" for rev in (0, 1)]
+            if all(key not in stream for key in keys):
+                continue
+            menus = []
+            decisions = []
+            for key in keys:
+                r = stream[key]
+                lines = r["body"]["messages"][0]["content"].splitlines()[1:4]
+                check("labels", [line[:2] for line in lines], ["A ", "B ", "C "])
+                menu = [line[2:] for line in lines]
+                menus.append(menu)
+                label = json.loads(r["raw"])
+                decisions.append(menu["ABC".index(label)])
+            if decisions[0] != decisions[1] or decisions[0].startswith(
+                "no transferable"
+            ):
+                continue
+            if decisions[0] in invariant(menus):
+                unresolved[arm] += 1
+            else:
+                separated[arm] += 1
+    return dict(unresolved=unresolved, separated=separated)
+
+
 def run():
     usage, streams = ledger()
     calls = sum(r["calls"] for r in usage.values())
@@ -140,6 +174,7 @@ def run():
         calibration=calibration,
         transfer=letters,
         paths=summary,
+        portability=position_check(streams["portability"]),
         usage=usage,
     )
 
