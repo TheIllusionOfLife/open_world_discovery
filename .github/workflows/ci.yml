@@ -314,3 +314,12 @@ jobs:
             if test -f "$file.jsonl"; then args+=("$file.jsonl"); fi
             uv run python "$study" "${args[@]}" | diff - "$file.json"
           done
+      - name: Replay active measurement studies
+        run: |
+          set -eo pipefail
+          for study in probe_*.py; do
+            file="evidence/${study%.py}"
+            args=()
+            if test -f "$file.jsonl"; then args+=("$file.jsonl"); fi
+            uv run python "$study" "${args[@]}" | diff - "$file.json"
+          done

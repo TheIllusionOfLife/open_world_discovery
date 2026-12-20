@@ -30,8 +30,10 @@ def utility(choice, truth):
     return 1 if choice == truth else 0.5
 
 
-def decode(raw, reason, mode):
-    if reason != "stop":
+def decode(raw, reason, mode, *, allow_padding=False):
+    if reason != "stop" and not (
+        allow_padding and mode == "json" and reason == "length"
+    ):
         return None
     if mode == "json":
         try:
@@ -74,7 +76,16 @@ class Session:
         self.cost = [0, 0]
 
     def query(
-        self, model, key, prompt, mode="text", limit=24, seed=0, *, labels=LABELS
+        self,
+        model,
+        key,
+        prompt,
+        mode="text",
+        limit=24,
+        seed=0,
+        *,
+        labels=LABELS,
+        allow_padding=False,
     ):
         if (
             not labels
@@ -120,7 +131,7 @@ class Session:
         self.cost = [x + y for x, y in zip(self.cost, row["tokens"], strict=True)]
         if mode == "note":
             return row["raw"].strip() if row["reason"] == "stop" else ""
-        choice = decode(row["raw"], row["reason"], mode)
+        choice = decode(row["raw"], row["reason"], mode, allow_padding=allow_padding)
         return choice if choice in tuple(labels) else None
 
 
