@@ -1,0 +1,269 @@
+{
+  "calls": 25,
+  "tokens": [
+    1961,
+    261
+  ],
+  "result": {
+    "metrics": {
+      "plain": {
+        "names": 12.552349,
+        "meaning": 9.801292,
+        "both": 0.0,
+        "free": 19.378353
+      },
+      "shift": {
+        "names": 5.928945,
+        "meaning": 6.666387,
+        "both": 0.0,
+        "free": 12.799925
+      }
+    },
+    "exact": {
+      "names": 2,
+      "meaning": 1,
+      "both": 8,
+      "free": 0
+    },
+    "invalid": {
+      "names": 0,
+      "meaning": 2,
+      "both": 0,
+      "free": 8
+    },
+    "records": [
+      {
+        "i": 0,
+        "plans": {
+          "names": "D * C",
+          "meaning": "",
+          "both": "D * C",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 0.0,
+            "meaning": 20.460862,
+            "both": 0.0,
+            "free": 20.460862
+          },
+          "shift": {
+            "names": 0.0,
+            "meaning": 17.071454,
+            "both": 0.0,
+            "free": 17.071454
+          }
+        },
+        "ranking": {
+          "names": 0,
+          "meaning": 1,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 1,
+        "plans": {
+          "names": "(C * S) + (1 - C) * (1 - S)",
+          "meaning": "(D * C * S) + T",
+          "both": "C * S",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 12.18585,
+            "meaning": 12.113267,
+            "both": 0.0,
+            "free": 19.26864
+          },
+          "shift": {
+            "names": 13.183571,
+            "meaning": 0.596635,
+            "both": 0.0,
+            "free": 20.37227
+          }
+        },
+        "ranking": {
+          "names": 0.48,
+          "meaning": 0.430617,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 2,
+        "plans": {
+          "names": "S * T",
+          "meaning": "S * T",
+          "both": "S * T",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 0.0,
+            "meaning": 0.0,
+            "both": 0.0,
+            "free": 20.552267
+          },
+          "shift": {
+            "names": 0.0,
+            "meaning": 0.0,
+            "both": 0.0,
+            "free": 19.06009
+          }
+        },
+        "ranking": {
+          "names": 0,
+          "meaning": 0,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 3,
+        "plans": {
+          "names": "T + D - (T * D)",
+          "meaning": "",
+          "both": "T * D",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 2.657225,
+            "meaning": 19.967448,
+            "both": 0.0,
+            "free": 19.967448
+          },
+          "shift": {
+            "names": 0.020185,
+            "meaning": 19.853434,
+            "both": 0.0,
+            "free": 19.853434
+          }
+        },
+        "ranking": {
+          "names": 0.4,
+          "meaning": 1,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 4,
+        "plans": {
+          "names": "D * C",
+          "meaning": "(D * (1 - C)) * S * T",
+          "both": "D * (1 - C)",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 19.801024,
+            "meaning": 6.775553,
+            "both": 0.0,
+            "free": 18.184853
+          },
+          "shift": {
+            "names": 7.348122,
+            "meaning": 3.827644,
+            "both": 0.0,
+            "free": 6.309884
+          }
+        },
+        "ranking": {
+          "names": 0.72,
+          "meaning": 0.565926,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 5,
+        "plans": {
+          "names": "(C * S) + (1 - C) * (1 - S)",
+          "meaning": "(D * C) * (1 - S) - T",
+          "both": "C * (1 - S)",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 23.005403,
+            "meaning": 11.618385,
+            "both": 0.0,
+            "free": 18.464793
+          },
+          "shift": {
+            "names": 10.902056,
+            "meaning": 6.168059,
+            "both": 0.0,
+            "free": 6.374548
+          }
+        },
+        "ranking": {
+          "names": 0.88,
+          "meaning": 0.430617,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 6,
+        "plans": {
+          "names": "S * T",
+          "meaning": "(S * (1 - T)) * D * C",
+          "both": "S * (1 - T)",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 22.300881,
+            "meaning": 5.858342,
+            "both": 0.0,
+            "free": 19.488508
+          },
+          "shift": {
+            "names": 8.16408,
+            "meaning": 3.689582,
+            "both": 0.0,
+            "free": 6.599225
+          }
+        },
+        "ranking": {
+          "names": 0.72,
+          "meaning": 0.565926,
+          "both": 0,
+          "free": 1
+        }
+      },
+      {
+        "i": 7,
+        "plans": {
+          "names": "T + D - (T * D)",
+          "meaning": "(T * (1 - D)) * (C + S)",
+          "both": "T * (1 - D)",
+          "free": ""
+        },
+        "loss": {
+          "plain": {
+            "names": 20.46841,
+            "meaning": 1.61648,
+            "both": 0.0,
+            "free": 18.63945
+          },
+          "shift": {
+            "names": 7.813543,
+            "meaning": 2.124292,
+            "both": 0.0,
+            "free": 6.758497
+          }
+        },
+        "ranking": {
+          "names": 0.6,
+          "meaning": 0.141728,
+          "both": 0,
+          "free": 1
+        }
+      }
+    ]
+  }
+}
