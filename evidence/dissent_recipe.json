@@ -1,0 +1,466 @@
+{
+  "calls": 48,
+  "tokens": [
+    5440,
+    286
+  ],
+  "result": {
+    "sensitivity": {
+      "solo": 0.61875,
+      "installer": 0.1,
+      "examples": 0.775
+    },
+    "metrics": {
+      "solo": {
+        "error": 0.61875,
+        "exact": 1,
+        "invalid": 0
+      },
+      "installer": {
+        "error": 0.1,
+        "exact": 8,
+        "invalid": 0
+      },
+      "examples": {
+        "error": 1.575,
+        "exact": 0,
+        "invalid": 8
+      }
+    },
+    "paired": {
+      "solo": 0.61875,
+      "installer": 0.1,
+      "examples": 1.575,
+      "memo": 0.479687
+    },
+    "notes": 1,
+    "records": [
+      {
+        "i": 0,
+        "plans": {
+          "solo": [
+            0,
+            4
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            0,
+            4
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": [
+            4,
+            1
+          ]
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          1,
+          2
+        ],
+        "memo": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            14
+          ]
+        ],
+        "loss": {
+          "solo": 0.7,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.7,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.3
+        }
+      },
+      {
+        "i": 1,
+        "plans": {
+          "solo": [
+            0,
+            4
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            0,
+            4
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": [
+            2,
+            1
+          ]
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          3,
+          4
+        ],
+        "memo": [
+          [
+            2,
+            15
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "loss": {
+          "solo": 0.7,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.7,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.6
+        }
+      },
+      {
+        "i": 2,
+        "plans": {
+          "solo": [
+            0,
+            1
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            0,
+            1
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": [
+            4,
+            8
+          ]
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          5,
+          6
+        ],
+        "memo": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "loss": {
+          "solo": 0.7,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.7,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.7375
+        }
+      },
+      {
+        "i": 3,
+        "plans": {
+          "solo": [
+            5,
+            4
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            5,
+            4
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": [
+            10,
+            8
+          ]
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          8,
+          10
+        ],
+        "memo": [
+          [
+            9,
+            12
+          ],
+          [
+            9,
+            11
+          ]
+        ],
+        "loss": {
+          "solo": 0.5,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.5,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.3
+        }
+      },
+      {
+        "i": 4,
+        "plans": {
+          "solo": [
+            0,
+            8
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            0,
+            8
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": []
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          11,
+          12
+        ],
+        "memo": [
+          [
+            10,
+            15
+          ],
+          [
+            13,
+            12
+          ]
+        ],
+        "loss": {
+          "solo": 0.625,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.625,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.4
+        }
+      },
+      {
+        "i": 5,
+        "plans": {
+          "solo": [
+            5,
+            1
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            5,
+            1
+          ],
+          "installer": [
+            4,
+            1
+          ],
+          "examples": []
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          13,
+          15
+        ],
+        "memo": [
+          [
+            12,
+            14
+          ],
+          [
+            14,
+            15
+          ]
+        ],
+        "loss": {
+          "solo": 0.5,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.5,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.6
+        }
+      },
+      {
+        "i": 6,
+        "plans": {
+          "solo": [
+            5,
+            10
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            5,
+            10
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": [
+            2,
+            1
+          ]
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          1,
+          2
+        ],
+        "memo": [
+          [
+            0,
+            5
+          ],
+          [
+            3,
+            14
+          ]
+        ],
+        "loss": {
+          "solo": 1.125,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 1.125,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.3
+        }
+      },
+      {
+        "i": 7,
+        "plans": {
+          "solo": [
+            1,
+            4
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": []
+        },
+        "alternate": {
+          "solo": [
+            1,
+            4
+          ],
+          "installer": [
+            1,
+            4
+          ],
+          "examples": [
+            1,
+            5
+          ]
+        },
+        "note": "Map each cell to its adjacent cell within the same 2x2 block.",
+        "ids": [
+          3,
+          4
+        ],
+        "memo": [
+          [
+            2,
+            15
+          ],
+          [
+            5,
+            4
+          ]
+        ],
+        "loss": {
+          "solo": 0.1,
+          "installer": 0.1,
+          "examples": 1.575
+        },
+        "paired": {
+          "solo": 0.1,
+          "installer": 0.1,
+          "examples": 1.575,
+          "memo": 0.6
+        }
+      }
+    ]
+  }
+}
