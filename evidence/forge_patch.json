@@ -1,0 +1,610 @@
+{
+  "calls": 64,
+  "tokens": [
+    4928,
+    128
+  ],
+  "result": {
+    "metrics": {
+      "always": {
+        "error": 97.081993,
+        "accept": [
+          8,
+          8
+        ]
+      },
+      "lower": {
+        "error": 96.953673,
+        "accept": [
+          8,
+          0
+        ]
+      },
+      "verify": {
+        "error": 96.873762,
+        "accept": [
+          5,
+          5
+        ]
+      },
+      "keep": {
+        "error": 97.085403,
+        "accept": [
+          0,
+          0
+        ]
+      },
+      "true": {
+        "error": 97.081993,
+        "accept": [
+          8,
+          8
+        ]
+      },
+      "false": {
+        "error": 97.218235,
+        "accept": [
+          3,
+          8
+        ]
+      }
+    },
+    "strict": [
+      {
+        "i": 0,
+        "js": [
+          86,
+          21
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 1,
+        "js": [
+          21,
+          86
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 2,
+        "js": [
+          86,
+          21
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 3,
+        "js": [
+          21,
+          86
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 4,
+        "js": [
+          86,
+          21
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 5,
+        "js": [
+          86,
+          125
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 6,
+        "js": [
+          86,
+          125
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      },
+      {
+        "i": 7,
+        "js": [
+          86,
+          125
+        ],
+        "actions": {
+          "plain": [
+            true,
+            false
+          ],
+          "crew": [
+            true,
+            false
+          ]
+        }
+      }
+    ],
+    "tied": 8,
+    "records": [
+      {
+        "i": 0,
+        "j": 0,
+        "e": "(C*3)-(S+D+T)",
+        "q": "(S*3)-(S+D+T)",
+        "demo": [
+          116.150166,
+          95.309091
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": false,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 97.332727,
+          "lower": 97.332727,
+          "verify": 97.164821,
+          "keep": 97.164821,
+          "true": 97.332727,
+          "false": 97.332727
+        }
+      },
+      {
+        "i": 0,
+        "j": 1,
+        "e": "(C*3)-(S+D+T)",
+        "q": "(C*0)-(S+D+T)",
+        "demo": [
+          116.150166,
+          116.150166
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": false,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 98.20622,
+          "lower": 97.164821,
+          "verify": 97.164821,
+          "keep": 97.164821,
+          "true": 98.20622,
+          "false": 98.20622
+        }
+      },
+      {
+        "i": 1,
+        "j": 0,
+        "e": "(D*T)+(S*C)",
+        "q": "(D*C)+(S*C)",
+        "demo": [
+          119.210054,
+          92.704423
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": false
+        },
+        "held": {
+          "always": 96.797067,
+          "lower": 96.797067,
+          "verify": 96.797067,
+          "keep": 96.475661,
+          "true": 96.797067,
+          "false": 96.475661
+        }
+      },
+      {
+        "i": 1,
+        "j": 1,
+        "e": "(D*T)+(S*C)",
+        "q": "(C*T)+(S*C)",
+        "demo": [
+          119.210054,
+          119.210054
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 96.28198,
+          "lower": 96.475661,
+          "verify": 96.28198,
+          "keep": 96.475661,
+          "true": 96.28198,
+          "false": 96.28198
+        }
+      },
+      {
+        "i": 2,
+        "j": 0,
+        "e": "(C*8)-(S*2)-(T*1)-(D*4)",
+        "q": "(C*8)*(S*2)-(T*1)-(D*4)",
+        "demo": [
+          116.150166,
+          94.211731
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": false,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 96.81841,
+          "lower": 96.81841,
+          "verify": 97.082031,
+          "keep": 97.082031,
+          "true": 96.81841,
+          "false": 96.81841
+        }
+      },
+      {
+        "i": 2,
+        "j": 1,
+        "e": "(C*8)-(S*2)-(T*1)-(D*4)",
+        "q": "(C*0)-(S*2)-(T*1)-(D*4)",
+        "demo": [
+          116.150166,
+          116.150166
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": false,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 98.258741,
+          "lower": 97.082031,
+          "verify": 97.082031,
+          "keep": 97.082031,
+          "true": 98.258741,
+          "false": 98.258741
+        }
+      },
+      {
+        "i": 3,
+        "j": 0,
+        "e": "(D*T)+(S*C)",
+        "q": "(D*C)+(S*C)",
+        "demo": [
+          119.210054,
+          92.704423
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": false
+        },
+        "held": {
+          "always": 96.797067,
+          "lower": 96.797067,
+          "verify": 96.797067,
+          "keep": 96.475661,
+          "true": 96.797067,
+          "false": 96.475661
+        }
+      },
+      {
+        "i": 3,
+        "j": 1,
+        "e": "(D*T)+(S*C)",
+        "q": "(C*T)+(S*C)",
+        "demo": [
+          119.210054,
+          119.210054
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 96.28198,
+          "lower": 96.475661,
+          "verify": 96.28198,
+          "keep": 96.475661,
+          "true": 96.28198,
+          "false": 96.28198
+        }
+      },
+      {
+        "i": 4,
+        "j": 0,
+        "e": "(C*3)-(S+T+D)",
+        "q": "(S*3)-(S+T+D)",
+        "demo": [
+          116.150166,
+          95.309091
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": false,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 97.332727,
+          "lower": 97.332727,
+          "verify": 97.164821,
+          "keep": 97.164821,
+          "true": 97.332727,
+          "false": 97.332727
+        }
+      },
+      {
+        "i": 4,
+        "j": 1,
+        "e": "(C*3)-(S+T+D)",
+        "q": "(C*0)-(S+T+D)",
+        "demo": [
+          116.150166,
+          116.150166
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": false,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 98.20622,
+          "lower": 97.164821,
+          "verify": 97.164821,
+          "keep": 97.164821,
+          "true": 98.20622,
+          "false": 98.20622
+        }
+      },
+      {
+        "i": 5,
+        "j": 0,
+        "e": "(D*C)-(T+S*S)",
+        "q": "(D*C)*(T+S*S)",
+        "demo": [
+          116.150166,
+          94.211731
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": false
+        },
+        "held": {
+          "always": 96.499184,
+          "lower": 96.499184,
+          "verify": 96.499184,
+          "keep": 97.440075,
+          "true": 96.499184,
+          "false": 97.440075
+        }
+      },
+      {
+        "i": 5,
+        "j": 1,
+        "e": "(D*C)-(T+S*S)",
+        "q": "(C*C)-(T+S*S)",
+        "demo": [
+          116.150166,
+          116.150166
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 97.167068,
+          "lower": 97.440075,
+          "verify": 97.167068,
+          "keep": 97.440075,
+          "true": 97.167068,
+          "false": 97.167068
+        }
+      },
+      {
+        "i": 6,
+        "j": 0,
+        "e": "(D*C)-(T+S*S)",
+        "q": "(D*C)*(T+S*S)",
+        "demo": [
+          116.150166,
+          94.211731
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": false
+        },
+        "held": {
+          "always": 96.499184,
+          "lower": 96.499184,
+          "verify": 96.499184,
+          "keep": 97.440075,
+          "true": 96.499184,
+          "false": 97.440075
+        }
+      },
+      {
+        "i": 6,
+        "j": 1,
+        "e": "(D*C)-(T+S*S)",
+        "q": "(C*C)-(T+S*S)",
+        "demo": [
+          116.150166,
+          116.150166
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 97.167068,
+          "lower": 97.440075,
+          "verify": 97.167068,
+          "keep": 97.440075,
+          "true": 97.167068,
+          "false": 97.167068
+        }
+      },
+      {
+        "i": 7,
+        "j": 0,
+        "e": "(D*C)-(T+S*S)",
+        "q": "(D*C)*(T+S*S)",
+        "demo": [
+          116.150166,
+          94.211731
+        ],
+        "take": {
+          "always": true,
+          "lower": true,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": false
+        },
+        "held": {
+          "always": 96.499184,
+          "lower": 96.499184,
+          "verify": 96.499184,
+          "keep": 97.440075,
+          "true": 96.499184,
+          "false": 97.440075
+        }
+      },
+      {
+        "i": 7,
+        "j": 1,
+        "e": "(D*C)-(T+S*S)",
+        "q": "(C*C)-(T+S*S)",
+        "demo": [
+          116.150166,
+          116.150166
+        ],
+        "take": {
+          "always": true,
+          "lower": false,
+          "verify": true,
+          "keep": false,
+          "true": true,
+          "false": true
+        },
+        "held": {
+          "always": 97.167068,
+          "lower": 97.440075,
+          "verify": 97.167068,
+          "keep": 97.440075,
+          "true": 97.167068,
+          "false": 97.167068
+        }
+      }
+    ]
+  }
+}
