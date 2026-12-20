@@ -30,7 +30,7 @@ def utility(choice, truth):
     return 1 if choice == truth else 0.5
 
 
-def decode(raw, reason, mode, *, allow_padding=False):
+def decode(raw, reason, mode, *, allow_padding=False, choices=LABELS):
     if reason != "stop" and not (
         allow_padding and mode == "json" and reason == "length"
     ):
@@ -41,7 +41,7 @@ def decode(raw, reason, mode, *, allow_padding=False):
         except ValueError:
             return None
     return (
-        raw.strip() if isinstance(raw, str) and raw.strip() in tuple(LABELS) else None
+        raw.strip() if isinstance(raw, str) and raw.strip() in tuple(choices) else None
     )
 
 
@@ -86,11 +86,13 @@ class Session:
         *,
         labels=LABELS,
         allow_padding=False,
+        wide_menu=False,
     ):
         if (
             not labels
             or len(set(labels)) != len(labels)
-            or not set(labels) <= set(LABELS)
+            or not set(labels)
+            <= set("ABCDEFGHIJKLMNOPQRSTUVWXYZ" if wide_menu else LABELS)
         ):
             raise ValueError("invalid labels")
         if key in self.keys:
@@ -131,7 +133,9 @@ class Session:
         self.cost = [x + y for x, y in zip(self.cost, row["tokens"], strict=True)]
         if mode == "note":
             return row["raw"].strip() if row["reason"] == "stop" else ""
-        choice = decode(row["raw"], row["reason"], mode, allow_padding=allow_padding)
+        choice = decode(
+            row["raw"], row["reason"], mode, allow_padding=allow_padding, choices=labels
+        )
         return choice if choice in tuple(labels) else None
 
 
