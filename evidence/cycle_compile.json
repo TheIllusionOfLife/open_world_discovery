@@ -1,0 +1,114 @@
+{
+  "calls": 20,
+  "tokens": [
+    1280,
+    40
+  ],
+  "result": {
+    "exact": 20,
+    "invalid": 0,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "LR",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      },
+      {
+        "table": "RL",
+        "exact": true,
+        "accuracy": 1.0
+      }
+    ]
+  }
+}
