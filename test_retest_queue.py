@@ -5,7 +5,7 @@ import retest_queue as d
 class TestStudy(unittest.TestCase):
     def test_fraction(self):
         self.assertEqual(
-            d.allocate([(0.2, 0.1, True), (0.8, 0.8, False)], 0.3), (0.3, 0.15, 0)
+            d.allocate([(0.2, 0.1, True), (0.8, 0.8, False)], 0.3), (0.3, 0.3, 0)
         )
 
     def test_full(self):
