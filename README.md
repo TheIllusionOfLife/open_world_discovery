@@ -6,6 +6,8 @@ Our first question is how to choose an experiment that distinguishes competing e
 
 The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a volunteer's advice into this setting. The [two-episode external AI pilot](frontier_second_report.md) used six local histories and two approved batches of questions. It did not find a durable advantage over replay or reflection. Broader interaction with independently evolving communities remains untested.
 
+**[Issue #80 研究総括・20件のレビュー順](cycle_review_ja.md)** · [Initial plan](cycle_plan.md) · [Independent checks](cycle_audit_report.md)
+
 **[日本語の総括と自己レビュー](frontier_review_ja.md)** · [Order audit and replication](frontier_audit_report.md) · [Cost ledger](evidence/frontier_ledger.json)
 
 For the latest series use the pinned Python version with uv. Run `uv run python -m unittest` and reproduce each study using the exact offline command in its report. `uv run python frontier_ledger.py --export runs/events-v1` creates a new directory with events.jsonl and events.sqlite. Omit the export argument for the summary alone. These commands never send external messages. The original provider responses are fixed inputs. Fresh inference may produce different questions and stop at the transcript check.

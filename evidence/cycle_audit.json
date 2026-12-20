@@ -1,0 +1,99 @@
+{
+  "calls": 526,
+  "tokens": 57161,
+  "calibration": 18,
+  "transfer": {
+    "A": 64
+  },
+  "paths": {
+    "practice": {
+      "correct": 29,
+      "accuracy": 0.8020833333333334,
+      "pre": 0.78125,
+      "gain": 0.020833333333333332
+    },
+    "replay": {
+      "correct": 34,
+      "accuracy": 0.8541666666666666,
+      "pre": 0.8229166666666666,
+      "gain": 0.03125
+    },
+    "address": {
+      "correct": 29,
+      "accuracy": 0.8020833333333334,
+      "pre": 0.8125,
+      "gain": -0.010416666666666666
+    },
+    "facts": {
+      "correct": 35,
+      "accuracy": 0.8645833333333334,
+      "pre": 0.8333333333333334,
+      "gain": 0.03125
+    }
+  },
+  "usage": {
+    "execute": {
+      "calls": 160,
+      "tokens": [
+        8000,
+        648
+      ]
+    },
+    "compile": {
+      "calls": 20,
+      "tokens": [
+        1280,
+        40
+      ]
+    },
+    "practice": {
+      "calls": 48,
+      "tokens": [
+        7818,
+        1240
+      ]
+    },
+    "replay": {
+      "calls": 48,
+      "tokens": [
+        7425,
+        1253
+      ]
+    },
+    "address": {
+      "calls": 24,
+      "tokens": [
+        4209,
+        48
+      ]
+    },
+    "facts": {
+      "calls": 24,
+      "tokens": [
+        4368,
+        48
+      ]
+    },
+    "reject": {
+      "calls": 48,
+      "tokens": [
+        5712,
+        668
+      ]
+    },
+    "transfer": {
+      "calls": 64,
+      "tokens": [
+        3936,
+        256
+      ]
+    },
+    "portability": {
+      "calls": 90,
+      "tokens": [
+        9852,
+        360
+      ]
+    }
+  }
+}
