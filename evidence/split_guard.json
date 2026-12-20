@@ -1,0 +1,502 @@
+{
+  "calls": 30,
+  "tokens": [
+    3410,
+    240
+  ],
+  "result": {
+    "metrics": {
+      "failure": [
+        10,
+        7,
+        3,
+        0
+      ],
+      "easy": [
+        10,
+        8,
+        2,
+        0
+      ],
+      "guard": [
+        10,
+        7,
+        3,
+        1
+      ]
+    },
+    "invalid": 0,
+    "records": [
+      {
+        "h": "AB",
+        "a": "failure",
+        "observed": {
+          "11101": 1,
+          "01100": 0
+        },
+        "t": "CD 11101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "AB",
+        "a": "easy",
+        "observed": {
+          "11101": 1,
+          "01100": 0,
+          "10000": 0
+        },
+        "t": "CD 11101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "AB",
+        "a": "guard",
+        "observed": {
+          "11101": 1,
+          "01100": 0,
+          "01001": 0
+        },
+        "t": "CD 11101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "AC",
+        "a": "failure",
+        "observed": {
+          "11110": 1,
+          "01100": 0
+        },
+        "t": "BD 11111",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "AC",
+        "a": "easy",
+        "observed": {
+          "11110": 1,
+          "01100": 0,
+          "10000": 0
+        },
+        "t": "BD 11110",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "AC",
+        "a": "guard",
+        "observed": {
+          "11110": 1,
+          "01100": 0,
+          "00110": 0
+        },
+        "t": "BD 01110",
+        "score": [
+          true,
+          false,
+          true,
+          true
+        ]
+      },
+      {
+        "h": "AD",
+        "a": "failure",
+        "observed": {
+          "11011": 1,
+          "01010": 0
+        },
+        "t": "BE 11011",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "AD",
+        "a": "easy",
+        "observed": {
+          "11011": 1,
+          "01010": 0,
+          "10000": 0
+        },
+        "t": "BE 11011",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "AD",
+        "a": "guard",
+        "observed": {
+          "11011": 1,
+          "01010": 0,
+          "00011": 0
+        },
+        "t": "BE 11011",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "AE",
+        "a": "failure",
+        "observed": {
+          "10111": 1,
+          "00101": 0
+        },
+        "t": "BD 10101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "AE",
+        "a": "easy",
+        "observed": {
+          "10111": 1,
+          "00101": 0,
+          "10000": 0
+        },
+        "t": "BD 10101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "AE",
+        "a": "guard",
+        "observed": {
+          "10111": 1,
+          "00101": 0,
+          "00011": 0
+        },
+        "t": "BD 00101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BC",
+        "a": "failure",
+        "observed": {
+          "01111": 1,
+          "00110": 0
+        },
+        "t": "AD 00110",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BC",
+        "a": "easy",
+        "observed": {
+          "01111": 1,
+          "00110": 0,
+          "01000": 0
+        },
+        "t": "AD 00110",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BC",
+        "a": "guard",
+        "observed": {
+          "01111": 1,
+          "00110": 0,
+          "00101": 0
+        },
+        "t": "DE 00110",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "BD",
+        "a": "failure",
+        "observed": {
+          "11011": 1,
+          "10010": 0
+        },
+        "t": "AC 11011",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BD",
+        "a": "easy",
+        "observed": {
+          "11011": 1,
+          "10010": 0,
+          "01000": 0
+        },
+        "t": "AC 11011",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BD",
+        "a": "guard",
+        "observed": {
+          "11011": 1,
+          "10010": 0,
+          "00011": 0
+        },
+        "t": "AC 11011",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BE",
+        "a": "failure",
+        "observed": {
+          "11101": 1,
+          "10001": 0
+        },
+        "t": "AD 11101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BE",
+        "a": "easy",
+        "observed": {
+          "11101": 1,
+          "10001": 0,
+          "01000": 0
+        },
+        "t": "AD 11101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "BE",
+        "a": "guard",
+        "observed": {
+          "11101": 1,
+          "10001": 0,
+          "00101": 0
+        },
+        "t": "AD 11101",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "CD",
+        "a": "failure",
+        "observed": {
+          "10111": 1,
+          "10010": 0
+        },
+        "t": "BE 10111",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "CD",
+        "a": "easy",
+        "observed": {
+          "10111": 1,
+          "10010": 0,
+          "00100": 0
+        },
+        "t": "BE 10111",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "CD",
+        "a": "guard",
+        "observed": {
+          "10111": 1,
+          "10010": 0,
+          "00011": 0
+        },
+        "t": "BE 10111",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "CE",
+        "a": "failure",
+        "observed": {
+          "01111": 1,
+          "01001": 0
+        },
+        "t": "BD 01001",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "h": "CE",
+        "a": "easy",
+        "observed": {
+          "01111": 1,
+          "01001": 0,
+          "00100": 0
+        },
+        "t": "AD 10100",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "CE",
+        "a": "guard",
+        "observed": {
+          "01111": 1,
+          "01001": 0,
+          "00011": 0
+        },
+        "t": "AD 01001",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "DE",
+        "a": "failure",
+        "observed": {
+          "01111": 1,
+          "01001": 0
+        },
+        "t": "AD 01001",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "DE",
+        "a": "easy",
+        "observed": {
+          "01111": 1,
+          "01001": 0,
+          "00010": 0
+        },
+        "t": "AD 01000",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      },
+      {
+        "h": "DE",
+        "a": "guard",
+        "observed": {
+          "01111": 1,
+          "01001": 0,
+          "00101": 0
+        },
+        "t": "AD 01111",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ]
+      }
+    ]
+  }
+}
