@@ -25,13 +25,13 @@ def minority(values, order):
     return min(yes, count - yes) / count
 
 
-def options(t):
+def options(t, distance=ds):
     k = t["k"]
     ids = t["base"]
     values = [split(k)[0][i][-1] for i in ids]
 
     def ballot(j):
-        d = ds(k, 0)[j]
+        d = distance(k, 0)[j]
         return minority(
             values, sorted(range(len(ids)), key=lambda a: (d[ids[a]], ids[a]))
         )

@@ -1,3 +1,4 @@
+from functools import cache
 from dissent_clash import read
 from relay import main
 import re
@@ -69,14 +70,21 @@ def schedule(k, p, i):
     )
 
 
-def refresh(t, base, bs):
+@cache
+def rounded(k, p):
+    return [[round(v, 12) for v in row] for row in ds(k, p)]
+
+
+def refresh(t, base, bs, distance=ds):
     k, p = t["k"], t["p"]
     src = split(k)[0]
-    target = ds(k, p)
+    target = distance(k, p)
     old = [min(d[h] for h in base) for d in target]
 
     def describe(b):
-        spread = avg(pstdev(src[j][-1] for j in near(ds(k, 0)[h], base, 3)) for h in b)
+        spread = avg(
+            pstdev(src[j][-1] for j in near(distance(k, 0)[h], base, 3)) for h in b
+        )
         cover = avg(
             max(0, z - min(d[j] for j in b)) for z, d in zip(old, target, strict=True)
         )
@@ -85,26 +93,26 @@ def refresh(t, base, bs):
     return dict(k=k, base=base, batches=bs, options=[describe(b) for b in bs])
 
 
-def follow(t, a):
+def follow(t, a, distance=ds):
     base = t["base"]
     path = []
     for bs in t["stages"]:
-        opts = options(refresh(t, base, bs))
+        opts = options(refresh(t, base, bs, distance), distance)
         j = pick(opts, list(RULES).index(a))
         path.append(j)
         base = base + bs[j]
     return tuple(path)
 
 
-def evaluate(t):
+def evaluate(t, distance=ds):
     k, p = t["k"], t["p"]
-    routes = {a: follow(t, a) for a in RULES}
+    routes = {a: follow(t, a, distance) for a in RULES}
     src = split(k)[0]
 
     def errors(path):
         ids = t["base"] + sum((bs[j] for bs, j in zip(t["stages"], path)), [])
         es = dict.fromkeys((1, 3, 5), 0.0)
-        for d, x in zip(ds(k, p), split(k)[p], strict=True):
+        for d, x in zip(distance(k, p), split(k)[p], strict=True):
             nn = near(d, ids, 5)
             for n in es:
                 es[n] += abs(x[-1] - sum(src[h][-1] for h in nn[:n]) / n)
@@ -158,6 +166,15 @@ def analyze(rs, records):
     )
 
 
+def sensitivity(rows, records):
+    other = [evaluate(t, rounded) for t in rows]
+    changed = {
+        key: sum(t[key]["3"] != r[key]["3"] for t, r in zip(rows, other, strict=True))
+        for key in ("first", "final")
+    }
+    return dict(changed=changed, metrics=analyze(other, records))
+
+
 def run(s):
     prior = read("ballot")
     records = [transfer(s, r, prior["winner"]) for r in prior["records"]]
@@ -167,6 +184,7 @@ def run(s):
     }
     return dict(
         usage=ledger(s),
+        rounded_distances={k: sensitivity(rs, records) for k, rs in rows.items()},
         records=records,
         metrics={k: analyze(rs, records) for k, rs in rows.items()},
         rows=rows,
