@@ -1,0 +1,277 @@
+{
+  "calls": 16,
+  "result": {
+    "metrics": {
+      "base": {
+        "n": 8,
+        "hits": 0,
+        "rate": 0,
+        "complete": 0,
+        "conditional": null,
+        "wrong": 0,
+        "states": {
+          "length": 8
+        },
+        "loss": 1.0,
+        "seconds": 12.8098
+      },
+      "direct": {
+        "n": 8,
+        "hits": 0,
+        "rate": 0,
+        "complete": 0,
+        "conditional": null,
+        "wrong": 0,
+        "states": {
+          "format": 8
+        },
+        "loss": 1.0,
+        "seconds": 9.13485
+      },
+      "long": {
+        "n": 8,
+        "hits": 1,
+        "rate": 0.125,
+        "complete": 1,
+        "conditional": 1,
+        "wrong": 0,
+        "states": {
+          "ok": 1,
+          "length": 7
+        },
+        "loss": 0.875,
+        "seconds": 25.202849999999998
+      }
+    },
+    "paired": [
+      1,
+      0,
+      0,
+      7
+    ],
+    "records": {
+      "base": [
+        {
+          "model": "gemma",
+          "i": 0,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.7122,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 1,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.5969,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 2,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.7757,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 3,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.8322,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 4,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.8931,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 5,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.7874,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 6,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.8322,
+          "generated": 512
+        },
+        {
+          "model": "gemma",
+          "i": 7,
+          "a": "concrete",
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 12.8425,
+          "generated": 512
+        }
+      ],
+      "direct": [
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 8.5294,
+          "generated": 343
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 10.6286,
+          "generated": 431
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 10.5056,
+          "generated": 426
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 8.358,
+          "generated": 335
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 9.6974,
+          "generated": 384
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 8.5283,
+          "generated": 335
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 8.5723,
+          "generated": 337
+        },
+        {
+          "state": "format",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 10.1748,
+          "generated": 404
+        }
+      ],
+      "long": [
+        {
+          "state": "ok",
+          "choice": "D",
+          "hit": true,
+          "loss": 0.0,
+          "seconds": 21.9861,
+          "generated": 896
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.251,
+          "generated": 1024
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.1506,
+          "generated": 1024
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.1842,
+          "generated": 1024
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.1911,
+          "generated": 1024
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.2262,
+          "generated": 1024
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.2146,
+          "generated": 1024
+        },
+        {
+          "state": "length",
+          "choice": null,
+          "hit": false,
+          "loss": 1.0,
+          "seconds": 25.2241,
+          "generated": 1024
+        }
+      ]
+    }
+  }
+}
