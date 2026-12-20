@@ -13,3 +13,9 @@ class TestStudy(unittest.TestCase):
 
     def test_costs(self):
         self.assertTrue(all(t > 0 for t in d.costs(2, 8, "train")))
+
+    def test_strict(self):
+        self.assertIsNone(d.strict("DECISIONT"))
+        self.assertIsNone(d.strict("ONT"))
+        self.assertEqual(d.strict("O N T O N T O N T"), [0, 1, 2] * 3)
+        self.assertIsNone(d.strict("T" * 10))
