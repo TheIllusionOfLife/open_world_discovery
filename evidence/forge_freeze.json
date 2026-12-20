@@ -1,0 +1,626 @@
+{
+  "calls": 32,
+  "tokens": [
+    3960,
+    64
+  ],
+  "result": {
+    "metrics": {
+      "silent": {
+        "error": 96.162904,
+        "stay": 0
+      },
+      "audit": {
+        "error": 96.12671,
+        "stay": 0
+      },
+      "wrong": {
+        "error": 96.164932,
+        "stay": 0
+      },
+      "net": {
+        "error": 96.141276,
+        "stay": 2
+      },
+      "budget4": {
+        "error": 96.150316,
+        "stay": 5
+      },
+      "budget16": {
+        "error": 96.152244,
+        "stay": 4
+      },
+      "budget64": {
+        "error": 96.150463,
+        "stay": 1
+      },
+      "full": {
+        "error": 96.16544,
+        "stay": 0
+      },
+      "fixed": {
+        "error": 96.102495,
+        "stay": 8
+      }
+    },
+    "invalid": 1,
+    "records": [
+      {
+        "i": 0,
+        "options": [
+          "C",
+          "4*C+D*T",
+          "4*C+S*T",
+          "4*C+S"
+        ],
+        "effects": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.123387
+          ],
+          [
+            0,
+            0.346506
+          ],
+          [
+            0,
+            0.802991
+          ]
+        ],
+        "raw": {
+          "silent": "C",
+          "audit": "B",
+          "wrong": "C",
+          "net": "B"
+        },
+        "policies": {
+          "initial": "(C*3)-(S+D+T)",
+          "real": "(C*3)-(S+D+T)",
+          "reverse": "(C*3)-(S+D+T)",
+          "stall": "(C*3)-(S+D+T)",
+          "fit": "(C*3)-(S+D+T)",
+          "repair": "(C*3)-(S+D+T)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(S*3)-(T+D+C)",
+          "scout": "(S*C)-(D+T)",
+          "client": "(C * 9) - (S * 3) - (D * 2) - (T * 5)",
+          "service": "(T*3)-(S*2)-(D*1)-C",
+          "offset_solo": "C",
+          "offset_real": "4*C-D",
+          "offset_reverse": "4*C+D*S",
+          "offset_crew": "4*C-T*S",
+          "offset_search": "4*C-S*T",
+          "silent": "4*C+S*T",
+          "audit": "4*C+D*T",
+          "wrong": "4*C+S*T",
+          "net": "4*C+D*T",
+          "budget4": "C",
+          "budget16": "C",
+          "budget64": "4*C+D*T",
+          "full": "4*C+D*T",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 96.058848,
+          "audit": 95.854247,
+          "wrong": 96.058848,
+          "net": 95.854247,
+          "budget4": 95.955093,
+          "budget16": 95.955093,
+          "budget64": 95.854247,
+          "full": 95.854247,
+          "fixed": 95.955093
+        }
+      },
+      {
+        "i": 1,
+        "options": [
+          "C",
+          "4*C+S",
+          "4*C-S*T",
+          "4*C-T"
+        ],
+        "effects": [
+          [
+            0,
+            0
+          ],
+          [
+            0.054665,
+            0.029274
+          ],
+          [
+            0.141795,
+            0.211483
+          ],
+          [
+            0.178058,
+            0.211483
+          ]
+        ],
+        "raw": {
+          "silent": "C",
+          "audit": "D",
+          "wrong": "C",
+          "net": "B"
+        },
+        "policies": {
+          "initial": "(D*T)+(S*C)",
+          "real": "(D*T)+(S*C)-(D*C)",
+          "reverse": "(D*T)-(S*C)",
+          "stall": "(D*T)+(S*C)",
+          "fit": "(T*T)+(S*C)",
+          "repair": "(T*T)+(S*C)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(C*D)+(S*T)",
+          "scout": "(D * T) + (S * C) + 9",
+          "client": "(D*T) + (S*C) + 0.5",
+          "service": "(T * 5) + (C * 3) - (D * 2) - (S * 1)",
+          "offset_solo": "4*C-S*D",
+          "offset_real": "4*C-D",
+          "offset_reverse": "4*C+D",
+          "offset_crew": "C",
+          "offset_search": "4*C-S*T",
+          "silent": "4*C-S*T",
+          "audit": "4*C-T",
+          "wrong": "4*C-S*T",
+          "net": "4*C+S",
+          "budget4": "C",
+          "budget16": "4*C+S",
+          "budget64": "4*C+S",
+          "full": "4*C+D*S",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 95.956599,
+          "audit": 96.105653,
+          "wrong": 95.956599,
+          "net": 96.104337,
+          "budget4": 95.755004,
+          "budget16": 96.104337,
+          "budget64": 96.104337,
+          "full": 96.044044,
+          "fixed": 95.755004
+        }
+      },
+      {
+        "i": 2,
+        "options": [
+          "4*C-S",
+          "C",
+          "4*C+S",
+          "4*C+D*T"
+        ],
+        "effects": [
+          [
+            0,
+            0.09131
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "raw": {
+          "silent": "A",
+          "audit": "A",
+          "wrong": "A",
+          "net": "B"
+        },
+        "policies": {
+          "initial": "(C*9)-(S*3)-(T*2)-(D*1)",
+          "real": "(C*9)-(S*3)-(T*2)-(D*1)",
+          "reverse": "(C*9)-(S*3)-(T*2)-(D*1)",
+          "stall": "(C*8)-(S*2)-(T*1)-(D*4)",
+          "fit": "(C*9)-(S*2)-(T*1)-(D*4)",
+          "repair": "(C*8)-(S*2)-(T*1)-(D*4)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(S*9)-(T*3)-(D*2)-(C*1)",
+          "scout": "(C * 9) - (S * 5) - (T * 3) - D",
+          "client": "C * 5 - S * 2 - T * 3 - D * 1",
+          "service": "(T * C) - (S + D)",
+          "offset_solo": "C",
+          "offset_real": "4*C-D",
+          "offset_reverse": "4*C+D*S",
+          "offset_crew": "C",
+          "offset_search": "4*C+T",
+          "silent": "4*C-S",
+          "audit": "4*C-S",
+          "wrong": "4*C-S",
+          "net": "C",
+          "budget4": "C",
+          "budget16": "C",
+          "budget64": "4*C+D*T",
+          "full": "4*C+D*T",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 96.450175,
+          "audit": 96.450175,
+          "wrong": 96.450175,
+          "net": 96.478315,
+          "budget4": 96.478315,
+          "budget16": 96.478315,
+          "budget64": 96.573501,
+          "full": 96.573501,
+          "fixed": 96.478315
+        }
+      },
+      {
+        "i": 3,
+        "options": [
+          "4*C+D*T",
+          "4*C+D",
+          "C",
+          "4*C-T"
+        ],
+        "effects": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.23415
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0.312318
+          ]
+        ],
+        "raw": {
+          "silent": "A",
+          "audit": "A",
+          "wrong": "A",
+          "net": "A"
+        },
+        "policies": {
+          "initial": "(D*T)+(S*C)",
+          "real": "(D*T)+(S*C)-(D*C)",
+          "reverse": "(D*T)-(S*C)",
+          "stall": "(D*T)+(S*C)",
+          "fit": "(T*T)+(S*C)",
+          "repair": "(T*T)+(S*C)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(T*D)+(C*S)",
+          "scout": "(D * T) + (S * C) + 9",
+          "client": "(D*T) + (S*C) + 0.5",
+          "service": "(T * 5) + (C * 3) - (D * 2) - (S * 1)",
+          "offset_solo": "4*C-D*S",
+          "offset_real": "4*C-T",
+          "offset_reverse": "4*C+T",
+          "offset_crew": "C",
+          "offset_search": "4*C+T",
+          "silent": "4*C+D*T",
+          "audit": "4*C+D*T",
+          "wrong": "4*C+D*T",
+          "net": "4*C+D*T",
+          "budget4": "C",
+          "budget16": "C",
+          "budget64": "4*C+D*T",
+          "full": "4*C+T",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 96.067897,
+          "audit": 96.067897,
+          "wrong": 96.067897,
+          "net": 96.067897,
+          "budget4": 96.233348,
+          "budget16": 96.233348,
+          "budget64": 96.067897,
+          "full": 96.358418,
+          "fixed": 96.233348
+        }
+      },
+      {
+        "i": 4,
+        "options": [
+          "4*C+D",
+          "C",
+          "4*C-D*S",
+          "4*C+D*S"
+        ],
+        "effects": [
+          [
+            0.240158,
+            0.112504
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0.26541,
+            0.112504
+          ]
+        ],
+        "raw": {
+          "silent": "A",
+          "audit": "D",
+          "wrong": "C",
+          "net": "C"
+        },
+        "policies": {
+          "initial": "(C*3)-(S+T+D)",
+          "real": "(C*3)-(S+T+D)",
+          "reverse": "(C*3)-(S+T+D)",
+          "stall": "(C*3)-(S+T+D)",
+          "fit": "(C*3)-(S+T+D)",
+          "repair": "(C*3)-(S+T+D)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(D*3)-(S+C+T)",
+          "scout": "(S*T*C)-D",
+          "client": "(C*D)-(S+T)",
+          "service": "(T*C)-(S+D)",
+          "offset_solo": "C",
+          "offset_real": "C",
+          "offset_reverse": "C",
+          "offset_crew": "C",
+          "offset_search": "4*C+T",
+          "silent": "4*C+D",
+          "audit": "4*C+D*S",
+          "wrong": "4*C-D*S",
+          "net": "4*C-D*S",
+          "budget4": "4*C+D",
+          "budget16": "4*C+D*S",
+          "budget64": "4*C-D*S",
+          "full": "4*C-D*S",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 96.169849,
+          "audit": 96.133096,
+          "wrong": 96.289962,
+          "net": 96.289962,
+          "budget4": 96.169849,
+          "budget16": 96.133096,
+          "budget64": 96.289962,
+          "full": 96.289962,
+          "fixed": 96.134595
+        }
+      },
+      {
+        "i": 5,
+        "options": [
+          "4*C-D*T",
+          "4*C-S",
+          "C",
+          "4*C-D"
+        ],
+        "effects": [
+          [
+            0.123393,
+            0.248674
+          ],
+          [
+            0.60847,
+            0.045701
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0.123393,
+            0.316583
+          ]
+        ],
+        "raw": {
+          "silent": "A",
+          "audit": "B",
+          "wrong": "D",
+          "net": "S"
+        },
+        "policies": {
+          "initial": "(D*C)-(T+S)",
+          "real": "(D*C)-(T+S)",
+          "reverse": "(D*C)-(T+S)",
+          "stall": "(D*C)-(T+S*S)",
+          "fit": "(C*C)-(T+S*S)",
+          "repair": "(D*C)*(T+S*S)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(D*T)-(S+C)",
+          "scout": "(D*C)-(T+S)",
+          "client": "(D*C)-(T+S)",
+          "service": "(C*T)-(D*S)",
+          "offset_solo": "C",
+          "offset_real": "4*C-D",
+          "offset_reverse": "4*C+D*S",
+          "offset_crew": "C",
+          "offset_search": "4*C+D*T",
+          "silent": "4*C-D*T",
+          "audit": "4*C-S",
+          "wrong": "4*C-D",
+          "net": "C",
+          "budget4": "4*C-D",
+          "budget16": "4*C-S",
+          "budget64": "4*C-S",
+          "full": "4*C+D*T",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 96.768276,
+          "audit": 96.424147,
+          "wrong": 96.673971,
+          "net": 96.415499,
+          "budget4": 96.673971,
+          "budget16": 96.424147,
+          "budget64": 96.424147,
+          "full": 96.346928,
+          "fixed": 96.415499
+        }
+      },
+      {
+        "i": 6,
+        "options": [
+          "4*C-S",
+          "4*C+D*S",
+          "4*C+T",
+          "C"
+        ],
+        "effects": [
+          [
+            0.412368,
+            0.060865
+          ],
+          [
+            0.164325,
+            0.017698
+          ],
+          [
+            0.412368,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "raw": {
+          "silent": "A",
+          "audit": "C",
+          "wrong": "B",
+          "net": "B"
+        },
+        "policies": {
+          "initial": "(D*C)-(T+S)",
+          "real": "(D*C)-(T+S)",
+          "reverse": "(D*C)-(T+S)",
+          "stall": "(D*C)-(T+S*S)",
+          "fit": "(C*C)-(T+S*S)",
+          "repair": "(D*C)*(T+S*S)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(T*C)-(S+D)",
+          "scout": "(D*T)-(C+S)",
+          "client": "(D*C)-(T+S)",
+          "service": "(D*T*C)-(S*3)",
+          "offset_solo": "C",
+          "offset_real": "4*C-D",
+          "offset_reverse": "4*C+T",
+          "offset_crew": "C",
+          "offset_search": "4*C+T",
+          "silent": "4*C-S",
+          "audit": "4*C+T",
+          "wrong": "4*C+D*S",
+          "net": "4*C+D*S",
+          "budget4": "C",
+          "budget16": "4*C+T",
+          "budget64": "4*C+T",
+          "full": "4*C+T",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 95.24315,
+          "audit": 95.292076,
+          "wrong": 95.233563,
+          "net": 95.233563,
+          "budget4": 95.250566,
+          "budget16": 95.292076,
+          "budget64": 95.292076,
+          "full": 95.292076,
+          "fixed": 95.250566
+        }
+      },
+      {
+        "i": 7,
+        "options": [
+          "4*C-T",
+          "4*C-D*S",
+          "4*C-S*T",
+          "C"
+        ],
+        "effects": [
+          [
+            0.025849,
+            0.442488
+          ],
+          [
+            0,
+            0.515132
+          ],
+          [
+            0.025849,
+            0.442488
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "raw": {
+          "silent": "B",
+          "audit": "C",
+          "wrong": "B",
+          "net": "C"
+        },
+        "policies": {
+          "initial": "(D*C)-(T+S)",
+          "real": "(D*C)-(T+S)",
+          "reverse": "(D*C)-(T+S)",
+          "stall": "(D*C)-(T+S*S)",
+          "fit": "(C*C)-(T+S*S)",
+          "repair": "(D*C)*(T+S*S)",
+          "cover": "C",
+          "uniform": "",
+          "shuffled": "(D*S)-(T+C)",
+          "scout": "(D*C)-(T+S)",
+          "client": "(D*C)-(T+S)",
+          "service": "(C*T)-(D*S)",
+          "offset_solo": "C",
+          "offset_real": "4*C-D",
+          "offset_reverse": "4*C+D*S",
+          "offset_crew": "C",
+          "offset_search": "4*C+T",
+          "silent": "4*C-D*S",
+          "audit": "4*C-S*T",
+          "wrong": "4*C-D*S",
+          "net": "4*C-S*T",
+          "budget4": "4*C-S*T",
+          "budget16": "C",
+          "budget64": "C",
+          "full": "4*C+D*T",
+          "fixed": "C"
+        },
+        "loss": {
+          "silent": 96.58844,
+          "audit": 96.686385,
+          "wrong": 96.58844,
+          "net": 96.686385,
+          "budget4": 96.686385,
+          "budget16": 96.597537,
+          "budget64": 96.597537,
+          "full": 96.564344,
+          "fixed": 96.597537
+        }
+      }
+    ]
+  }
+}
