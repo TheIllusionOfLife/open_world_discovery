@@ -29,14 +29,30 @@ def survive(ps, zs):
     ]
 
 
-def propose(s, key, ps, zs, info):
+LETTERS = "ABCDEFGHIJKLMNOP"
+
+
+def alternate(x):
+    x = x.strip()
+    return LETTERS.index(x) if x in tuple(LETTERS) else None
+
+
+def propose(s, key, ps, zs, info, menu):
     data = " ".join(f"{x},{y}:{z}" for (x, y), z in zip(ps, zs, strict=True))
     msg = f"""Infer the exact formula z = sign1*x + sign2*y + term. Each sign is + or -. Term codes P=x*y D=abs(x-y) X=x*x Y=y*y. Observations x,y:z are {data}. {info}
 Output just sign1 sign2 term code as three characters without spaces."""
+    if menu:
+        choices = " ".join(f"{c}={code(i)}" for i, c in enumerate(LETTERS))
+        msg = (
+            msg.split("Output just")[0]
+            + choices
+            + " Choose one letter A through P. Only one letter."
+        )
+        return alternate(s.query("26b", "menu/" + key, msg, "note", 12))
     return decode(s.query("26b", key, msg, "note", 12))
 
 
-def episode(s, row):
+def episode(s, row, menu):
     i = row["i"]
     h = Random(f"law/{i}").choice(row["ids"])
     p = tuple(row["initial"][0])
@@ -63,7 +79,7 @@ def episode(s, row):
             info += f" As checker, I found conflicts on rows {wrong}."
         if a == "filter":
             info += " Matching codes: " + " ".join(map(code, left))
-        ans = propose(s, f"{i}/{a}", ps, zs, info)
+        ans = propose(s, f"{i}/{a}", ps, zs, info, menu)
         if a == "initial":
             first = ans
         pred = first if ans is None else ans
@@ -83,9 +99,9 @@ def episode(s, row):
     return dict(i=i, truth=code(h), arms=results)
 
 
-def run(s):
+def batch(s, menu):
     old = json.loads((ROOT / "probe_surface.json").read_text())["result"]["records"]
-    rows = [episode(s, r) for r in old]
+    rows = [episode(s, r, menu) for r in old]
     metrics = {}
     for a in rows[0]["arms"]:
         ts = [r["arms"][a] for r in rows]
@@ -97,6 +113,10 @@ def run(s):
             },
         )
     return dict(metrics=metrics, records=rows)
+
+
+def run(s):
+    return dict(strict=batch(s, False), menu=batch(s, True))
 
 
 if __name__ == "__main__":

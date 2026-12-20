@@ -1,665 +1,1325 @@
 {
-  "calls": 60,
+  "calls": 120,
   "tokens": [
-    7186,
-    312
+    18029,
+    1032
   ],
   "result": {
-    "metrics": {
-      "initial": {
-        "mse": 4.65979,
-        "match": 0,
-        "consistent": 1,
-        "unique": 0,
-        "changed": 0,
-        "invalid": 10
+    "strict": {
+      "metrics": {
+        "initial": {
+          "mse": 4.65979,
+          "match": 0,
+          "consistent": 1,
+          "unique": 0,
+          "changed": 0,
+          "invalid": 10
+        },
+        "self": {
+          "mse": 4.398549,
+          "match": 1,
+          "consistent": 1,
+          "unique": 10,
+          "changed": 1,
+          "invalid": 11
+        },
+        "fixed": {
+          "mse": 4.515563,
+          "match": 0,
+          "consistent": 0,
+          "unique": 9,
+          "changed": 3,
+          "invalid": 8
+        },
+        "check": {
+          "mse": 4.398549,
+          "match": 1,
+          "consistent": 1,
+          "unique": 10,
+          "changed": 1,
+          "invalid": 11
+        },
+        "filter": {
+          "mse": 3.429677,
+          "match": 3,
+          "consistent": 3,
+          "unique": 10,
+          "changed": 3,
+          "invalid": 9
+        }
       },
-      "self": {
-        "mse": 4.398549,
-        "match": 1,
-        "consistent": 1,
-        "unique": 10,
-        "changed": 1,
-        "invalid": 11
-      },
-      "fixed": {
-        "mse": 4.515563,
-        "match": 0,
-        "consistent": 0,
-        "unique": 9,
-        "changed": 3,
-        "invalid": 8
-      },
-      "check": {
-        "mse": 4.398549,
-        "match": 1,
-        "consistent": 1,
-        "unique": 10,
-        "changed": 1,
-        "invalid": 11
-      },
-      "filter": {
-        "mse": 3.429677,
-        "match": 3,
-        "consistent": 3,
-        "unique": 10,
-        "changed": 3,
-        "invalid": 9
-      }
+      "records": [
+        {
+          "i": 0,
+          "truth": "+-D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            }
+          }
+        },
+        {
+          "i": 1,
+          "truth": "+-X",
+          "arms": {
+            "initial": {
+              "code": "++P",
+              "invalid": false,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 10.73701
+            },
+            "self": {
+              "code": "++P",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 10.73701
+            },
+            "fixed": {
+              "code": "++P",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 10.73701
+            },
+            "check": {
+              "code": "++P",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 10.73701
+            },
+            "filter": {
+              "code": "++P",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 10.73701
+            }
+          }
+        },
+        {
+          "i": 2,
+          "truth": "-+X",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "fixed": {
+              "code": "++P",
+              "invalid": false,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": true,
+              "mse": 4.957881
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 5.160716
+            }
+          }
+        },
+        {
+          "i": 3,
+          "truth": "+-Y",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "fixed": {
+              "code": "++P",
+              "invalid": false,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": true,
+              "mse": 2.203514
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 2.750725
+            }
+          }
+        },
+        {
+          "i": 4,
+          "truth": "+-Y",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "fixed": {
+              "code": "++P",
+              "invalid": false,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": true,
+              "mse": 3.712223
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.692907
+            }
+          }
+        },
+        {
+          "i": 5,
+          "truth": "+-D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            }
+          }
+        },
+        {
+          "i": 6,
+          "truth": "+-X",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            }
+          }
+        },
+        {
+          "i": 7,
+          "truth": "--D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            }
+          }
+        },
+        {
+          "i": 8,
+          "truth": "++X",
+          "arms": {
+            "initial": {
+              "code": "++P",
+              "invalid": false,
+              "match": false,
+              "consistent": true,
+              "unique": false,
+              "changed": false,
+              "mse": 3.134897
+            },
+            "self": {
+              "code": "++X",
+              "invalid": false,
+              "match": true,
+              "consistent": true,
+              "unique": false,
+              "changed": true,
+              "mse": 0.0
+            },
+            "fixed": {
+              "code": "++P",
+              "invalid": false,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.134897
+            },
+            "check": {
+              "code": "++X",
+              "invalid": false,
+              "match": true,
+              "consistent": true,
+              "unique": false,
+              "changed": true,
+              "mse": 0.0
+            },
+            "filter": {
+              "code": "++X",
+              "invalid": false,
+              "match": true,
+              "consistent": true,
+              "unique": false,
+              "changed": true,
+              "mse": 0.0
+            }
+          }
+        },
+        {
+          "i": 9,
+          "truth": "-+D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "filter": {
+              "code": "-+D",
+              "invalid": false,
+              "match": true,
+              "consistent": true,
+              "unique": true,
+              "changed": true,
+              "mse": 0.0
+            }
+          }
+        },
+        {
+          "i": 10,
+          "truth": "+-P",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            }
+          }
+        },
+        {
+          "i": 11,
+          "truth": "-+P",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "filter": {
+              "code": "-+P",
+              "invalid": false,
+              "match": true,
+              "consistent": true,
+              "unique": true,
+              "changed": true,
+              "mse": 0.0
+            }
+          }
+        }
+      ]
     },
-    "records": [
-      {
-        "i": 0,
-        "truth": "+-D",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 1.613059
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.613059
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.613059
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.613059
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.613059
-          }
+    "menu": {
+      "metrics": {
+        "initial": {
+          "mse": 6.201288,
+          "match": 0,
+          "consistent": 0,
+          "unique": 0,
+          "changed": 0,
+          "invalid": 12
+        },
+        "self": {
+          "mse": 6.201288,
+          "match": 0,
+          "consistent": 0,
+          "unique": 10,
+          "changed": 0,
+          "invalid": 12
+        },
+        "fixed": {
+          "mse": 6.201288,
+          "match": 0,
+          "consistent": 0,
+          "unique": 9,
+          "changed": 0,
+          "invalid": 12
+        },
+        "check": {
+          "mse": 6.201288,
+          "match": 0,
+          "consistent": 0,
+          "unique": 10,
+          "changed": 0,
+          "invalid": 12
+        },
+        "filter": {
+          "mse": 6.201288,
+          "match": 0,
+          "consistent": 0,
+          "unique": 10,
+          "changed": 0,
+          "invalid": 12
         }
       },
-      {
-        "i": 1,
-        "truth": "+-X",
-        "arms": {
-          "initial": {
-            "code": "++P",
-            "invalid": false,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 10.73701
-          },
-          "self": {
-            "code": "++P",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 10.73701
-          },
-          "fixed": {
-            "code": "++P",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 10.73701
-          },
-          "check": {
-            "code": "++P",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 10.73701
-          },
-          "filter": {
-            "code": "++P",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 10.73701
+      "records": [
+        {
+          "i": 0,
+          "truth": "+-D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.613059
+            }
+          }
+        },
+        {
+          "i": 1,
+          "truth": "+-X",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 12.039759
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 12.039759
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 12.039759
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 12.039759
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 12.039759
+            }
+          }
+        },
+        {
+          "i": 2,
+          "truth": "-+X",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 5.160716
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 5.160716
+            }
+          }
+        },
+        {
+          "i": 3,
+          "truth": "+-Y",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 2.750725
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 2.750725
+            }
+          }
+        },
+        {
+          "i": 4,
+          "truth": "+-Y",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.692907
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.692907
+            }
+          }
+        },
+        {
+          "i": 5,
+          "truth": "+-D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 1.549512
+            }
+          }
+        },
+        {
+          "i": 6,
+          "truth": "+-X",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 8.304507
+            }
+          }
+        },
+        {
+          "i": 7,
+          "truth": "--D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.0853
+            }
+          }
+        },
+        {
+          "i": 8,
+          "truth": "++X",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 20.330117
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 20.330117
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 20.330117
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 20.330117
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 20.330117
+            }
+          }
+        },
+        {
+          "i": 9,
+          "truth": "-+D",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 4.898346
+            }
+          }
+        },
+        {
+          "i": 10,
+          "truth": "+-P",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 3.262393
+            }
+          }
+        },
+        {
+          "i": 11,
+          "truth": "-+P",
+          "arms": {
+            "initial": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": false,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "self": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "fixed": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "check": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            },
+            "filter": {
+              "code": "?",
+              "invalid": true,
+              "match": false,
+              "consistent": false,
+              "unique": true,
+              "changed": false,
+              "mse": 6.72811
+            }
           }
         }
-      },
-      {
-        "i": 2,
-        "truth": "-+X",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 5.160716
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 5.160716
-          },
-          "fixed": {
-            "code": "++P",
-            "invalid": false,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": true,
-            "mse": 4.957881
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 5.160716
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 5.160716
-          }
-        }
-      },
-      {
-        "i": 3,
-        "truth": "+-Y",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 2.750725
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 2.750725
-          },
-          "fixed": {
-            "code": "++P",
-            "invalid": false,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": true,
-            "mse": 2.203514
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 2.750725
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 2.750725
-          }
-        }
-      },
-      {
-        "i": 4,
-        "truth": "+-Y",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 4.692907
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 4.692907
-          },
-          "fixed": {
-            "code": "++P",
-            "invalid": false,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": true,
-            "mse": 3.712223
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 4.692907
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 4.692907
-          }
-        }
-      },
-      {
-        "i": 5,
-        "truth": "+-D",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 1.549512
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.549512
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.549512
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.549512
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 1.549512
-          }
-        }
-      },
-      {
-        "i": 6,
-        "truth": "+-X",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 8.304507
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 8.304507
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 8.304507
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 8.304507
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 8.304507
-          }
-        }
-      },
-      {
-        "i": 7,
-        "truth": "--D",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 3.0853
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.0853
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.0853
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.0853
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.0853
-          }
-        }
-      },
-      {
-        "i": 8,
-        "truth": "++X",
-        "arms": {
-          "initial": {
-            "code": "++P",
-            "invalid": false,
-            "match": false,
-            "consistent": true,
-            "unique": false,
-            "changed": false,
-            "mse": 3.134897
-          },
-          "self": {
-            "code": "++X",
-            "invalid": false,
-            "match": true,
-            "consistent": true,
-            "unique": false,
-            "changed": true,
-            "mse": 0.0
-          },
-          "fixed": {
-            "code": "++P",
-            "invalid": false,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.134897
-          },
-          "check": {
-            "code": "++X",
-            "invalid": false,
-            "match": true,
-            "consistent": true,
-            "unique": false,
-            "changed": true,
-            "mse": 0.0
-          },
-          "filter": {
-            "code": "++X",
-            "invalid": false,
-            "match": true,
-            "consistent": true,
-            "unique": false,
-            "changed": true,
-            "mse": 0.0
-          }
-        }
-      },
-      {
-        "i": 9,
-        "truth": "-+D",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 4.898346
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 4.898346
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 4.898346
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 4.898346
-          },
-          "filter": {
-            "code": "-+D",
-            "invalid": false,
-            "match": true,
-            "consistent": true,
-            "unique": true,
-            "changed": true,
-            "mse": 0.0
-          }
-        }
-      },
-      {
-        "i": 10,
-        "truth": "+-P",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 3.262393
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.262393
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.262393
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.262393
-          },
-          "filter": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 3.262393
-          }
-        }
-      },
-      {
-        "i": 11,
-        "truth": "-+P",
-        "arms": {
-          "initial": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": false,
-            "changed": false,
-            "mse": 6.72811
-          },
-          "self": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 6.72811
-          },
-          "fixed": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 6.72811
-          },
-          "check": {
-            "code": "?",
-            "invalid": true,
-            "match": false,
-            "consistent": false,
-            "unique": true,
-            "changed": false,
-            "mse": 6.72811
-          },
-          "filter": {
-            "code": "-+P",
-            "invalid": false,
-            "match": true,
-            "consistent": true,
-            "unique": true,
-            "changed": true,
-            "mse": 0.0
-          }
-        }
-      }
-    ]
+      ]
+    }
   }
 }
