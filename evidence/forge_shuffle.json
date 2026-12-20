@@ -1,0 +1,1018 @@
+{
+  "metrics": {
+    "solo": {
+      "selected": "(C*3)-(S+D+T)",
+      "unique": 4,
+      "literal": 5,
+      "error": 97.164821,
+      "permuted": 96.944442,
+      "variety": 7.0625,
+      "beats_cover": 13
+    },
+    "client": {
+      "selected": "C * 5 - S * 2 - T * 3 - D * 1",
+      "unique": 4,
+      "literal": 5,
+      "error": 97.619336,
+      "permuted": 97.399955,
+      "variety": 6.09375,
+      "beats_cover": 0
+    },
+    "scout": {
+      "selected": "(C * 9) - (S * 5) - (T * 3) - D",
+      "unique": 6,
+      "literal": 6,
+      "error": 97.597564,
+      "permuted": 96.830595,
+      "variety": 7,
+      "beats_cover": 20
+    },
+    "service": {
+      "selected": "(C*T)-(D*S)",
+      "unique": 5,
+      "literal": 6,
+      "error": 97.389819,
+      "permuted": 97.38578,
+      "variety": 7.59375,
+      "beats_cover": 1
+    }
+  },
+  "records": {
+    "solo": {
+      "selected": "(C*3)-(S+D+T)",
+      "error": 97.164821,
+      "fit": 96.454738,
+      "unique": 4,
+      "literal": 5,
+      "corrected": {
+        "selected": "(C*3)-(S+D+T)",
+        "error": 97.164821,
+        "fit": 96.454738,
+        "unique": 4,
+        "literal": 5
+      },
+      "permuted": 96.944442,
+      "variety": 7.0625,
+      "beats_cover": 13,
+      "beats_original": 14,
+      "controls": [
+        {
+          "selected": "(C*3)-(T+S+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T+D+S)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(D+T+S)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(S*T)+(D*C)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*D)+(S*T)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(T*S)+(D*C)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T+S+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T+D+S)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T+S+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(D+S+T)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*S)+(C*D)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "(C*3)-(S+T+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C*9)-(D*3)-(S*2)-(T*1)",
+          "error": 96.844796,
+          "fit": 96.561679,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "(C*9)-(D*3)-(S*2)-(T*1)",
+          "error": 96.844796,
+          "fit": 96.561679,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(D+S+T)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(S*T)+(C*D)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(S+D+T)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*S)+(D*T)",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(D+T+S)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(S*T)+(D*C)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(S+T+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*S)+(D*C)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(S*T)+(C*D)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(D*C)+(S*T)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*D)+(S*T)",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*9)-(D*3)-(T*2)-(S*1)",
+          "error": 97.110106,
+          "fit": 96.688018,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(S+T+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T+S+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T+S+D)",
+          "error": 97.164821,
+          "fit": 96.454738,
+          "unique": 8,
+          "literal": 8
+        }
+      ]
+    },
+    "client": {
+      "selected": "C * 5 - S * 2 - T * 3 - D * 1",
+      "error": 97.619336,
+      "fit": 96.632708,
+      "unique": 4,
+      "literal": 5,
+      "corrected": {
+        "selected": "C * 5 - S * 2 - T * 3 - D * 1",
+        "error": 97.619336,
+        "fit": 96.632708,
+        "unique": 4,
+        "literal": 5
+      },
+      "permuted": 97.399955,
+      "variety": 6.09375,
+      "beats_cover": 0,
+      "beats_original": 30,
+      "controls": [
+        {
+          "selected": "(C * 9) - (S * 3) - (D * 2) - (T * 5)",
+          "error": 97.313442,
+          "fit": 96.684119,
+          "unique": 5,
+          "literal": 7
+        },
+        {
+          "selected": "C * 5 - S * 2 - D * 3 - T * 1",
+          "error": 97.221889,
+          "fit": 96.563519,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(D*C)-(T+S)",
+          "error": 97.274655,
+          "fit": 97.111019,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (S * 3) - (D * 2) - (T * 5)",
+          "error": 97.313442,
+          "fit": 96.684119,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "C * 5 - T * 2 - S * 3 - D * 1",
+          "error": 97.528678,
+          "fit": 96.423866,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(T * 9) - (C * 3) - (S * 2) - (D * 5)",
+          "error": 98.677205,
+          "fit": 97.566111,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (T * 3) - (S * 2) - (D * 5)",
+          "error": 97.076454,
+          "fit": 96.692173,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "C * 5 - T * 2 - D * 3 - S * 1",
+          "error": 97.085655,
+          "fit": 96.762124,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(S*C)-(D+T)",
+          "error": 97.395466,
+          "fit": 97.335526,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "(C * 9) - (S * 3) - (T * 2) - (D * 5)",
+          "error": 97.060575,
+          "fit": 96.422084,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "C * 5 - D * 2 - T * 3 - S * 1",
+          "error": 97.206156,
+          "fit": 96.736536,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "C * 5 - T * 2 - S * 3 - D * 1",
+          "error": 97.528678,
+          "fit": 96.423866,
+          "unique": 5,
+          "literal": 7
+        },
+        {
+          "selected": "(C*T)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (D * 3) - (S * 2) - (T * 5)",
+          "error": 97.163003,
+          "fit": 96.70939,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "(C*D)-(S+T)",
+          "error": 97.274655,
+          "fit": 97.111019,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (S * 3) - (D * 2) - (T * 5)",
+          "error": 97.313442,
+          "fit": 96.684119,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (S * 3) - (T * 2) - (D * 5)",
+          "error": 97.060575,
+          "fit": 96.422084,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(S*C)-(D+T)",
+          "error": 97.395466,
+          "fit": 97.335526,
+          "unique": 5,
+          "literal": 7
+        },
+        {
+          "selected": "(C*S)-(T+D)",
+          "error": 97.395466,
+          "fit": 97.335526,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "C * 5 - D * 2 - S * 3 - T * 1",
+          "error": 97.379616,
+          "fit": 96.507794,
+          "unique": 5,
+          "literal": 8
+        },
+        {
+          "selected": "(S*C)-(D+T)",
+          "error": 97.395466,
+          "fit": 97.335526,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(D*C)-(T+S)",
+          "error": 97.274655,
+          "fit": 97.111019,
+          "unique": 5,
+          "literal": 7
+        },
+        {
+          "selected": "(T*D) + (S*C) + 0.5",
+          "error": 97.671005,
+          "fit": 97.803235,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(D*C)-(S+T)",
+          "error": 97.274655,
+          "fit": 97.111019,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "(C*T)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 5,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (T * 3) - (D * 2) - (S * 5)",
+          "error": 97.495346,
+          "fit": 96.458669,
+          "unique": 5,
+          "literal": 7
+        }
+      ]
+    },
+    "scout": {
+      "selected": "(C * 9) - (S * 5) - (T * 3) - D",
+      "error": 97.597564,
+      "fit": 96.514202,
+      "unique": 6,
+      "literal": 6,
+      "corrected": {
+        "selected": "(C * 9) - (S * 5) - (T * 3) - D",
+        "error": 97.597564,
+        "fit": 96.514202,
+        "unique": 6,
+        "literal": 6
+      },
+      "permuted": 96.830595,
+      "variety": 7,
+      "beats_cover": 20,
+      "beats_original": 32,
+      "controls": [
+        {
+          "selected": "(T * S) + (D * C) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 6,
+          "literal": 7
+        },
+        {
+          "selected": "(S * T) + (C * D) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (D * 5) - (S * 3) - T",
+          "error": 97.254363,
+          "fit": 96.460179,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * S) + (D * T) + 9",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T * S) + (C * D) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(D * C) + (S * T) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(S * T) + (C * D) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C * 9) - (S * 5) - (D * 3) - T",
+          "error": 97.265136,
+          "fit": 96.474962,
+          "unique": 5,
+          "literal": 8
+        },
+        {
+          "selected": "(C * D) + (S * T) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (D * 5) - (S * 3) - T",
+          "error": 97.254363,
+          "fit": 96.460179,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (T * 5) - (S * 3) - D",
+          "error": 97.475571,
+          "fit": 96.782102,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 5,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T * S) + (C * D) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T * S) + (D * C) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(D * C) + (T * S) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T * S) + (D * C) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C * S) + (D * T) + 9",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(S * C) + (D * T) + 9",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(T * S) + (C * D) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(C * S) + (T * D) + 9",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 6,
+          "literal": 6
+        },
+        {
+          "selected": "(C * T) + (S * D) + 9",
+          "error": 96.245586,
+          "fit": 97.055691,
+          "unique": 6,
+          "literal": 8
+        },
+        {
+          "selected": "(S * C) + (D * T) + 9",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(S * T) + (C * D) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(D * T) + (S * C) + 9",
+          "error": 96.475661,
+          "fit": 97.048345,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 9) - (D * 5) - (S * 3) - T",
+          "error": 97.254363,
+          "fit": 96.460179,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * D) + (S * T) + 9",
+          "error": 96.496589,
+          "fit": 96.73995,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(S+D)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 8,
+          "literal": 8
+        }
+      ]
+    },
+    "service": {
+      "selected": "(C*T)-(D*S)",
+      "error": 97.389819,
+      "fit": 96.950554,
+      "unique": 5,
+      "literal": 6,
+      "corrected": {
+        "selected": "(C*T)-(D*S)",
+        "error": 97.389819,
+        "fit": 96.950554,
+        "unique": 5,
+        "literal": 6
+      },
+      "permuted": 97.38578,
+      "variety": 7.59375,
+      "beats_cover": 1,
+      "beats_original": 9,
+      "controls": [
+        {
+          "selected": "(C * 5) + (D * 3) - (S * 2) - (T * 1)",
+          "error": 97.640053,
+          "fit": 96.757835,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D*S)",
+          "error": 97.389819,
+          "fit": 96.950554,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * D) - (T + S)",
+          "error": 97.274655,
+          "fit": 97.111019,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C * S) - (T + D)",
+          "error": 97.395466,
+          "fit": 97.335526,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D+S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (D * 3) - (S * 2) - (T * 1)",
+          "error": 97.640053,
+          "fit": 96.757835,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (D * 3) - (S * 2) - (T * 1)",
+          "error": 97.640053,
+          "fit": 96.757835,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(D * 5) + (C * 3) - (S * 2) - (T * 1)",
+          "error": 96.918438,
+          "fit": 97.232111,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (T * 3) - (D * 2) - (S * 1)",
+          "error": 97.009682,
+          "fit": 96.652007,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*S)-(D*T)",
+          "error": 97.534604,
+          "fit": 97.264375,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(D*2)-(S*1)-T",
+          "error": 97.005693,
+          "fit": 96.635352,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C*T)-(S*D)",
+          "error": 97.389819,
+          "fit": 96.950554,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * T) - (D + S)",
+          "error": 97.502864,
+          "fit": 97.036682,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T * 5) + (C * 3) - (S * 2) - (D * 1)",
+          "error": 97.862835,
+          "fit": 96.810538,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(S*2)-(T*1)-D",
+          "error": 97.53367,
+          "fit": 96.444652,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*C)-(D*S)",
+          "error": 97.389819,
+          "fit": 96.950554,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (T * 3) - (S * 2) - (D * 1)",
+          "error": 97.02402,
+          "fit": 96.681558,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T*2)-(D*1)-S",
+          "error": 97.438831,
+          "fit": 96.718729,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T*D*C)-(S*3)",
+          "error": 97.515226,
+          "fit": 97.22014,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(D*2)-(T*1)-S",
+          "error": 97.005693,
+          "fit": 96.635352,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(T * 5) + (C * 3) - (S * 2) - (D * 1)",
+          "error": 97.862835,
+          "fit": 96.810538,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T*2)-(D*1)-S",
+          "error": 97.438831,
+          "fit": 96.718729,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T*2)-(S*1)-D",
+          "error": 97.438831,
+          "fit": 96.718729,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (T * 3) - (S * 2) - (D * 1)",
+          "error": 97.02402,
+          "fit": 96.681558,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T*2)-(D*1)-S",
+          "error": 97.438831,
+          "fit": 96.718729,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*T)-(S*D)",
+          "error": 97.389819,
+          "fit": 96.950554,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C*3)-(T*2)-(D*1)-S",
+          "error": 97.438831,
+          "fit": 96.718729,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (T * 3) - (D * 2) - (S * 1)",
+          "error": 97.009682,
+          "fit": 96.652007,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C*3)-(T*2)-(D*1)-S",
+          "error": 97.438831,
+          "fit": 96.718729,
+          "unique": 8,
+          "literal": 8
+        },
+        {
+          "selected": "(C * 5) + (T * 3) - (S * 2) - (D * 1)",
+          "error": 97.02402,
+          "fit": 96.681558,
+          "unique": 7,
+          "literal": 8
+        },
+        {
+          "selected": "(T * 5) + (C * 3) - (D * 2) - (S * 1)",
+          "error": 97.836454,
+          "fit": 97.07384,
+          "unique": 7,
+          "literal": 7
+        },
+        {
+          "selected": "(C*T)-(S*D)",
+          "error": 97.389819,
+          "fit": 96.950554,
+          "unique": 8,
+          "literal": 8
+        }
+      ]
+    }
+  }
+}
