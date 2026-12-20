@@ -1,0 +1,297 @@
+{
+  "calls": 24,
+  "tokens": [
+    4368,
+    48
+  ],
+  "result": {
+    "estimate": 1.0,
+    "detail": {
+      "seen": 17,
+      "missing": 18,
+      "fixed": 17
+    },
+    "differences": {
+      "replay": {
+        "mean": 0.010416666666666666,
+        "by_block": [
+          0.0,
+          -0.125,
+          0.0,
+          0.0,
+          0.0,
+          -0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.125,
+          0.125
+        ],
+        "wins": 3,
+        "losses": 2
+      },
+      "address": {
+        "mean": 0.0625,
+        "by_block": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.0,
+          0.0,
+          0.125,
+          0.25,
+          0.25
+        ],
+        "wins": 4,
+        "losses": 0
+      },
+      "practice": {
+        "mean": 0.0625,
+        "by_block": [
+          0.125,
+          0.0,
+          -0.125,
+          0.125,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.125,
+          0.125,
+          0.125,
+          0.25
+        ],
+        "wins": 6,
+        "losses": 1
+      }
+    },
+    "long_notes": 0,
+    "empty": 0,
+    "accuracy": 0.8645833333333334,
+    "exact": 13,
+    "invalid": 0,
+    "cases": [
+      {
+        "block": 0,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (1,L,1) (0,R,1) (1,L,1) (0,L,1) (0,R,0) (1,L,1)",
+        "valid": true,
+        "policy": "RL",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 0,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (1,L,1) (0,R,1) (1,L,1) (0,L,1) (0,R,0) (1,L,1)",
+        "valid": true,
+        "policy": "LR",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 1,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (1,R,1) (0,R,0) (0,L,1) (1,R,1) (0,R,1) (1,L,0)",
+        "valid": true,
+        "policy": "RL",
+        "accuracy": 0.5,
+        "estimate": 1.0
+      },
+      {
+        "block": 1,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (1,R,1) (0,R,0) (0,L,1) (1,R,1) (0,R,1) (1,L,0)",
+        "valid": true,
+        "policy": "LR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 2,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (1,L,1) (0,R,1) (0,R,1) (1,L,1) (1,L,1) (0,R,1)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 2,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (1,L,1) (0,R,1) (0,R,1) (1,L,1) (1,L,1) (0,R,1)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 3,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (1,R,1) (1,L,1) (0,R,1) (0,R,1) (0,L,1) (1,L,0)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 3,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (1,R,1) (1,L,1) (0,R,1) (0,R,1) (0,L,1) (1,L,0)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 4,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (0,R,1) (0,L,1) (1,R,0) (1,L,1) (1,L,1) (0,L,1)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 4,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (0,R,1) (0,L,1) (1,R,0) (1,L,1) (1,L,1) (0,L,1)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 5,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (1,R,1) (1,R,1) (1,R,1) (0,L,1) (0,R,1) (0,L,1)",
+        "valid": true,
+        "policy": "LR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 5,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (1,R,1) (1,R,1) (1,R,1) (0,L,1) (0,R,1) (0,L,1)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 6,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (1,R,0) (0,L,1) (0,L,0) (0,L,0) (1,L,1) (1,R,0)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 6,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (1,R,0) (0,L,1) (0,L,0) (0,L,0) (1,L,1) (1,R,0)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 7,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (0,L,0) (0,R,1) (1,R,1) (0,R,1) (1,L,0) (1,L,0)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 7,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (0,L,0) (0,R,1) (1,R,1) (0,R,1) (1,L,0) (1,L,0)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 8,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (0,R,1) (0,R,1) (1,R,1) (0,R,0) (1,R,1) (1,R,0)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 8,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (0,R,1) (0,R,1) (1,R,1) (0,R,0) (1,R,1) (1,R,0)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.5,
+        "estimate": 1.0
+      },
+      {
+        "block": 9,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (0,R,1) (1,L,1) (1,L,0) (0,L,1) (0,R,0) (1,R,1)",
+        "valid": true,
+        "policy": "LL",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 9,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (0,R,1) (1,L,1) (1,L,0) (0,L,1) (0,R,0) (1,R,1)",
+        "valid": true,
+        "policy": "LR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 10,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (0,R,1) (1,R,1) (1,R,0) (1,R,0) (0,R,1) (0,L,0)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 0.75,
+        "estimate": 1.0
+      },
+      {
+        "block": 10,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (0,R,1) (1,R,1) (1,R,0) (1,R,0) (0,R,1) (0,L,0)",
+        "valid": true,
+        "policy": "RL",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 11,
+        "seen": 0,
+        "note": "Trial (state, sensor, success): (0,R,1) (1,L,1) (0,R,1) (1,L,0) (0,R,1) (1,R,1)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      },
+      {
+        "block": 11,
+        "seen": 1,
+        "note": "Trial (state, sensor, success): (0,R,1) (1,L,1) (0,R,1) (1,L,0) (0,R,1) (1,R,1)",
+        "valid": true,
+        "policy": "RR",
+        "accuracy": 1.0,
+        "estimate": 1.0
+      }
+    ]
+  }
+}
