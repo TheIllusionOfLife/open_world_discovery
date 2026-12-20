@@ -32,6 +32,10 @@ def survive(ps, zs):
 LETTERS = "ABCDEFGHIJKLMNOP"
 
 
+def order(i):
+    return Random(f"forced/{i}").sample(range(16), 16)
+
+
 def alternate(x):
     x = x.strip()
     return LETTERS.index(x) if x in tuple(LETTERS) else None
@@ -41,6 +45,25 @@ def propose(s, key, ps, zs, info, menu):
     data = " ".join(f"{x},{y}:{z}" for (x, y), z in zip(ps, zs, strict=True))
     msg = f"""Infer the exact formula z = sign1*x + sign2*y + term. Each sign is + or -. Term codes P=x*y D=abs(x-y) X=x*x Y=y*y. Observations x,y:z are {data}. {info}
 Output just sign1 sign2 term code as three characters without spaces."""
+    if menu == "forced":
+        ids = order(int(key.split("/")[0]))
+        choices = " ".join(f"{c}={code(i)}" for c, i in zip(LETTERS, ids, strict=True))
+        msg = (
+            msg.split("Output just")[0]
+            + choices
+            + " Choose one letter A through P. Only one letter."
+        )
+        ans = s.query(
+            "26b",
+            "forced/" + key,
+            msg,
+            "json",
+            8,
+            labels=LETTERS,
+            allow_padding=True,
+            wide_menu=True,
+        )
+        return ids[LETTERS.index(ans)] if ans else None
     if menu:
         choices = " ".join(f"{c}={code(i)}" for i, c in enumerate(LETTERS))
         msg = (
@@ -116,7 +139,15 @@ def batch(s, menu):
 
 
 def run(s):
-    return dict(strict=batch(s, False), menu=batch(s, True))
+    strict = batch(s, False)
+    menu = batch(s, True)
+    forced = batch(s, "forced")
+    return dict(
+        strict=strict,
+        menu=menu,
+        forced=forced,
+        first_hits=sum(r["truth"] == code(order(r["i"])[0]) for r in forced["records"]),
+    )
 
 
 if __name__ == "__main__":
