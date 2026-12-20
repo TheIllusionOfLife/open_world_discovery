@@ -1,0 +1,70 @@
+{
+  "calls": 36,
+  "tokens": [
+    9595,
+    618
+  ],
+  "result": {
+    "metrics": {
+      "none": {
+        "valid": 12,
+        "interaction": 6,
+        "simple": 7
+      },
+      "plain": {
+        "valid": 12,
+        "interaction": 6,
+        "simple": 6
+      },
+      "tested": {
+        "valid": 12,
+        "interaction": 1,
+        "simple": 12
+      }
+    },
+    "notes": {
+      "none": [
+        "Iteratively add features that most significantly reduce error, then prune redundant or detrimental components.",
+        "Try adding features individually, then test small combinations of existing features to find the most impactful interactions.",
+        "Iteratively test small modifications to existing feature combinations to identify beneficial scaling or additive adjustments.",
+        "Try adding features individually, then test simple multiplicative or divisive combinations of existing features.",
+        "Try combining existing features using multiplication and division to capture non-linear interactions.",
+        "Iteratively add non-linear transformations and interaction terms, then prune redundant features to minimize error.",
+        "Test simple arithmetic combinations of existing features and their scaled versions to find incremental error reductions.",
+        "Prioritize simple ratios of features to weights and test combinations of multiplicative interactions.",
+        "Iteratively add features that decrease error, then test simple feature transformations or combinations.",
+        "Test simple arithmetic combinations of existing features to find non-linear relationships that reduce error.",
+        "Try combining existing features using division and normalization to capture relative proportions and scale-invariant relationships.",
+        "Prioritize testing simple ratios and products of single features before combining multiple variables into complex structures."
+      ],
+      "plain": [
+        "Prioritize testing individual features before exploring complex combinations of multiple variables.",
+        "Prioritize testing smaller subsets of features before attempting complex feature interactions or transformations.",
+        "Try adding features that interact through division or scaling to reduce error.",
+        "Prioritize testing smaller subsets of features by removing less impactful columns from the full set.",
+        "Prioritize testing simple multiplicative interactions between features before exploring complex divisions or additive offsets.",
+        "Prioritize testing simple interactions between features before adding complex transformations or additive terms.",
+        "Iteratively test simple arithmetic combinations of existing features and small constant offsets to find incremental error reductions.",
+        "Prioritize testing simple interactions between features before exploring more complex combinations.",
+        "Prioritize testing individual features before combining them to identify the strongest single predictors.",
+        "Test simple arithmetic combinations of existing features to find non-linear relationships that reduce error.",
+        "Try normalizing existing features by their sum or mean to capture relative proportions.",
+        "Prioritize testing single features before exploring complex interactions or transformations."
+      ],
+      "tested": [
+        "Prioritize testing single features and simple combinations before exploring complex nested operations.",
+        "Prioritize testing combinations of features that significantly reduce error in previous iterations.",
+        "Prioritize testing simpler feature combinations that maintain the core structure of the most successful previous models.",
+        "Prioritize testing individual features and simple combinations of high-impact columns to identify strong baseline components.",
+        "Prioritize testing simple combinations of features before exploring complex nested operations.",
+        "Iteratively prune operations from the best performing complex feature combination to find the simplest effective model.",
+        "Iteratively test simple arithmetic combinations of existing features and small constant offsets to find incremental error reductions.",
+        "Prioritize testing simpler combinations of features that previously yielded the lowest error rates.",
+        "Prioritize adding features that significantly reduce error, then simplify the best model by removing components that minimally impact performance.",
+        "Simplify complex expressions by removing operations one by one to find the most effective reduction in error.",
+        "Prioritize testing simpler versions of the current best performing feature combination.",
+        "Prioritize testing single features and simple products before exploring complex divisions or additive offsets."
+      ]
+    }
+  }
+}
