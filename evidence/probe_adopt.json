@@ -1,0 +1,3595 @@
+{
+  "calls": 64,
+  "tokens": [
+    4860,
+    128
+  ],
+  "result": {
+    "all": {
+      "cpu": {
+        "always": {
+          "error": 93.665632,
+          "used": 96,
+          "harm": 24,
+          "missed": 0
+        },
+        "never": {
+          "error": 100,
+          "used": 0,
+          "harm": 0,
+          "missed": 72
+        },
+        "mean": {
+          "error": 94.673528,
+          "used": 67,
+          "harm": 16,
+          "missed": 21
+        },
+        "majority": {
+          "error": 99.780786,
+          "used": 5,
+          "harm": 2,
+          "missed": 69
+        },
+        "oracle": {
+          "error": 92.25479,
+          "used": 72,
+          "harm": 0,
+          "missed": 0
+        }
+      },
+      "bike": {
+        "always": {
+          "error": 96.430003,
+          "used": 96,
+          "harm": 28,
+          "missed": 0
+        },
+        "never": {
+          "error": 100,
+          "used": 0,
+          "harm": 0,
+          "missed": 68
+        },
+        "mean": {
+          "error": 97.799337,
+          "used": 60,
+          "harm": 20,
+          "missed": 28
+        },
+        "majority": {
+          "error": 99.659786,
+          "used": 9,
+          "harm": 4,
+          "missed": 63
+        },
+        "oracle": {
+          "error": 95.146217,
+          "used": 68,
+          "harm": 0,
+          "missed": 0
+        }
+      }
+    },
+    "subset": {
+      "cpu": {
+        "always": {
+          "error": 93.542951,
+          "used": 16,
+          "harm": 3,
+          "missed": 0
+        },
+        "never": {
+          "error": 100,
+          "used": 0,
+          "harm": 0,
+          "missed": 13
+        },
+        "mean": {
+          "error": 94.089895,
+          "used": 10,
+          "harm": 1,
+          "missed": 4
+        },
+        "majority": {
+          "error": 99.27565,
+          "used": 1,
+          "harm": 0,
+          "missed": 12
+        },
+        "solo": {
+          "error": 93.542951,
+          "used": 16,
+          "harm": 3,
+          "missed": 0
+        },
+        "ops": {
+          "error": 93.542951,
+          "used": 16,
+          "harm": 3,
+          "missed": 0
+        },
+        "oracle": {
+          "error": 91.824168,
+          "used": 13,
+          "harm": 0,
+          "missed": 0
+        }
+      },
+      "bike": {
+        "always": {
+          "error": 94.679436,
+          "used": 16,
+          "harm": 3,
+          "missed": 0
+        },
+        "never": {
+          "error": 100,
+          "used": 0,
+          "harm": 0,
+          "missed": 13
+        },
+        "mean": {
+          "error": 94.7928,
+          "used": 14,
+          "harm": 3,
+          "missed": 2
+        },
+        "majority": {
+          "error": 100.057198,
+          "used": 1,
+          "harm": 1,
+          "missed": 13
+        },
+        "solo": {
+          "error": 94.679436,
+          "used": 16,
+          "harm": 3,
+          "missed": 0
+        },
+        "ops": {
+          "error": 94.679436,
+          "used": 16,
+          "harm": 3,
+          "missed": 0
+        },
+        "oracle": {
+          "error": 94.471189,
+          "used": 13,
+          "harm": 0,
+          "missed": 0
+        }
+      }
+    },
+    "records": {
+      "cpu": [
+        {
+          "i": 0,
+          "k": "cpu",
+          "j": 1,
+          "delta": -9.971262,
+          "wins": 1,
+          "losses": 5,
+          "actual": 98.030685,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 1,
+          "k": "cpu",
+          "j": 1,
+          "delta": -1.336806,
+          "wins": 1,
+          "losses": 1,
+          "actual": 91.531229,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 2,
+          "k": "cpu",
+          "j": 1,
+          "delta": 17.247251,
+          "wins": 3,
+          "losses": 4,
+          "actual": 80.677361,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 3,
+          "k": "cpu",
+          "j": 0,
+          "delta": 10.102511,
+          "wins": 5,
+          "losses": 4,
+          "actual": 96.356064,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 4,
+          "k": "cpu",
+          "j": 0,
+          "delta": 7.960428,
+          "wins": 6,
+          "losses": 2,
+          "actual": 105.055702,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": false
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 5,
+          "k": "cpu",
+          "j": 0,
+          "delta": 7.241433,
+          "wins": 2,
+          "losses": 2,
+          "actual": 91.700615,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 6,
+          "k": "cpu",
+          "j": 2,
+          "delta": 5.842403,
+          "wins": 7,
+          "losses": 3,
+          "actual": 88.410402,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 7,
+          "k": "cpu",
+          "j": 1,
+          "delta": -1.291371,
+          "wins": 3,
+          "losses": 4,
+          "actual": 93.830559,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 8,
+          "k": "cpu",
+          "j": 1,
+          "delta": 2.745565,
+          "wins": 1,
+          "losses": 1,
+          "actual": 85.625953,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 9,
+          "k": "cpu",
+          "j": 0,
+          "delta": -13.727712,
+          "wins": 4,
+          "losses": 6,
+          "actual": 109.100171,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": false
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 10,
+          "k": "cpu",
+          "j": 0,
+          "delta": -0.96959,
+          "wins": 4,
+          "losses": 6,
+          "actual": 113.344654,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": false
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 11,
+          "k": "cpu",
+          "j": 2,
+          "delta": 14.108142,
+          "wins": 6,
+          "losses": 4,
+          "actual": 95.95682,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 12,
+          "k": "cpu",
+          "j": 1,
+          "delta": -11.266419,
+          "wins": 3,
+          "losses": 5,
+          "actual": 85.411591,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 13,
+          "k": "cpu",
+          "j": 0,
+          "delta": 6.85775,
+          "wins": 2,
+          "losses": 3,
+          "actual": 82.667594,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 14,
+          "k": "cpu",
+          "j": 0,
+          "delta": 17.703738,
+          "wins": 6,
+          "losses": 0,
+          "actual": 86.913994,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 15,
+          "k": "cpu",
+          "j": 0,
+          "delta": 4.73278,
+          "wins": 3,
+          "losses": 3,
+          "actual": 92.073819,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 16,
+          "k": "cpu",
+          "j": 1,
+          "delta": -5.533893,
+          "wins": 2,
+          "losses": 4,
+          "actual": 97.572195,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 17,
+          "k": "cpu",
+          "j": 2,
+          "delta": 3.43637,
+          "wins": 4,
+          "losses": 2,
+          "actual": 84.956124,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 18,
+          "k": "cpu",
+          "j": 2,
+          "delta": 3.262336,
+          "wins": 4,
+          "losses": 3,
+          "actual": 99.736139,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 19,
+          "k": "cpu",
+          "j": 1,
+          "delta": 2.309629,
+          "wins": 3,
+          "losses": 2,
+          "actual": 94.098198,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 20,
+          "k": "cpu",
+          "j": 0,
+          "delta": 12.870802,
+          "wins": 3,
+          "losses": 1,
+          "actual": 92.785805,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 21,
+          "k": "cpu",
+          "j": 2,
+          "delta": 17.810318,
+          "wins": 4,
+          "losses": 0,
+          "actual": 90.06515,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 22,
+          "k": "cpu",
+          "j": 2,
+          "delta": 14.865413,
+          "wins": 4,
+          "losses": 1,
+          "actual": 88.482424,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 23,
+          "k": "cpu",
+          "j": 2,
+          "delta": 18.611712,
+          "wins": 2,
+          "losses": 2,
+          "actual": 78.341402,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 24,
+          "k": "cpu",
+          "j": 0,
+          "delta": -6.877755,
+          "wins": 0,
+          "losses": 3,
+          "actual": 95.567541,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 25,
+          "k": "cpu",
+          "j": 2,
+          "delta": 18.564965,
+          "wins": 4,
+          "losses": 1,
+          "actual": 94.512088,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 26,
+          "k": "cpu",
+          "j": 1,
+          "delta": 22.005302,
+          "wins": 6,
+          "losses": 2,
+          "actual": 78.266029,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 27,
+          "k": "cpu",
+          "j": 1,
+          "delta": 2.247991,
+          "wins": 6,
+          "losses": 2,
+          "actual": 88.209444,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 28,
+          "k": "cpu",
+          "j": 2,
+          "delta": -15.523535,
+          "wins": 1,
+          "losses": 4,
+          "actual": 80.466203,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 29,
+          "k": "cpu",
+          "j": 2,
+          "delta": -1.279919,
+          "wins": 2,
+          "losses": 2,
+          "actual": 96.883688,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 30,
+          "k": "cpu",
+          "j": 2,
+          "delta": 22.004359,
+          "wins": 3,
+          "losses": 0,
+          "actual": 94.01524,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 31,
+          "k": "cpu",
+          "j": 2,
+          "delta": 15.517519,
+          "wins": 3,
+          "losses": 1,
+          "actual": 77.212145,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 32,
+          "k": "cpu",
+          "j": 0,
+          "delta": -0.360501,
+          "wins": 1,
+          "losses": 3,
+          "actual": 96.46058,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 33,
+          "k": "cpu",
+          "j": 0,
+          "delta": 22.150274,
+          "wins": 6,
+          "losses": 2,
+          "actual": 101.391715,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 34,
+          "k": "cpu",
+          "j": 0,
+          "delta": 14.487115,
+          "wins": 4,
+          "losses": 1,
+          "actual": 100.877695,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 35,
+          "k": "cpu",
+          "j": 2,
+          "delta": 13.161414,
+          "wins": 4,
+          "losses": 2,
+          "actual": 88.176894,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 36,
+          "k": "cpu",
+          "j": 2,
+          "delta": 7.674586,
+          "wins": 5,
+          "losses": 1,
+          "actual": 103.028511,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 37,
+          "k": "cpu",
+          "j": 2,
+          "delta": 12.731347,
+          "wins": 1,
+          "losses": 0,
+          "actual": 67.966821,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 38,
+          "k": "cpu",
+          "j": 1,
+          "delta": 14.85117,
+          "wins": 7,
+          "losses": 1,
+          "actual": 86.070064,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 39,
+          "k": "cpu",
+          "j": 0,
+          "delta": 19.558546,
+          "wins": 5,
+          "losses": 2,
+          "actual": 96.797078,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 40,
+          "k": "cpu",
+          "j": 2,
+          "delta": -23.756726,
+          "wins": 2,
+          "losses": 5,
+          "actual": 93.946974,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 41,
+          "k": "cpu",
+          "j": 1,
+          "delta": 7.515886,
+          "wins": 3,
+          "losses": 1,
+          "actual": 80.071063,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 42,
+          "k": "cpu",
+          "j": 0,
+          "delta": 18.465452,
+          "wins": 5,
+          "losses": 1,
+          "actual": 89.899386,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 43,
+          "k": "cpu",
+          "j": 1,
+          "delta": 5.588549,
+          "wins": 7,
+          "losses": 5,
+          "actual": 119.537714,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 44,
+          "k": "cpu",
+          "j": 2,
+          "delta": -1.533372,
+          "wins": 1,
+          "losses": 1,
+          "actual": 94.242222,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 45,
+          "k": "cpu",
+          "j": 0,
+          "delta": 8.995271,
+          "wins": 4,
+          "losses": 2,
+          "actual": 97.222347,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 46,
+          "k": "cpu",
+          "j": 2,
+          "delta": -3.445287,
+          "wins": 3,
+          "losses": 5,
+          "actual": 94.699488,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 47,
+          "k": "cpu",
+          "j": 2,
+          "delta": 5.342496,
+          "wins": 4,
+          "losses": 5,
+          "actual": 106.686261,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 48,
+          "k": "cpu",
+          "j": 2,
+          "delta": -11.319036,
+          "wins": 0,
+          "losses": 3,
+          "actual": 105.343112,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 49,
+          "k": "cpu",
+          "j": 0,
+          "delta": -22.742609,
+          "wins": 2,
+          "losses": 5,
+          "actual": 102.492917,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 50,
+          "k": "cpu",
+          "j": 0,
+          "delta": 8.896324,
+          "wins": 4,
+          "losses": 2,
+          "actual": 87.984876,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 51,
+          "k": "cpu",
+          "j": 2,
+          "delta": 14.193349,
+          "wins": 3,
+          "losses": 0,
+          "actual": 78.178269,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 52,
+          "k": "cpu",
+          "j": 2,
+          "delta": 13.940623,
+          "wins": 7,
+          "losses": 3,
+          "actual": 84.601553,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 53,
+          "k": "cpu",
+          "j": 1,
+          "delta": 12.893068,
+          "wins": 5,
+          "losses": 1,
+          "actual": 111.784649,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 54,
+          "k": "cpu",
+          "j": 0,
+          "delta": -4.507328,
+          "wins": 4,
+          "losses": 5,
+          "actual": 94.92414,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 55,
+          "k": "cpu",
+          "j": 1,
+          "delta": 5.947451,
+          "wins": 5,
+          "losses": 2,
+          "actual": 111.831286,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 56,
+          "k": "cpu",
+          "j": 1,
+          "delta": -15.761334,
+          "wins": 0,
+          "losses": 6,
+          "actual": 86.113691,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 57,
+          "k": "cpu",
+          "j": 2,
+          "delta": 10.903959,
+          "wins": 2,
+          "losses": 1,
+          "actual": 81.003546,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 58,
+          "k": "cpu",
+          "j": 2,
+          "delta": 15.0119,
+          "wins": 5,
+          "losses": 2,
+          "actual": 85.48644,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 59,
+          "k": "cpu",
+          "j": 2,
+          "delta": -1.210734,
+          "wins": 4,
+          "losses": 4,
+          "actual": 104.902578,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 60,
+          "k": "cpu",
+          "j": 2,
+          "delta": 17.483432,
+          "wins": 6,
+          "losses": 1,
+          "actual": 103.697739,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 61,
+          "k": "cpu",
+          "j": 0,
+          "delta": -20.51862,
+          "wins": 1,
+          "losses": 4,
+          "actual": 95.314599,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 62,
+          "k": "cpu",
+          "j": 0,
+          "delta": 12.05641,
+          "wins": 5,
+          "losses": 3,
+          "actual": 92.122558,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 63,
+          "k": "cpu",
+          "j": 2,
+          "delta": 18.692656,
+          "wins": 6,
+          "losses": 2,
+          "actual": 107.987059,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 64,
+          "k": "cpu",
+          "j": 0,
+          "delta": 13.702367,
+          "wins": 5,
+          "losses": 0,
+          "actual": 95.095266,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 65,
+          "k": "cpu",
+          "j": 0,
+          "delta": 15.16576,
+          "wins": 4,
+          "losses": 1,
+          "actual": 91.373715,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 66,
+          "k": "cpu",
+          "j": 1,
+          "delta": 21.293423,
+          "wins": 5,
+          "losses": 1,
+          "actual": 104.937163,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 67,
+          "k": "cpu",
+          "j": 2,
+          "delta": 12.110806,
+          "wins": 3,
+          "losses": 0,
+          "actual": 87.790375,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 68,
+          "k": "cpu",
+          "j": 0,
+          "delta": -2.323644,
+          "wins": 1,
+          "losses": 2,
+          "actual": 91.670953,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 69,
+          "k": "cpu",
+          "j": 1,
+          "delta": -0.895032,
+          "wins": 2,
+          "losses": 4,
+          "actual": 92.386681,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 70,
+          "k": "cpu",
+          "j": 2,
+          "delta": 11.263212,
+          "wins": 4,
+          "losses": 1,
+          "actual": 84.791813,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 71,
+          "k": "cpu",
+          "j": 2,
+          "delta": -10.658115,
+          "wins": 0,
+          "losses": 3,
+          "actual": 86.854248,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 72,
+          "k": "cpu",
+          "j": 1,
+          "delta": 2.549077,
+          "wins": 3,
+          "losses": 3,
+          "actual": 99.958085,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 73,
+          "k": "cpu",
+          "j": 0,
+          "delta": 4.143575,
+          "wins": 3,
+          "losses": 1,
+          "actual": 101.910098,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 74,
+          "k": "cpu",
+          "j": 1,
+          "delta": 4.419723,
+          "wins": 7,
+          "losses": 5,
+          "actual": 100.335723,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 75,
+          "k": "cpu",
+          "j": 0,
+          "delta": 10.569219,
+          "wins": 4,
+          "losses": 1,
+          "actual": 91.436051,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 76,
+          "k": "cpu",
+          "j": 0,
+          "delta": 12.188727,
+          "wins": 4,
+          "losses": 4,
+          "actual": 95.544636,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 77,
+          "k": "cpu",
+          "j": 1,
+          "delta": 6.320528,
+          "wins": 5,
+          "losses": 2,
+          "actual": 83.87244,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 78,
+          "k": "cpu",
+          "j": 0,
+          "delta": 22.476951,
+          "wins": 6,
+          "losses": 3,
+          "actual": 77.925628,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 79,
+          "k": "cpu",
+          "j": 0,
+          "delta": 6.941775,
+          "wins": 3,
+          "losses": 4,
+          "actual": 105.526505,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 80,
+          "k": "cpu",
+          "j": 1,
+          "delta": -9.56294,
+          "wins": 2,
+          "losses": 5,
+          "actual": 101.625421,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 81,
+          "k": "cpu",
+          "j": 0,
+          "delta": 14.338121,
+          "wins": 4,
+          "losses": 1,
+          "actual": 100.185288,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 82,
+          "k": "cpu",
+          "j": 2,
+          "delta": -4.547176,
+          "wins": 3,
+          "losses": 5,
+          "actual": 99.673674,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 83,
+          "k": "cpu",
+          "j": 1,
+          "delta": -6.064565,
+          "wins": 3,
+          "losses": 1,
+          "actual": 95.840919,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 84,
+          "k": "cpu",
+          "j": 0,
+          "delta": 0.258936,
+          "wins": 3,
+          "losses": 3,
+          "actual": 93.355714,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 85,
+          "k": "cpu",
+          "j": 0,
+          "delta": 4.232365,
+          "wins": 4,
+          "losses": 4,
+          "actual": 95.86668,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 86,
+          "k": "cpu",
+          "j": 0,
+          "delta": 8.868218,
+          "wins": 3,
+          "losses": 2,
+          "actual": 91.061499,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 87,
+          "k": "cpu",
+          "j": 2,
+          "delta": 3.105624,
+          "wins": 5,
+          "losses": 3,
+          "actual": 86.433756,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 88,
+          "k": "cpu",
+          "j": 2,
+          "delta": 10.388207,
+          "wins": 2,
+          "losses": 1,
+          "actual": 99.208282,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 89,
+          "k": "cpu",
+          "j": 1,
+          "delta": -3.961584,
+          "wins": 3,
+          "losses": 2,
+          "actual": 102.801425,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 90,
+          "k": "cpu",
+          "j": 1,
+          "delta": 26.492734,
+          "wins": 5,
+          "losses": 0,
+          "actual": 79.94667,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 91,
+          "k": "cpu",
+          "j": 2,
+          "delta": 13.128426,
+          "wins": 2,
+          "losses": 3,
+          "actual": 82.512891,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 92,
+          "k": "cpu",
+          "j": 0,
+          "delta": -0.0,
+          "wins": 1,
+          "losses": 1,
+          "actual": 91.518527,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 93,
+          "k": "cpu",
+          "j": 1,
+          "delta": -2.911718,
+          "wins": 2,
+          "losses": 4,
+          "actual": 110.6913,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 94,
+          "k": "cpu",
+          "j": 1,
+          "delta": 9.848122,
+          "wins": 4,
+          "losses": 1,
+          "actual": 90.702229,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 95,
+          "k": "cpu",
+          "j": 1,
+          "delta": 6.489021,
+          "wins": 5,
+          "losses": 6,
+          "actual": 100.366158,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        }
+      ],
+      "bike": [
+        {
+          "i": 0,
+          "k": "bike",
+          "j": 0,
+          "delta": 7.241683,
+          "wins": 6,
+          "losses": 2,
+          "actual": 97.615196,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 1,
+          "k": "bike",
+          "j": 2,
+          "delta": 10.949868,
+          "wins": 2,
+          "losses": 4,
+          "actual": 89.127784,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 2,
+          "k": "bike",
+          "j": 2,
+          "delta": 6.994536,
+          "wins": 2,
+          "losses": 1,
+          "actual": 82.791126,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 3,
+          "k": "bike",
+          "j": 2,
+          "delta": -7.592068,
+          "wins": 4,
+          "losses": 4,
+          "actual": 99.628489,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 4,
+          "k": "bike",
+          "j": 2,
+          "delta": 5.290567,
+          "wins": 4,
+          "losses": 3,
+          "actual": 89.01854,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 5,
+          "k": "bike",
+          "j": 1,
+          "delta": 3.442794,
+          "wins": 1,
+          "losses": 0,
+          "actual": 89.119379,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 6,
+          "k": "bike",
+          "j": 1,
+          "delta": 18.535,
+          "wins": 2,
+          "losses": 0,
+          "actual": 101.511755,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": false
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 7,
+          "k": "bike",
+          "j": 1,
+          "delta": -3.997813,
+          "wins": 1,
+          "losses": 4,
+          "actual": 98.55768,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 8,
+          "k": "bike",
+          "j": 1,
+          "delta": 10.317213,
+          "wins": 2,
+          "losses": 2,
+          "actual": 99.749819,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 9,
+          "k": "bike",
+          "j": 2,
+          "delta": 37.423313,
+          "wins": 6,
+          "losses": 0,
+          "actual": 94.552284,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 10,
+          "k": "bike",
+          "j": 1,
+          "delta": 10.405061,
+          "wins": 2,
+          "losses": 1,
+          "actual": 100.90502,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": false
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 11,
+          "k": "bike",
+          "j": 2,
+          "delta": 24.174767,
+          "wins": 6,
+          "losses": 4,
+          "actual": 82.883685,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 12,
+          "k": "bike",
+          "j": 1,
+          "delta": 13.391308,
+          "wins": 5,
+          "losses": 3,
+          "actual": 92.334982,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 13,
+          "k": "bike",
+          "j": 2,
+          "delta": 18.836656,
+          "wins": 8,
+          "losses": 1,
+          "actual": 100.915172,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "solo": true,
+            "ops": true,
+            "oracle": false
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 14,
+          "k": "bike",
+          "j": 1,
+          "delta": 1.33604,
+          "wins": 2,
+          "losses": 2,
+          "actual": 99.857174,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 15,
+          "k": "bike",
+          "j": 2,
+          "delta": 5.25043,
+          "wins": 3,
+          "losses": 2,
+          "actual": 96.302889,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "solo": true,
+            "ops": true,
+            "oracle": true
+          },
+          "answers": {
+            "solo": "A",
+            "ops": "A"
+          }
+        },
+        {
+          "i": 16,
+          "k": "bike",
+          "j": 1,
+          "delta": 15.42012,
+          "wins": 4,
+          "losses": 2,
+          "actual": 96.520189,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 17,
+          "k": "bike",
+          "j": 1,
+          "delta": -10.233939,
+          "wins": 4,
+          "losses": 3,
+          "actual": 92.733445,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 18,
+          "k": "bike",
+          "j": 1,
+          "delta": -13.957026,
+          "wins": 3,
+          "losses": 4,
+          "actual": 98.309044,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 19,
+          "k": "bike",
+          "j": 1,
+          "delta": 8.680602,
+          "wins": 4,
+          "losses": 3,
+          "actual": 100.270362,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 20,
+          "k": "bike",
+          "j": 1,
+          "delta": -0.7405,
+          "wins": 2,
+          "losses": 4,
+          "actual": 98.628489,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 21,
+          "k": "bike",
+          "j": 2,
+          "delta": -3.754328,
+          "wins": 3,
+          "losses": 3,
+          "actual": 93.690096,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 22,
+          "k": "bike",
+          "j": 2,
+          "delta": -2.805885,
+          "wins": 4,
+          "losses": 3,
+          "actual": 97.544748,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 23,
+          "k": "bike",
+          "j": 2,
+          "delta": 19.565217,
+          "wins": 4,
+          "losses": 1,
+          "actual": 96.965418,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 24,
+          "k": "bike",
+          "j": 0,
+          "delta": -1.008528,
+          "wins": 5,
+          "losses": 4,
+          "actual": 113.02058,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 25,
+          "k": "bike",
+          "j": 0,
+          "delta": -1.434589,
+          "wins": 4,
+          "losses": 4,
+          "actual": 98.868199,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 26,
+          "k": "bike",
+          "j": 0,
+          "delta": -1.054881,
+          "wins": 4,
+          "losses": 5,
+          "actual": 109.247185,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 27,
+          "k": "bike",
+          "j": 2,
+          "delta": 17.065063,
+          "wins": 3,
+          "losses": 2,
+          "actual": 95.514926,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 28,
+          "k": "bike",
+          "j": 2,
+          "delta": -1.529787,
+          "wins": 2,
+          "losses": 2,
+          "actual": 86.547732,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 29,
+          "k": "bike",
+          "j": 2,
+          "delta": 12.872347,
+          "wins": 7,
+          "losses": 2,
+          "actual": 101.188301,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 30,
+          "k": "bike",
+          "j": 2,
+          "delta": 12.698356,
+          "wins": 4,
+          "losses": 4,
+          "actual": 96.225121,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 31,
+          "k": "bike",
+          "j": 1,
+          "delta": 11.759732,
+          "wins": 4,
+          "losses": 3,
+          "actual": 95.15967,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 32,
+          "k": "bike",
+          "j": 0,
+          "delta": -11.682613,
+          "wins": 2,
+          "losses": 3,
+          "actual": 98.708963,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 33,
+          "k": "bike",
+          "j": 2,
+          "delta": 24.723094,
+          "wins": 5,
+          "losses": 2,
+          "actual": 91.035586,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 34,
+          "k": "bike",
+          "j": 2,
+          "delta": -8.883772,
+          "wins": 3,
+          "losses": 5,
+          "actual": 97.333736,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 35,
+          "k": "bike",
+          "j": 1,
+          "delta": -25.43688,
+          "wins": 2,
+          "losses": 6,
+          "actual": 107.04907,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 36,
+          "k": "bike",
+          "j": 2,
+          "delta": 9.364919,
+          "wins": 7,
+          "losses": 3,
+          "actual": 86.974869,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 37,
+          "k": "bike",
+          "j": 0,
+          "delta": 16.598044,
+          "wins": 5,
+          "losses": 1,
+          "actual": 99.48915,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 38,
+          "k": "bike",
+          "j": 0,
+          "delta": -11.244935,
+          "wins": 3,
+          "losses": 6,
+          "actual": 86.397673,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 39,
+          "k": "bike",
+          "j": 0,
+          "delta": -11.788757,
+          "wins": 3,
+          "losses": 6,
+          "actual": 94.769788,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 40,
+          "k": "bike",
+          "j": 2,
+          "delta": -15.407214,
+          "wins": 3,
+          "losses": 6,
+          "actual": 93.812739,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 41,
+          "k": "bike",
+          "j": 0,
+          "delta": 5.700139,
+          "wins": 4,
+          "losses": 4,
+          "actual": 95.92792,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 42,
+          "k": "bike",
+          "j": 2,
+          "delta": 8.514377,
+          "wins": 6,
+          "losses": 2,
+          "actual": 111.774427,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 43,
+          "k": "bike",
+          "j": 0,
+          "delta": 16.713081,
+          "wins": 6,
+          "losses": 1,
+          "actual": 101.073193,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 44,
+          "k": "bike",
+          "j": 2,
+          "delta": 13.84805,
+          "wins": 3,
+          "losses": 2,
+          "actual": 97.347364,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 45,
+          "k": "bike",
+          "j": 1,
+          "delta": -9.127666,
+          "wins": 0,
+          "losses": 5,
+          "actual": 101.472798,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 46,
+          "k": "bike",
+          "j": 1,
+          "delta": 15.347148,
+          "wins": 4,
+          "losses": 4,
+          "actual": 102.013369,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 47,
+          "k": "bike",
+          "j": 0,
+          "delta": 20.270634,
+          "wins": 4,
+          "losses": 1,
+          "actual": 95.238126,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 48,
+          "k": "bike",
+          "j": 1,
+          "delta": 1.365354,
+          "wins": 5,
+          "losses": 4,
+          "actual": 85.003458,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 49,
+          "k": "bike",
+          "j": 2,
+          "delta": 14.89237,
+          "wins": 4,
+          "losses": 3,
+          "actual": 106.259226,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 50,
+          "k": "bike",
+          "j": 1,
+          "delta": 2.835217,
+          "wins": 1,
+          "losses": 2,
+          "actual": 109.081151,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 51,
+          "k": "bike",
+          "j": 2,
+          "delta": 18.876545,
+          "wins": 8,
+          "losses": 1,
+          "actual": 83.900857,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 52,
+          "k": "bike",
+          "j": 1,
+          "delta": -13.289787,
+          "wins": 2,
+          "losses": 6,
+          "actual": 93.800986,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 53,
+          "k": "bike",
+          "j": 0,
+          "delta": 2.641806,
+          "wins": 3,
+          "losses": 4,
+          "actual": 97.425219,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 54,
+          "k": "bike",
+          "j": 1,
+          "delta": -10.007252,
+          "wins": 5,
+          "losses": 4,
+          "actual": 90.56494,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 55,
+          "k": "bike",
+          "j": 1,
+          "delta": 14.707897,
+          "wins": 6,
+          "losses": 0,
+          "actual": 88.754271,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 56,
+          "k": "bike",
+          "j": 0,
+          "delta": 2.932606,
+          "wins": 2,
+          "losses": 3,
+          "actual": 103.108775,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 57,
+          "k": "bike",
+          "j": 0,
+          "delta": 17.052212,
+          "wins": 7,
+          "losses": 2,
+          "actual": 97.333669,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 58,
+          "k": "bike",
+          "j": 0,
+          "delta": -1.554936,
+          "wins": 2,
+          "losses": 4,
+          "actual": 73.57267,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 59,
+          "k": "bike",
+          "j": 0,
+          "delta": 14.94403,
+          "wins": 4,
+          "losses": 1,
+          "actual": 85.791594,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 60,
+          "k": "bike",
+          "j": 2,
+          "delta": 15.367011,
+          "wins": 4,
+          "losses": 2,
+          "actual": 107.570696,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 61,
+          "k": "bike",
+          "j": 0,
+          "delta": 2.033467,
+          "wins": 3,
+          "losses": 4,
+          "actual": 104.281692,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 62,
+          "k": "bike",
+          "j": 1,
+          "delta": 22.742334,
+          "wins": 4,
+          "losses": 1,
+          "actual": 112.538645,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 63,
+          "k": "bike",
+          "j": 1,
+          "delta": 7.883272,
+          "wins": 4,
+          "losses": 4,
+          "actual": 97.589238,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 64,
+          "k": "bike",
+          "j": 2,
+          "delta": 8.641109,
+          "wins": 4,
+          "losses": 3,
+          "actual": 92.956186,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 65,
+          "k": "bike",
+          "j": 1,
+          "delta": -7.381147,
+          "wins": 3,
+          "losses": 3,
+          "actual": 99.805139,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 66,
+          "k": "bike",
+          "j": 2,
+          "delta": 29.113349,
+          "wins": 7,
+          "losses": 1,
+          "actual": 96.501484,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 67,
+          "k": "bike",
+          "j": 2,
+          "delta": 9.218561,
+          "wins": 6,
+          "losses": 1,
+          "actual": 102.047449,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 68,
+          "k": "bike",
+          "j": 2,
+          "delta": 0.128691,
+          "wins": 2,
+          "losses": 2,
+          "actual": 102.578895,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 69,
+          "k": "bike",
+          "j": 0,
+          "delta": -0.799933,
+          "wins": 4,
+          "losses": 3,
+          "actual": 88.266124,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 70,
+          "k": "bike",
+          "j": 0,
+          "delta": -1.254108,
+          "wins": 7,
+          "losses": 4,
+          "actual": 104.623848,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": true,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 71,
+          "k": "bike",
+          "j": 2,
+          "delta": -5.972435,
+          "wins": 4,
+          "losses": 3,
+          "actual": 103.68042,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 72,
+          "k": "bike",
+          "j": 1,
+          "delta": 29.611067,
+          "wins": 5,
+          "losses": 2,
+          "actual": 94.551978,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 73,
+          "k": "bike",
+          "j": 1,
+          "delta": 4.337255,
+          "wins": 2,
+          "losses": 1,
+          "actual": 90.637817,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 74,
+          "k": "bike",
+          "j": 1,
+          "delta": 10.074966,
+          "wins": 4,
+          "losses": 2,
+          "actual": 102.878407,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 75,
+          "k": "bike",
+          "j": 2,
+          "delta": 20.369507,
+          "wins": 4,
+          "losses": 3,
+          "actual": 98.278487,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 76,
+          "k": "bike",
+          "j": 0,
+          "delta": -1.501363,
+          "wins": 2,
+          "losses": 2,
+          "actual": 100.786257,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 77,
+          "k": "bike",
+          "j": 0,
+          "delta": 26.400082,
+          "wins": 5,
+          "losses": 0,
+          "actual": 90.061316,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 78,
+          "k": "bike",
+          "j": 2,
+          "delta": 10.550849,
+          "wins": 7,
+          "losses": 1,
+          "actual": 92.463386,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 79,
+          "k": "bike",
+          "j": 0,
+          "delta": -8.892858,
+          "wins": 2,
+          "losses": 2,
+          "actual": 91.663068,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 80,
+          "k": "bike",
+          "j": 2,
+          "delta": 7.46226,
+          "wins": 5,
+          "losses": 6,
+          "actual": 90.295872,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 81,
+          "k": "bike",
+          "j": 0,
+          "delta": -15.550896,
+          "wins": 3,
+          "losses": 3,
+          "actual": 98.014151,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 82,
+          "k": "bike",
+          "j": 1,
+          "delta": -15.759912,
+          "wins": 2,
+          "losses": 5,
+          "actual": 87.514824,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 83,
+          "k": "bike",
+          "j": 2,
+          "delta": 1.714053,
+          "wins": 3,
+          "losses": 4,
+          "actual": 101.9579,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 84,
+          "k": "bike",
+          "j": 2,
+          "delta": 14.295167,
+          "wins": 9,
+          "losses": 2,
+          "actual": 103.437868,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": true,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 85,
+          "k": "bike",
+          "j": 2,
+          "delta": 14.765238,
+          "wins": 3,
+          "losses": 3,
+          "actual": 92.065272,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 86,
+          "k": "bike",
+          "j": 2,
+          "delta": -10.316773,
+          "wins": 2,
+          "losses": 3,
+          "actual": 98.696491,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 87,
+          "k": "bike",
+          "j": 2,
+          "delta": -15.501306,
+          "wins": 3,
+          "losses": 2,
+          "actual": 94.321204,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 88,
+          "k": "bike",
+          "j": 2,
+          "delta": -4.509475,
+          "wins": 1,
+          "losses": 2,
+          "actual": 90.778824,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 89,
+          "k": "bike",
+          "j": 2,
+          "delta": 11.280644,
+          "wins": 4,
+          "losses": 1,
+          "actual": 86.178917,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 90,
+          "k": "bike",
+          "j": 1,
+          "delta": 11.738015,
+          "wins": 5,
+          "losses": 3,
+          "actual": 100.660435,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 91,
+          "k": "bike",
+          "j": 0,
+          "delta": -15.938153,
+          "wins": 1,
+          "losses": 4,
+          "actual": 94.478185,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 92,
+          "k": "bike",
+          "j": 0,
+          "delta": -9.327075,
+          "wins": 2,
+          "losses": 5,
+          "actual": 107.3106,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": false
+          },
+          "answers": {}
+        },
+        {
+          "i": 93,
+          "k": "bike",
+          "j": 2,
+          "delta": 6.488603,
+          "wins": 6,
+          "losses": 6,
+          "actual": 93.143436,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": true,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 94,
+          "k": "bike",
+          "j": 0,
+          "delta": -0.80377,
+          "wins": 3,
+          "losses": 4,
+          "actual": 98.87878,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        },
+        {
+          "i": 95,
+          "k": "bike",
+          "j": 2,
+          "delta": -17.530298,
+          "wins": 0,
+          "losses": 3,
+          "actual": 85.466964,
+          "take": {
+            "always": true,
+            "never": false,
+            "mean": false,
+            "majority": false,
+            "oracle": true
+          },
+          "answers": {}
+        }
+      ]
+    }
+  }
+}
