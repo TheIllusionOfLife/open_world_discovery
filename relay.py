@@ -73,7 +73,15 @@ class Session:
         self.keys = set()
         self.cost = [0, 0]
 
-    def query(self, model, key, prompt, mode="text", limit=24, seed=0):
+    def query(
+        self, model, key, prompt, mode="text", limit=24, seed=0, *, labels=LABELS
+    ):
+        if (
+            not labels
+            or len(set(labels)) != len(labels)
+            or not set(labels) <= set(LABELS)
+        ):
+            raise ValueError("invalid labels")
         if key in self.keys:
             raise ValueError("duplicate key")
         self.keys.add(key)
@@ -86,7 +94,7 @@ class Session:
             options=dict(num_ctx=2048, num_predict=limit, temperature=0, seed=seed),
         )
         if mode == "json":
-            body["format"] = dict(type="string", enum=list(LABELS))
+            body["format"] = dict(type="string", enum=list(labels))
         req = dict(key=key, body=body, digest=digest, runtime=PROFILE[2])
         line = self.prefix.readline() if self.prefix else ""
         if self.port is None or line:
@@ -112,7 +120,8 @@ class Session:
         self.cost = [x + y for x, y in zip(self.cost, row["tokens"], strict=True)]
         if mode == "note":
             return row["raw"].strip() if row["reason"] == "stop" else ""
-        return decode(row["raw"], row["reason"], mode)
+        choice = decode(row["raw"], row["reason"], mode)
+        return choice if choice in tuple(labels) else None
 
 
 def main(run):
