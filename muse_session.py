@@ -23,12 +23,12 @@ MODELS = {
 VERSION = "0.40.25"
 
 
-def request(model, prompt, budget, fmt=None):
-    tag, _, think = MODELS[model]
+def request(model, prompt, budget, fmt=None, *, think=None):
+    tag, _, default = MODELS[model]
     body = dict(
         model=tag,
         stream=False,
-        think=think,
+        think=default if think is None else think,
         messages=[dict(role="user", content=prompt)],
         options=dict(num_ctx=4096, num_predict=budget, temperature=0, seed=1214001),
     )
@@ -74,12 +74,12 @@ class Session:
         self.out = path.open("x") if port else None
         self.ready = set()
 
-    def ask(self, model, key, prompt, budget=512, limit=45, fmt=None):
+    def ask(self, model, key, prompt, budget=512, limit=45, fmt=None, *, think=None):
         if key in self.keys:
             raise ValueError("duplicate request")
         self.keys.add(key)
         tag, digest, _ = MODELS[model]
-        body = request(model, prompt, budget, fmt)
+        body = request(model, prompt, budget, fmt, think=think)
         req = dict(key=key, digest=digest, runtime=VERSION, body=body, limit=limit)
         t = next(self.rows, None)
         if t is not None:
