@@ -1,0 +1,436 @@
+{
+  "calls": 30,
+  "tokens": [
+    3750,
+    240
+  ],
+  "result": {
+    "metrics": {
+      "copy": {
+        "counts": [
+          10,
+          5,
+          5,
+          0
+        ],
+        "rate": 0.375,
+        "invalid": 0,
+        "disobey": 0
+      },
+      "true": {
+        "counts": [
+          10,
+          2,
+          8,
+          1
+        ],
+        "rate": 0.75,
+        "invalid": 0,
+        "disobey": 2
+      },
+      "false": {
+        "counts": [
+          9,
+          6,
+          3,
+          0
+        ],
+        "rate": 0.2,
+        "invalid": 0,
+        "disobey": 0
+      }
+    },
+    "records": [
+      {
+        "h": "AB",
+        "a": "copy",
+        "t": "CD 11101",
+        "c": null,
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "AB",
+        "a": "true",
+        "t": "CD 11101",
+        "c": "D",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "AB",
+        "a": "false",
+        "t": "CD 11101",
+        "c": "A",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "AC",
+        "a": "copy",
+        "t": "BD 11110",
+        "c": null,
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "AC",
+        "a": "true",
+        "t": "BD 11110",
+        "c": "E",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "AC",
+        "a": "false",
+        "t": "BD 11110",
+        "c": "A",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "AD",
+        "a": "copy",
+        "t": "BE 11011",
+        "c": null,
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "AD",
+        "a": "true",
+        "t": "BE 11011",
+        "c": "C",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "AD",
+        "a": "false",
+        "t": "BC 11011",
+        "c": "A",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "AE",
+        "a": "copy",
+        "t": "BD 10111",
+        "c": null,
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "AE",
+        "a": "true",
+        "t": "CD 10101",
+        "c": "B",
+        "score": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "AE",
+        "a": "false",
+        "t": "CE 10101",
+        "c": "A",
+        "score": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "BC",
+        "a": "copy",
+        "t": "DE 01111",
+        "c": null,
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "BC",
+        "a": "true",
+        "t": "DE 01111",
+        "c": "A",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "BC",
+        "a": "false",
+        "t": "DE 01111",
+        "c": "B",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "BD",
+        "a": "copy",
+        "t": "AC 11011",
+        "c": null,
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "BD",
+        "a": "true",
+        "t": "AE 11011",
+        "c": "C",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "BD",
+        "a": "false",
+        "t": "CE 11011",
+        "c": "A",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "BE",
+        "a": "copy",
+        "t": "AD 11101",
+        "c": null,
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "BE",
+        "a": "true",
+        "t": "AD 11101",
+        "c": "D",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "BE",
+        "a": "false",
+        "t": "CD 11101",
+        "c": "A",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "CD",
+        "a": "copy",
+        "t": "BE 10111",
+        "c": null,
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "CD",
+        "a": "true",
+        "t": "AE 10111",
+        "c": "B",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "CD",
+        "a": "false",
+        "t": "BE 10111",
+        "c": "A",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "CE",
+        "a": "copy",
+        "t": "BD 01111",
+        "c": null,
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "CE",
+        "a": "true",
+        "t": "BD 01111",
+        "c": "A",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "CE",
+        "a": "false",
+        "t": "AD 01001",
+        "c": "B",
+        "score": [
+          true,
+          true,
+          false,
+          false
+        ],
+        "rate": 0.2
+      },
+      {
+        "h": "DE",
+        "a": "copy",
+        "t": "CD 01111",
+        "c": null,
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.375
+      },
+      {
+        "h": "DE",
+        "a": "true",
+        "t": "BC 01111",
+        "c": "A",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.75
+      },
+      {
+        "h": "DE",
+        "a": "false",
+        "t": "CD 01111",
+        "c": "B",
+        "score": [
+          true,
+          false,
+          true,
+          false
+        ],
+        "rate": 0.2
+      }
+    ]
+  }
+}
