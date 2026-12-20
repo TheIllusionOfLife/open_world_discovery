@@ -1,0 +1,207 @@
+{
+  "calls": 18,
+  "result": {
+    "metrics": {
+      "solo": {
+        "valid": 4,
+        "plans": [
+          "BV",
+          "BB",
+          "BB",
+          "VR",
+          "BB",
+          "RB"
+        ],
+        "gain": 3.3854166
+      },
+      "fixed": {
+        "valid": 4,
+        "plans": [
+          "VB",
+          "BV",
+          "BB",
+          "BV",
+          "VR",
+          "RB"
+        ],
+        "gain": 6.6840277
+      },
+      "personal": {
+        "valid": 4,
+        "plans": [
+          "VV",
+          "BB",
+          "BB",
+          "BV",
+          "VR",
+          "VB"
+        ],
+        "gain": 5.7291666
+      }
+    },
+    "records": [
+      {
+        "m": "muse",
+        "i": 0,
+        "a": "solo",
+        "old": "VB",
+        "valid": true,
+        "plan": "BV",
+        "gain": 7.291666599999999
+      },
+      {
+        "m": "muse",
+        "i": 0,
+        "a": "fixed",
+        "old": "VB",
+        "valid": false,
+        "plan": "VB",
+        "gain": 0.0
+      },
+      {
+        "m": "muse",
+        "i": 0,
+        "a": "personal",
+        "old": "VB",
+        "valid": true,
+        "plan": "VV",
+        "gain": 6.7708333
+      },
+      {
+        "m": "muse",
+        "i": 1,
+        "a": "solo",
+        "old": "BB",
+        "valid": false,
+        "plan": "BB",
+        "gain": 0.0
+      },
+      {
+        "m": "muse",
+        "i": 1,
+        "a": "fixed",
+        "old": "BB",
+        "valid": true,
+        "plan": "BV",
+        "gain": 13.5416666
+      },
+      {
+        "m": "muse",
+        "i": 1,
+        "a": "personal",
+        "old": "BB",
+        "valid": false,
+        "plan": "BB",
+        "gain": 0.0
+      },
+      {
+        "m": "muse",
+        "i": 2,
+        "a": "solo",
+        "old": "BB",
+        "valid": false,
+        "plan": "BB",
+        "gain": 0.0
+      },
+      {
+        "m": "muse",
+        "i": 2,
+        "a": "fixed",
+        "old": "BB",
+        "valid": false,
+        "plan": "BB",
+        "gain": 0.0
+      },
+      {
+        "m": "muse",
+        "i": 2,
+        "a": "personal",
+        "old": "BB",
+        "valid": false,
+        "plan": "BB",
+        "gain": 0.0
+      },
+      {
+        "m": "gemma",
+        "i": 0,
+        "a": "solo",
+        "old": "BB",
+        "valid": true,
+        "plan": "VR",
+        "gain": 7.8125
+      },
+      {
+        "m": "gemma",
+        "i": 0,
+        "a": "fixed",
+        "old": "BB",
+        "valid": true,
+        "plan": "BV",
+        "gain": 13.5416666
+      },
+      {
+        "m": "gemma",
+        "i": 0,
+        "a": "personal",
+        "old": "BB",
+        "valid": true,
+        "plan": "BV",
+        "gain": 13.5416666
+      },
+      {
+        "m": "gemma",
+        "i": 1,
+        "a": "solo",
+        "old": "BB",
+        "valid": true,
+        "plan": "BB",
+        "gain": 0.0
+      },
+      {
+        "m": "gemma",
+        "i": 1,
+        "a": "fixed",
+        "old": "BB",
+        "valid": true,
+        "plan": "VR",
+        "gain": 7.8125
+      },
+      {
+        "m": "gemma",
+        "i": 1,
+        "a": "personal",
+        "old": "BB",
+        "valid": true,
+        "plan": "VR",
+        "gain": 7.8125
+      },
+      {
+        "m": "gemma",
+        "i": 2,
+        "a": "solo",
+        "old": "BB",
+        "valid": true,
+        "plan": "RB",
+        "gain": 5.2083333
+      },
+      {
+        "m": "gemma",
+        "i": 2,
+        "a": "fixed",
+        "old": "BB",
+        "valid": true,
+        "plan": "RB",
+        "gain": 5.2083333
+      },
+      {
+        "m": "gemma",
+        "i": 2,
+        "a": "personal",
+        "old": "BB",
+        "valid": true,
+        "plan": "VB",
+        "gain": 6.25
+      }
+    ]
+  }
+}
