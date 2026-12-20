@@ -28,7 +28,7 @@ def evaluate(f, k, x):
     return (bits[i] & bits[j]) ^ bits[h] ^ b
 
 
-def lab(f, seed):
+def lab(f, seed, *, min_gap=0.12):
     rng = Random(f"laws/v1/{f}/{seed}")
     if f not in FAMILIES:
         raise ValueError(f)
@@ -51,7 +51,7 @@ def lab(f, seed):
                 rows.append(y)
             if len(rows) == 6:
                 break
-        if len(rows) == 6 and max(values(rows)) - min(values(rows)) >= 0.12:
+        if len(rows) == 6 and max(values(rows)) - min(values(rows)) >= min_gap:
             return rows
     raise RuntimeError("no discriminating lab")
 
