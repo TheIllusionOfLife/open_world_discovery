@@ -1,0 +1,270 @@
+{
+  "calls": 25,
+  "tokens": [
+    2875,
+    314
+  ],
+  "result": {
+    "metrics": {
+      "plain": {
+        "real": 15.366494,
+        "false": 18.254434,
+        "examples": 13.741151,
+        "solo": 19.457556,
+        "cover": 15.94941
+      },
+      "shift": {
+        "real": 10.378135,
+        "false": 11.012038,
+        "examples": 3.831849,
+        "solo": 13.278221,
+        "cover": 4.541457
+      }
+    },
+    "wins": 3,
+    "records": [
+      {
+        "i": 0,
+        "plans": {
+          "real": "(D * C) * (S + T) / 2",
+          "false": "(S * T) * D * C",
+          "examples": "(D * C) + (S * T)",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 18.997016,
+            "false": 7.884026,
+            "examples": 6.525874,
+            "solo": 18.997016,
+            "cover": 5.888655
+          },
+          "shift": {
+            "real": 19.84215,
+            "false": 0.632241,
+            "examples": 0.358523,
+            "solo": 19.84215,
+            "cover": 0.711505
+          }
+        },
+        "invalid": [
+          "real",
+          "solo"
+        ]
+      },
+      {
+        "i": 1,
+        "plans": {
+          "real": "(D * C * S) / T",
+          "false": "(D * T) + (C * S) / 10",
+          "examples": "(D*C*S*T)",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 20.368866,
+            "false": 20.368866,
+            "examples": 5.555009,
+            "solo": 20.368866,
+            "cover": 6.876728
+          },
+          "shift": {
+            "real": 20.778843,
+            "false": 20.778843,
+            "examples": 0.412043,
+            "solo": 20.778843,
+            "cover": 1.296876
+          }
+        },
+        "invalid": [
+          "real",
+          "false",
+          "solo"
+        ]
+      },
+      {
+        "i": 2,
+        "plans": {
+          "real": "(S * T) * D * C",
+          "false": "(D * C) * (S + T) / 2",
+          "examples": "(D*C*S*T)",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 9.183738,
+            "false": 17.841469,
+            "examples": 9.183738,
+            "solo": 17.841469,
+            "cover": 18.077884
+          },
+          "shift": {
+            "real": 0.568206,
+            "false": 19.049087,
+            "examples": 0.568206,
+            "solo": 19.049087,
+            "cover": 2.714413
+          }
+        },
+        "invalid": [
+          "false",
+          "solo"
+        ]
+      },
+      {
+        "i": 3,
+        "plans": {
+          "real": "(D * T) + (C * S) / 10",
+          "false": "(D * C * S) / T",
+          "examples": "(D*C+S)*T",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 21.169174,
+            "false": 21.169174,
+            "examples": 5.576317,
+            "solo": 21.169174,
+            "cover": 21.45119
+          },
+          "shift": {
+            "real": 20.942844,
+            "false": 20.942844,
+            "examples": 0.254642,
+            "solo": 20.942844,
+            "cover": 3.068365
+          }
+        },
+        "invalid": [
+          "real",
+          "false",
+          "solo"
+        ]
+      },
+      {
+        "i": 4,
+        "plans": {
+          "real": "(D * (1 - C)) * S * T",
+          "false": "(S * (1 - T)) * D * C",
+          "examples": "(D * C) + (S * T)",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 7.395678,
+            "false": 19.677918,
+            "examples": 22.215323,
+            "solo": 20.151931,
+            "cover": 33.364185
+          },
+          "shift": {
+            "real": 4.651387,
+            "false": 7.208742,
+            "examples": 7.908282,
+            "solo": 6.879645,
+            "cover": 9.51813
+          }
+        },
+        "invalid": [
+          "solo"
+        ]
+      },
+      {
+        "i": 5,
+        "plans": {
+          "real": "(D * C * (1 - S)) / T",
+          "false": "(T * (1 - D)) * (C + S) / 3",
+          "examples": "(D * C) + (S * T)",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 19.476116,
+            "false": 19.476116,
+            "examples": 18.757721,
+            "solo": 19.476116,
+            "cover": 4.518005
+          },
+          "shift": {
+            "real": 5.843877,
+            "false": 5.843877,
+            "examples": 7.098912,
+            "solo": 5.843877,
+            "cover": 6.019606
+          }
+        },
+        "invalid": [
+          "real",
+          "false",
+          "solo"
+        ]
+      },
+      {
+        "i": 6,
+        "plans": {
+          "real": "(S * (1 - T)) * D * C",
+          "false": "(D * (1 - C)) * S * T",
+          "examples": "D * C + S * T",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 7.236925,
+            "false": 20.513471,
+            "examples": 21.409961,
+            "solo": 18.551437,
+            "cover": 18.729482
+          },
+          "shift": {
+            "real": 4.153766,
+            "false": 7.39666,
+            "examples": 7.549236,
+            "solo": 6.645313,
+            "cover": 6.497999
+          }
+        },
+        "invalid": [
+          "solo"
+        ]
+      },
+      {
+        "i": 7,
+        "plans": {
+          "real": "(T * (1 - D)) * (C + S) / 3",
+          "false": "(D * C * (1 - S)) / T",
+          "examples": "(D * C) + (S * T)",
+          "solo": "(D + C + S + T) / 4",
+          "cover": "C"
+        },
+        "loss": {
+          "plain": {
+            "real": 19.104436,
+            "false": 19.104436,
+            "examples": 20.705264,
+            "solo": 19.104436,
+            "cover": 18.689149
+          },
+          "shift": {
+            "real": 6.24401,
+            "false": 6.24401,
+            "examples": 6.504947,
+            "solo": 6.24401,
+            "cover": 6.504766
+          }
+        },
+        "invalid": [
+          "real",
+          "false",
+          "solo"
+        ]
+      }
+    ]
+  }
+}
