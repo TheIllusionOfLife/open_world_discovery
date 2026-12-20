@@ -1,0 +1,1139 @@
+{
+  "calls": 96,
+  "tokens": [
+    10108,
+    480
+  ],
+  "result": {
+    "first": {
+      "metrics": {
+        "solo": 1.527778,
+        "crew": 1.527778,
+        "edge": 1.527778,
+        "table": 1.527778,
+        "center": 1.333333,
+        "alt": 1.333333,
+        "edgepoint": 2.0,
+        "none": 2.666667,
+        "uniform": 1.555555,
+        "best": 1.333333
+      },
+      "miss": {
+        "solo": 1.944444,
+        "crew": 1.944444,
+        "edge": 1.944444,
+        "table": 1.944444,
+        "center": 1.333333,
+        "alt": 1.333333,
+        "edgepoint": 2.666667
+      },
+      "records": [
+        {
+          "c": 0,
+          "p": 0.25,
+          "opts": [
+            0,
+            4,
+            2
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 0,
+            "crew": 0,
+            "edge": 0,
+            "table": 0,
+            "center": 0,
+            "alt": 4,
+            "edgepoint": 2
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 3,
+          "p": 0.25,
+          "opts": [
+            7,
+            5,
+            3
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 7,
+            "crew": 7,
+            "edge": 7,
+            "table": 7,
+            "center": 3,
+            "alt": 7,
+            "edgepoint": 5
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 7,
+          "p": 0.25,
+          "opts": [
+            9,
+            7,
+            11
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 9,
+            "crew": 9,
+            "edge": 9,
+            "table": 9,
+            "center": 7,
+            "alt": 11,
+            "edgepoint": 9
+          },
+          "loss": {
+            "solo": 1.66666667,
+            "crew": 1.66666667,
+            "edge": 1.66666667,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 0.666667,
+            "crew": 0.666667,
+            "edge": 0.666667,
+            "table": 0.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 11,
+          "p": 0.25,
+          "opts": [
+            11,
+            3,
+            1
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 11,
+            "crew": 11,
+            "edge": 11,
+            "table": 11,
+            "center": 11,
+            "alt": 3,
+            "edgepoint": 1
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 0,
+          "p": 0.5,
+          "opts": [
+            4,
+            2,
+            0
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 4,
+            "crew": 4,
+            "edge": 4,
+            "table": 4,
+            "center": 0,
+            "alt": 4,
+            "edgepoint": 2
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 3,
+          "p": 0.5,
+          "opts": [
+            5,
+            3,
+            7
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 5,
+            "crew": 5,
+            "edge": 5,
+            "table": 5,
+            "center": 3,
+            "alt": 7,
+            "edgepoint": 5
+          },
+          "loss": {
+            "solo": 2.66666667,
+            "crew": 2.66666667,
+            "edge": 2.66666667,
+            "table": 2.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 2.666667,
+            "crew": 2.666667,
+            "edge": 2.666667,
+            "table": 2.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 7,
+          "p": 0.5,
+          "opts": [
+            7,
+            11,
+            9
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 7,
+            "crew": 7,
+            "edge": 7,
+            "table": 7,
+            "center": 7,
+            "alt": 11,
+            "edgepoint": 9
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 11,
+          "p": 0.5,
+          "opts": [
+            3,
+            1,
+            11
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 3,
+            "crew": 3,
+            "edge": 3,
+            "table": 3,
+            "center": 11,
+            "alt": 3,
+            "edgepoint": 1
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 0,
+          "p": 0.75,
+          "opts": [
+            2,
+            0,
+            4
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 2,
+            "crew": 2,
+            "edge": 2,
+            "table": 2,
+            "center": 0,
+            "alt": 4,
+            "edgepoint": 2
+          },
+          "loss": {
+            "solo": 1.66666667,
+            "crew": 1.66666667,
+            "edge": 1.66666667,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 4.666667,
+            "crew": 4.666667,
+            "edge": 4.666667,
+            "table": 4.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        },
+        {
+          "c": 3,
+          "p": 0.75,
+          "opts": [
+            3,
+            7,
+            5
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 3,
+            "crew": 3,
+            "edge": 3,
+            "table": 3,
+            "center": 3,
+            "alt": 7,
+            "edgepoint": 5
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        },
+        {
+          "c": 7,
+          "p": 0.75,
+          "opts": [
+            11,
+            9,
+            7
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 11,
+            "crew": 11,
+            "edge": 11,
+            "table": 11,
+            "center": 7,
+            "alt": 11,
+            "edgepoint": 9
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        },
+        {
+          "c": 11,
+          "p": 0.75,
+          "opts": [
+            1,
+            11,
+            3
+          ],
+          "raw": {
+            "solo": null,
+            "crew": null,
+            "edge": null,
+            "table": null
+          },
+          "picks": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 1,
+            "table": 1,
+            "center": 11,
+            "alt": 3,
+            "edgepoint": 1
+          },
+          "loss": {
+            "solo": 1.66666667,
+            "crew": 1.66666667,
+            "edge": 1.66666667,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 4.666667,
+            "crew": 4.666667,
+            "edge": 4.666667,
+            "table": 4.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        }
+      ]
+    },
+    "retry": {
+      "metrics": {
+        "solo": 1.583333,
+        "crew": 1.444444,
+        "edge": 1.666667,
+        "table": 1.777778,
+        "center": 1.333333,
+        "alt": 1.333333,
+        "edgepoint": 2.0,
+        "none": 2.666667,
+        "uniform": 1.555555,
+        "best": 1.333333
+      },
+      "miss": {
+        "solo": 1.5,
+        "crew": 1.444444,
+        "edge": 1.666667,
+        "table": 2.111111,
+        "center": 1.333333,
+        "alt": 1.333333,
+        "edgepoint": 2.666667
+      },
+      "records": [
+        {
+          "c": 0,
+          "p": 0.25,
+          "opts": [
+            0,
+            4,
+            2
+          ],
+          "raw": {
+            "solo": 2,
+            "crew": 0,
+            "edge": 2,
+            "table": 2
+          },
+          "picks": {
+            "solo": 2,
+            "crew": 0,
+            "edge": 2,
+            "table": 2,
+            "center": 0,
+            "alt": 4,
+            "edgepoint": 2
+          },
+          "loss": {
+            "solo": 1.66666667,
+            "crew": 1.33333333,
+            "edge": 1.66666667,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 0.666667,
+            "crew": 1.333333,
+            "edge": 0.666667,
+            "table": 0.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 3,
+          "p": 0.25,
+          "opts": [
+            7,
+            5,
+            3
+          ],
+          "raw": {
+            "solo": 2,
+            "crew": 2,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 3,
+            "crew": 3,
+            "edge": 5,
+            "table": 5,
+            "center": 3,
+            "alt": 7,
+            "edgepoint": 5
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.66666667,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 0.666667,
+            "table": 0.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 7,
+          "p": 0.25,
+          "opts": [
+            9,
+            7,
+            11
+          ],
+          "raw": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 0,
+            "table": 1
+          },
+          "picks": {
+            "solo": 7,
+            "crew": 7,
+            "edge": 9,
+            "table": 7,
+            "center": 7,
+            "alt": 11,
+            "edgepoint": 9
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.66666667,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 0.666667,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 11,
+          "p": 0.25,
+          "opts": [
+            11,
+            3,
+            1
+          ],
+          "raw": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 3,
+            "crew": 3,
+            "edge": 3,
+            "table": 3,
+            "center": 11,
+            "alt": 3,
+            "edgepoint": 1
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 0.666667
+          }
+        },
+        {
+          "c": 0,
+          "p": 0.5,
+          "opts": [
+            4,
+            2,
+            0
+          ],
+          "raw": {
+            "solo": 2,
+            "crew": 2,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 0,
+            "crew": 0,
+            "edge": 2,
+            "table": 2,
+            "center": 0,
+            "alt": 4,
+            "edgepoint": 2
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 2.66666667,
+            "table": 2.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 2.666667,
+            "table": 2.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 3,
+          "p": 0.5,
+          "opts": [
+            5,
+            3,
+            7
+          ],
+          "raw": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 3,
+            "crew": 3,
+            "edge": 3,
+            "table": 3,
+            "center": 3,
+            "alt": 7,
+            "edgepoint": 5
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 7,
+          "p": 0.5,
+          "opts": [
+            7,
+            11,
+            9
+          ],
+          "raw": {
+            "solo": 2,
+            "crew": 0,
+            "edge": 2,
+            "table": 2
+          },
+          "picks": {
+            "solo": 9,
+            "crew": 7,
+            "edge": 9,
+            "table": 9,
+            "center": 7,
+            "alt": 11,
+            "edgepoint": 9
+          },
+          "loss": {
+            "solo": 2.66666667,
+            "crew": 1.33333333,
+            "edge": 2.66666667,
+            "table": 2.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 2.666667,
+            "crew": 1.333333,
+            "edge": 2.666667,
+            "table": 2.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 11,
+          "p": 0.5,
+          "opts": [
+            3,
+            1,
+            11
+          ],
+          "raw": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 0,
+            "table": 1
+          },
+          "picks": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 3,
+            "table": 1,
+            "center": 11,
+            "alt": 3,
+            "edgepoint": 1
+          },
+          "loss": {
+            "solo": 2.66666667,
+            "crew": 2.66666667,
+            "edge": 1.33333333,
+            "table": 2.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 2.66666667,
+            "none": 3.0,
+            "uniform": 1.777778,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 2.666667,
+            "crew": 2.666667,
+            "edge": 1.333333,
+            "table": 2.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 2.666667
+          }
+        },
+        {
+          "c": 0,
+          "p": 0.75,
+          "opts": [
+            2,
+            0,
+            4
+          ],
+          "raw": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 1,
+            "table": 0
+          },
+          "picks": {
+            "solo": 0,
+            "crew": 0,
+            "edge": 0,
+            "table": 2,
+            "center": 0,
+            "alt": 4,
+            "edgepoint": 2
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 4.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        },
+        {
+          "c": 3,
+          "p": 0.75,
+          "opts": [
+            3,
+            7,
+            5
+          ],
+          "raw": {
+            "solo": 0,
+            "crew": 0,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 3,
+            "crew": 3,
+            "edge": 7,
+            "table": 7,
+            "center": 3,
+            "alt": 7,
+            "edgepoint": 5
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        },
+        {
+          "c": 7,
+          "p": 0.75,
+          "opts": [
+            11,
+            9,
+            7
+          ],
+          "raw": {
+            "solo": 2,
+            "crew": 2,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 7,
+            "crew": 7,
+            "edge": 9,
+            "table": 9,
+            "center": 7,
+            "alt": 11,
+            "edgepoint": 9
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.66666667,
+            "table": 1.66666667,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 4.666667,
+            "table": 4.666667,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        },
+        {
+          "c": 11,
+          "p": 0.75,
+          "opts": [
+            1,
+            11,
+            3
+          ],
+          "raw": {
+            "solo": 1,
+            "crew": 1,
+            "edge": 1,
+            "table": 1
+          },
+          "picks": {
+            "solo": 11,
+            "crew": 11,
+            "edge": 11,
+            "table": 11,
+            "center": 11,
+            "alt": 3,
+            "edgepoint": 1
+          },
+          "loss": {
+            "solo": 1.33333333,
+            "crew": 1.33333333,
+            "edge": 1.33333333,
+            "table": 1.33333333,
+            "center": 1.33333333,
+            "alt": 1.33333333,
+            "edgepoint": 1.66666667,
+            "none": 2.5,
+            "uniform": 1.444444,
+            "best": 1.33333333
+          },
+          "miss": {
+            "solo": 1.333333,
+            "crew": 1.333333,
+            "edge": 1.333333,
+            "table": 1.333333,
+            "center": 1.333333,
+            "alt": 1.333333,
+            "edgepoint": 4.666667
+          }
+        }
+      ]
+    }
+  }
+}
