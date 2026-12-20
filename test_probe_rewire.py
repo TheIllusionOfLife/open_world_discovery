@@ -19,3 +19,9 @@ class TestStudy(unittest.TestCase):
 
     def test_missing(self):
         self.assertEqual(study.apply([None, 0, 1], 1), [None, 1, 0])
+
+    def test_direct(self):
+        q = study.message("AND", 6, "example")
+        v = study.direct("AND", 6, "example")
+        self.assertTrue(v.endswith(q))
+        self.assertIn("No explanation", v)
