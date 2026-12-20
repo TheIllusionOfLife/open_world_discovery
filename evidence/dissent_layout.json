@@ -1,0 +1,383 @@
+{
+  "calls": 56,
+  "tokens": [
+    4400,
+    112
+  ],
+  "result": {
+    "metrics": {
+      "short_separate": 1.72619,
+      "short_inline": 1.457786,
+      "long_separate": 1.63119,
+      "long_inline": 1.457786,
+      "best": 1.457786,
+      "move": 1.507238
+    },
+    "both": {
+      "short_separate": 1,
+      "short_inline": 7,
+      "long_separate": 1,
+      "long_inline": 7
+    },
+    "invalid": 0,
+    "records": [
+      {
+        "i": 0,
+        "order": [
+          0,
+          1
+        ],
+        "picks": {
+          "short_separate": [
+            0,
+            1
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            0,
+            0
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "B"
+          ],
+          "short_inline": [
+            "A",
+            "B"
+          ],
+          "long_separate": [
+            "A",
+            "A"
+          ],
+          "long_inline": [
+            "A",
+            "B"
+          ]
+        },
+        "loss": {
+          "short_separate": 2.01666667,
+          "short_inline": 2.01666667,
+          "long_separate": 2.059,
+          "long_inline": 2.01666667,
+          "best": 2.01666667,
+          "move": 2.05166667
+        }
+      },
+      {
+        "i": 1,
+        "order": [
+          1,
+          0
+        ],
+        "picks": {
+          "short_separate": [
+            1,
+            0
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            1,
+            1
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "B"
+          ],
+          "short_inline": [
+            "B",
+            "A"
+          ],
+          "long_separate": [
+            "A",
+            "A"
+          ],
+          "long_inline": [
+            "B",
+            "A"
+          ]
+        },
+        "loss": {
+          "short_separate": 2.00666667,
+          "short_inline": 1.7,
+          "long_separate": 1.79333333,
+          "long_inline": 1.7,
+          "best": 1.7,
+          "move": 1.79333333
+        }
+      },
+      {
+        "i": 2,
+        "order": [
+          0,
+          1
+        ],
+        "picks": {
+          "short_separate": [
+            0,
+            0
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            0,
+            0
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "A"
+          ],
+          "short_inline": [
+            "A",
+            "B"
+          ],
+          "long_separate": [
+            "A",
+            "A"
+          ],
+          "long_inline": [
+            "A",
+            "B"
+          ]
+        },
+        "loss": {
+          "short_separate": 1.48133333,
+          "short_inline": 0.9905,
+          "long_separate": 1.48133333,
+          "long_inline": 0.9905,
+          "best": 0.9905,
+          "move": 1.061
+        }
+      },
+      {
+        "i": 3,
+        "order": [
+          1,
+          0
+        ],
+        "picks": {
+          "short_separate": [
+            1,
+            1
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            1,
+            1
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "A"
+          ],
+          "short_inline": [
+            "B",
+            "A"
+          ],
+          "long_separate": [
+            "A",
+            "A"
+          ],
+          "long_inline": [
+            "B",
+            "A"
+          ]
+        },
+        "loss": {
+          "short_separate": 1.8,
+          "short_inline": 1.75333333,
+          "long_separate": 1.8,
+          "long_inline": 1.75333333,
+          "best": 1.75333333,
+          "move": 1.8
+        }
+      },
+      {
+        "i": 4,
+        "order": [
+          0,
+          1
+        ],
+        "picks": {
+          "short_separate": [
+            0,
+            0
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            0,
+            1
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "A"
+          ],
+          "short_inline": [
+            "A",
+            "B"
+          ],
+          "long_separate": [
+            "A",
+            "B"
+          ],
+          "long_inline": [
+            "A",
+            "B"
+          ]
+        },
+        "loss": {
+          "short_separate": 1.48933333,
+          "short_inline": 0.99533333,
+          "long_separate": 0.99533333,
+          "long_inline": 0.99533333,
+          "best": 0.99533333,
+          "move": 1.02233333
+        }
+      },
+      {
+        "i": 5,
+        "order": [
+          1,
+          0
+        ],
+        "picks": {
+          "short_separate": [
+            1,
+            1
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            1,
+            1
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "A"
+          ],
+          "short_inline": [
+            "B",
+            "A"
+          ],
+          "long_separate": [
+            "A",
+            "A"
+          ],
+          "long_inline": [
+            "B",
+            "A"
+          ]
+        },
+        "loss": {
+          "short_separate": 1.8,
+          "short_inline": 1.75333333,
+          "long_separate": 1.8,
+          "long_inline": 1.75333333,
+          "best": 1.75333333,
+          "move": 1.8
+        }
+      },
+      {
+        "i": 6,
+        "order": [
+          0,
+          1
+        ],
+        "picks": {
+          "short_separate": [
+            0,
+            0
+          ],
+          "short_inline": [
+            0,
+            1
+          ],
+          "long_separate": [
+            0,
+            0
+          ],
+          "long_inline": [
+            0,
+            1
+          ]
+        },
+        "raw": {
+          "short_separate": [
+            "A",
+            "A"
+          ],
+          "short_inline": [
+            "A",
+            "B"
+          ],
+          "long_separate": [
+            "A",
+            "A"
+          ],
+          "long_inline": [
+            "A",
+            "B"
+          ]
+        },
+        "loss": {
+          "short_separate": 1.48933333,
+          "short_inline": 0.99533333,
+          "long_separate": 1.48933333,
+          "long_inline": 0.99533333,
+          "best": 0.99533333,
+          "move": 1.02233333
+        }
+      }
+    ]
+  }
+}
