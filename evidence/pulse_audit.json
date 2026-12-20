@@ -1,0 +1,181 @@
+{
+  "calls": 480,
+  "tokens": [
+    223930,
+    10923
+  ],
+  "origins": {
+    "none": 288,
+    "analogy": 40,
+    "chat": 16,
+    "letter": 32,
+    "instruction": 40,
+    "gemma": 40
+  },
+  "lessons": 24,
+  "reconstructed": 304,
+  "streams": {
+    "onset": {
+      "calls": 32,
+      "tokens": [
+        12100,
+        515
+      ],
+      "stops": {
+        "stop": 32
+      }
+    },
+    "closed": {
+      "calls": 32,
+      "tokens": [
+        16134,
+        829
+      ],
+      "stops": {
+        "stop": 28,
+        "length": 4
+      }
+    },
+    "once": {
+      "calls": 32,
+      "tokens": [
+        16551,
+        844
+      ],
+      "stops": {
+        "stop": 29,
+        "length": 3
+      }
+    },
+    "repeat": {
+      "calls": 16,
+      "tokens": [
+        8947,
+        452
+      ],
+      "stops": {
+        "stop": 13,
+        "length": 3
+      }
+    },
+    "rotate": {
+      "calls": 16,
+      "tokens": [
+        8961,
+        498
+      ],
+      "stops": {
+        "stop": 13,
+        "length": 3
+      }
+    },
+    "timing": {
+      "calls": 24,
+      "tokens": [
+        12820,
+        617
+      ],
+      "stops": {
+        "stop": 20,
+        "length": 4
+      }
+    },
+    "chatter": {
+      "calls": 32,
+      "tokens": [
+        16553,
+        879
+      ],
+      "stops": {
+        "stop": 26,
+        "length": 6
+      }
+    },
+    "readers": {
+      "calls": 8,
+      "tokens": [
+        4972,
+        300
+      ],
+      "stops": {
+        "length": 3,
+        "stop": 5
+      }
+    },
+    "mask": {
+      "calls": 24,
+      "tokens": [
+        12504,
+        553
+      ],
+      "stops": {
+        "length": 4,
+        "stop": 20
+      }
+    },
+    "after": {
+      "calls": 64,
+      "tokens": [
+        37381,
+        1897
+      ],
+      "stops": {
+        "stop": 45,
+        "length": 19
+      }
+    },
+    "lessons": {
+      "calls": 24,
+      "tokens": [
+        8511,
+        514
+      ],
+      "stops": {
+        "stop": 24
+      }
+    },
+    "cross": {
+      "calls": 24,
+      "tokens": [
+        8536,
+        436
+      ],
+      "stops": {
+        "stop": 23,
+        "length": 1
+      }
+    },
+    "swap": {
+      "calls": 24,
+      "tokens": [
+        8596,
+        424
+      ],
+      "stops": {
+        "length": 2,
+        "stop": 22
+      }
+    },
+    "withdraw": {
+      "calls": 96,
+      "tokens": [
+        36560,
+        1913
+      ],
+      "stops": {
+        "stop": 91,
+        "length": 5
+      }
+    },
+    "rule": {
+      "calls": 32,
+      "tokens": [
+        14804,
+        252
+      ],
+      "stops": {
+        "stop": 32
+      }
+    }
+  }
+}
