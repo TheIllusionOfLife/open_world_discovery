@@ -27,3 +27,14 @@ class TestStudy(unittest.TestCase):
     def test_usage(self):
         with self.assertRaises(ValueError):
             d.audit([], dict(calls=3, tokens=[1, 2]))
+
+    def test_tie_sensitivity_preserves_primary(self):
+        t = d.schedule("air", 3, 3)
+        original = d.evaluate(t)
+        self.assertAlmostEqual(original["first"]["1"]["best"], 92.628076)
+        adjusted = d.evaluate(t, d.rounded)
+        self.assertNotEqual(
+            original["first"]["1"]["best"], adjusted["first"]["1"]["best"]
+        )
+        self.assertEqual(d.evaluate(t), original)
+        self.assertEqual(d.rounded("air", 3)[91][539], d.rounded("air", 3)[91][545])
