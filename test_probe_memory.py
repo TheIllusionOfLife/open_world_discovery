@@ -15,3 +15,10 @@ class TestStudy(unittest.TestCase):
     def test_selector(self):
         self.assertEqual(study.select("AB", list("12345678")), ["1", "2"])
         self.assertIsNone(study.select("AA", list("12345678")))
+
+    def test_reformat(self):
+        from probe_compile import KEY
+
+        p = study.reformat(KEY, ["000", "001"], list(KEY))
+        self.assertIn("000->0 001->1", p)
+        self.assertIn("Rows in order:", p)
