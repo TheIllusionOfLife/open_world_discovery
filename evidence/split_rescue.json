@@ -1,0 +1,716 @@
+{
+  "metrics": {
+    "all": {
+      "observed": [
+        8,
+        15,
+        12,
+        40
+      ],
+      "others": [
+        18,
+        65,
+        50,
+        200
+      ]
+    },
+    "solo": {
+      "observed": [
+        3,
+        5,
+        5,
+        10
+      ],
+      "others": [
+        7,
+        15,
+        25,
+        50
+      ]
+    },
+    "mechanic": {
+      "observed": [
+        2,
+        3,
+        3,
+        10
+      ],
+      "others": [
+        4,
+        17,
+        5,
+        50
+      ]
+    },
+    "auditor": {
+      "observed": [
+        0,
+        3,
+        1,
+        10
+      ],
+      "others": [
+        4,
+        17,
+        9,
+        50
+      ]
+    },
+    "artist": {
+      "observed": [
+        3,
+        4,
+        3,
+        10
+      ],
+      "others": [
+        3,
+        16,
+        11,
+        50
+      ]
+    }
+  },
+  "records": [
+    {
+      "h": "AB",
+      "a": "solo",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AB",
+      "a": "mechanic",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AB",
+      "a": "auditor",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AB",
+      "a": "artist",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        5,
+        5
+      ]
+    },
+    {
+      "h": "AC",
+      "a": "solo",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        5,
+        5
+      ]
+    },
+    {
+      "h": "AC",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AC",
+      "a": "auditor",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AC",
+      "a": "artist",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AD",
+      "a": "solo",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AD",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AD",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AD",
+      "a": "artist",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AE",
+      "a": "solo",
+      "observed": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        5,
+        5
+      ]
+    },
+    {
+      "h": "AE",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AE",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "AE",
+      "a": "artist",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "BC",
+      "a": "solo",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "BC",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "BC",
+      "a": "auditor",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "BC",
+      "a": "artist",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "BD",
+      "a": "solo",
+      "observed": [
+        false,
+        true,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        1,
+        4,
+        5
+      ]
+    },
+    {
+      "h": "BD",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        2,
+        2,
+        2,
+        5
+      ]
+    },
+    {
+      "h": "BD",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "BD",
+      "a": "artist",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "BE",
+      "a": "solo",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        2,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "h": "BE",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "BE",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        2,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "h": "BE",
+      "a": "artist",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "CD",
+      "a": "solo",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "CD",
+      "a": "mechanic",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "CD",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "CD",
+      "a": "artist",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "CE",
+      "a": "solo",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        2,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "h": "CE",
+      "a": "mechanic",
+      "observed": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "CE",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        2,
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "h": "CE",
+      "a": "artist",
+      "observed": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        0,
+        5
+      ]
+    },
+    {
+      "h": "DE",
+      "a": "solo",
+      "observed": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "DE",
+      "a": "mechanic",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "DE",
+      "a": "auditor",
+      "observed": [
+        false,
+        false,
+        true,
+        true
+      ],
+      "others": [
+        0,
+        2,
+        1,
+        5
+      ]
+    },
+    {
+      "h": "DE",
+      "a": "artist",
+      "observed": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "others": [
+        1,
+        1,
+        5,
+        5
+      ]
+    }
+  ]
+}
