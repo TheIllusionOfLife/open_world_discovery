@@ -1,0 +1,679 @@
+{
+  "calls": 36,
+  "result": {
+    "historical": {
+      "strict": {
+        "all": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5333333
+          },
+          "field": {
+            "valid": 0.75,
+            "consistent": 0.4166667,
+            "exact": 0,
+            "unseen": 0.7166667
+          },
+          "replay": {
+            "valid": 0.75,
+            "consistent": 0.4166667,
+            "exact": 0.0833333,
+            "unseen": 0.5166667
+          }
+        },
+        "edge": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.6666667
+          },
+          "field": {
+            "valid": 0.5,
+            "consistent": 0,
+            "exact": 0,
+            "unseen": 0.8666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0.1666667,
+            "unseen": 0.3666667
+          }
+        },
+        "vote": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.4
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5666667
+          },
+          "replay": {
+            "valid": 0.5,
+            "consistent": 0,
+            "exact": 0,
+            "unseen": 0.6666667
+          }
+        }
+      },
+      "spaces": {
+        "all": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5333333
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.6666667,
+            "exact": 0.0833333,
+            "unseen": 0.6166667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.6666667,
+            "exact": 0.0833333,
+            "unseen": 0.3833333
+          }
+        },
+        "edge": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.6666667
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.5,
+            "exact": 0.1666667,
+            "unseen": 0.6666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0.1666667,
+            "unseen": 0.3666667
+          }
+        },
+        "vote": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.4
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.5,
+            "exact": 0,
+            "unseen": 0.4
+          }
+        }
+      },
+      "passed": false,
+      "states": {
+        "ok": 15,
+        "format": 3
+      },
+      "errors_per_ten": {
+        "E3+": {
+          "self": 4,
+          "field": 4,
+          "replay": 6
+        },
+        "E3-": {
+          "self": 4,
+          "field": 7,
+          "replay": 7
+        },
+        "E5+": {
+          "self": 6,
+          "field": 8,
+          "replay": 2
+        },
+        "E5-": {
+          "self": 6,
+          "field": 6,
+          "replay": 8
+        },
+        "E6+": {
+          "self": 6,
+          "field": 9,
+          "replay": 1
+        },
+        "E6-": {
+          "self": 6,
+          "field": 9,
+          "replay": 7
+        }
+      },
+      "records": {
+        "E3+": {
+          "self": "01100000",
+          "field": "00000111",
+          "replay": "01111111"
+        },
+        "Q4": {
+          "self": "01100000",
+          "field": "01111111",
+          "replay": "00000111"
+        },
+        "E3-": {
+          "self": "10011111",
+          "field": null,
+          "replay": "10011111"
+        },
+        "Q3": {
+          "self": "10011111",
+          "field": "10011111",
+          "replay": null
+        },
+        "E5+": {
+          "self": "01010101",
+          "field": "00000101",
+          "replay": "01011011"
+        },
+        "Q2": {
+          "self": "01010101",
+          "field": "01011011",
+          "replay": "00000101"
+        },
+        "E5-": {
+          "self": "10101010",
+          "field": null,
+          "replay": "11110000"
+        },
+        "Q5": {
+          "self": "10101010",
+          "field": "11110000",
+          "replay": null
+        },
+        "E6+": {
+          "self": "00000111",
+          "field": "00000011",
+          "replay": "00111100"
+        },
+        "Q1": {
+          "self": "00000111",
+          "field": "00111100",
+          "replay": "00000011"
+        },
+        "E6-": {
+          "self": "11001100",
+          "field": null,
+          "replay": "11001111"
+        },
+        "Q6": {
+          "self": "11001100",
+          "field": "11001111",
+          "replay": null
+        }
+      }
+    },
+    "muse": {
+      "strict": {
+        "all": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.6
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.9166667,
+            "exact": 0.8333333,
+            "unseen": 0.05
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.9166667,
+            "exact": 0,
+            "unseen": 0.8166667
+          }
+        },
+        "edge": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.7666667
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 1,
+            "exact": 0.8333333,
+            "unseen": 0.0666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.8333333
+          }
+        },
+        "vote": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.4333333
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0.8333333,
+            "unseen": 0.0333333
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 1,
+            "exact": 0,
+            "unseen": 0.8
+          }
+        }
+      },
+      "spaces": {
+        "all": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.6
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.9166667,
+            "exact": 0.8333333,
+            "unseen": 0.05
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.9166667,
+            "exact": 0,
+            "unseen": 0.8166667
+          }
+        },
+        "edge": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.7666667
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 1,
+            "exact": 0.8333333,
+            "unseen": 0.0666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.8333333
+          }
+        },
+        "vote": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.4333333
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0.8333333,
+            "unseen": 0.0333333
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 1,
+            "exact": 0,
+            "unseen": 0.8
+          }
+        }
+      },
+      "passed": true,
+      "states": {
+        "ok": 18
+      },
+      "errors_per_ten": {
+        "E3+": {
+          "self": 6,
+          "field": 2,
+          "replay": 8
+        },
+        "E3-": {
+          "self": 6,
+          "field": 0,
+          "replay": 8
+        },
+        "E5+": {
+          "self": 6,
+          "field": 0,
+          "replay": 8
+        },
+        "E5-": {
+          "self": 6,
+          "field": 1,
+          "replay": 9
+        },
+        "E6+": {
+          "self": 6,
+          "field": 0,
+          "replay": 8
+        },
+        "E6-": {
+          "self": 6,
+          "field": 0,
+          "replay": 8
+        }
+      },
+      "records": {
+        "E3+": {
+          "self": "01011101",
+          "field": "01101010",
+          "replay": "01110001"
+        },
+        "Q4": {
+          "self": "01011101",
+          "field": "01110001",
+          "replay": "01101010"
+        },
+        "E3-": {
+          "self": "10000000",
+          "field": "10011001",
+          "replay": "10001110"
+        },
+        "Q3": {
+          "self": "10000000",
+          "field": "10001110",
+          "replay": "10011001"
+        },
+        "E5+": {
+          "self": "01010101",
+          "field": "01011010",
+          "replay": "01001101"
+        },
+        "Q2": {
+          "self": "01010101",
+          "field": "01001101",
+          "replay": "01011010"
+        },
+        "E5-": {
+          "self": "10101010",
+          "field": "10100101",
+          "replay": "10011010"
+        },
+        "Q5": {
+          "self": "10101010",
+          "field": "10011010",
+          "replay": "10100101"
+        },
+        "E6+": {
+          "self": "00110011",
+          "field": "00111100",
+          "replay": "00101011"
+        },
+        "Q1": {
+          "self": "00110011",
+          "field": "00101011",
+          "replay": "00111100"
+        },
+        "E6-": {
+          "self": "11001100",
+          "field": "11000011",
+          "replay": "11010100"
+        },
+        "Q6": {
+          "self": "11001100",
+          "field": "11010100",
+          "replay": "11000011"
+        }
+      }
+    },
+    "gemma": {
+      "strict": {
+        "all": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5333333
+          },
+          "field": {
+            "valid": 0.75,
+            "consistent": 0.4166667,
+            "exact": 0,
+            "unseen": 0.7166667
+          },
+          "replay": {
+            "valid": 0.75,
+            "consistent": 0.4166667,
+            "exact": 0.0833333,
+            "unseen": 0.5166667
+          }
+        },
+        "edge": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.6666667
+          },
+          "field": {
+            "valid": 0.5,
+            "consistent": 0,
+            "exact": 0,
+            "unseen": 0.8666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0.1666667,
+            "unseen": 0.3666667
+          }
+        },
+        "vote": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.4
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5666667
+          },
+          "replay": {
+            "valid": 0.5,
+            "consistent": 0,
+            "exact": 0,
+            "unseen": 0.6666667
+          }
+        }
+      },
+      "spaces": {
+        "all": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5333333
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.6666667,
+            "exact": 0.0833333,
+            "unseen": 0.6166667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.6666667,
+            "exact": 0.0833333,
+            "unseen": 0.3833333
+          }
+        },
+        "edge": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.6666667
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.5,
+            "exact": 0.1666667,
+            "unseen": 0.6666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0.1666667,
+            "unseen": 0.3666667
+          }
+        },
+        "vote": {
+          "self": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.4
+          },
+          "field": {
+            "valid": 1,
+            "consistent": 0.8333333,
+            "exact": 0,
+            "unseen": 0.5666667
+          },
+          "replay": {
+            "valid": 1,
+            "consistent": 0.5,
+            "exact": 0,
+            "unseen": 0.4
+          }
+        }
+      },
+      "passed": false,
+      "states": {
+        "ok": 15,
+        "format": 3
+      },
+      "errors_per_ten": {
+        "E3+": {
+          "self": 4,
+          "field": 4,
+          "replay": 6
+        },
+        "E3-": {
+          "self": 4,
+          "field": 7,
+          "replay": 7
+        },
+        "E5+": {
+          "self": 6,
+          "field": 8,
+          "replay": 2
+        },
+        "E5-": {
+          "self": 6,
+          "field": 6,
+          "replay": 8
+        },
+        "E6+": {
+          "self": 6,
+          "field": 9,
+          "replay": 1
+        },
+        "E6-": {
+          "self": 6,
+          "field": 9,
+          "replay": 7
+        }
+      },
+      "records": {
+        "E3+": {
+          "self": "01100000",
+          "field": "00000111",
+          "replay": "01111111"
+        },
+        "Q4": {
+          "self": "01100000",
+          "field": "01111111",
+          "replay": "00000111"
+        },
+        "E3-": {
+          "self": "10011111",
+          "field": null,
+          "replay": "10011111"
+        },
+        "Q3": {
+          "self": "10011111",
+          "field": "10011111",
+          "replay": null
+        },
+        "E5+": {
+          "self": "01010101",
+          "field": "00000101",
+          "replay": "01011011"
+        },
+        "Q2": {
+          "self": "01010101",
+          "field": "01011011",
+          "replay": "00000101"
+        },
+        "E5-": {
+          "self": "10101010",
+          "field": null,
+          "replay": "11110000"
+        },
+        "Q5": {
+          "self": "10101010",
+          "field": "11110000",
+          "replay": null
+        },
+        "E6+": {
+          "self": "00000111",
+          "field": "00000011",
+          "replay": "00111100"
+        },
+        "Q1": {
+          "self": "00000111",
+          "field": "00111100",
+          "replay": "00000011"
+        },
+        "E6-": {
+          "self": "11001100",
+          "field": null,
+          "replay": "11001111"
+        },
+        "Q6": {
+          "self": "11001100",
+          "field": "11001111",
+          "replay": null
+        }
+      }
+    }
+  }
+}
