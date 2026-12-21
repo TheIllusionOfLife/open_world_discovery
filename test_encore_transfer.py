@@ -36,7 +36,7 @@ class TestStudy(unittest.TestCase):
         class Fixed:
             def ask(s, model, key, prompt, budget, limit, *, think):
                 self.assertEqual((budget, limit, think), (1024, 300, "low"))
-                return dict(seconds=1, limit=limit, reason="stop", response="M")
+                return dict(seconds=1, limit=limit, reason="stop", raw="M")
 
         out = d.collect(Fixed(), "muse")
         self.assertEqual((out["stable"], out["total"]), (0, 12))
