@@ -1,0 +1,183 @@
+{
+  "calls": 36,
+  "result": {
+    "metrics": {
+      "initial": {
+        "correct": 7,
+        "gain": 0,
+        "harm": 0
+      },
+      "mechanical_same": {
+        "correct": 7,
+        "gain": 0,
+        "harm": 0
+      },
+      "mechanical_split": {
+        "correct": 12,
+        "gain": 5,
+        "harm": 0
+      },
+      "again": {
+        "correct": 7,
+        "gain": 1,
+        "harm": 1
+      },
+      "same": {
+        "correct": 6,
+        "gain": 2,
+        "harm": 3
+      },
+      "split": {
+        "correct": 5,
+        "gain": 1,
+        "harm": 3
+      }
+    },
+    "records": [
+      {
+        "i": 0,
+        "k": "E",
+        "choices": {
+          "initial": "E",
+          "mechanical_same": "E",
+          "mechanical_split": "E",
+          "again": "E",
+          "same": "E",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 0,
+        "k": "Q",
+        "choices": {
+          "initial": "E",
+          "mechanical_same": "E",
+          "mechanical_split": "Q",
+          "again": "E",
+          "same": "E",
+          "split": "E"
+        }
+      },
+      {
+        "i": 1,
+        "k": "E",
+        "choices": {
+          "initial": "E",
+          "mechanical_same": "E",
+          "mechanical_split": "E",
+          "again": "Q",
+          "same": "Q",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 1,
+        "k": "Q",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "Q",
+          "again": "Q",
+          "same": "Q",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 2,
+        "k": "E",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "E",
+          "again": "Q",
+          "same": "E",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 2,
+        "k": "Q",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "Q",
+          "again": "Q",
+          "same": "E",
+          "split": "E"
+        }
+      },
+      {
+        "i": 3,
+        "k": "E",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "E",
+          "again": "Q",
+          "same": "Q",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 3,
+        "k": "Q",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "Q",
+          "again": "Q",
+          "same": "Q",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 4,
+        "k": "E",
+        "choices": {
+          "initial": "E",
+          "mechanical_same": "E",
+          "mechanical_split": "E",
+          "again": "E",
+          "same": "E",
+          "split": "E"
+        }
+      },
+      {
+        "i": 4,
+        "k": "Q",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "Q",
+          "again": "Q",
+          "same": "E",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 5,
+        "k": "E",
+        "choices": {
+          "initial": "Q",
+          "mechanical_same": "Q",
+          "mechanical_split": "E",
+          "again": "Q",
+          "same": "Q",
+          "split": "Q"
+        }
+      },
+      {
+        "i": 5,
+        "k": "Q",
+        "choices": {
+          "initial": "E",
+          "mechanical_same": "E",
+          "mechanical_split": "Q",
+          "again": "Q",
+          "same": "Q",
+          "split": "Q"
+        }
+      }
+    ]
+  }
+}
