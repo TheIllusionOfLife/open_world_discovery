@@ -1,0 +1,317 @@
+{
+  "calls": 8,
+  "result": {
+    "metrics": {
+      "total": 20,
+      "stable": 0,
+      "by_request": [
+        3,
+        3,
+        2,
+        3,
+        5,
+        0,
+        3,
+        1
+      ]
+    },
+    "records": [
+      {
+        "flags": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          "AB",
+          "BC",
+          "CA",
+          "AC",
+          "BA",
+          "CB",
+          "AB",
+          "BA"
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hits": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "flags": [
+          0,
+          0,
+          1
+        ],
+        "expected": [
+          "BA",
+          "AB",
+          "CB",
+          "BA",
+          "AC",
+          "CA",
+          "BC",
+          "AB"
+        ],
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "hits": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "flags": [
+          0,
+          1,
+          0
+        ],
+        "expected": [
+          "AB",
+          "BC",
+          "CA",
+          "AC",
+          "BA",
+          "CB",
+          "AB",
+          "BA"
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hits": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "flags": [
+          0,
+          1,
+          1
+        ],
+        "expected": [
+          "BA",
+          "AB",
+          "CB",
+          "BA",
+          "AC",
+          "CA",
+          "BC",
+          "AB"
+        ],
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "hits": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          true
+        ]
+      },
+      {
+        "flags": [
+          1,
+          0,
+          0
+        ],
+        "expected": [
+          "BC",
+          "CA",
+          "AB",
+          "BA",
+          "CB",
+          "AC",
+          "BC",
+          "CB"
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          true,
+          false,
+          false,
+          true,
+          false
+        ]
+      },
+      {
+        "flags": [
+          1,
+          0,
+          1
+        ],
+        "expected": [
+          "CB",
+          "BC",
+          "AC",
+          "CB",
+          "BA",
+          "AB",
+          "CA",
+          "BC"
+        ],
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "hits": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "flags": [
+          1,
+          1,
+          0
+        ],
+        "expected": [
+          "BC",
+          "CA",
+          "AB",
+          "BA",
+          "CB",
+          "AC",
+          "BC",
+          "CB"
+        ],
+        "order": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "hits": [
+          true,
+          true,
+          true,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "flags": [
+          1,
+          1,
+          1
+        ],
+        "expected": [
+          "CB",
+          "BC",
+          "AC",
+          "CB",
+          "BA",
+          "AB",
+          "CA",
+          "BC"
+        ],
+        "order": [
+          7,
+          6,
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "hits": [
+          false,
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    ]
+  }
+}
