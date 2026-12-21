@@ -1,0 +1,245 @@
+{
+  "calls": 32,
+  "result": {
+    "metrics": {
+      "kinds": {
+        "both": 10,
+        "neither": 10,
+        "invalid": 8,
+        "first": 3,
+        "second": 1
+      },
+      "batch": 13,
+      "stable": 0,
+      "pairs": 1,
+      "gain": 5,
+      "harm": 8
+    },
+    "records": [
+      {
+        "f": 0,
+        "j": 0,
+        "expected": "AB",
+        "kind": "both",
+        "batch": true
+      },
+      {
+        "f": 0,
+        "j": 1,
+        "expected": "BC",
+        "kind": "neither",
+        "batch": false
+      },
+      {
+        "f": 0,
+        "j": 2,
+        "expected": "CA",
+        "kind": "both",
+        "batch": false
+      },
+      {
+        "f": 0,
+        "j": 3,
+        "expected": "AC",
+        "kind": "invalid",
+        "batch": false
+      },
+      {
+        "f": 0,
+        "j": 4,
+        "expected": "BA",
+        "kind": "neither",
+        "batch": false
+      },
+      {
+        "f": 0,
+        "j": 5,
+        "expected": "CB",
+        "kind": "invalid",
+        "batch": true
+      },
+      {
+        "f": 0,
+        "j": 6,
+        "expected": "AB",
+        "kind": "neither",
+        "batch": true
+      },
+      {
+        "f": 0,
+        "j": 7,
+        "expected": "BA",
+        "kind": "both",
+        "batch": false
+      },
+      {
+        "f": 2,
+        "j": 0,
+        "expected": "AB",
+        "kind": "neither",
+        "batch": false
+      },
+      {
+        "f": 2,
+        "j": 1,
+        "expected": "BC",
+        "kind": "first",
+        "batch": false
+      },
+      {
+        "f": 2,
+        "j": 2,
+        "expected": "CA",
+        "kind": "neither",
+        "batch": true
+      },
+      {
+        "f": 2,
+        "j": 3,
+        "expected": "AC",
+        "kind": "invalid",
+        "batch": false
+      },
+      {
+        "f": 2,
+        "j": 4,
+        "expected": "BA",
+        "kind": "both",
+        "batch": false
+      },
+      {
+        "f": 2,
+        "j": 5,
+        "expected": "CB",
+        "kind": "neither",
+        "batch": false
+      },
+      {
+        "f": 2,
+        "j": 6,
+        "expected": "AB",
+        "kind": "both",
+        "batch": true
+      },
+      {
+        "f": 2,
+        "j": 7,
+        "expected": "BA",
+        "kind": "both",
+        "batch": false
+      },
+      {
+        "f": 4,
+        "j": 0,
+        "expected": "BC",
+        "kind": "invalid",
+        "batch": true
+      },
+      {
+        "f": 4,
+        "j": 1,
+        "expected": "CA",
+        "kind": "neither",
+        "batch": true
+      },
+      {
+        "f": 4,
+        "j": 2,
+        "expected": "AB",
+        "kind": "neither",
+        "batch": true
+      },
+      {
+        "f": 4,
+        "j": 3,
+        "expected": "BA",
+        "kind": "both",
+        "batch": true
+      },
+      {
+        "f": 4,
+        "j": 4,
+        "expected": "CB",
+        "kind": "invalid",
+        "batch": false
+      },
+      {
+        "f": 4,
+        "j": 5,
+        "expected": "AC",
+        "kind": "invalid",
+        "batch": false
+      },
+      {
+        "f": 4,
+        "j": 6,
+        "expected": "BC",
+        "kind": "both",
+        "batch": true
+      },
+      {
+        "f": 4,
+        "j": 7,
+        "expected": "CB",
+        "kind": "second",
+        "batch": false
+      },
+      {
+        "f": 6,
+        "j": 0,
+        "expected": "BC",
+        "kind": "both",
+        "batch": true
+      },
+      {
+        "f": 6,
+        "j": 1,
+        "expected": "CA",
+        "kind": "invalid",
+        "batch": true
+      },
+      {
+        "f": 6,
+        "j": 2,
+        "expected": "AB",
+        "kind": "neither",
+        "batch": true
+      },
+      {
+        "f": 6,
+        "j": 3,
+        "expected": "BA",
+        "kind": "both",
+        "batch": false
+      },
+      {
+        "f": 6,
+        "j": 4,
+        "expected": "CB",
+        "kind": "neither",
+        "batch": false
+      },
+      {
+        "f": 6,
+        "j": 5,
+        "expected": "AC",
+        "kind": "invalid",
+        "batch": false
+      },
+      {
+        "f": 6,
+        "j": 6,
+        "expected": "BC",
+        "kind": "first",
+        "batch": false
+      },
+      {
+        "f": 6,
+        "j": 7,
+        "expected": "CB",
+        "kind": "first",
+        "batch": false
+      }
+    ]
+  }
+}
