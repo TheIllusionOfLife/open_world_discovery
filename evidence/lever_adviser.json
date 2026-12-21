@@ -1,0 +1,402 @@
+{
+  "calls": 33,
+  "result": {
+    "metrics": {
+      "cpu": {
+        "0": {
+          "loss": 0.2098343,
+          "valid": 6,
+          "distinct": 5,
+          "follow": null,
+          "direct": null
+        },
+        "1": {
+          "loss": 0.2004695,
+          "valid": 2,
+          "distinct": 1,
+          "follow": 2,
+          "direct": 0.162076
+        },
+        "2": {
+          "loss": 0.285614,
+          "valid": 6,
+          "distinct": 3,
+          "follow": 4,
+          "direct": 0.2836647
+        }
+      },
+      "bike": {
+        "0": {
+          "loss": 0.3472532,
+          "valid": 5,
+          "distinct": 3,
+          "follow": null,
+          "direct": null
+        },
+        "1": {
+          "loss": 0.3472532,
+          "valid": 5,
+          "distinct": 1,
+          "follow": 5,
+          "direct": 0.3472532
+        },
+        "2": {
+          "loss": 0.3820174,
+          "valid": 5,
+          "distinct": 2,
+          "follow": 4,
+          "direct": 0.3472532
+        }
+      }
+    },
+    "records": [
+      {
+        "k": "cpu",
+        "arm": 0,
+        "rotation": 0,
+        "ids": [
+          0,
+          1,
+          3
+        ],
+        "loss": 0.2812281
+      },
+      {
+        "k": "cpu",
+        "arm": 0,
+        "rotation": 1,
+        "ids": [
+          2,
+          3,
+          5
+        ],
+        "loss": 0.1377096
+      },
+      {
+        "k": "cpu",
+        "arm": 0,
+        "rotation": 2,
+        "ids": [
+          0,
+          3,
+          5
+        ],
+        "loss": 0.1874171
+      },
+      {
+        "k": "cpu",
+        "arm": 0,
+        "rotation": 3,
+        "ids": [
+          0,
+          1,
+          3
+        ],
+        "loss": 0.2812281
+      },
+      {
+        "k": "cpu",
+        "arm": 0,
+        "rotation": 4,
+        "ids": [
+          0,
+          2,
+          5
+        ],
+        "loss": 0.209347
+      },
+      {
+        "k": "cpu",
+        "arm": 0,
+        "rotation": 5,
+        "ids": [
+          0,
+          2,
+          3
+        ],
+        "loss": 0.162076
+      },
+      {
+        "k": "cpu",
+        "arm": 1,
+        "rotation": 0,
+        "ids": null,
+        "loss": 0.2196662
+      },
+      {
+        "k": "cpu",
+        "arm": 1,
+        "rotation": 1,
+        "ids": [
+          0,
+          2,
+          3
+        ],
+        "loss": 0.162076
+      },
+      {
+        "k": "cpu",
+        "arm": 1,
+        "rotation": 2,
+        "ids": null,
+        "loss": 0.2196662
+      },
+      {
+        "k": "cpu",
+        "arm": 1,
+        "rotation": 3,
+        "ids": null,
+        "loss": 0.2196662
+      },
+      {
+        "k": "cpu",
+        "arm": 1,
+        "rotation": 4,
+        "ids": null,
+        "loss": 0.2196662
+      },
+      {
+        "k": "cpu",
+        "arm": 1,
+        "rotation": 5,
+        "ids": [
+          0,
+          2,
+          3
+        ],
+        "loss": 0.162076
+      },
+      {
+        "k": "cpu",
+        "arm": 2,
+        "rotation": 0,
+        "ids": [
+          1,
+          2,
+          4
+        ],
+        "loss": 0.2685575
+      },
+      {
+        "k": "cpu",
+        "arm": 2,
+        "rotation": 1,
+        "ids": [
+          1,
+          4,
+          5
+        ],
+        "loss": 0.2836647
+      },
+      {
+        "k": "cpu",
+        "arm": 2,
+        "rotation": 2,
+        "ids": [
+          1,
+          2,
+          5
+        ],
+        "loss": 0.3104678
+      },
+      {
+        "k": "cpu",
+        "arm": 2,
+        "rotation": 3,
+        "ids": [
+          1,
+          4,
+          5
+        ],
+        "loss": 0.2836647
+      },
+      {
+        "k": "cpu",
+        "arm": 2,
+        "rotation": 4,
+        "ids": [
+          1,
+          4,
+          5
+        ],
+        "loss": 0.2836647
+      },
+      {
+        "k": "cpu",
+        "arm": 2,
+        "rotation": 5,
+        "ids": [
+          1,
+          4,
+          5
+        ],
+        "loss": 0.2836647
+      },
+      {
+        "k": "bike",
+        "arm": 0,
+        "rotation": 0,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 0,
+        "rotation": 1,
+        "ids": [
+          0,
+          2,
+          4
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 0,
+        "rotation": 2,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 0,
+        "rotation": 3,
+        "ids": [
+          1,
+          2,
+          4
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 0,
+        "rotation": 4,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 1,
+        "rotation": 0,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 1,
+        "rotation": 1,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 1,
+        "rotation": 2,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 1,
+        "rotation": 3,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 1,
+        "rotation": 4,
+        "ids": [
+          0,
+          1,
+          2
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 2,
+        "rotation": 0,
+        "ids": [
+          1,
+          3,
+          4
+        ],
+        "loss": 0.5210744
+      },
+      {
+        "k": "bike",
+        "arm": 2,
+        "rotation": 1,
+        "ids": [
+          2,
+          3,
+          4
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 2,
+        "rotation": 2,
+        "ids": [
+          2,
+          3,
+          4
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 2,
+        "rotation": 3,
+        "ids": [
+          2,
+          3,
+          4
+        ],
+        "loss": 0.3472532
+      },
+      {
+        "k": "bike",
+        "arm": 2,
+        "rotation": 4,
+        "ids": [
+          2,
+          3,
+          4
+        ],
+        "loss": 0.3472532
+      }
+    ]
+  }
+}
