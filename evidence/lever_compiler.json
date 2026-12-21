@@ -1,0 +1,160 @@
+{
+  "calls": 36,
+  "result": {
+    "metrics": {
+      "all": {
+        "normal": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        },
+        "reverse": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        },
+        "wires": {
+          "valid": 0.8333333,
+          "consistent": 0.4166667,
+          "exact": 0.4166667,
+          "unseen": 0.35
+        },
+        "direct": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        }
+      },
+      "edge": {
+        "normal": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        },
+        "reverse": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        },
+        "wires": {
+          "valid": 1,
+          "consistent": 0.5,
+          "exact": 0.5,
+          "unseen": 0.2
+        },
+        "direct": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        }
+      },
+      "vote": {
+        "normal": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        },
+        "reverse": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        },
+        "wires": {
+          "valid": 0.6666667,
+          "consistent": 0.3333333,
+          "exact": 0.3333333,
+          "unseen": 0.5
+        },
+        "direct": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 1,
+          "unseen": 0.0
+        }
+      }
+    },
+    "stable": 12,
+    "records": {
+      "E3+": {
+        "normal": "01100110",
+        "reverse": "01100110",
+        "wires": "01100110",
+        "direct": "01100110"
+      },
+      "Q4": {
+        "normal": "01110001",
+        "reverse": "01110001",
+        "wires": "01110001",
+        "direct": "01110001"
+      },
+      "E3-": {
+        "normal": "10011001",
+        "reverse": "10011001",
+        "wires": "10011001",
+        "direct": "10011001"
+      },
+      "Q3": {
+        "normal": "10001110",
+        "reverse": "10001110",
+        "wires": "10001110",
+        "direct": "10001110"
+      },
+      "E5+": {
+        "normal": "01011010",
+        "reverse": "01011010",
+        "wires": "00111100",
+        "direct": "01011010"
+      },
+      "Q2": {
+        "normal": "01001101",
+        "reverse": "01001101",
+        "wires": null,
+        "direct": "01001101"
+      },
+      "E5-": {
+        "normal": "10100101",
+        "reverse": "10100101",
+        "wires": "01100110",
+        "direct": "10100101"
+      },
+      "Q5": {
+        "normal": "10110010",
+        "reverse": "10110010",
+        "wires": null,
+        "direct": "10110010"
+      },
+      "E6+": {
+        "normal": "00111100",
+        "reverse": "00111100",
+        "wires": "00111100",
+        "direct": "00111100"
+      },
+      "Q1": {
+        "normal": "00101011",
+        "reverse": "00101011",
+        "wires": "01110001",
+        "direct": "00101011"
+      },
+      "E6-": {
+        "normal": "11000011",
+        "reverse": "11000011",
+        "wires": "01100110",
+        "direct": "11000011"
+      },
+      "Q6": {
+        "normal": "11010100",
+        "reverse": "11010100",
+        "wires": "00010111",
+        "direct": "11010100"
+      }
+    }
+  }
+}
