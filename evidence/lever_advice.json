@@ -1,0 +1,129 @@
+{
+  "calls": 18,
+  "result": {
+    "metrics": {
+      "all": {
+        "self": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "field": {
+          "valid": 0.75,
+          "consistent": 0.4166667,
+          "exact": 0,
+          "unseen": 0.7166667
+        },
+        "replay": {
+          "valid": 0.75,
+          "consistent": 0.4166667,
+          "exact": 0.0833333,
+          "unseen": 0.5166667
+        }
+      },
+      "edge": {
+        "self": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.6666667
+        },
+        "field": {
+          "valid": 0.5,
+          "consistent": 0,
+          "exact": 0,
+          "unseen": 0.8666667
+        },
+        "replay": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0.1666667,
+          "unseen": 0.3666667
+        }
+      },
+      "vote": {
+        "self": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.4
+        },
+        "field": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.5666667
+        },
+        "replay": {
+          "valid": 0.5,
+          "consistent": 0,
+          "exact": 0,
+          "unseen": 0.6666667
+        }
+      }
+    },
+    "records": {
+      "E3+": {
+        "self": "01100000",
+        "field": "00000111",
+        "replay": "01111111"
+      },
+      "Q4": {
+        "self": "01100000",
+        "field": "01111111",
+        "replay": "00000111"
+      },
+      "E3-": {
+        "self": "10011111",
+        "field": null,
+        "replay": "10011111"
+      },
+      "Q3": {
+        "self": "10011111",
+        "field": "10011111",
+        "replay": null
+      },
+      "E5+": {
+        "self": "01010101",
+        "field": "00000101",
+        "replay": "01011011"
+      },
+      "Q2": {
+        "self": "01010101",
+        "field": "01011011",
+        "replay": "00000101"
+      },
+      "E5-": {
+        "self": "10101010",
+        "field": null,
+        "replay": "11110000"
+      },
+      "Q5": {
+        "self": "10101010",
+        "field": "11110000",
+        "replay": null
+      },
+      "E6+": {
+        "self": "00000111",
+        "field": "00000011",
+        "replay": "00111100"
+      },
+      "Q1": {
+        "self": "00000111",
+        "field": "00111100",
+        "replay": "00000011"
+      },
+      "E6-": {
+        "self": "11001100",
+        "field": null,
+        "replay": "11001111"
+      },
+      "Q6": {
+        "self": "11001100",
+        "field": "11001111",
+        "replay": null
+      }
+    }
+  }
+}
