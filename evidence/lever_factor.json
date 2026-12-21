@@ -1,0 +1,336 @@
+{
+  "calls": 12,
+  "result": {
+    "metrics": {
+      "all": {
+        "self": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "original": {
+          "valid": 1,
+          "consistent": 0.6666667,
+          "exact": 0.0833333,
+          "unseen": 0.6166667
+        },
+        "E_right": {
+          "valid": 1,
+          "consistent": 0.5833333,
+          "exact": 0.0833333,
+          "unseen": 0.6
+        },
+        "E_wrong": {
+          "valid": 1,
+          "consistent": 0.5833333,
+          "exact": 0,
+          "unseen": 0.4666667
+        },
+        "Q_right": {
+          "valid": 1,
+          "consistent": 0.6666667,
+          "exact": 0.0833333,
+          "unseen": 0.5666667
+        },
+        "Q_wrong": {
+          "valid": 1,
+          "consistent": 0.6666667,
+          "exact": 0.0833333,
+          "unseen": 0.4333333
+        }
+      },
+      "edge": {
+        "self": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.6666667
+        },
+        "original": {
+          "valid": 1,
+          "consistent": 0.5,
+          "exact": 0.1666667,
+          "unseen": 0.6666667
+        },
+        "E_right": {
+          "valid": 1,
+          "consistent": 0.5,
+          "exact": 0.1666667,
+          "unseen": 0.6666667
+        },
+        "E_wrong": {
+          "valid": 1,
+          "consistent": 0.6666667,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "Q_right": {
+          "valid": 1,
+          "consistent": 0.5,
+          "exact": 0.1666667,
+          "unseen": 0.5666667
+        },
+        "Q_wrong": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0.1666667,
+          "unseen": 0.3666667
+        }
+      },
+      "vote": {
+        "self": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.4
+        },
+        "original": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.5666667
+        },
+        "E_right": {
+          "valid": 1,
+          "consistent": 0.6666667,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "E_wrong": {
+          "valid": 1,
+          "consistent": 0.5,
+          "exact": 0,
+          "unseen": 0.4
+        },
+        "Q_right": {
+          "valid": 1,
+          "consistent": 0.8333333,
+          "exact": 0,
+          "unseen": 0.5666667
+        },
+        "Q_wrong": {
+          "valid": 1,
+          "consistent": 0.5,
+          "exact": 0,
+          "unseen": 0.5
+        }
+      }
+    },
+    "changed": 8,
+    "projected": {
+      "all": {
+        "self": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "original": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.0833333,
+          "unseen": 0.6166667
+        },
+        "E_right": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.0833333,
+          "unseen": 0.6
+        },
+        "E_wrong": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.4666667
+        },
+        "Q_right": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.0833333,
+          "unseen": 0.5666667
+        },
+        "Q_wrong": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.0833333,
+          "unseen": 0.4333333
+        }
+      },
+      "edge": {
+        "self": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.6666667
+        },
+        "original": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.1666667,
+          "unseen": 0.6666667
+        },
+        "E_right": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.1666667,
+          "unseen": 0.6666667
+        },
+        "E_wrong": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "Q_right": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.1666667,
+          "unseen": 0.5666667
+        },
+        "Q_wrong": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0.1666667,
+          "unseen": 0.3666667
+        }
+      },
+      "vote": {
+        "self": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.4
+        },
+        "original": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.5666667
+        },
+        "E_right": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.5333333
+        },
+        "E_wrong": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.4
+        },
+        "Q_right": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.5666667
+        },
+        "Q_wrong": {
+          "valid": 1,
+          "consistent": 1,
+          "exact": 0,
+          "unseen": 0.5
+        }
+      }
+    },
+    "records": {
+      "E3+": {
+        "self": "01100000",
+        "original": "00000111",
+        "E_right": "00000111",
+        "E_wrong": "01111111",
+        "Q_right": "00000111",
+        "Q_wrong": "01111111"
+      },
+      "Q4": {
+        "self": "01100000",
+        "original": "01111111",
+        "E_right": "01111111",
+        "E_wrong": "00000111",
+        "Q_right": "01111111",
+        "Q_wrong": "00000111"
+      },
+      "E3-": {
+        "self": "10011111",
+        "original": "10010110",
+        "E_right": "10010110",
+        "E_wrong": "10011111",
+        "Q_right": "10011001",
+        "Q_wrong": "10011111"
+      },
+      "Q3": {
+        "self": "10011111",
+        "original": "10011111",
+        "E_right": "10011111",
+        "E_wrong": "10010110",
+        "Q_right": "10011111",
+        "Q_wrong": "10011001"
+      },
+      "E5+": {
+        "self": "01010101",
+        "original": "00000101",
+        "E_right": "00000101",
+        "E_wrong": "00001011",
+        "Q_right": "00000001",
+        "Q_wrong": "01011011"
+      },
+      "Q2": {
+        "self": "01010101",
+        "original": "01011011",
+        "E_right": "00001011",
+        "E_wrong": "00000101",
+        "Q_right": "01011011",
+        "Q_wrong": "00000001"
+      },
+      "E5-": {
+        "self": "10101010",
+        "original": "10111010",
+        "E_right": "10111010",
+        "E_wrong": "10111111",
+        "Q_right": "10101010",
+        "Q_wrong": "11110000"
+      },
+      "Q5": {
+        "self": "10101010",
+        "original": "11110000",
+        "E_right": "10111111",
+        "E_wrong": "10111010",
+        "Q_right": "11110000",
+        "Q_wrong": "10101010"
+      },
+      "E6+": {
+        "self": "00000111",
+        "original": "00000011",
+        "E_right": "00000011",
+        "E_wrong": "00000111",
+        "Q_right": "00000111",
+        "Q_wrong": "00111100"
+      },
+      "Q1": {
+        "self": "00000111",
+        "original": "00111100",
+        "E_right": "00000111",
+        "E_wrong": "00000011",
+        "Q_right": "00111100",
+        "Q_wrong": "00000111"
+      },
+      "E6-": {
+        "self": "11001100",
+        "original": "11000011",
+        "E_right": "11000011",
+        "E_wrong": "11001111",
+        "Q_right": "11001100",
+        "Q_wrong": "11001111"
+      },
+      "Q6": {
+        "self": "11001100",
+        "original": "11001111",
+        "E_right": "11001111",
+        "E_wrong": "11000011",
+        "Q_right": "11001111",
+        "Q_wrong": "11001100"
+      }
+    }
+  }
+}
