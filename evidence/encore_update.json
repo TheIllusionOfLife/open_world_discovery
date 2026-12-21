@@ -1,0 +1,505 @@
+{
+  "calls": 87,
+  "result": {
+    "states": {
+      "muse": {
+        "ok": 51
+      },
+      "gemma": {
+        "ok": 36
+      }
+    },
+    "muse": {
+      "metrics": {
+        "initial": {
+          "correct": 12,
+          "gain": 0,
+          "harm": 0
+        },
+        "mechanical": {
+          "correct": 12,
+          "gain": 0,
+          "harm": 0
+        },
+        "again": {
+          "correct": 12,
+          "gain": 0,
+          "harm": 0
+        },
+        "same": {
+          "correct": 12,
+          "gain": 0,
+          "harm": 0
+        },
+        "split": {
+          "correct": 12,
+          "gain": 0,
+          "harm": 0
+        }
+      },
+      "passed": false,
+      "records": [
+        {
+          "i": 0,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 0,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 1,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 1,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 2,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 2,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 3,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 3,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 4,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 4,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 5,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 5,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        }
+      ]
+    },
+    "shared": {
+      "metrics": {
+        "initial": {
+          "correct": 7,
+          "gain": 0,
+          "harm": 0
+        },
+        "mechanical": {
+          "correct": 12,
+          "gain": 5,
+          "harm": 0
+        },
+        "again": {
+          "correct": 12,
+          "gain": 5,
+          "harm": 0
+        },
+        "same": {
+          "correct": 11,
+          "gain": 4,
+          "harm": 0
+        },
+        "split": {
+          "correct": 12,
+          "gain": 5,
+          "harm": 0
+        }
+      },
+      "passed": false,
+      "records": [
+        {
+          "i": 0,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 0,
+          "k": "Q",
+          "out": {
+            "initial": "E",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 1,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 1,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 2,
+          "k": "E",
+          "out": {
+            "initial": "Q",
+            "mechanical": "E",
+            "again": "E",
+            "same": "Q",
+            "split": "E"
+          }
+        },
+        {
+          "i": 2,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 3,
+          "k": "E",
+          "out": {
+            "initial": "Q",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 3,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 4,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 4,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 5,
+          "k": "E",
+          "out": {
+            "initial": "Q",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 5,
+          "k": "Q",
+          "out": {
+            "initial": "E",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        }
+      ]
+    },
+    "gemma": {
+      "metrics": {
+        "initial": {
+          "correct": 7,
+          "gain": 0,
+          "harm": 0
+        },
+        "mechanical": {
+          "correct": 12,
+          "gain": 5,
+          "harm": 0
+        },
+        "again": {
+          "correct": 7,
+          "gain": 1,
+          "harm": 1
+        },
+        "same": {
+          "correct": 6,
+          "gain": 2,
+          "harm": 3
+        },
+        "split": {
+          "correct": 5,
+          "gain": 1,
+          "harm": 3
+        }
+      },
+      "passed": false,
+      "records": [
+        {
+          "i": 0,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 0,
+          "k": "Q",
+          "out": {
+            "initial": "E",
+            "mechanical": "Q",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 1,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 1,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 2,
+          "k": "E",
+          "out": {
+            "initial": "Q",
+            "mechanical": "E",
+            "again": "Q",
+            "same": "E",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 2,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 3,
+          "k": "E",
+          "out": {
+            "initial": "Q",
+            "mechanical": "E",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 3,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 4,
+          "k": "E",
+          "out": {
+            "initial": "E",
+            "mechanical": "E",
+            "again": "E",
+            "same": "E",
+            "split": "E"
+          }
+        },
+        {
+          "i": 4,
+          "k": "Q",
+          "out": {
+            "initial": "Q",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "E",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 5,
+          "k": "E",
+          "out": {
+            "initial": "Q",
+            "mechanical": "E",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        },
+        {
+          "i": 5,
+          "k": "Q",
+          "out": {
+            "initial": "E",
+            "mechanical": "Q",
+            "again": "Q",
+            "same": "Q",
+            "split": "Q"
+          }
+        }
+      ]
+    }
+  }
+}
