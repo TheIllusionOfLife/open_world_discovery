@@ -1,0 +1,343 @@
+{
+  "calls": 48,
+  "result": {
+    "gemma": {
+      "steps": [
+        8,
+        8,
+        6
+      ],
+      "both": 6,
+      "stable": 2,
+      "states": {
+        "ok": 24
+      },
+      "records": [
+        {
+          "panel": "KTV",
+          "reverse": 0,
+          "actions": [
+            "K",
+            "T",
+            "V"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "KTV",
+          "reverse": 1,
+          "actions": [
+            "K",
+            "T",
+            "T"
+          ],
+          "hits": [
+            true,
+            true,
+            false
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "PHD",
+          "reverse": 0,
+          "actions": [
+            "P",
+            "H",
+            "D"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "PHD",
+          "reverse": 1,
+          "actions": [
+            "P",
+            "H",
+            "H"
+          ],
+          "hits": [
+            true,
+            true,
+            false
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "JWF",
+          "reverse": 0,
+          "actions": [
+            "J",
+            "W",
+            "F"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "JWF",
+          "reverse": 1,
+          "actions": [
+            "J",
+            "W",
+            "F"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "ZBN",
+          "reverse": 0,
+          "actions": [
+            "Z",
+            "B",
+            "N"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "ZBN",
+          "reverse": 1,
+          "actions": [
+            "Z",
+            "B",
+            "N"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        }
+      ]
+    },
+    "muse": {
+      "steps": [
+        8,
+        8,
+        8
+      ],
+      "both": 8,
+      "stable": 4,
+      "states": {
+        "ok": 24
+      },
+      "records": [
+        {
+          "panel": "KTV",
+          "reverse": 0,
+          "actions": [
+            "K",
+            "T",
+            "V"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "KTV",
+          "reverse": 1,
+          "actions": [
+            "K",
+            "T",
+            "V"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "PHD",
+          "reverse": 0,
+          "actions": [
+            "P",
+            "H",
+            "D"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "PHD",
+          "reverse": 1,
+          "actions": [
+            "P",
+            "H",
+            "D"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "JWF",
+          "reverse": 0,
+          "actions": [
+            "J",
+            "W",
+            "F"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "JWF",
+          "reverse": 1,
+          "actions": [
+            "J",
+            "W",
+            "F"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "ZBN",
+          "reverse": 0,
+          "actions": [
+            "Z",
+            "B",
+            "N"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        },
+        {
+          "panel": "ZBN",
+          "reverse": 1,
+          "actions": [
+            "Z",
+            "B",
+            "N"
+          ],
+          "hits": [
+            true,
+            true,
+            true
+          ],
+          "states": [
+            "ok",
+            "ok",
+            "ok"
+          ]
+        }
+      ]
+    },
+    "paired": {
+      "both": 6,
+      "muse": 2,
+      "gemma": 0,
+      "neither": 0
+    }
+  }
+}
