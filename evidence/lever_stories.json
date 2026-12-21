@@ -1,0 +1,121 @@
+{
+  "calls": 24,
+  "result": {
+    "metrics": {
+      "stable": 5,
+      "total": 14,
+      "words": 0,
+      "abstain": 12
+    },
+    "records": [
+      {
+        "i": 0,
+        "k": "E",
+        "replies": [
+          "E",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 0,
+        "k": "Q",
+        "replies": [
+          "E",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 1,
+        "k": "E",
+        "replies": [
+          "E",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 1,
+        "k": "Q",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 2,
+        "k": "E",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 2,
+        "k": "Q",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 3,
+        "k": "E",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 3,
+        "k": "Q",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 4,
+        "k": "E",
+        "replies": [
+          "E",
+          "E"
+        ],
+        "word": null
+      },
+      {
+        "i": 4,
+        "k": "Q",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 5,
+        "k": "E",
+        "replies": [
+          "Q",
+          "Q"
+        ],
+        "word": null
+      },
+      {
+        "i": 5,
+        "k": "Q",
+        "replies": [
+          "E",
+          "Q"
+        ],
+        "word": null
+      }
+    ]
+  }
+}
