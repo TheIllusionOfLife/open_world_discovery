@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Imitation 66.12 vs permuted 64.11 and random 64.12 but below omission 72.56 (CI -6.91 to -5.96 pp). Correct outcomes 73.96 vs shuffled 70.53. Solo 81.43.",
+  "alternative": "Imitation copies a biased logging strategy; shuffle retains a little support information but cannot match paired reward.",
+  "update": "Reject this reward-free route. Test whether corrected knowledge persists when the source changes its reporting behavior.",
+  "next": "If a previously selective source becomes representative, does a frozen reward-trained interpreter cause negative transfer by retaining obsolete distrust?",
+  "counterfactual": "A positive imitation result would have shifted emphasis to communicating demonstrations without expensive labels.",
+  "cost": "48 independent cohorts with 256 training examples and 128 tests, plus single extra outcome in reward arms.",
+  "limits": "Synthetic supervised propensity imitator, not all possible forms of observational learning. No interactive model.",
+  "credit": "#329 selection rival motivated propensity estimation and outcome permutation.",
+  "evidence": "evidence/transfer_imitation.json"
+}
