@@ -1,0 +1,31 @@
+{
+  "alternatives": "More sender probes failed; pricing messages cannot explain structural nonidentification.",
+  "basis": "Can the recipient use two measurements in the other context to resolve structural ambiguity, and does it need to know which laws remain?",
+  "budget": "Enumerate 120 receiver pairs. Same 6+2 measurements for every arm.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_target"
+  ],
+  "control": "Same six fixed peer observations. Maximize unique IDs over true-rule prior for a panel-aware blind pair vs conditioning on peer survivors and a cyclic wrong message for probe selection only. Full dictionary for final ID.",
+  "discrimination": "Only timing of access to the candidate set before probes differs. All arms use the true peer set at inference.",
+  "key": "target",
+  "kind": "hypothesis",
+  "metric": "Paired unique full-law ID; report unseen accuracy, original checks baseline.",
+  "prediction": "Optimizing two simultaneous receiver probes for the remaining version space improves unique ID by >=5 pp over the best message-blind pair in votes.",
+  "question": "Can a learner's choice of follow-up experiments conditioned on a frozen peer message outperform the best probes chosen before seeing it?",
+  "reject": "Reject below 5 pp or if it fails to beat mismatched-message targeting.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_target.py"
+  ],
+  "rival": "Panel geometry alone permits the same design without communication-dependent targeting.",
+  "split": "New target split; sample 8 of 16 opposite-context inputs, first 6 archive, complement of eight for prediction.",
+  "stop": "If blind suffices, seek an environment where recipient and sender have different feasible actions.",
+  "unit": "128 new panels per family crossed with every context-sensitive rule, paired average over rules."
+}
