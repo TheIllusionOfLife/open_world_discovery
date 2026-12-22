@@ -1,0 +1,31 @@
+{
+  "alternatives": "Transmit raw data or forbid filtering; both change the channel.",
+  "basis": "Does giving the receiver the missing denominator allow correction when success filtering is unavoidable?",
+  "budget": "30 labels, 12 published plus 0 or 2 bits (no charge for computation).",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_denominator"
+  ],
+  "control": "Same known .85/.55 reliability. Bayesian receiver observes published successes and failures by class, local trials, with vs without true favorite. Naive pooling, omit, 30-label balanced solo.",
+  "discrimination": "Holding inference model fixed isolates incremental value of missing metadata.",
+  "key": "denominator",
+  "kind": "hypothesis",
+  "metric": "Mean expected accuracy and paired interval for metadata gain.",
+  "prediction": "Exact likelihood with known exposure beats omission by 2 pp and the same likelihood marginalizing the favorite by 1 pp.",
+  "question": "Is a two-bit report of effort allocation necessary for undoing harmful publication bias with a selection-aware receiver?",
+  "reject": "Reject necessity unless both criteria hold, retain separate evidence on recovery.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_denominator.py"
+  ],
+  "rival": "The published counts already reveal the favored class, so the missing information is the sampling process itself.",
+  "split": "Fresh draws, exact binomial and uniform subset likelihood integrated over unpublished records. Only new-bit expected correctness evaluated.",
+  "stop": "Drop denominator transmission if redundant; distinguish exact likelihood from a feasible learning rule.",
+  "unit": "4096 independent denominator labs with fixed 20:2:2 success reporting, uniform prior on favorite and best, two local trials per class."
+}
