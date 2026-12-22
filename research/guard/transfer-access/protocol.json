@@ -1,0 +1,31 @@
+{
+  "alternatives": "Compare more personalized messages or increase inference budget; both confound knowledge with compliance.",
+  "basis": "#298, #307: personalization stopped; #316–318: narrow old-rule sets can hurt; two fixed labels matched adaptive on order tasks. Test when verified peer procedures transfer on fresh devices.",
+  "budget": "6 pre-contact labels, 2 fixed local labels (all zeros, all non-context bits on), no communication after rule. 512 devices, no LLM inference.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_access"
+  ],
+  "control": "Exact posterior solo over compatible hypotheses on 8 local labels, unrestricted solo on same 6 opposite and 2 local current labels, plus 2-only. Charge eight labels to both funded arms. Peer sends one best-fitting rule, retain on both checks else fall back to 2-only.",
+  "discrimination": "Matched total labels and held-out opposite-context targets directly test the information source without missing submissions.",
+  "key": "access",
+  "kind": "hypothesis",
+  "metric": "Mean paired held-out accuracy difference in percentage points, by family and shift, equal vote ties half.",
+  "prediction": "A frozen peer hypothesis selected on six opposite-context labels then checked on two current probes gains >=5 pp over eight local solo labels for both stable law families but loses its margin on unseen interactions.",
+  "question": "Does complementary sensor access explain a peer's benefit after communication ends?",
+  "reject": "Reject coverage explanation if stable gain <5 pp in either family, or same gain persists under both rule shifts. Compare against equal-access solo too.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_access.py"
+  ],
+  "rival": "A peer adds value beyond coverage, or even complementary access cannot beat solo when rules change.",
+  "split": "New parity-pair and majority-triple laws with complement, forced to include context bit. Archive and evaluation use disjoint inputs from opposite context, 8 held out per device. Shift adds XOR of two other inputs' conjunction only to current targets. Separate stable and shifted.",
+  "stop": "If transfer fails do not expand direct reuse. Isolate access or representation bottleneck.",
+  "unit": "256 independently seeded 5-bit devices per family paired across policies; simulated finite learners."
+}
