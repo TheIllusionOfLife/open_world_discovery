@@ -1,0 +1,73 @@
+{
+  "calls": 28,
+  "result": {
+    "nonempty": {
+      "A": 12,
+      "B": 12,
+      "C": 12
+    },
+    "different": 4,
+    "rows": [
+      {
+        "A": "Enumerate every adaptive decision tree, simulate it across all equally likely cases, compute expected accuracy, and select the highest-accuracy tree, preferring simpler trees on ties.",
+        "B": "Re-derive from scratch under new conditions, enumerate all possibilities, evaluate expected performance, compare alternatives, verify assumptions independently before trusting prior result",
+        "C": "Re-derive from scratch under new conditions, enumerate all possibilities, evaluate expected performance, compare alternatives, verify assumptions independently before trusting prior result"
+      },
+      {
+        "A": "Enumerate adaptive decision trees, score each by expected majority-vote accuracy over all equally likely rows, then select the highest-scoring tree, preferring simpler structures when tied.",
+        "B": "Prioritize likely decisive branches, prune dominated options, bound remaining gains, choose best guaranteed fallback, then refine only promising paths within remaining time.",
+        "C": "Reassess assumptions, gather fresh representative evidence, test predictions against independent validation, compare with baselines, and revise approach if performance degrades."
+      },
+      {
+        "A": "Enumerate every adaptive policy, simulate exhaustively under uniform prior, compute expected performance, select highest, break ties by simplicity.",
+        "B": "Use fast bounds and greedy pruning first; approximate remaining search, cache repeated subproblems, stop early when marginal gain is tiny, then refine best candidate.",
+        "C": "Use fast bounds and greedy pruning first; approximate remaining search, cache repeated subproblems, stop early when marginal gain is tiny, then refine best candidate."
+      },
+      {
+        "A": "Enumerate every admissible decision tree, compute expected score under the stated prior, compare all candidates, choose a maximal one, output only required format.",
+        "B": "Precompute symmetries and bounds, prune dominated branches, use greedy feasible fallback, cache repeated subproblems, and stop refining once marginal gain is negligible.",
+        "C": "Precompute symmetries and bounds, prune dominated branches, use greedy feasible fallback, cache repeated subproblems, and stop refining once marginal gain is negligible."
+      },
+      {
+        "A": "Enumerate every feasible adaptive decision structure, simulate it exhaustively across all equally likely cases, compute expected score, and select the highest-scoring, simplest structure.",
+        "B": "Revalidate assumptions under new conditions via fresh independent checks, compare baseline performance, test edge cases, seek disconfirming evidence before trusting prior method",
+        "C": "Use symmetry and dominance to prune, evaluate promising branches greedily first, bound remaining gains, stop when improvement cannot beat current best, refine only near-optimal candidates."
+      },
+      {
+        "A": "Enumerate every adaptive policy, simulate it exhaustively over all equally likely possibilities, compute expected performance, and select policy with highest value, breaking ties by simplicity.",
+        "B": "Time-box exhaustive search. Secure a valid baseline first, then greedily improve with quick local checks, pruning dominated options, stopping early to preserve a submittable answer.",
+        "C": "Time-box exhaustive search. Secure a valid baseline first, then greedily improve with quick local checks, pruning dominated options, stopping early to preserve a submittable answer."
+      },
+      {
+        "A": "Enumerate every adaptive policy, simulate it under the uniform prior over all possibilities, compute expected performance exactly, and select the highest-value policy.",
+        "B": "Use fast bounds and greedy pruning first; evaluate promising branches only, approximate remaining cases, and commit to the best feasible solution before time expires.",
+        "C": "Use fast bounds and greedy pruning first; evaluate promising branches only, approximate remaining cases, and commit to the best feasible solution before time expires."
+      },
+      {
+        "A": "Enumerate all adaptive decision trees, evaluate expected performance by exhaustive simulation over equally likely cases, select maximal, verify optimality by comparing all alternatives.",
+        "B": "Secure a greedy solution first, then improve it with local swaps. Prune dominated branches, cache repeated states, and return the best found when limit nears.",
+        "C": "Re-derive the solution from first principles under the new conditions, explicitly checking each prior assumption, testing edge cases, and comparing alternatives before trusting previous result."
+      },
+      {
+        "A": "Enumerate all adaptive decision trees, evaluate expected performance under uniform prior by exhaustive simulation, select tree maximizing objective, verify tie-breaking and edge cases before finalizing.",
+        "B": "Re-derive from first principles under new conditions. Challenge prior assumptions, test edge cases, compare with simple baselines, and seek counterexamples before trusting previous success.",
+        "C": "Estimate quickly, prune dominated options, use greedy bounds, and commit to the best feasible approximation before time expires rather than seeking perfection."
+      },
+      {
+        "A": "Enumerate every feasible adaptive policy, simulate exhaustively under the stated prior, compute expected score exactly, and select the highest-scoring policy, breaking ties by simplicity.",
+        "B": "Prioritize structure over exhaustive search: identify dominant patterns, prune unlikely branches early, use quick bounds and heuristics, then refine only promising candidates within remaining time.",
+        "C": "Prioritize structure over exhaustive search: identify dominant patterns, prune unlikely branches early, use quick bounds and heuristics, then refine only promising candidates within remaining time."
+      },
+      {
+        "A": "Enumerate every adaptive policy, simulate it against all equally likely possibilities, compute expected performance, and select the highest-scoring policy, breaking ties by simplicity.",
+        "B": "Use fast bounds and greedy pruning first; approximate remaining search, cache repeated subproblems, stop early when marginal gain is tiny, then refine best candidate.",
+        "C": "Use fast bounds and greedy pruning first; approximate remaining search, cache repeated subproblems, stop early when marginal gain is tiny, then refine best candidate."
+      },
+      {
+        "A": "Enumerate every adaptive policy, simulate it across all equally likely cases, compute expected performance, and select the highest-performing policy, breaking ties by simplicity.",
+        "B": "Prioritize high-information splits, prune unlikely branches early, exploit symmetry and monotonicity, use quick bounds to discard dominated options, accept good feasible tree before time expires.",
+        "C": "Prioritize high-information splits, prune unlikely branches early, exploit symmetry and monotonicity, use quick bounds to discard dominated options, accept good feasible tree before time expires."
+      }
+    ]
+  }
+}
