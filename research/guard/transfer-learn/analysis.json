@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Learned 75.56%, omission 72.39, oracle 76.72 (~73% of gain), shuffled 64.72 (gap 10.83 pp, cohort normal CI 9.87–11.80), naive 69.28, solo 81.36.",
+  "alternative": "Shuffle also weakens local interpretation. Improvement above omission is smaller and may depend on privileged retrospective best-class supervision.",
+  "update": "Feedback can teach interpretation but does not beat funded solo. Test whether costly best-class labels are essential.",
+  "next": "Can one noisy outcome for a chosen action replace full retrospective supervision, or does selective action feedback lock in bad advice?",
+  "counterfactual": "Failure with full labels would have pointed to representation insufficiency before reducing feedback.",
+  "cost": "32 cohorts with 128 resolved training labs plus 128 fresh evaluations each. Each lab costs 30 readings, learning also consumes winner labels.",
+  "limits": "Simulated lookup with engineered count features. Supervisor provides true best; no evidence of open-ended discovery.",
+  "credit": "#327 prior likelihood dependency; Codex designed tabular learner and shuffled supervision.",
+  "evidence": "evidence/transfer_learn.json"
+}
