@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Vote conditional targeting 99.61% unique vs panel-aware fixed 99.61%, shifted advice 84.57%, original 46.88%. Both optimized policies 99.88% prediction. Pair both 100%.",
+  "alternative": "Simple panel-aware optimization nearly saturates ID. Comparing only to shifted advice would falsely suggest a need for targeting.",
+  "update": "Reject 5pt premium. Both designs exploit the same broad receiver action space; test heterogeneous access rather than repeating this comparison.",
+  "next": "Does variable receiver access create a reason to transmit measurement design knowledge rather than the sender's preferred action?",
+  "counterfactual": "A conditional win would justify evaluating the cost of just-in-time receipt.",
+  "cost": "128 new panels per family, exhaustive 120 pairs, eight labels per arm.",
+  "limits": "Finite prior shared by planners; original checks are weak. Neighbor rules can share a message. No agent inference.",
+  "credit": "#322 sender ceiling motivated separate recipient-side information intervention. Codex optimized both designs.",
+  "evidence": "evidence/transfer_target.json"
+}
