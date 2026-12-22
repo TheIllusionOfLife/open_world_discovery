@@ -1,0 +1,42 @@
+{
+  "weighted": [
+    {
+      "accuracy": 0.8443813131313131,
+      "edits": 0,
+      "help": 0,
+      "harm": 0
+    },
+    {
+      "accuracy": 0.8630050505050505,
+      "edits": 4,
+      "help": 3,
+      "harm": 0
+    },
+    {
+      "accuracy": 0.8470959595959596,
+      "edits": 4,
+      "help": 3,
+      "harm": 0
+    }
+  ],
+  "uniform": [
+    {
+      "accuracy": 0.8443813131313131,
+      "edits": 0,
+      "help": 0,
+      "harm": 0
+    },
+    {
+      "accuracy": 0.8421717171717172,
+      "edits": 1,
+      "help": 1,
+      "harm": 0
+    },
+    {
+      "accuracy": 0.8262626262626263,
+      "edits": 1,
+      "help": 1,
+      "harm": 0
+    }
+  ]
+}
