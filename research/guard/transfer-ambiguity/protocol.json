@@ -1,0 +1,31 @@
+{
+  "alternatives": "More archive data or peer-selected probes change available information; full mask directly manipulates ambiguity.",
+  "basis": "Can communicating the entire compatible set instead of one fitted rule remove the stable deficit, or does the peer lack distinctive observations?",
+  "budget": "6 archive + 2 local checks; 20-bit compatibility mask vs 5-bit index. Same measurement cost.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_ambiguity"
+  ],
+  "control": "Single-rule policy, full set, random tie expectation with identical checks, eight-local and restricted diagnostic ceiling given all archive labels.",
+  "discrimination": "Controls for deterministic tie luck with the average over equally good single hypotheses.",
+  "key": "ambiguity",
+  "kind": "hypothesis",
+  "metric": "Held-out accuracy, fraction of gap closed and within-stratum gain; bit cost reported.",
+  "prediction": "On stable vote devices retaining all exact fits and intersecting with checks closes >=75% of the single-rule deficit vs local solo. Gain concentrates in ambiguous archives.",
+  "question": "Does preserving peer uncertainty close the stable transfer gap when the archive has many equally good explanations?",
+  "reject": "Reject if closure <75% or no gain in ambiguous votes. Pair is a specificity control.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_ambiguity.py"
+  ],
+  "rival": "The archive itself cannot distinguish hypotheses even when transmitted losslessly.",
+  "split": "Independent ambiguity seed, stable only; eight disjoint opposite inputs; no reuse of access draws.",
+  "stop": "If set fails, stop widening message and examine identifiability.",
+  "unit": "512 new paired devices per family; analyze all plus strata by archive ambiguity."
+}
