@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Stable peer vs local: pair 97.73 vs 100%, vote 83.74 vs 95.56%; unrestricted solo 99.39/88.77%. Shifted peer 41.85/50 vs local 41.41/56.40. Retention collapsed from 92.58/100% to 4.69/0%.",
+  "alternative": "Known law family makes local data unusually diagnostic. One-rule compression and deterministic tie breaking can discard useful uncertainty.",
+  "update": "Reject >=5pt stable gain on both. Do not expand direct reuse. Shift also leaves funded controls near chance.",
+  "next": "Can communicating the entire compatible set instead of one fitted rule remove the stable deficit, or does the peer lack distinctive observations?",
+  "counterfactual": "A stable win would motivate testing the cost of context access under drift first.",
+  "cost": "512 paired synthetic devices, eight funded labels per arm, no new LM inference. Compute not priced.",
+  "limits": "Context bit required in true base rules but not learner dictionary. Known family, simulated learners, fixed probes, no independence claim for shifts or real AI.",
+  "credit": "Issue #298 and #318 motivated matched coverage; Codex supplied generators, rule classes and decision policy.",
+  "evidence": "evidence/transfer_access.json"
+}
