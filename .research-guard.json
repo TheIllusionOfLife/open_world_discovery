@@ -1,0 +1,5 @@
+{
+  "repo": "open_world_discovery",
+  "workflow": "Offline checks",
+  "objective": "Test whether learning from others improves independent scientific judgment after interaction ends. Separate performance on unseen problems from prompt reuse."
+}
