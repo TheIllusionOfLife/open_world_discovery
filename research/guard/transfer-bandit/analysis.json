@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Chosen 74.01 > random 71.63%, random-minus-chosen CI [-3.29,-1.47] pp. Omission 72.35, three rewards 74.21, winner labels 75.42, funded solo 81.50.",
+  "alternative": "Chosen feedback also determines which entries remain at .5. Visibility may act as an implicit recommendation.",
+  "update": "Reject lock-in for this logging rule. Choice-conditioned supervision surprisingly beats random. This is not a sequential updating policy.",
+  "next": "Is the apparent advantage of learning from chosen outcomes actually encoded in which actions were logged, even if outcomes are uninformative?",
+  "counterfactual": "Had random won, test interventions that force rare choices rather than studying support as a signal.",
+  "cost": "32 cohorts, 256 training labs each plus 128 test. Single outcome costs one additional reading vs three for full.",
+  "limits": "Fixed logging policy, not a live adaptive loop; synthetic outcome rates. Random arm covers more bins sparsely.",
+  "credit": "#328 expensive feedback and Codex counterfactual reward exposure. Intake gloss inverted the rival; thresholds locked in protocol.",
+  "evidence": "evidence/transfer_bandit.json"
+}
