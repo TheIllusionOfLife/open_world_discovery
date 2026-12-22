@@ -1,0 +1,77 @@
+{
+  "calls": 12,
+  "result": [
+    {
+      "plan": "QSP",
+      "actual": 0.9,
+      "root": 0.9,
+      "best": 0.9
+    },
+    {
+      "plan": "RSP",
+      "actual": 0.9,
+      "root": 0.9,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.7,
+      "root": 0.7,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.6,
+      "root": 0.6,
+      "best": 0.8
+    },
+    {
+      "plan": null,
+      "actual": 0.6,
+      "root": 0.6,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.5,
+      "root": 0.5,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.7,
+      "root": 0.7,
+      "best": 0.9
+    },
+    {
+      "plan": "PRR",
+      "actual": 1.0,
+      "root": 1.0,
+      "best": 1.0
+    },
+    {
+      "plan": null,
+      "actual": 0.8,
+      "root": 0.8,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.6,
+      "root": 0.6,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.5,
+      "root": 0.5,
+      "best": 0.9
+    },
+    {
+      "plan": null,
+      "actual": 0.6,
+      "root": 0.6,
+      "best": 0.9
+    }
+  ]
+}
