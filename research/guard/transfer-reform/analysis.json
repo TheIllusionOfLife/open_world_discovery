@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Old table 73.63 on selected to 70.98 on random vs omit 72.51; changed gap -1.53 pp (CI -1.98,-1.07), misses 2. Naive 69.00 to 77.47. Matched random training 72.40, funded solo 81.57.",
+  "alternative": "Some decline may reflect unseen feature bins; same world and records, so cannot infer intentional distrust.",
+  "update": "The sign reverses but reject predeclared severity. Even retraining fails to capture much of random disclosure benefit.",
+  "next": "When sources alternate, can the receiver infer the reporting regime from failures in the transcript and choose between correction and plain pooling?",
+  "counterfactual": "At >=2pp harm I would first test an explicit reset after policy change. No reversal would weaken the case for any regime inference.",
+  "cost": "48 cohorts, 256 training labs per table, 128 paired tests per cohort. 30 labels per lab plus one training reward.",
+  "limits": "Engineered report distributions and lookup table. No evidence about mental attitudes.",
+  "credit": "#330 negative imitation led to isolating institutional change on a reward-trained learner.",
+  "evidence": "evidence/transfer_reform.json"
+}
