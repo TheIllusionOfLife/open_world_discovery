@@ -1,0 +1,35 @@
+{
+  "all": {
+    "aligned": 34.1797,
+    "solo": 81.2732,
+    "omit": 72.2144,
+    "balanced": 77.5415,
+    "uniform": 78.894,
+    "selected": 69.0125,
+    "random": 77.2839
+  },
+  "groups": [
+    {
+      "aligned": 100,
+      "solo": 81.3929,
+      "omit": 72.6071,
+      "balanced": 78.0429,
+      "uniform": 79.0,
+      "selected": 84.8071,
+      "random": 80.0143
+    },
+    {
+      "aligned": 0,
+      "solo": 81.2111,
+      "omit": 72.0104,
+      "balanced": 77.2812,
+      "uniform": 78.839,
+      "selected": 60.8105,
+      "random": 75.8661
+    }
+  ],
+  "gap95": [
+    -3.692,
+    -2.7118
+  ]
+}

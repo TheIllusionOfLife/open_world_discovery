@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "20:2:2 success filtering 69.01% vs omit 72.21% (paired 95% gap -3.69 to -2.71 pp). Random reports 77.28; balanced selected 77.54; solo 81.27. Aligned favored class 84.81%, misaligned 60.81%.",
+  "alternative": "A recipient that mistakes exposure for success rate could cause the reversal; records may retain useful information.",
+  "update": "Supported net harm under uneven opportunity and selective publication together. Selection alone did not suffice. No gain over funded solo.",
+  "next": "Does giving the receiver the missing denominator allow correction when success filtering is unavoidable?",
+  "counterfactual": "If no harm on average, investigate whether individual losses were hidden by gains in aligned devices.",
+  "cost": "4096 paired labs, 30 readings. Simulator only.",
+  "limits": "Extreme imbalance, independent favorite, known receiver, no claim about actual publication rates or language agents.",
+  "credit": "#325 frequency alternative; Codex controlled exposure independently of latent quality.",
+  "evidence": "evidence/transfer_exposure.json"
+}
