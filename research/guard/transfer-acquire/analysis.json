@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Vote ID random 49.04%, greedy=fixed=all eight 77.86% (56.6% recovery). Prediction 88.90 vs 94.29%. Pair ID 98.95 vs 100%.",
+  "alternative": "The remaining vote ambiguity survives observing every accessible row, so a smarter sender restricted to that panel cannot remove it.",
+  "update": "Reject adaptive premium and recovery threshold. Designed fixed samples capture the available benefit.",
+  "next": "Can the recipient use two measurements in the other context to resolve structural ambiguity, and does it need to know which laws remain?",
+  "counterfactual": "A greedy advantage would motivate learning a sequential sender policy.",
+  "cost": "128 panel draws per family crossed with all context-sensitive truths. Six source labels, two checks; eight-source diagnostic only.",
+  "limits": "Synthetic identification proxy. Fixed plan optimizes dictionary signatures including known check positions, not truth-weighted accuracy. Reviewer described receiver sampling but acquisition is at sender.",
+  "credit": "#321 unresolved ambiguity; Codex provided panel design and balanced policy.",
+  "evidence": "evidence/transfer_acquire.json"
+}
