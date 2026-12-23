@@ -16,3 +16,8 @@ class Study(unittest.TestCase):
     def test_direction(self):
         self.assertEqual(t.choose([1, 1, 10, 1], 0)[0], 2)
         self.assertEqual(t.choose([1, 1, 10, 1], 1)[1], 200)
+
+    def test_hint_first_tie(self):
+        self.assertEqual(t.canonical(2, 3), 3)
+        self.assertEqual(t.canonical(3, 3), 0)
+        self.assertEqual(t.canonical(3, 0), 3)
