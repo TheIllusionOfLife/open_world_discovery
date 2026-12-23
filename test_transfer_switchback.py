@@ -20,3 +20,8 @@ class Study(unittest.TestCase):
         for i in range(12):
             b = t.make(i)
             self.assertNotEqual(b.outputs(b.probes[0])[1], b.outputs(b.probes[1])[1])
+
+    def test_closed(self):
+        self.assertEqual(t.codes(1), ["0", "1"])
+        self.assertEqual(len(set(t.codes(4))), 16)
+        self.assertEqual(t.codes(0), None)
