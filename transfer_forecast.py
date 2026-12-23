@@ -1,3 +1,4 @@
+from pathlib import Path
 import json
 import sys
 from transfer_teach import Session
@@ -80,5 +81,35 @@ def run(s):
     return [summarize(v) for v in rows]
 
 
+def integrity():
+    def logs(key):
+        return [
+            json.loads(x)
+            for x in Path(f"evidence/transfer_{key}.jsonl").read_text().splitlines()
+        ]
+
+    rows = logs("forecast")
+    old = {r["request"]["body"]["prompt"]: r["raw"] for r in logs("inquiry")}
+    return dict(
+        same_u=sum(
+            panel(i)[1][0] == [i // 2 % 2, 1 - i // 2 % 2, i // 4 % 2]
+            for i in range(12)
+        ),
+        same_note=sum(
+            old.get(r["request"]["body"]["prompt"]) == r["raw"] for r in rows[::9]
+        ),
+        truncated=sum(x["reason"] != "stop" for x in rows),
+        oversize=sum(len(x["raw"].strip()) > 220 for x in rows[::9]),
+    )
+
+
 if __name__ == "__main__":
-    print(json.dumps(run(Session("forecast", "--live" in sys.argv)), indent=2))
+    print(
+        json.dumps(
+            dict(
+                original=run(Session("forecast", "--live" in sys.argv)),
+                integrity=integrity(),
+            ),
+            indent=2,
+        )
+    )

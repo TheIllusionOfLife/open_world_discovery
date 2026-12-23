@@ -1,12 +1,12 @@
 {
-  "outcome": "negative",
-  "observation": "Forecast vs matched catalogue restatement: both menu orders informative 9/12 vs 8/12, first display 11 vs 9, final accuracy 8 vs 8. None of 12 four-color forecasts exactly right. No primary selection missing.",
+  "outcome": "inconclusive",
+  "observation": "Prediction writing 9/12 vs restatement 8/12 robust selections. Primary 11 vs 9. Final 8 vs 8 is contaminated by table reuse. All 108 calls stopped, no notes over cap, 12/12 notes identical to #359, 12/12 repeated U rows, 0/12 forecasts exact.",
   "alternative": "The informative table was always U even though the answer menu reversed. Selecting the first described test could produce apparent success independently of forecasts.",
-  "update": "Reject the forecast advantage. Final predictions tie solo preparation after identical instruction. No evidence that accurate counterfactuals mediated the choices.",
+  "update": "Issue #362 correction. An exact four-cell prediction never occurred and the +3 margin was missed. The primary assumption of novel final tasks was violated: all twelve reproduce U after relabeling. Withdraw the interpretation as evidence for or against independent judgment. Retain the operational prediction failure.",
   "next": "Determine whether decisions track disagreement when the physical identity of the useful test is independently reassigned.",
   "counterfactual": "With forecast accuracy and a joint benefit pursue transfer to another rule family.",
   "cost": "108 fresh Gemma calls, one result per primary decision. Both arms use the same peer-derived personal memory.",
-  "limits": "Matched rephrasing is not unaided solo learning. Final targets balanced, but primary menu order tied to candidate identity. One repeated practice template. Exact format scoring sensitive to punctuation.",
+  "limits": "One learning history template, twelve related presentations. The answer U is always informative. No solo learning or usable generalization estimate. Reversal only tests menu order. Review #362 and regression checks record these limits.",
   "credit": "User-approved forecast proposal, Issue 298 private-rule criterion, #359 controls. Codex design.",
   "evidence": "evidence/transfer_forecast.json"
 }
