@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "In 2048 communities shifted paired 68.5641 vs shuffled 64.4136 (+4.15 pp CI 3.8424 to 4.4585), vs optimal solo 76.9235 (-8.36 CI -8.6165 to -8.1023). Pooled 68.5836 vs shuffled 64.4208 and vs solo -8.34 pp CI -8.514 to -8.1658. Known mapping 79.6678.",
+  "alternative": "The intentionally simple learner treats noisy teacher answers as correct. Sparse practice or its misspecified likelihood could explain the large gap to the true map. All rotations are exchangeable once wiring is uniform.",
+  "update": "Reject joint hypothesis. Pair information improves decisions but fails both protection and pooled criteria. Even with homogenized outcomes by group, risk is unacceptable. No deployment recommendation.",
+  "next": "Stop at the requested campaign target. Future question: can a learner use uncertain local evidence to abstain from sharing before paying calibration costs, outperforming active solo under heterogeneous goals?",
+  "counterfactual": "On a joint pass we would recommend testing this learned representation on an external task distribution.",
+  "cost": "576 readings total for 96 held-out decisions. 288 teaching and 288 local. Twelve teacher IDs for target tasks supplied before scoring. No fresh target feedback.",
+  "limits": "One specified learner. Perfect map is free only for diagnostic purposes. Prediction still requires advice for each new task. Does not establish unaided skill after interaction.",
+  "credit": "#338 stable exceptional group harm. Codex likelihood permutation learner and pair-shuffle control.",
+  "evidence": "evidence/transfer_translation.json"
+}
