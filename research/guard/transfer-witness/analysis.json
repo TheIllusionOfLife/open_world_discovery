@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Diagnostic teaching 1/12 robust vs 0 redundant and 3 erased. Only success in middle-reporter group. A consistent-position solver could identify all 12 from diagnostic labels.",
+  "alternative": "Natural-language memory may not retain the inferred identity. Erased inputs can still cue salience of the outlier.",
+  "update": "One decisive example was insufficient for individual reliability learning in new conflicts. Reject all three thresholds.",
+  "next": "Test independent action with a known reliable source and no need to infer it, separating selection errors from learning errors.",
+  "counterfactual": "A strong effect would justify having the learner request the discriminating case itself.",
+  "cost": "108 calls, 12 scripted histories repeated in controls.",
+  "limits": "Second demonstration changes vote pattern, erased arm controls salience. Synthetic assignment. No broad model claim.",
+  "credit": "#355 positional confound, Codex controlled reliable-source design.",
+  "evidence": "evidence/transfer_witness.json"
+}
