@@ -12,3 +12,7 @@ class Study(unittest.TestCase):
 
     def test_mix(self):
         self.assertAlmostEqual(t.mix((0.9, 0.6), (0.7, 0.8), 0.7), 0.8)
+
+    def test_direction(self):
+        self.assertEqual(t.choose([1, 1, 10, 1], 0)[0], 2)
+        self.assertEqual(t.choose([1, 1, 10, 1], 1)[1], 182)
