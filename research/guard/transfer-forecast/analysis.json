@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Forecast vs matched catalogue restatement: both menu orders informative 9/12 vs 8/12, first display 11 vs 9, final accuracy 8 vs 8. None of 12 four-color forecasts exactly right. No primary selection missing.",
+  "alternative": "The informative table was always U even though the answer menu reversed. Selecting the first described test could produce apparent success independently of forecasts.",
+  "update": "Reject the forecast advantage. Final predictions tie solo preparation after identical instruction. No evidence that accurate counterfactuals mediated the choices.",
+  "next": "Determine whether decisions track disagreement when the physical identity of the useful test is independently reassigned.",
+  "counterfactual": "With forecast accuracy and a joint benefit pursue transfer to another rule family.",
+  "cost": "108 fresh Gemma calls, one result per primary decision. Both arms use the same peer-derived personal memory.",
+  "limits": "Matched rephrasing is not unaided solo learning. Final targets balanced, but primary menu order tied to candidate identity. One repeated practice template. Exact format scoring sensitive to punctuation.",
+  "credit": "User-approved forecast proposal, Issue 298 private-rule criterion, #359 controls. Codex design.",
+  "evidence": "evidence/transfer_forecast.json"
+}
