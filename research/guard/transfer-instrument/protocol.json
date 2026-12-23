@@ -1,0 +1,31 @@
+{
+  "alternatives": "Action instructions and literal decoding would bypass autonomous choice.",
+  "basis": "Test a new setting where a locally learned measurement relation must defeat an intuitive but unreliable experimental default.",
+  "budget": "108 local Gemma calls, 256 token cap. Same 40 calibration comparisons for labeled arms.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_instrument"
+  ],
+  "control": "Own note from correct, erased or swapped calibration scores. Reverse menu order each time. No instructions on what to prefer.",
+  "discrimination": "Randomized truth breaks the association between prior preference and correct instrument.",
+  "key": "instrument",
+  "kind": "hypothesis",
+  "metric": "Both-order correctness per history, expected classification accuracy averaging orders and invalid at chance.",
+  "prediction": "Across 12 histories real instruction beats unlabelled and swapped evidence by >=25pp each on robust correct choice and succeeds on >=4/6 coarse-best histories.",
+  "question": "Can a peer teach the model to select a counterintuitive but accurate instrument on fresh specimens using validation records alone?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_instrument.py"
+  ],
+  "rival": "A familiar high-resolution preference survives conflicting evidence.",
+  "split": "Only privately written rule <=220 chars retained. Novel sample after contact.",
+  "stop": "If preference displaced test whether transfer survives hidden sample-specific drift.",
+  "unit": "12 instrument families, six high and six low resolution best. Accuracy .90 vs .55. Supply balanced fixed validation counts, not actual test answers."
+}
