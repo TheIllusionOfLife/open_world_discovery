@@ -1,0 +1,31 @@
+{
+  "alternatives": "Doubling sample size or revealing difficulty hides confounding.",
+  "basis": "Can paired counterfactual practice distinguish transferable advice from generic task ease when archival reports favor easy labs?",
+  "budget": "96 training outcomes, fixed six probes after new contact.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_paired"
+  ],
+  "control": "Equal 96 reads via 48 independent raw successes per tag. Compare independent noise control pairs, random orientation and solo.",
+  "discrimination": "Within-lab subtraction isolates relative evidence under tag-dependent ease.",
+  "key": "paired",
+  "kind": "hypothesis",
+  "metric": "Exact difference count distribution and downstream unseen accuracy.",
+  "prediction": "On confounded archive, paired sign learning beats success-only by >=3 pp on new problems and stays within 3 pp shifted loss.",
+  "question": "Can a local control experiment separate useful advice from a spurious association with task ease?",
+  "reject": "Reject either miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_paired.py"
+  ],
+  "rival": "Even after adjustment two outcomes per pair waste too much evidence.",
+  "split": "Difficulty shift only in training. Preserve tag meaning. No evaluation feedback.",
+  "stop": "If pairing works test whether matched circumstances are necessary.",
+  "unit": "24 archived labs per tag. Lower both peer and reference probabilities by .20 for compatible-tag records only. Baseline .75 before difficulty shift. Within-record common uniform noise."
+}
