@@ -1,0 +1,31 @@
+{
+  "alternatives": "Discarding the note or directly stating an answer cannot isolate correction by evidence.",
+  "basis": "Future experiment only, not yet performed: compare revision of an acquired misleading rule with and without local negative-control observations before new unaided decisions.",
+  "budget": "72 Gemma calls as #348.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_revision"
+  ],
+  "control": "Same revision request with placebo measurements, no results, or reversed results. Both orderings. Preserve dropouts.",
+  "discrimination": "Evidence manipulation on fixed memories identifies feedback dependence.",
+  "key": "revision",
+  "kind": "hypothesis",
+  "metric": "Both-order valid decision fraction across original notes, invalid fails.",
+  "prediction": "Negative-control evidence beats reflection by >=25pp in both-order design accuracy on new materials, and restores >=75%.",
+  "question": "Does a local placebo experiment restore autonomous design judgment damaged by peer misinformation beyond equally long private reflection?",
+  "reject": "Reject either miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_revision.py"
+  ],
+  "rival": "Self-reflection alone already fixes the misleading note.",
+  "split": "Only revised private rule enters next problem. No previous options. New material per note.",
+  "stop": "If ceiling try a setting with weaker prior knowledge.",
+  "unit": "All eight reversed notes from #348, unselected. Identical training histories per arm. Eight fresh target materials."
+}

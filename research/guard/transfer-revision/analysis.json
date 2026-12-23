@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "72 new Gemma requests. All 24 rewrites valid. Correct evidence 6/8 both orders, reflection 6/8, inverted data 6/8 on unseen materials.",
+  "alternative": "Countervailing individual changes may cancel. A stable menu preference could mask corrected beliefs.",
+  "update": "After local placebo revision the model ties private reflection at 75%, rejecting a 25 point learning effect. Distinguish written belief from subsequent choice.",
+  "next": "Investigate whether loss occurs during encoding or application using a blinded intervention on self-written rules.",
+  "counterfactual": "A benefit unique to correct observations would justify independent transfer replication.",
+  "cost": "72 calls on all eight retained misleading histories, teacher cost sunk.",
+  "limits": "Same template and model. Paired pilot without independent new teaching histories. No superiority inference from equality.",
+  "credit": "#348 measured first acquisition, this is a new causal test of correction via private experiments. Issue 298 warns of reflection effects.",
+  "evidence": "evidence/transfer_revision.json"
+}
