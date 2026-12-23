@@ -22,3 +22,18 @@ class Study(unittest.TestCase):
         self.assertAlmostEqual(d["ordinary"], 0.55)
         self.assertAlmostEqual(d["exception"], 0.55 + 0.35 / 3)
         self.assertGreater(d["ideal_two"], d["two"])
+
+    def test_exact_oracle(self):
+        # With no observations the lowest ID always wins, uniform best.
+        self.assertAlmostEqual(t.exact_hit(0), 0.25)
+        # One trial ties go to the lowest index.
+        from itertools import product
+        from math import prod
+
+        expected = 0
+        for g in range(4):
+            for bits in product((0, 1), repeat=4):
+                p = [0.9 if i == g else 0.55 for i in range(4)]
+                if bits.index(max(bits)) == g:
+                    expected += prod(x if b else 1 - x for b, x in zip(bits, p)) / 4
+        self.assertAlmostEqual(t.exact_hit(1), expected)
