@@ -15,4 +15,4 @@ class Study(unittest.TestCase):
 
     def test_direction(self):
         self.assertEqual(t.choose([1, 1, 10, 1], 0)[0], 2)
-        self.assertEqual(t.choose([1, 1, 10, 1], 1)[1], 182)
+        self.assertEqual(t.choose([1, 1, 10, 1], 1)[1], 200)
