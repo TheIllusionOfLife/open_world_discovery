@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Matched 98.99% orientation and 80.76% unseen vs raw 32.75 and 77.16. Shifted 75.22 vs solo 76.92. Independent paired noise gives 73.70 shifted.",
+  "alternative": "Sharing exact noise strongly favors pairs. Independent noisy pairs miss the shifted floor.",
+  "update": "Support paired comparison in the ideal matched setting only. Investigate identification when no matched outcome is observed.",
+  "next": "Can sign learning from randomized, unpaired demonstrations recover under difficult cases by choosing which experiments to request?",
+  "counterfactual": "A failure under common noise would stop this subtraction rule.",
+  "cost": "96 archived labels each strategy plus six downstream readings.",
+  "limits": "Archive difficulty additive with specified joint outcome law. Trial creation and teacher labor not priced.",
+  "credit": "#344 equal ease concern, Codex paired comparison.",
+  "evidence": "evidence/transfer_paired.json"
+}
