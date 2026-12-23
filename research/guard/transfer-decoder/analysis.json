@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "New Muse panels in peer then solo order. Each row reports mechanical design score, both-order model successes, swapped control, primary-order successes and idealized expected targets out of 24. Peer 23/18/12/21/23.5. Solo 23/23/10/23/23.5. No missing outputs. Two tied forecasts per arm scored half each. Exact tables 20 and 22. With correct tables deterministic selection is 24/24 by construction.",
+  "alternative": "The private forecasts can support a decision, but order sensitivity of the independent model and near-ceiling solo performance can explain the apparent gain after peer feedback. Using just the primary order the gains are two and zero.",
+  "update": "Reject the general gain of at least three per arm. Only the peer arm passes versus both-order choice. The same predictions now feed a different decision maker, unlike #361 which tested changes to the informative probe. No evidence of a peer advantage from delegation. End this series per #362. Stage 3 remains unmeasured.",
+  "next": "Before any #298 three-arm pilot, qualify one adaptive task family with real room to improve on the best fixed and simple policies and distinct personalized versus reused questions. Stop if that fails.",
+  "counterfactual": "If both arms had gained at least three, check whether delegated experiments improve actual held-out predictions at matched cost before investing in procedure libraries.",
+  "cost": "240 fresh Muse calls, 96770 generated tokens. Two practice calls, one forecast and two choices per arm per device. No new target inference. Excluded #363 development logs retained, no extra credit.",
+  "limits": "24 paired devices, same rule family and constrained format as calibrated in #361. Mechanical tie expectation and requiring both menus for model differ. Swapping only rule 1 leaves its row unchanged in 12 and 10 cases. The final column assumes perfect inference or a fair guess and is not observed accuracy. No history reuse comparator, no adaptive plan, no claim of independent learning.",
+  "credit": "Issue #298 mechanical execution alternative and Claude #362. After #363 missed 9/10 execution, no atomic test was run on held out data. This test uses joint forecasts and a fixed disagreement rule.",
+  "evidence": "evidence/transfer_decoder.json"
+}

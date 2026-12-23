@@ -1,0 +1,31 @@
+{
+  "alternatives": "After abandoned #363 avoid tuning decoder prompts or assuming a correct table. ",
+  "basis": "Check whether obtaining each conditional prediction independently improves choice on fresh devices when completion is guaranteed, without assuming any cognitive compression failure.",
+  "budget": "240 calls, two arms of 24 times five. Explicit format already passed #361 dev. No actual new target queries, exact expected score.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_decoder"
+  ],
+  "control": "Same estimates to mechanical disagreement rule vs autonomous two-menu choice. Negative control swap probe identities for second law. Uniform tie credit .5. Oracle execution and real solo practice vs peer matched.",
+  "discrimination": "Issue 298 mechanical execution fork. New causal intervention replaces only decision step. Atomic collection abandoned after 8/10. Calibrated complete joint forecasts isolate remaining error.",
+  "key": "decoder",
+  "kind": "hypothesis",
+  "metric": "Paired design accuracy and expected accuracy when identifying law yields certainty and missing it leaves chance. Use learner as comparator. Report both arms.",
+  "prediction": "Using complete forecasts from the calibrated joint method, decoder beats the model by >=3 of 24 robust designs, with >=21/24 correct, and beats permuted columns.",
+  "question": "Does delegating selection to a fixed disagreement decoder recover useful measurement choices from complete private predictions on unfamiliar devices?",
+  "reject": "Reject on any miss. Suspend if any output invalid.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_decoder.py"
+  ],
+  "rival": "Errors already present in the learner's forecasts cannot be removed by delegating the final comparison.",
+  "split": "Only learner's note retained and no communication on new devices. Emit four predictions once. Score new labels via retained discrimination probability.",
+  "stop": "Determine if incomplete independent discrimination is due to selection errors. No claim of model growth from mechanical score.",
+  "unit": "24 new independent device draws for #360 Muse joint format. Key balanced, each with practice and private rule learned as #361."
+}
