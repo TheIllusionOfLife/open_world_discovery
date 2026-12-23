@@ -1,0 +1,1 @@
+As frozen in the current protocol after #362. original.json preserves the prior uncalibrated Gemma comparison. The corrected experiment alone tests the stated thresholds. Require complete valid action, memory and prediction outputs.

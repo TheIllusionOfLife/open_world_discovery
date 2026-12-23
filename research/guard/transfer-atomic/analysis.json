@@ -1,0 +1,12 @@
+{
+  "outcome": "inconclusive",
+  "observation": "Original Gemma 80/156 truncations. Diagnostic exact tables 3 vs 0. New Muse output format had no missing calls in 120 development requests but only 8 of 10 panels met full execution criterion, short of nine. Zero held-out panels tested.",
+  "alternative": "Residual execution failures cannot be separated from learning in this protocol.",
+  "update": "Suspend this hypothesis before testing transfer. Withdraw the old interpretation. This protocol cannot count as an independent completed study. No evidence of failure to learn.",
+  "next": "Pivot to verifiable independent execution of recorded predictions and measure whether these preserve information across tasks.",
+  "counterfactual": "A passed execution gate would have triggered the held-out comparison.",
+  "cost": "Prior 300 Gemma, 120 Muse development calls. No confirmatory calls.",
+  "limits": "Development performance alone never establishes a teaching effect.",
+  "credit": "Issue 362 stop rule, original.json retains old protocol unchanged.",
+  "evidence": "evidence/transfer_atomic.json"
+}
