@@ -18,3 +18,9 @@ class Study(unittest.TestCase):
         self.assertEqual(t.integrity()["same_u"], 12)
         self.assertEqual(t.integrity()["same_note"], 12)
         self.assertEqual(t.integrity()["truncated"], 0)
+
+    def test_completion(self):
+        self.assertTrue(t.passes([24, 22, 22]))
+        self.assertFalse(t.passes([24, 24, 21]))
+        self.assertFalse(t.complete(dict(reason="length", seconds=1, raw="A")))
+        self.assertFalse(t.complete(dict(reason="stop", seconds=1, raw="AC")))

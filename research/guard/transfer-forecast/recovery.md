@@ -1,0 +1,3 @@
+## Correction prompted by issue 362
+
+Keep original evidence. It does not establish novel-task transfer. Before considering a new language-model comparison, run the exact 56 Muse prompts from #305 with runtime 0.40.25, unchanged digest and decoding, 4096 output and 8192 context, 900s. Each arm needs 22/24 valid first actions, without consulting accuracy. If needed repeat once with 8192 output and 16384 context, without pooling. If either gate fails twice, suspend this live route and evaluate verified procedures executed offline. No credit for calibration. The next independent comparison requires >=90% correct all-order execution in its new format on separate development cases before measuring learning. Any correction must use genuinely different new targets.
