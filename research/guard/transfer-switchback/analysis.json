@@ -1,12 +1,12 @@
 {
   "outcome": "negative",
-  "observation": "Peer 0/12 all-four changes vs erased 2/12. Stable U/V 4/5 vs 3/4 panels. No missing choices.",
-  "alternative": "Selecting by stable name or description order explains success on static panels. Four-way criterion punishes instability too.",
-  "update": "The new within-panel manipulation reveals nine peer panels fixed on one test despite changing which would settle the hypotheses. No peer advantage in causal responsiveness.",
-  "next": "Investigate whether learners can isolate individual conditional predictions instead of compressing multiple rival outcomes into a single answer.",
+  "observation": "Correction #362: 38/48 Gemma forecasts cut short, 3/24 notes discarded. Blank forecast choices 38/76 correct vs 16/20 when present. First Muse recovery had 30 invalid outputs and is excluded. Separately frozen fresh devices with constrained bits: 10/10 execution, zero invalid, reliable switching 8/12 peer vs 9/12 real solo, complete tables 21/24 vs 22/24.",
+  "alternative": "Original blank selection was nonrandom. In constrained practice the label may be redundant given the fully supplied laws. Strong solo performance limits headroom.",
+  "update": "Withdraw the original fixed-name interpretation and its proposed cause. The constrained test shows that both arms can switch when predictions change. It fails the peer advantage of three, with no claim of equivalence.",
+  "next": "Check whether obtaining each conditional prediction independently improves choice on fresh devices when completion is guaranteed, without assuming any cognitive compression failure.",
   "counterfactual": "Strong switching would justify asking whether the observation then guides final inference.",
-  "cost": "168 calls, 12 panels × two arms × seven calls. The earlier 120 in budget text is an arithmetic typo, explicit cap 168 followed.",
-  "limits": "One task schema. Different station tags from prior pilot. We test the full memory and forecast procedure, not internal reasoning.",
+  "cost": "168 original Gemma, 252 first recovery and 272 separate replication calls. All retained. One observation per practice arm.",
+  "limits": "Do not use first recovery to assess learning. One format change and fresh draws for replication. Supplied Boolean rules, 12 panels. No claim of Stage 3 acquisition.",
   "credit": "#360 fixed table confound, Codex vote-exchange intervention and erased practice.",
   "evidence": "evidence/transfer_switchback.json"
 }

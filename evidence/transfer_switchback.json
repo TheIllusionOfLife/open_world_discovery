@@ -40,5 +40,26 @@
       "invalid": 30,
       "overlong": 0
     }
+  },
+  "replication": {
+    "dev": 10,
+    "arms": [
+      [
+        8,
+        21
+      ],
+      [
+        9,
+        22
+      ]
+    ],
+    "quality": {
+      "calls": 272,
+      "tokens": 100436,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 0,
+      "overlong": 0
+    }
   }
 }
