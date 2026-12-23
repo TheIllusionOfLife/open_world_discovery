@@ -1,0 +1,31 @@
+{
+  "alternatives": "New sensor-choice utility test vs running old macro scores or increasing budget.",
+  "basis": "Does allowing the model to commit to a small executable policy at learning time restore downstream decision utility compared with an equally expressive policy learned without peer labels?",
+  "budget": "72 Gemma requests, same limits as #333. Shared 256-lab correction training per history. Distinct demonstration label cost.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_commitment"
+  ],
+  "control": "All arms emit signed threshold (red if >= or <= k; k=0..12), invalid -> constant naive. Same frozen correction table and interpreter; include no-peer and 30 label solo.",
+  "discrimination": "No inference at test removes execution variation. Tests acquisition utility within a supplied language, no claim of direct causal difference from #333.",
+  "key": "commitment",
+  "kind": "hypothesis",
+  "metric": "Mean target accuracy over histories and paired interval. Count invalid rules. Compare with scripted empirical risk minimization.",
+  "prediction": "Gemma rule trained on resolved reports beats both shuffled and unlabeled rules by >=1 pp in downstream accuracy, improves over naive and has positive paired 95% lower bound vs unlabeled.",
+  "question": "Can peer labels change independent sensor choices via a policy compiled by Gemma before communication ends?",
+  "reject": "Reject if any fails. Compare to human-designed switch and empirical best-fit learner under the same language.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_commitment.py"
+  ],
+  "rival": "The constrained class and interpreter supply all useful knowledge; peer labels do not affect realized accuracy.",
+  "split": "New commitment seed. No prompts after rule submission. Unlabelled and shuffled get identical counts. Score target correctness not label matching.",
+  "stop": "If successful attribute only to constrained system. If rejected isolate sources of supplied information.",
+  "unit": "24 independent histories, 12 balance-labelled demonstrations; evaluate each on 128 fresh paired labs crossed with source regimes."
+}

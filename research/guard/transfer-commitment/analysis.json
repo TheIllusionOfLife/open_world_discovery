@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Primary 72/72 truncated: all fallback 72.77%, threshold failed. Fresh separately frozen constrained diagnostic 72/72 valid; real 74.59%, shuffled 74.38%, unlabeled 74.35, CI real minus alone [-0.001,0.468] pp, scripted fit 74.66, solo 81.31. No 1pp contrast. All 72 constrained rules use H.",
+  "alternative": "All arms could exploit a high-count-to-red prior. The primary operational failure is not evidence about representational ability.",
+  "update": "Reject operational claim. Diagnostic suggests mapping bias or prior alignment can explain apparent success. No additional credit for diagnostic.",
+  "next": "Can demonstrations overturn an arbitrary convention when high counts must imply the opposite action, or does the default orientation dominate?",
+  "counterfactual": "A primary pass would motivate transfer to unfamiliar reporting mechanisms rather than testing alignment dependence.",
+  "cost": "72 primary calls plus 72 separately preregistered exploratory enum calls after complete truncation; each history uses 256 training labs for shared correction and 128 new labs.",
+  "limits": "Diagnostic changes format and draws. No claim of improved induction; rule family and executor supplied. Both raw logs replayed.",
+  "credit": "#333 execution rival, Codex signed threshold interpreter and supplemental rescue. First run retained separately.",
+  "evidence": "evidence/transfer_commitment.json"
+}
