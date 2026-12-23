@@ -2,11 +2,11 @@
   "outcome": "negative",
   "observation": "Peer 11/12 robust (5 coarse) vs self 12/12 (6) and anonymous 10/12 (4). Expected accuracies 87.08, 90.00 and 84.17%.",
   "alternative": "Self-practice receives identical simulated reports. Ceiling also excludes a three-item advantage.",
-  "update": "Reject a social attribution advantage in this matched script. Investigate evidence inaccessible from one source.",
+  "update": "First controlled attribution contrast, changing only the named source of identical scores after holding advance disclosure fixed. Peer 11/12 vs self 12/12 fails the proposed advantage. Reassessed after #352 clarification. The same prior results motivate testing independent evidence across labs.",
   "next": "Determine whether independent replication across labs helps an agent distinguish systematic calibration artifacts from a portable method at fixed total effort.",
   "counterfactual": "An attribution advantage would warrant testing trust against false attribution.",
   "cost": "108 new Gemma calls. 40 validations described per arm.",
-  "limits": "Attribution intervention only. Did not run physical self practice. Same model family and resolution template.",
+  "limits": "Original frozen protocol, same 108 archived responses replayed after parent analysis clarification. No new samples. Simulated provenance with fixed scores, not real self practice.",
   "credit": "#352 tendency to preserve site-specific recommendations, Codex source manipulation.",
   "evidence": "evidence/transfer_origin.json"
 }
