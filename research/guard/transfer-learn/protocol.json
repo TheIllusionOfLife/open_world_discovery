@@ -1,0 +1,31 @@
+{
+  "alternatives": "Global trust scalar or direct mechanistic model; a lookup can condition on counts without knowing priors.",
+  "basis": "Can a receiver learn to discount a peer's selective reports from previous resolved labs without knowing the publication model?",
+  "budget": "30 labels per lab, 12 records, plus 128 resolved training identities charged to learned arms. No model inference.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_learn"
+  ],
+  "control": "Fit Laplace-smoothed probability of being best by own successes and transmitted class success/failure counts. Compare shuffled true-best labels across labs, omit, naive, Bayesian and 30-reading solo.",
+  "discrimination": "Shuffling feedback preserves reporting bias and count exposure but erases cross-lab calibration signal.",
+  "key": "learn",
+  "kind": "hypothesis",
+  "metric": "New-bit expected accuracy, cohort-paired interval vs shuffled. Omission and solo identical measurement budgets as prior study.",
+  "prediction": "A frozen class-symmetric table learned from feedback recovers >=50% of the hidden-effort oracle gain above omission and beats shuffled feedback by >=1 pp.",
+  "question": "Can feedback from resolved laboratories teach a reusable interpretation of success-selected reports without knowing selection probabilities?",
+  "reject": "Reject if either threshold fails or oracle gain is nonpositive.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_learn.py"
+  ],
+  "rival": "Only privileged model knowledge explains the recovery; empirical calibration overfits identities.",
+  "split": "Learn and freeze on train seed per cohort; evaluate on disjoint test seed, no updates or communication after channel closes.",
+  "stop": "If learning fails inspect sample efficiency or information access, do not endorse learned calibration.",
+  "unit": "32 independent training cohorts of 128 resolved labs paired with 128 fresh labs each; 20:2:2 as #327."
+}
