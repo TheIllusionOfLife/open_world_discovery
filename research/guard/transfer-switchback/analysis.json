@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Peer 0/12 all-four changes vs erased 2/12. Stable U/V 4/5 vs 3/4 panels. No missing choices.",
+  "alternative": "Selecting by stable name or description order explains success on static panels. Four-way criterion punishes instability too.",
+  "update": "The new within-panel manipulation reveals nine peer panels fixed on one test despite changing which would settle the hypotheses. No peer advantage in causal responsiveness.",
+  "next": "Investigate whether learners can isolate individual conditional predictions instead of compressing multiple rival outcomes into a single answer.",
+  "counterfactual": "Strong switching would justify asking whether the observation then guides final inference.",
+  "cost": "168 calls, 12 panels × two arms × seven calls. The earlier 120 in budget text is an arithmetic typo, explicit cap 168 followed.",
+  "limits": "One task schema. Different station tags from prior pilot. We test the full memory and forecast procedure, not internal reasoning.",
+  "credit": "#360 fixed table confound, Codex vote-exchange intervention and erased practice.",
+  "evidence": "evidence/transfer_switchback.json"
+}
