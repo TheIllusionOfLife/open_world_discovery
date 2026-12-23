@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Physical assignment 89.63% on recommended index. Downstream shared 80.63%, literal 63.92%, unrelated specimens 63.97 (paired gap 16.08–17.23 pp), exact map 83.34. Recovery 86.1%. Solo 89.79.",
+  "alternative": "Reference bits reveal identity by construction, and using reference budget for labeled trials gives a stronger alternative.",
+  "update": "Physical alignment can restore reuse across names, but not cost-effectiveness for one receiver. Test amortization.",
+  "next": "Does reusing a common vocabulary across both multiple learners and multiple target problems let a community beat isolated learners with equal total readings?",
+  "counterfactual": "Poor assignment would require studying incompatible sensor fingerprints before economic claims.",
+  "cost": "4096 simulated pairs, 24 source plus 64 references vs 88 solo labels. Uniform ties over optimal assignments.",
+  "limits": "Exchangeable instruments, independent read errors, same physical response function. No claim of LLM achievement.",
+  "credit": "#335 convention failure; Codex paired physical panel, assignment algorithm and label accounting.",
+  "evidence": "evidence/transfer_reference.json"
+}
