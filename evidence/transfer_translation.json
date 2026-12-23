@@ -1,0 +1,40 @@
+{
+  "accuracy": {
+    "pooled_paired": 68.5836,
+    "pooled_shuffled": 64.4208,
+    "pooled_known": 79.6678,
+    "shifted_paired": 68.5641,
+    "shifted_shuffled": 64.4136,
+    "shifted_known": 79.6678,
+    "ordinary_paired": 68.5901,
+    "ordinary_shuffled": 64.4232,
+    "ordinary_known": 79.6678
+  },
+  "solo": 76.9234758203125,
+  "ci95": {
+    "pooled_vs_solo": [
+      -8.514,
+      -8.1658
+    ],
+    "pooled_vs_shuffled": [
+      3.9784,
+      4.3471
+    ],
+    "shifted_vs_solo": [
+      -8.6165,
+      -8.1023
+    ],
+    "shifted_vs_shuffled": [
+      3.8424,
+      4.4585
+    ],
+    "ordinary_vs_solo": [
+      -8.5205,
+      -8.1463
+    ],
+    "ordinary_vs_shuffled": [
+      3.97,
+      4.3637
+    ]
+  }
+}
