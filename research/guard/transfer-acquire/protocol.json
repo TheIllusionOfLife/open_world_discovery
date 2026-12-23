@@ -1,0 +1,31 @@
+{
+  "alternatives": "Changing message encoding failed; relaxing context access changes environment.",
+  "basis": "Can a peer deliberately choose informative measurements within its own context to make the transmitted law identifiable?",
+  "budget": "6 peer labels and 2 receiver checks. Exact design uses full dictionary not truth.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_acquire"
+  ],
+  "control": "Uniform random six (all subsets), best fixed six maximizing distinct signatures, adaptive greedy minimizing largest child; tie by input. Two constant local checks in every arm.",
+  "discrimination": "Fixed optimum distinguishes value of sequential feedback from experimental design itself.",
+  "key": "acquire",
+  "kind": "hypothesis",
+  "metric": "Unique full-law recovery rate after checks, not prediction, plus held-out accuracy.",
+  "prediction": "In votes six sequential balanced splits recover >=75% of random-to-perfect identification gap and beat best fixed by >=3 pp.",
+  "question": "Does self-directed sampling by the peer eliminate ambiguity missed by the full archive?",
+  "reject": "Either threshold missed rejects; report structural ambiguity at full panel.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_acquire.py"
+  ],
+  "rival": "Restricted panel leaves unavoidable collisions even for optimally planned fixed probes.",
+  "split": "Acquisition panels only; other eight source-context inputs held out. Fresh acquire seed. Known dictionary without context hints to policies.",
+  "stop": "If fixed matches adaptive do not pursue adaptive sender design here.",
+  "unit": "All context-sensitive truths crossed with 128 fresh independently sampled eight-row source panels per family; panel averages."
+}

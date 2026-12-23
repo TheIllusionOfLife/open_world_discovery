@@ -1,0 +1,22 @@
+{
+  "pair": {
+    "random_id": 98.9537,
+    "random_acc": 99.5771,
+    "fixed_id": 100,
+    "fixed_acc": 100,
+    "adaptive_id": 100,
+    "adaptive_acc": 100,
+    "full_id": 100,
+    "full_acc": 100
+  },
+  "vote": {
+    "random_id": 49.042,
+    "random_acc": 88.9006,
+    "fixed_id": 77.8646,
+    "fixed_acc": 94.2871,
+    "adaptive_id": 77.8646,
+    "adaptive_acc": 94.2871,
+    "full_id": 77.8646,
+    "full_acc": 94.2871
+  }
+}
