@@ -2,7 +2,7 @@
   "outcome": "negative",
   "observation": "Gemma both-order success 8/8 peer, 8/8 alone, 4/8 reversed. Notes retained 7,8,8 respectively. All 48 exam replies valid.",
   "alternative": "Ceiling from an obvious contrast masks acquisition. Misleading feedback still altered saved rules.",
-  "update": "Reject benefit. The failure after reversed guidance suggests an opportunity to self-correct a damaging memory.",
+  "update": "Reject improvement over self study at ceiling. Verified that #347 contains no model, no memory, and no instrument choice by an LLM. That report's next field proposes the first trial here. #348 directly measures 72 live requests in a new setting. The inverted teacher harm motivates testing independent error correction.",
   "next": "Can a learner independently discard a misleading rule when randomized negative controls contradict it, beyond what a second reflection alone repairs?",
   "counterfactual": "With room and a clear teaching gain we would test delayed recall in structurally novel tasks.",
   "cost": "72 fresh Gemma calls, logged and replayed.",
