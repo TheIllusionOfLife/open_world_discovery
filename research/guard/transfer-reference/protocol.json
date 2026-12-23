@@ -1,0 +1,31 @@
+{
+  "alternatives": "Richer symbolic advice failed to reverse; identical public names would assume away alignment.",
+  "basis": "Can independent agents align incompatible action names using shared outcomes on a reference experiment rather than symbolic advice?",
+  "budget": "24 labeled readings plus 64 reference readings, solo spends all 88 on labels. Report exact conditional accuracy.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_reference"
+  ],
+  "control": "Source recommends empirical best after six labeled trials per sensor, first local tie. Receiver solves minimum Hamming permutation, uniform optimal ties. Literal ID, independent specimen panel, known map, full solo.",
+  "discrimination": "Shared specimens randomize physical grounding without revealing which instrument is good. Two simulated learners with no model convention assumption.",
+  "key": "reference",
+  "kind": "hypothesis",
+  "metric": "Recovered fraction of ideal new-bit accuracy gain and paired difference against sham. Also report alignment and solo.",
+  "prediction": "With eight paired reference bits per instrument and 10% independent read errors, global assignment recovers >=60% of the ideal naming advantage over literal copying and beats mismatched specimens by >=5 pp.",
+  "question": "Can sharing measurements of the same reference specimens align private instrument names well enough to recover useful peer advice?",
+  "reject": "Reject if either threshold fails; compare against equally funded solo before any adoption.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_reference.py"
+  ],
+  "rival": "Reference similarity arises from lab-specific artifacts rather than instrument identity; enough information may cost more than solo learning.",
+  "split": "Fresh reference seed. No target labels in fingerprints. Use one retained recommendation on new target after exchange ends.",
+  "stop": "If alignment works but costs too much, investigate sharing costs across tasks; if not, isolate irreducible ambiguity.",
+  "unit": "4096 new lab pairs. Four physical instruments in independently permuted order, one .90 reliable on new binary outcomes and three .55. Independent fair fingerprint per sensor and reference."
+}
