@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "New-site robust choices 3/12 across labs vs 6/12 first-site repeats and 5/12 second-site repeats. All 0 coarse. Majority rule 12 vs 8 vs 8. Original same-site prompts 3/6/6 successes out of 12 each.",
+  "alternative": "Ambiguous slash notation can obscure which instrument scored higher. Several notes describe generic correction instead of committing to one method.",
+  "update": "New-site prediction using independent laboratories fails (3/12) despite a mechanical majority recovering all 12. This identifies a failure to exploit diverse evidence under disagreement. Rechecked after the unchanged attribution result, which showed naming the source alone did not help.",
+  "next": "Investigate whether learners can derive an abstract agreement rule for resolving conflicting labs and apply it to fresh decisions where the winning method varies.",
+  "counterfactual": "A pass would motivate correlated artifacts instead of testing rule acquisition.",
+  "cost": "108 original calls plus 72 corrected choice calls reusing frozen notes.",
+  "limits": "Replayed original observations only after parent clarification. Same-site prompt mistake retained. Correction prespecified in target.md before 72 new-site queries. Synthetic outlier.",
+  "credit": "#353 no attribution benefit, Codex replication model and new site correction.",
+  "evidence": "evidence/transfer_replicas.json"
+}
