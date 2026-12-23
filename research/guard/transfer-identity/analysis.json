@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Original 6/12, reordered 6/12, false audit 0/12 robust. Two losses and two gains on reordering. 12 true notes stopped within length but used code-like formats.",
+  "alternative": "Learner generated programming methods rather than prose. A reference retained in code may be hard to execute without an interpreter.",
+  "update": "Reject 9/12 reliable identity transfer. Names matter vs false audits but half of decisions remain unstable or wrong even without inferring the identity.",
+  "next": "Evaluate how private memory representation affects independent deployment of verified source knowledge.",
+  "counterfactual": "If stable across order at high accuracy investigate active source verification.",
+  "cost": "96 local Gemma calls, no training examples beyond a scripted certificate.",
+  "limits": "Knowing trusted lab in advance is favorable. Fixed generated identifiers, two names for actions, no general ability inference.",
+  "credit": "#356 reliable individual failure and Codex stable identity intervention.",
+  "evidence": "evidence/transfer_identity.json"
+}
