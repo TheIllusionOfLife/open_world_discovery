@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Same practice with neutral introduction 3/12, advance single-measurement constraint 11/12, wrong evidence plus constraint 0/12. Coarse 0,5,0 of six. Notes retained 11,12,12.",
+  "alternative": "Saved notes explicitly recommend a resolution. Performance may be copying a site-specific answer, equally available from solo experience.",
+  "update": "A future budget constraint at encoding changed autonomous choices by 8/12 in this pilot. Wrong teaching is damaging. No advantage over solo demonstrated.",
+  "next": "Compare peer-sourced and self-generated calibration histories at equal cost while separating source attribution from the evidence itself.",
+  "counterfactual": "If ineffective, test basic numerical ranking separately.",
+  "cost": "108 fresh Gemma calls. Equal fixed validation budgets.",
+  "limits": "Material swaps within one schema. Unblinded wording. No new relation must be inferred after learning.",
+  "credit": "#351 revealed infeasible multi-measurement notes, Codex prospective disclosure intervention.",
+  "evidence": "evidence/transfer_scarcity.json"
+}
