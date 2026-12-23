@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "108 actual Gemma calls (105 stop, 3 length). Correct histories 47.22% AB / 54.86% BA, shuffled 43.75/45.14, unlabeled 46.53/50.69. Hand switch 92.36%. Twelve real notes retained; several specify a plausible threshold despite low execution.",
+  "alternative": "Multi-item list alignment and symbol binding can obscure acquired thresholds. Training labels supplied by simulator, not a live peer.",
+  "update": "Reject both-order transfer. Stop scaling batch notes; distinguish representation from actual decisions with a new intervention.",
+  "next": "Does allowing the model to commit to a small executable policy at learning time restore downstream decision utility compared with an equally expressive policy learned without peer labels?",
+  "counterfactual": "Passing both orders would warrant measuring direct online use of the prose rule.",
+  "cost": "108 fresh local calls at 256-token cap (2403 generated), twelve histories, 12 labels per supervised history. AB and BA share examples.",
+  "limits": "Single Gemma configuration, scripted expert labels. Aggregate invalid lists at chance; no proof of failure to learn. Same model family used by guard in isolated requests.",
+  "credit": "#332 engineered switch, #298 acquisition vs execution, Codex notation and controls. Raw requests tracked.",
+  "evidence": "evidence/transfer_teach.json"
+}
