@@ -1,0 +1,31 @@
+{
+  "alternatives": "Paired common noise or more labels would change available experiments.",
+  "basis": "Can sign learning from randomized, unpaired demonstrations recover under difficult cases by choosing which experiments to request?",
+  "budget": "96 queries per learner, six deployment probes.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_requests"
+  ],
+  "control": "Balanced 24 per tag and arm, adaptive, shuffled teaching outcomes. Same Bayesian orientation readout, no common noise. Compare solo.",
+  "discrimination": "Active requests can deliberately target experiments resolving material uncertainty.",
+  "key": "requests",
+  "kind": "hypothesis",
+  "metric": "Expected accuracy by orientation, shifted and pooled, paired history CI.",
+  "prediction": "Choosing experiment with smallest expected posterior entropy beats equal allocation by >=1pp unseen and keeps shifted loss <=3pp.",
+  "question": "Can a novice choose informative unpaired demonstrations despite difficulty confounding rather than request controls uniformly?",
+  "reject": "Reject either failure.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_requests.py"
+  ],
+  "rival": "Learning from active queries is no better than balanced sampling.",
+  "split": "Sixteen possible trial types over repeated rounds collapsed to four tag-arm choices. Prior integrates nuisance, new target judgments use frozen sign.",
+  "stop": "If no gain compare learning rules that avoid specifying nuisance priors.",
+  "unit": "4096 independent practice histories. Unknown tag orientation and independent hidden penalty per tag uniform 0 or .20. Known archive rates as #345."
+}
