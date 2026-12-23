@@ -1,0 +1,22 @@
+{
+  "pair": {
+    "target": 100,
+    "target_acc": 100,
+    "blind": 100,
+    "blind_acc": 100,
+    "wrong": 99.6094,
+    "wrong_acc": 99.8535,
+    "original": 99.2188,
+    "original_acc": 99.707
+  },
+  "vote": {
+    "target": 99.6094,
+    "target_acc": 99.8779,
+    "blind": 99.6094,
+    "blind_acc": 99.8779,
+    "wrong": 84.5703,
+    "wrong_acc": 96.5454,
+    "original": 46.875,
+    "original_acc": 88.4359
+  }
+}
