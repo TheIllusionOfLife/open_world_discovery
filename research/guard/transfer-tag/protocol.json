@@ -1,0 +1,31 @@
+{
+  "alternatives": "Teaching labels or naming tags presupposes alignment.",
+  "basis": "Can learners infer which of two arbitrary context tags signals usable advice from resolved practice outcomes without observing compatibility labels?",
+  "budget": "48 archived teacher predictions with one local outcome each, six deployment readings. Training excluded from amortization.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_tag"
+  ],
+  "control": "Shuffle outcomes between tags, known mapping, six solo. Count one prediction per unique training lab.",
+  "discrimination": "Balanced tag frequencies prevent learning from prevalence.",
+  "key": "tag",
+  "kind": "hypothesis",
+  "metric": "Exact binomial orientation, pooled and shifted accuracy.",
+  "prediction": "With 24 demonstration trials per tag choosing higher peer success transfers >=2pp over random orientation pooled and stays within 3pp shifted of solo.",
+  "question": "Can a learner discover which arbitrary tag predicts transferable instruction solely from resolved practice outcomes?",
+  "reject": "Reject either miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_tag.py"
+  ],
+  "rival": "Binary outcome noise masks tag meaning.",
+  "split": "No domain labels. Fit tag sign before new labs, then freeze method after instruction for fresh binary targets.",
+  "stop": "On failure identify quality of feedback needed.",
+  "unit": "Exact balanced training counts conditional on tags sampled from #343 population, fair naming and tie break."
+}
