@@ -1,0 +1,31 @@
+{
+  "alternatives": "Fitting drift parameters or paired identical outcomes assumes more structure.",
+  "basis": "Can an experimenter avoid relying on the known prior by asking a peer for randomized within-context comparisons that cancel unknown measurement bias?",
+  "budget": "96 archived observations plus six local per deployment.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_blocks"
+  ],
+  "control": "Historical peer in first half, reference later vs random 24 of 48 vs two randomly assigned peer per round. Sign of larger peer minus reference. No nuisance rates. Solo.",
+  "discrimination": "Within-round assignment breaks temporal confounding without specifying nuisance distribution.",
+  "key": "blocks",
+  "kind": "hypothesis",
+  "metric": "Unseen differences with history intervals and shifted accuracy.",
+  "prediction": "Blocked sign learner beats historical schedule >=2 pp and global randomization >=.3 pp on unseen questions.",
+  "question": "Can prior-free randomization within time blocks recover transferable methods from a peer during changing instrument drift?",
+  "reject": "Reject if either comparison misses.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_blocks.py"
+  ],
+  "rival": "Simple time labels or global randomization suffice even when the peer changes methods over time.",
+  "split": "Unknown orientation. Retain sign only. New tasks after drift ends.",
+  "stop": "If global randomization suffices seek human-readable rule transfer.",
+  "unit": "8192 archives. Two tags, 12 rounds each with 4 independent results. Drift penalty .36 on first half for useful tag and second half for other."
+}
