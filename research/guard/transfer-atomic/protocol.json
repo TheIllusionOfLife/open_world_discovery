@@ -1,0 +1,31 @@
+{
+  "alternatives": "Automatic extraction or more teaching would not isolate memory interference.",
+  "basis": "Check whether obtaining each conditional prediction independently improves choice on fresh devices when completion is guaranteed, without assuming any cognitive compression failure.",
+  "budget": "120 dev and 156 new calls. 4096 tokens per call with constrained bits. No new interpretation if invalid. Prior 300 calls only for failure audit.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_atomic"
+  ],
+  "control": "Four independent single-cell prompts vs four different cyclic orderings of the whole table, use first joint prompt and report any joint success. Same model calls. Both answer orders.",
+  "discrimination": "Conditional isolation changes how hypotheses are maintained, not the questions or access to data.",
+  "key": "atomic",
+  "kind": "hypothesis",
+  "metric": "Exact 4 cells, any cyclic success and choice correct in both orders. Invalid outputs fail.",
+  "prediction": "Atomic vs joint elicits >=4 more exact tables among 12, converts >=3 more to robust designs and reaches 9/12 designs.",
+  "question": "Does eliciting one conditional prediction per request restore useful experimental choices by relieving cross-hypothesis interference?",
+  "reject": "Reject if any threshold missed.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_atomic.py"
+  ],
+  "rival": "Separate predictions only copy visible cells, without helping choose tests.",
+  "split": "Same private trained note per panel. New cases only. Serialize model responses in identical order without correcting them.",
+  "stop": "If either threshold fails consider recovery by verified mechanical execution. Suspend any inference on adaptation without a genuine solo comparator.",
+  "unit": "12 fresh Muse devices with two candidate laws and two tests. Development 10 separate explicit-rule panels need 9/10 exact prediction and correct choices in both orders for both methods and no missing. Retain old invalid Gemma evidence separately."
+}
