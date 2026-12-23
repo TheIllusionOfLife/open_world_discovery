@@ -1,0 +1,31 @@
+{
+  "alternatives": "A longer pilot or exempting teacher costs changes resource constraints.",
+  "basis": "Can posterior-guided local exploration retain a pooled gain while protecting incompatible labs when every recipient pays the teacher cost?",
+  "budget": "Teacher 24/12 plus four paid local observations for everyone.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_posterior"
+  ],
+  "control": "Compare six-probe solo, full charge gate and optimal four adaptive local probes with peer prior. Compare fixed one per sensor with posterior readout.",
+  "discrimination": "Bellman optimization removes heuristic restart and uses every pilot observation.",
+  "key": "posterior",
+  "kind": "hypothesis",
+  "metric": "Exact conditional and mixed prediction accuracy at 25% shift.",
+  "prediction": "Bayes active policy gains >=1 pp vs solo pooled and loses <=3 pp shifted.",
+  "question": "Can posterior-guided local exploration retain a pooled gain while protecting incompatible labs when every recipient pays the teacher cost?",
+  "reject": "Reject on missing either threshold.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_posterior.py"
+  ],
+  "rival": "Pooled-optimal adaptation still concentrates mistakes among shifted labs.",
+  "split": "Practice outcomes only, freeze sensor for unseen task stream.",
+  "stop": "If unsafe distinguish poor objective from insufficient information.",
+  "unit": "Exact distribution as #340 with randomized teacher tie labels and membership hidden."
+}
