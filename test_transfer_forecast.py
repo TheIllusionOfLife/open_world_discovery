@@ -13,3 +13,8 @@ class Study(unittest.TestCase):
     def test_invalid(self):
         self.assertIsNone(t.decode("AB", 0))
         self.assertEqual(t.decode("B", 1), 0)
+
+    def test_reuse(self):
+        self.assertEqual(t.integrity()["same_u"], 12)
+        self.assertEqual(t.integrity()["same_note"], 12)
+        self.assertEqual(t.integrity()["truncated"], 0)
