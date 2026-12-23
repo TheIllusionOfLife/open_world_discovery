@@ -1,0 +1,31 @@
+{
+  "alternatives": "Withholding evidence or inventing additional observations would confound provenance.",
+  "basis": "Compare peer-sourced and self-generated calibration histories at equal cost while separating source attribution from the evidence itself.",
+  "budget": "108 fresh calls and fixed training record sizes.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_origin"
+  ],
+  "control": "Peer vs self vs anonymous with same warning and 40 nominal validations per arm. Change provenance phrase only.",
+  "discrimination": "This isolates social framing without attributing simulated self records to real actions.",
+  "key": "origin",
+  "kind": "hypothesis",
+  "metric": "Robust choice and expected prediction accuracy averaged over both orders.",
+  "prediction": "Peer attribution increases both-order correct count by at least 3/12 over self and anonymous archives without losing coarse cases vs self.",
+  "question": "Is attributing identical calibration evidence to another scientist causally beneficial for independent use?",
+  "reject": "Reject either margin or lost coarse performance.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_origin.py"
+  ],
+  "rival": "Any benefit comes from records and would be equaled by self practice.",
+  "split": "Retain self-authored rule, test on new specimens after communication ends.",
+  "stop": "If attribution fails ask what information uniquely shared practice supplies.",
+  "unit": "12 fresh materials. Random balanced optimal resolution. Gemma, all arms same scores."
+}
