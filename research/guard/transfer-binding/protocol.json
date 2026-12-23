@@ -1,0 +1,31 @@
+{
+  "alternatives": "Inspecting text by author or directly instructing action risks demand bias.",
+  "basis": "Investigate whether loss occurs during encoding or application using a blinded intervention on self-written rules.",
+  "budget": "64 fresh calls under original model configuration.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_binding"
+  ],
+  "control": "Blinded literal reading vs independent action, same alternatives, swapped notes and both menu orders. No provenance or feedback.",
+  "discrimination": "Separate availability of advice in memory from influence on unprompted scientific choice.",
+  "key": "binding",
+  "kind": "hypothesis",
+  "metric": "Count pairs with unambiguous opposite readings and corresponding action reversals.",
+  "prediction": "At least half of eight pairs are oppositely decodable across both orders, yet fewer than half of those reverse independent choice when swapped.",
+  "question": "Does autonomous action ignore contradictory memories that a blinded reader can decode?",
+  "reject": "Reject if fewer than four opposite or at least half control action.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_binding.py"
+  ],
+  "rival": "The saved notes themselves never specify contrary methods.",
+  "split": "Notes fixed before new tasks. No conversation or examples. Use new research settings.",
+  "stop": "If decoding fails test transfer in domains with explicit nonstandard constraints.",
+  "unit": "All eight original #348 peer/reverse note pairs. New experiment selecting lab protocols with temporal changes. Gemma as isolated reader and actor."
+}

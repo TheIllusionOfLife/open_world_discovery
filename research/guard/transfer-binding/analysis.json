@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "In 64 fresh calls blinded reading recovered opposing prescriptions for 4 of 8 memory pairs in both orders. Independent design followed both prescriptions in 3 of those 4. A fourth lost order stability.",
+  "alternative": "Conditioning on clear notes selects for unusually strong instructions. Other pairs include undecodable and agreeing texts.",
+  "update": "Reject widespread non-application among decodable notes. Even an incorrect note can control design choice, so measure when learned guidance can override a default usefully.",
+  "next": "Test a new setting where a locally learned measurement relation must defeat an intuitive but unreliable experimental default.",
+  "counterfactual": "A clear reading-action dissociation would prioritize retrieval tests.",
+  "cost": "64 Gemma calls on eight archived histories.",
+  "limits": "Same model family decodes and acts in separate contexts. Marginal threshold with small conditional n. Swaps change wording too.",
+  "credit": "#349 tied outcomes, #348 memories. Codex separate blinded reader and actor.",
+  "evidence": "evidence/transfer_binding.json"
+}
