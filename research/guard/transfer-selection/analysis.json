@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Success-first 77.51 vs random 79.21% (paired normal 95% difference -2.05 to -1.34 pp), ignore 72.50, funded solo 81.62.",
+  "alternative": "Even success-only records reveal class frequencies because the source makes equal attempts per class.",
+  "update": "Reject specified harm; mild selection penalty but benefit over discarding. Frequency may encode quality only with balanced exposure.",
+  "next": "Can unequal peer exposure reverse the sign of success-based transfer when the receiver cannot see denominators?",
+  "counterfactual": "Severe negative transfer with balanced exposure would motivate correcting inference under known selection.",
+  "cost": "4096 paired simulated labs, 30 readings, 12 transmitted; discard sees 6 only.",
+  "limits": "Bernoulli accuracy model, smoothed winner rule, normal Monte Carlo interval only. Funded solo uses complete pooled data.",
+  "credit": "#324 selected equipment and Codex randomized publication mechanism.",
+  "evidence": "evidence/transfer_selection.json"
+}

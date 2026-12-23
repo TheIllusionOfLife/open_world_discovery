@@ -1,0 +1,31 @@
+{
+  "alternatives": "Repeat equipment swaps or enlarge budget; neither directly randomizes what gets reported.",
+  "basis": "Does selectively reporting successful experiments actively damage the recipient's independent judgment compared with a random transcript from equally skilled peers?",
+  "budget": "30 training labels per funded learner, 12 records communicated. Ignoring arm discards source.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_selection"
+  ],
+  "control": "Peer has 8 trials per class, recipient 2 per class. Share 12 uniformly sampled records or top outcomes (random ties). Pool successes/trials by class with Beta(1,1), pick max mean; ignore plus 30 balanced solo readings as controls.",
+  "discrimination": "Identical underlying archive, downstream decision, and channel size isolate filtering.",
+  "key": "selection",
+  "kind": "hypothesis",
+  "metric": "Mean accuracy differences and paired uncertainty vs random reports; tie expectation.",
+  "prediction": "Success-first reports lower independent accuracy by >=3 pp vs random reports and perform worse than ignoring peers.",
+  "question": "Does success-biased publication of peer experiments cause negative transfer despite equal expertise and equal transcript length?",
+  "reject": "Reject if either inequality fails. Check random vs ignoring as availability control.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_selection.py"
+  ],
+  "rival": "Reporting successes exposes which sensor succeeds most, so recipients may still benefit.",
+  "split": "New selection seeds, fresh target bit after communication. No sensor IDs in downstream memory, just selected class.",
+  "stop": "If selection harms isolate information loss vs inference bias; otherwise challenge its informativeness.",
+  "unit": "4096 labs with a uniformly good one of three sensor classes (.85 vs .55); matched report arms within each."
+}
