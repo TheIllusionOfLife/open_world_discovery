@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Primary shared 80.5101 vs optimal fixed-six solo 76.9235%, +3.5866 pp 95% CI [2.9952,4.178]. 1x12 80.65 vs balanced 84.69, 8x1 81.05 vs 87.08. Separate replication shared 80.5987 vs same optimal solo, +3.6752 [3.5318,3.8187], 1x12 80.7054 vs 85.1379, 8x1 80.4633 vs 87.0007.",
+  "alternative": "The source and all receivers share the same optimal sensor. Economies reflect amortizing reusable information; no individual cognitive gain follows.",
+  "update": "Original mean meets the frozen criterion but its interval crosses 3. As requested by review we committed precision.md before independent repeat. Replication clears even the stricter lower bound and confirms both losses. Investigate shared goals as a necessary condition.",
+  "next": "How much recipient-specific variation in the best instrument destroys the cost-matched community gain?",
+  "counterfactual": "If the efficient solo comparator won, stop the shared-calibration design rather than add heterogeneity.",
+  "cost": "576 readings per full community of 96 predictions, 352 and 312 in cuts. Primary 256 communities, separate 4096 fresh communities. No bit price.",
+  "limits": "No pooling or alteration to primary evidence. Replication conditional on the same simulator and decision rule. DP optimal only for six readings per isolated task. Identical best instruments favor sharing.",
+  "credit": "#336 physical calibration deficit motivated cost pooling. Codex dynamic allocation comparator and crossed design.",
+  "evidence": "evidence/transfer_community.json"
+}

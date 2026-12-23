@@ -1,0 +1,1 @@
+Reviewer requested higher precision after the primary 256 communities. Do not pool. Repeat all three cells unchanged on independent IDs 10000 through 14095 once. Report the 95% lower bound separately. Require it above 3pp and both reduced means below balanced solo to resolve the size objection. No further sampling.
