@@ -1,0 +1,31 @@
+{
+  "alternatives": "Improve reference length or assume free advice; both hide cost.",
+  "basis": "Does reusing a common vocabulary across both multiple learners and multiple target problems let a community beat isolated learners with equal total readings?",
+  "budget": "32 references per lab, 24 teacher readings per task. Full 576 readings vs 96*6. Charge no message cost.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_community"
+  ],
+  "control": "Full grid and 1x12, 8x1 cuts. Count reference costs once per lab, teacher once per task. Balanced solo allocates all readings evenly across recipient tasks; for full grid also exact dynamic-program optimal independent solo with six per task.",
+  "discrimination": "Only reuse scope changes while actual sharing expenditures are charged. Distinguish throughput from individual skill.",
+  "key": "community",
+  "kind": "hypothesis",
+  "metric": "Mean prediction accuracy; paired community uncertainty vs active solo. Analytical optimal solo uses known Bernoulli emissions.",
+  "prediction": "8 receivers x 12 independent tasks sharing one reference calibration beat optimal six-reading solo by >=3 pp. Removing either reuse axis eliminates gains vs balanced solo.",
+  "question": "Does reuse across recipients and tasks jointly create a prediction advantage over equal-cost isolated practice?",
+  "reject": "Reject unless full contrast >=3 pp and both reduced cases fail to beat balanced solo.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_community.py"
+  ],
+  "rival": "Reference cost or an active solo learner consumes all economies of scale.",
+  "split": "Fresh community seed, disjoint calibration and target outcomes; expectations on unseen targets. No communication during decisions.",
+  "stop": "If supported, stress-test consensus assumptions before scaling.",
+  "unit": "256 independent communities, 8 recipients plus one teaching lab. Same .90/.55 best sensor within task, independent uniform best per task. Shared calibration specimens, private read noise."
+}
