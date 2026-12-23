@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Route 75.54 vs naive 73.37 (paired 95% +1.93 to +2.41 pp), constant correction 72.69, omit 72.57, random 73.03. Informed 75.91, funded solo 81.49. Wrong selection 11.12% on filtered and 2.41% on random.",
+  "alternative": "The authored switch may encode the whole discovery. It relies on a narrow filter generating very few failures.",
+  "update": "Supports detectable reporting regimes under stated distribution. Does not show independent learning or beat solo.",
+  "next": "Can a local language model acquire a useful reporting rule from resolved peer examples and apply its own short note after the examples are removed?",
+  "counterfactual": "If failure presence proved weak, compare observable source provenance instead of attempting teach-back.",
+  "cost": "48 cohorts, 256 training and 128 test each; 30 readings plus one training reward per train lab.",
+  "limits": "Hand-built selector and fixed finite interpreter; neither algorithm invention nor language transfer tested.",
+  "credit": "#331 reporting shift prompted Codex to use visible failures as selection cue.",
+  "evidence": "evidence/transfer_routing.json"
+}
