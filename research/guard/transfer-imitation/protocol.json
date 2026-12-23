@@ -1,0 +1,31 @@
+{
+  "alternatives": "More outcomes cannot distinguish recommendation signal from reinforcement. Logging raw counts alone confounds popularity with availability.",
+  "basis": "Is the apparent advantage of learning from chosen outcomes actually encoded in which actions were logged, even if outcomes are uninformative?",
+  "budget": "No reward for imitation; 1 extra reading per payoff example; common 30 per lab and 12 peer rows.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_imitation"
+  ],
+  "control": "Class-symmetric lookup learns P(chosen|feature) from every menu, no outcomes. Uniform random demonstrations, chosen-payoff table, shuffled payoffs preserving choices and frequencies, omission and 30 solo.",
+  "discrimination": "An observational learner sees the available actions as well as chosen one; it can estimate behavioral propensities directly. New causal channel suggested by #329.",
+  "key": "imitation",
+  "kind": "hypothesis",
+  "metric": "Accuracy and paired interval vs omission, attainability of #329 benefit.",
+  "prediction": "A reward-free learner estimating demonstration propensity beats omission and recovers >=75% of reward-trained gain for a positive gain.",
+  "question": "Can observing peer-influenced choices without any outcomes transmit useful judgment through selective demonstration alone?",
+  "reject": "Reject unless both hold. Require gain over permuted choice identities too.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_imitation.py"
+  ],
+  "rival": "The #329 advantage requires correctly paired rewards; exposure patterns encode no useful guidance.",
+  "split": "New imitation split, separate labs after learner frozen. Only counts and demonstration indices accessible to imitator.",
+  "stop": "If imitation harms reject imitation-only, test when feedback can actually change policy.",
+  "unit": "48 fresh cohorts of 256 demonstrations and 128 unseen labs, paired per cohort."
+}
