@@ -1,3 +1,4 @@
+from decision_lab import codes as codes
 from pathlib import Path
 from decision_lab import Lab, board, RULE
 import json
@@ -137,13 +138,33 @@ def corrected(s):
     )
 
 
+def closed(s):
+    scores = []
+    for i in range(10):
+        practice(s, i + 100, i % 2)
+        scores.append(study(s, make(i, "verify"), RULE))
+    dev = scores.count([1, 2])
+    arms = []
+    if dev >= 9 and not s.c["invalid"]:
+        for p in [True, False]:
+            v = []
+            for i in range(12):
+                m = practice(s, i + 200, p)
+                if s.c["invalid"]:
+                    break
+                v.append(study(s, make(i, "retest"), m))
+            arms.append(summarize(v))
+    return dict(dev=dev, arms=arms, quality=s.finish())
+
+
 if __name__ == "__main__":
     print(
         json.dumps(
             dict(
                 original=run(Session("switchback", False)),
                 missing=missing(),
-                corrected=corrected(Lab("switchback", "--recover" in sys.argv)),
+                corrected=corrected(Lab("switchback", False)),
+                replication=closed(Lab("retest361", "--retest" in sys.argv, True)),
             ),
             indent=2,
         )

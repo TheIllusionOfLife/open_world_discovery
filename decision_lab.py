@@ -13,8 +13,13 @@ def valid(x, n):
     return len(x) == n and set(x) <= set("01")
 
 
+def codes(n):
+    return [format(i, f"0{n}b") for i in range(2**n)] if n else None
+
+
 class Lab:
-    def __init__(self, key, live):
+    def __init__(self, key, live, closed=False):
+        self.closed = closed
         self.path = Path(f"evidence/lab_{key}.jsonl")
         self.live = live
         self.rows = self.path.read_text().splitlines() if self.path.exists() else []
@@ -31,7 +36,7 @@ class Lab:
             )
 
     def ask(self, p, n=1):
-        body = request("muse", p, 4096)
+        body = request("muse", p, 4096, codes(n) if self.closed else None)
         body["options"]["num_ctx"] = 8192
         req = dict(
             i=self.i, digest=MODELS["muse"][1], runtime=VERSION, limit=900, body=body
@@ -63,6 +68,8 @@ class Lab:
         self.c["length"] += r["reason"] == "length"
         self.c["timeouts"] += r["reason"] == "timeout" or r["elapsed"] > 900
         s = r["raw"].strip()
+        if self.closed and n and s.startswith('"') and s.endswith('"'):
+            s = s[1:-1]
         if n == 0:
             self.c["overlong"] += len(s) > 240
         if (
