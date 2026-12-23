@@ -113,3 +113,73 @@ if __name__ == "__main__":
             indent=2,
         )
     )
+
+
+def passes(counts):
+    return len(counts) == 3 and min(counts) >= 22
+
+
+def complete(r):
+    return (
+        r["reason"] == "stop"
+        and r["seconds"] <= 900
+        and r["raw"].strip() in ("A", "B", "C")
+    )
+
+
+def completion(level, live=False):
+    import time
+    from muse_session import api, MODELS, VERSION
+    from after_first import indices, text
+
+    port = 11629
+    path = Path(f"evidence/forecast_completion{level}.jsonl")
+    old = Path("evidence/after_first.jsonl").read_text().splitlines()
+    saved = path.read_text().splitlines() if path.exists() else []
+    assert len(saved) <= len(old) == 56
+    rows = {}
+    if live:
+        assert api(port, "version")["version"] == VERSION
+        assert any(
+            m["digest"] == MODELS["muse"][1] and not m.get("remote_host")
+            for m in api(port, "tags")["models"]
+        )
+    for j, x in enumerate(old):
+        raw = json.loads(x)
+        b = raw["body"]
+        assert raw["runtime"] == VERSION and raw["digest"] == MODELS["muse"][1]
+        b["options"].update(num_ctx=8192 * level, num_predict=4096 * level)
+        req = dict(
+            body=b, key=raw["key"], runtime=VERSION, digest=raw["digest"], limit=900
+        )
+        if j < len(saved):
+            v = json.loads(saved[j])
+            assert all(v[key] == value for key, value in req.items())
+        else:
+            if not live:
+                raise ValueError("missing completion log")
+            start = time.monotonic()
+            try:
+                z = api(port, "chat", b, 900)
+                v = dict(
+                    raw=z["message"]["content"],
+                    reason=z["done_reason"],
+                    tokens=z["eval_count"],
+                )
+            except TimeoutError:
+                v = dict(raw="", reason="timeout", tokens=None)
+            v.update(**req, seconds=time.monotonic() - start)
+            with path.open("a") as f:
+                print(json.dumps(v), file=f)
+        rows[b["messages"][0]["content"]] = v
+    assert len(rows) == 56
+    n = [
+        sum(complete(rows[text(i, j, k)]) for i, j, k in indices() if k == arm)
+        for arm in "ABC"
+    ]
+    return dict(
+        completed=n,
+        gate=passes(n),
+        truncated=sum(v["reason"] == "length" for v in rows.values()),
+        timeout=sum(v["reason"] == "timeout" for v in rows.values()),
+    )
