@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "0/16 histories reversed correctly under both orderings. All 64 responses stopped; H-first produced H on 32/32, L-first L on 32/32 regardless of teacher. Reversed utility 72.67 vs unchanged 72.43 (0.24pp), ERM 75.12, funded solo 81.43.",
+  "alternative": "Joint order manipulation cannot distinguish decoder grammar order from text order. Numeric thresholds may still respond.",
+  "update": "Reject semantic convention transfer here. Stop relying on model-induced orientation. Consider a shared physical reference instead.",
+  "next": "Can independent agents align incompatible action names using shared outcomes on a reference experiment rather than symbolic advice?",
+  "counterfactual": "Correct reversal would have supported testing label drift without shared references.",
+  "cost": "64 fresh Gemma calls; 16 matched histories across communities and order, 128 application labs per history.",
+  "limits": "Scripted communities and fixed menu. Orientation tracks order in this protocol, not a universal property of Gemma.",
+  "credit": "#334 all-H observation led to Codex counterbalanced community intervention and physical invariance scoring.",
+  "evidence": "evidence/transfer_convention.json"
+}
