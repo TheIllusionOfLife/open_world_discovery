@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Gate 79.904% vs solo 76.923 and blind 76.797, matched pooled coin 75.731. Shifted 69.444 vs solo 76.923. Charging on all branches gives 78.213 pooled, 66.495 shifted.",
+  "alternative": "Two lucky successes can mask mismatch. A restart discards data.",
+  "update": "Reject subgroup protection despite pooled gain. Even under favorable access terms losses exceed 3 pp.",
+  "next": "Can posterior-guided local exploration retain a pooled gain while protecting incompatible labs when every recipient pays the teacher cost?",
+  "counterfactual": "On protection test generalization to unfamiliar sensors.",
+  "cost": "Pilot two plus four on rejection or teacher subscription two on acceptance, maximum six. Full charge sensitivity uses only two fallback reads.",
+  "limits": "Refundable advice requires a subsidized preview. Coin matched within each reported population. Oracle knows if recommendation is correct. Exact expectations conditional on synthetic agreement.",
+  "credit": "#339 and Issue 298 review motivate abstention. Codex designed coupon policy and full charge sensitivity.",
+  "evidence": "evidence/transfer_screen.json"
+}
