@@ -1,0 +1,31 @@
+{
+  "alternatives": "Ask for reporting metadata or always retrain; both require source cooperation.",
+  "basis": "When sources alternate, can the receiver infer the reporting regime from failures in the transcript and choose between correction and plain pooling?",
+  "budget": "30 readings per lab, 12 reported; 1 training reward per lab. No new inference.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_routing"
+  ],
+  "control": "Naive, frozen correction, omit, oracle regime switch, random switch and 30 balanced solo. Same devices and underlying records.",
+  "discrimination": "Switch intervention uses observable failures only; compares against strongest always-on response under regime uncertainty.",
+  "key": "routing",
+  "kind": "hypothesis",
+  "metric": "Mean expected target accuracy at half mixture, false switches and paired cohort gain.",
+  "prediction": "With equal regime odds, pooling if at least one failure is visible and applying the trained correction otherwise beats every constant interpretation by >=1 pp and is within 1 pp of informed routing.",
+  "question": "Can the receiver detect changes in peer publication practice without explicit provenance and choose whether to correct for bias?",
+  "reject": "Reject if either margin fails. Report regime-specific costs vs informed.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_routing.py"
+  ],
+  "rival": "A stable single interpretation or omitting the peer performs as well as routing on failures.",
+  "split": "New routing seeds. Freeze decision rule before sampling. No regime labels at test except informed control.",
+  "stop": "If routing works, assess whether learners can acquire this procedure from peer experience after removing the transcript.",
+  "unit": "48 independent cohorts; 256 selected training logs and 128 test devices crossed with two channels."
+}

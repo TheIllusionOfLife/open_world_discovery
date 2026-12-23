@@ -1,0 +1,39 @@
+{
+  "mixture": {
+    "naive": 73.3695,
+    "correct": 72.6929,
+    "omit": 72.5667,
+    "solo": 81.4933,
+    "informed": 75.9066,
+    "random": 73.0312,
+    "route": 75.5387,
+    "wrong": 6.7627
+  },
+  "channels": [
+    {
+      "naive": 69.1146,
+      "correct": 74.1886,
+      "omit": 72.5667,
+      "solo": 81.4933,
+      "informed": 74.1886,
+      "random": 71.6516,
+      "route": 73.6442,
+      "wrong": 11.1165
+    },
+    {
+      "naive": 77.6245,
+      "correct": 71.1971,
+      "omit": 72.5667,
+      "solo": 81.4933,
+      "informed": 77.6245,
+      "random": 74.4108,
+      "route": 77.4333,
+      "wrong": 2.4089
+    }
+  ],
+  "best": "naive",
+  "ci": [
+    1.933,
+    2.4054
+  ]
+}
