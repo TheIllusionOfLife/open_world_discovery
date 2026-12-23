@@ -1,0 +1,31 @@
+{
+  "alternatives": "Programmatic execution or directly copying the certificate into evaluation could confound independent application.",
+  "basis": "Evaluate how private memory representation affects independent deployment of verified source knowledge.",
+  "budget": "96 fresh Gemma calls, two writes and six actions per panel.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_formatting"
+  ],
+  "control": "Explicit prose vs code instruction with same length and same certification. No note control. Both menus. Score retention of ID separately.",
+  "discrimination": "Cross representation intervention holds information constant and contrasts absent memory.",
+  "key": "formatting",
+  "kind": "hypothesis",
+  "metric": "Robust accuracy plus exact ID appearance and valid notes.",
+  "prediction": "Prose memory yields >=9/12 order-robust correct choices with >=3 advantage over code and absent memory.",
+  "question": "Does writing a natural-language policy instead of a code predicate allow independent use of peer expertise on unfamiliar measurements?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_formatting.py"
+  ],
+  "rival": "Knowing the source is insufficient regardless of representation.",
+  "split": "Only learner's text carries over. No interpreter. New measurement after contact.",
+  "stop": "If prose helps test autonomous construction of rules on unlabeled problems.",
+  "unit": "Twelve fresh audited panels. Correct lab dissents. One cyclic reorder at test, new specimens."
+}
