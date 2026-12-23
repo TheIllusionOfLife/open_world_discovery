@@ -13,3 +13,7 @@ class Study(unittest.TestCase):
     def test_enum(self):
         self.assertEqual(len(set(t.options(4, 0))), 16)
         self.assertEqual(t.options(1, 2), ["blue", "red"])
+
+    def test_table(self):
+        self.assertEqual(t.forecasts(["01", "10"]), "0110")
+        self.assertEqual(t.forecasts(["11", "01"]), "1011")
