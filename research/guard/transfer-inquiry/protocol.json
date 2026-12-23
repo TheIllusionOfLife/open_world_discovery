@@ -1,0 +1,31 @@
+{
+  "alternatives": "Direct certification and a mechanical final decoder would bypass design and judgment.",
+  "basis": "Test whether prospective prose rules can be induced by an agent that has to select its own informative experiment after peer demonstrations disappear.",
+  "budget": "180 Gemma calls: 3 arms x 12 x (note, two menu orders, real and flipped outcome). 1 diagnostic reading. Single primary menu for outcome comparison.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_inquiry"
+  ],
+  "control": "Same worked example inputs with correct, hidden or inverted assessment of useful experiment. Test both menu orders. After primary choice reveal one label or its complement in separate fresh calls. Compare scripted discriminator and independent self reflection.",
+  "discrimination": "End-to-end agent chooses the experiment then acts on observations with teacher contact removed, unlike #358 given identity.",
+  "key": "inquiry",
+  "kind": "hypothesis",
+  "metric": "Count both-order diagnostic designs, final choice accuracy with actual vs flipped observation. Compare per panel, no extra credit for orders.",
+  "prediction": "Correct peer training beats both unlabeled reflection and misleading peer training by >=3/12 in order-robust informative choices, reaches >=9/12, and beats solo by >=10pp on subsequent instrument choice. Flipping the observed label reduces peer final accuracy >=20pp.",
+  "question": "After peer case studies can a learner independently select a discriminating follow-up experiment and use the result on a new panel better than solo practice?",
+  "reject": "Reject any miss. Record missing answers as failures on choice and final action.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_inquiry.py"
+  ],
+  "rival": "Retained advice improves recall only and the learner fails at designing a new comparison or updating on its outcomes.",
+  "split": "Self-authored prose <=220 retained, no example or peer prompt in test. Query identifies best by disagreement between candidates. No true final answer disclosed. Different test labels from practice.",
+  "stop": "Stop at target. Recommend independent replication only if joint pass.",
+  "unit": "12 fresh panels of three labs, two candidate experts, balanced true identity. New names, shuffled report positions and instrument names. Same hidden worlds per arm."
+}
