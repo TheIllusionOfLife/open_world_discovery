@@ -1,0 +1,31 @@
+{
+  "alternatives": "More unconstrained tokens or another aggregation reuses the same convention. Reversal identifies copying a directional prior.",
+  "basis": "Can demonstrations overturn an arbitrary convention when high counts must imply the opposite action, or does the default orientation dominate?",
+  "budget": "64 local Gemma calls, previous enum cap 256. Same 12 labels per history. Matched devices and shared trained correction.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_convention"
+  ],
+  "control": "Same counts with swapped teacher labels; independently reverse order of H/L definitions and schema entries. Flip interpretation only in receiver. Compare blind reuse and ERM.",
+  "discrimination": "Intervention changes the meaning of peer reports, not the physical law or true decision, so success requires semantic transport.",
+  "key": "convention",
+  "kind": "hypothesis",
+  "metric": "Both-order strict orientation rate plus new-bit accuracy on reversed convention vs unchanged original policy.",
+  "prediction": "At least 75% of histories produce opposite correct orientations under label reversal in both menu orders; reversed advice beats an unadapted original policy by >=2pp in target accuracy.",
+  "question": "Can peer demonstrations transmit arbitrary conventions when the correct response must reverse across communities?",
+  "reject": "Reject if either gate fails. Count degenerate always-one rules as failures.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_convention.py"
+  ],
+  "rival": "A fixed orientation induced by the supplied policy language dominates evidence.",
+  "split": "Fresh convention seed; independent 128 test devices per history. Freeze policy before target predictions.",
+  "stop": "If conventions resist reversal, stop relying on model-induced threshold orientation.",
+  "unit": "16 paired histories with two communities sharing a generator but opposite red and blue conventions. Histories are units."
+}
