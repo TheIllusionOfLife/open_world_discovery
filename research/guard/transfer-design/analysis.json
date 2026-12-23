@@ -1,12 +1,12 @@
 {
   "outcome": "negative",
   "observation": "Gemma both-order success 8/8 peer, 8/8 alone, 4/8 reversed. Notes retained 7,8,8 respectively. All 48 exam replies valid.",
-  "alternative": "Ceiling from an obvious contrast masks acquisition. Misleading feedback still altered saved rules.",
-  "update": "Reject improvement over self study at ceiling. Verified that #347 contains no model, no memory, and no instrument choice by an LLM. That report's next field proposes the first trial here. #348 directly measures 72 live requests in a new setting. The inverted teacher harm motivates testing independent error correction.",
+  "alternative": "Prior knowledge could explain the perfect self-practice arm. Chronology checked against the frozen protocols and actual records. The last sentence of each previous triple is an unanswered future question. The immediately preceding test manipulated time blocks in 8192 synthetic archives, measured a 0.069 pp gain and never generated a single note. It did not manipulate what a teacher says to a model.",
+  "update": "No acquisition advantage when the learner chooses experiments for itself. Incorrect labels can still teach a harmful principle. Investigate error recovery.",
   "next": "Can a learner independently discard a misleading rule when randomized negative controls contradict it, beyond what a second reflection alone repairs?",
   "counterfactual": "With room and a clear teaching gain we would test delayed recall in structurally novel tasks.",
   "cost": "72 fresh Gemma calls, logged and replayed.",
   "limits": "Related materials share one task schema, not independent replications or new scientific fields. Synthetic teacher. Same model family as isolated supervisor.",
-  "credit": "#347 randomization evidence, #298 note-only test and Codex menus.",
+  "credit": "Issue 298 independent design test. Codex invented eight domain pairs. Prior paper simulation supplied only the motivation. Isolated comparison of both measured hypotheses confirmed that this intervention had no prior result.",
   "evidence": "evidence/transfer_design.json"
 }
