@@ -1,0 +1,31 @@
+{
+  "alternatives": "Using position-only tags or oracle coding cannot separate stable names from order cues.",
+  "basis": "Test independent action with a known reliable source and no need to infer it, separating selection errors from learning errors.",
+  "budget": "96 fresh Gemma calls including 24 note writes. No repeated model training.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_identity"
+  ],
+  "control": "Original and cyclically permuted panels with same valid private note. False source identification control permuted. No demonstration reasoning required.",
+  "discrimination": "Panel permutation is a new intervention, holding messages and trusted identity fixed.",
+  "key": "identity",
+  "kind": "hypothesis",
+  "metric": "Count robust reliable choices by order and paired changes.",
+  "prediction": "Private name-based memory transfers in >=9/12 reordered cases and loses <=2 successes vs original order, beating false identities by >=4.",
+  "question": "Does a verified source identity remain useful after the panel order changes, or does the learner bind trust to a presentation slot?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_identity.py"
+  ],
+  "rival": "Trust follows a display slot or majority even when identity was explicitly verified.",
+  "split": "New recommendation after communication ends, only self-authored memory. Counterbalance response order.",
+  "stop": "If identity persists investigate learning to request a trustworthy measurement.",
+  "unit": "Twelve new panels with unique named labs, position balanced. Explicit reliability revealed once at learning."
+}
