@@ -1,0 +1,31 @@
+{
+  "alternatives": "Test adversarial advice or more reports; random effort independent of quality is a stronger benign test.",
+  "basis": "Can unequal peer exposure reverse the sign of success-based transfer when the receiver cannot see denominators?",
+  "budget": "24+6 labels across learners, 12 records. Ignoring keeps six.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_exposure"
+  ],
+  "control": "Same three classes and .85/.55 reliability as #325, local two each. Balanced 8:8:8 vs 20:2:2, report 12 successes-first or random, omission, equal funded 30 balanced solo. Same beta-smoothed recipient.",
+  "discrimination": "Within-lab factorial separates publication from opportunity; equal funds detect displacement.",
+  "key": "exposure",
+  "kind": "hypothesis",
+  "metric": "Paired accuracy gaps in pp, separate favorite-good vs favorite-bad to expose heterogeneity.",
+  "prediction": "When an independently random favorite receives 20/24 trials, selected reports underperform omission by >=2 pp, unlike balanced reporting. Ordinary random disclosure still helps.",
+  "question": "Can unequal sampling effort turn selected peer reports into harmful transfer even if effort is unrelated to quality?",
+  "reject": "Reject if selected minus omit >-2 pp or random no longer beats omit or balanced selected no longer helps.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_exposure.py"
+  ],
+  "rival": "Competence is encoded in counts regardless of opportunity; harm would require biased expertise.",
+  "split": "Exposure seeds only, no adaptive tuning. Evaluate accuracy on a new bit after reports removed.",
+  "stop": "If reversal holds test how to restore useful exchange. Otherwise examine classes of individual harm.",
+  "unit": "4096 fresh labs; pair favorite and outcomes across effort arms using common per-class uniform draws."
+}
