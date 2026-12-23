@@ -1,0 +1,1 @@
+The simulation CI for the perfect correspondence control crosses zero (−0.219 to +0.010 pp). Retain the original estimate. As a diagnostic compute the exact expectation over the four equally probable best instruments and teacher binomial counts, respecting first-index tie-breaking. Apply the same positive-gain criterion without drawing more data.

@@ -1,0 +1,31 @@
+{
+  "alternatives": "Random private changes per trial or increasing noise on reference labels would obscure sustained subgroup harm.",
+  "basis": "How much recipient-specific variation in the best instrument destroys the cost-matched community gain?",
+  "budget": "576 readings, 96 decisions, no charge for bits. Perfect matching is a diagnostic upper control on alignment only.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_discord"
+  ],
+  "control": "No shift, one and two of eight shifted. Reference-only intervention replacing noisy matching by exact correspondence at unchanged budget as optimistic diagnostic. Compare against exact independent six-reading dynamic optimum for uniform best.",
+  "discrimination": "Persistent recipient exceptions decouple successful naming from goal alignment, with an alignment oracle separating their roles.",
+  "key": "discord",
+  "kind": "hypothesis",
+  "metric": "Community paired 95% intervals in pp vs isolated optimum for ordinary, exceptional and mixed groups, plus estimated zero of mean net utility vs prevalence.",
+  "prediction": "With 1 of 8 labs consistently shifted (nonidentity cyclic shift in the best instrument, unchanged reference fingerprints) the pooled advantage remains positive but that lab loses >15 pp. With 2 shifted labs the community loses overall. Perfect reference matching restores a positive pooled gain with 2 shifted labs.",
+  "question": "How much recipient-specific variation in the best instrument destroys the cost-matched community gain? Does a profitable community conceal systematic harm to exceptional recipients?",
+  "reject": "reject",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_discord.py"
+  ],
+  "rival": "Robustness to mapping noise implies recommendations are safe even where local task physics departs from the source.",
+  "split": "Fresh discord seed. Source practice and calibration precede unseen decisions. Recipient rotation persists across all tasks and is hidden. Score expectations without sampling test labels.",
+  "stop": "If adverse subgroup exists prioritize protection before scaling. Stop if no evidence for harm.",
+  "unit": "2048 fresh independent communities of eight receivers x twelve tasks. Average over all three nonzero persistent rotations per exceptional lab and assignment to exception status, not additional replicates."
+}

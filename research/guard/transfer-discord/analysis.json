@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Solo 76.9235%. Ordinary 80.6424, exceptional 58.1192 (loss 18.8043 pp), pooled one 77.827 (gain CI +0.7328 to +1.0742), two 75.0116 (CI -2.0485 to -1.7753), break-even 16.51% shifted. Perfect correspondence two 76.819 (CI vs solo -0.219 to +0.010). Supplemental exact binomial integration 76.7972, a 0.1263 pp loss.",
+  "alternative": "Even with flawless names, source practice remains noisy. A teacher error occasionally benefits shifted labs. Shared names do not imply shared goals.",
+  "update": "Reject joint prediction. The first three inequalities hold. The fourth is inconclusive by simulation and fails by exact expectation. Prioritize evidence from local outcomes over improving name matching.",
+  "next": "Can a receiver infer its own persistent transformation from local trial feedback, protecting exceptional labs without losing pooled utility under equal cost?",
+  "counterfactual": "Had perfect matching recovered the gain we would next target reference noise. Without subgroup loss we would test scale.",
+  "cost": "2048 independent communities, 576 readings each. Marginalize assignments, not extra samples. Exact oracle computed separately with no new observations.",
+  "limits": "Protocol reject field had a placeholder. Explicit inverse of all four frozen predictions committed in rejection.md before any implementation or measurement. oracle.md after simulation. Cyclic shift is assumed, fixed across tasks. Break-even is for a mean, not a safety guarantee.",
+  "credit": "#337 reuse and consensus limitation, Codex rotating recipient intervention and exact tie-aware calculation.",
+  "evidence": "evidence/transfer_discord.json"
+}
