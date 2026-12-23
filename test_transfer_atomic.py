@@ -9,3 +9,7 @@ class Study(unittest.TestCase):
 
     def test_order(self):
         self.assertEqual(t.undo([2, 3, 4, 1], 1), [1, 2, 3, 4])
+
+    def test_enum(self):
+        self.assertEqual(len(set(t.options(4, 0))), 16)
+        self.assertEqual(t.options(1, 2), ["blue", "red"])
