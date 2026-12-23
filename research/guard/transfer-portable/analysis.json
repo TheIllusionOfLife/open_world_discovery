@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Missing top: family 80.72%, ID 64.95%, ranking 71.99%, solo 79.20%. Available: ID 72.93%, family and solo unchanged. Family-ID interaction +7.98 pp; family-solo only +1.52.",
+  "alternative": "Pooling is built into the family arm and not the individual solo arm. Access helps against copying but does not establish a social advantage.",
+  "update": "Reject joint prediction. Do not promote family transfer over solo. Reconsider the incentive to share when decisions affect which failures get recorded.",
+  "next": "Does selectively reporting successful experiments actively damage the recipient's independent judgment compared with a random transcript from equally skilled peers?",
+  "counterfactual": "A funded win would have justified deploying short class descriptions on new menus.",
+  "cost": "512 labs, 24 practice readings and one test. ID 4 bits, family 2; ranking higher bandwidth.",
+  "limits": "Simulated exchangeable family members; no acquisition of a language procedure. Equipment availability tied to sender selection by design.",
+  "credit": "#323 receiver action constraint, Codex family abstraction and replacement experiment.",
+  "evidence": "evidence/transfer_portable.json"
+}

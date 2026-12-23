@@ -1,0 +1,31 @@
+{
+  "alternatives": "Longer practice changes budget; recalibrating archive labels tests drift instead.",
+  "basis": "Does variable receiver access create a reason to transmit measurement design knowledge rather than the sender's preferred action?",
+  "budget": "24 practice readings per arm; one decision. Family 2 bits, ID 4, full ranking extra bandwidth.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_portable"
+  ],
+  "control": "Source gets 2 labeled repeats per instrument. Transfer empirical top ID (absent -> uniform), top family (uniform eligible member), full source ranking, solo 24 repeats balanced on 4 available instruments. All use one new reading.",
+  "discrimination": "Equal cost and controlled within-class replacement isolate access sensitivity and pooling. Simulated learner, no duplicated answers.",
+  "key": "portable",
+  "kind": "hypothesis",
+  "metric": "Expected accuracy of retained procedure on new bit by availability and interaction.",
+  "prediction": "In new devices where the preferred detector is missing, a learned class message beats both a sensor message and solo by >=5 pp. Smaller advantage when available.",
+  "question": "Under local equipment restrictions, does teaching a feature preference beat transmitting the best sensor identity?",
+  "reject": "Reject if either restricted gain <5 pp or no positive interaction with restriction.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_portable.py"
+  ],
+  "rival": "A shared ranking or learner's own small practice set suffices under access changes.",
+  "split": "Fresh portable seed. Source sees full library; same-family replacement sensors available. Matched four-sensor menus with one per family, extra random family. Replace within top ID family for availability comparison.",
+  "stop": "Only pursue procedures beyond solo if threshold met.",
+  "unit": "512 independent labs. 12 instruments, four in each of three families. Hidden good family has accuracy .85, others .55. New test target is fresh fair bit."
+}
