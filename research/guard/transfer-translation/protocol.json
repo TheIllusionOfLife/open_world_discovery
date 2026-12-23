@@ -1,0 +1,31 @@
+{
+  "alternatives": "A free mapping via labeled examples or charging extra reference calibration would not resolve safety under fixed cost.",
+  "basis": "Can a receiver infer its own persistent transformation from local trial feedback, protecting exceptional labs without losing pooled utility under equal cost?",
+  "budget": "18 teacher tasks times 16 plus 8 recipients times 36 practice = 576 readings vs 96 solo decisions times 6. No reference specimens. No message price.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_translation"
+  ],
+  "control": "Each practice task has 6 balanced local readings (two extra uniformly sampled distinct instruments). Fit all 24 advice-to-local maps by maximum total signed likelihood score assuming teacher correct, average ties. Shuffle practice advice within recipient histories. Compare exact solo optimum at six and unattainable true mapping under same teacher.",
+  "discrimination": "A stable transformation is identifiable only through paired outcomes. Replace semantic matching with learning a task-specific permutation, separate usable signal from enough signal under cost.",
+  "key": "translation",
+  "kind": "hypothesis",
+  "metric": "Pooled and shifted mean held-out accuracy compared with exact independent solo and shuffled. Community paired intervals in percentage points, true-map upper control.",
+  "prediction": "A permutation inferred from matched source advice and local outcomes beats shuffled pairings by >=3 pp for exceptional labs, keeps exceptions within 1 pp of optimal solo or better, and beats optimal solo pooled across 6 ordinary and 2 exceptional labs.",
+  "question": "Can a receiver infer its own persistent transformation from local trial feedback, protecting exceptional labs without losing pooled utility under equal cost?",
+  "reject": "Reject joint prediction if exceptional matched minus shuffled <3 pp, exceptional minus solo < -1 pp, or pooled minus solo <=0. Report community 95% uncertainty, identify ambiguous thresholds.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_translation.py"
+  ],
+  "rival": "With sparse binary feedback, learning a full private permutation from noisy advice consumes the sharing benefit. Any apparent gain might come from local action preferences alone.",
+  "split": "New translation seeds. Four observations per sensor per teacher task, teacher transmits preferred ID only. Freeze learner maps after practice. No recipient feedback in evaluation. Target advice table pre-delivered before test outcomes. Independent expected accuracy conditional on hidden best.",
+  "stop": "Stop at campaign target. Recommend this learning mechanism only on joint pass.",
+  "unit": "2048 independent communities, six ordinary and two cyclically shifted recipients with private uniform wiring. All rotation and wiring fixed for 6 practice then 12 unseen tasks, best instrument independent uniform per task."
+}
