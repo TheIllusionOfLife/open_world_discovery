@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Active 79.273 pooled vs solo 76.923 fixed 77.761 gate 78.213%. Shifted 66.086 below solo by 10.84 pp and below gate 66.495.",
+  "alternative": "Bayes maximizes a population mean without a safety constraint.",
+  "update": "Reject protection. Exact full use of feedback did not rescue shifted recipients.",
+  "next": "Can any randomized observation policy achieve the gain and protection thresholds simultaneously under the paid peer model?",
+  "counterfactual": "A safe optimum would justify asking how a learner acquires its prior.",
+  "cost": "24/12 teacher plus four local, six solo.",
+  "limits": "Known emissions and shift rate. Anonymous labels and random tie breaking at sender. Numerical dynamic program.",
+  "credit": "#340 restart rival, Codex conditional-value solver.",
+  "evidence": "evidence/transfer_posterior.json"
+}
