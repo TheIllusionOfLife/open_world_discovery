@@ -1,0 +1,31 @@
+{
+  "alternatives": "Replay the manual switch or ask Gemma without transfer. Neither tests acquisition from resolved histories.",
+  "basis": "Can a local language model acquire a useful reporting rule from resolved peer examples and apply its own short note after the examples are removed?",
+  "budget": "Gemma4:26b local (no thinking, temperature 0, 256 token limit). 108 calls. Notes max 220 chars; label acquisition separately noted.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_teach"
+  ],
+  "control": "Same 12 success counts per arm. Correct policy labels, permuted within history or no labels; short self-note then fresh inference with two reversed answer mappings. Program switch comparator.",
+  "discrimination": "Signal randomized by shuffling; reversal tests superficial token matching. Scripted reporter, fixed weights.",
+  "key": "teach",
+  "kind": "hypothesis",
+  "metric": "Macro accuracy over equal known filtered/random sets in each mapping. Receipt only after raw responses and scorer replay match.",
+  "prediction": "Real labels yield >=80% balanced regime identification and >=10 pp gains over both shuffled labels and reflection without labels in each code order.",
+  "question": "Can Gemma acquire a selection rule from another lab's labeled reports and reuse a private note in a fresh session?",
+  "reject": "Reject if any threshold fails. Keep ties and invalid outputs at chance, report valid counts. Compare with designed switch.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_teach.py"
+  ],
+  "rival": "The apparent benefit of #332 is supplied by the author or position copying rather than induction.",
+  "split": "New teach seeds; episodes independent, no examples, class IDs or correct answers in test prompt. Evaluate policy diagnosis as proxy, not target utility.",
+  "stop": "Failure stops escalation of this teach-back scheme; success requires a new causal utility test.",
+  "unit": "12 independent training histories of 12 reports and 12 balanced unseen reports per history, independent stateless calls. Histories are units."
+}
