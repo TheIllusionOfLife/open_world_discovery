@@ -1,0 +1,1 @@
+The inherited choice prompt incorrectly says same site. Preserve those responses separately as a protocol deviation. Without changing training, archived notes, scoring or criteria, replace only the site phrase with at a new site without artifacts. Run the 72 evaluations again once. Use corrected responses to adjudicate transfer to the specified new site.
