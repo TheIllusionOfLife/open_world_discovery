@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Marker 80.82 vs shuffle 78.51, solo 76.92, always 79.27%. Shifted 75.30%. Paying one slot gives 73.67 shifted, missing protection against full solo.",
+  "alternative": "A free context marker supplies information absent in prior learners.",
+  "update": "Existing markers can protect average shifted performance. Need to learn what they mean.",
+  "next": "Can learners infer which of two arbitrary context tags signals usable advice from resolved practice outcomes without observing compatibility labels?",
+  "counterfactual": "A failure even with free context would motivate studying independent local evidence only.",
+  "cost": "Six slots plus existing metadata. Extra slot sensitivity deducts from practice.",
+  "limits": "Assumes 85% symmetric accuracy and no change in tag meaning. No evidence yet of acquisition.",
+  "credit": "#342 shortage of independent evidence, Codex context gate.",
+  "evidence": "evidence/transfer_marker.json"
+}
