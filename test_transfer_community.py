@@ -12,3 +12,7 @@ class Study(unittest.TestCase):
         self.assertEqual(t.cost(8, 12), 576)
         self.assertEqual(t.cost(1, 12), 352)
         self.assertEqual(t.cost(8, 1), 312)
+
+    def test_independent_ids(self):
+        self.assertEqual(len(t.REPEAT), 4096)
+        self.assertFalse(set(t.REPEAT) & set(range(256)))
