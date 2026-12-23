@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Robust correct majority/minority counts 5/6 and 1/6 real, 5 and 0 erased, 5 and 0 reversed. Net 1/12 vs either, below three.",
+  "alternative": "First reporter is always in majority during instruction. Positional copying and consensus are observationally confounded. Several notes refer back to absent verification.",
+  "update": "No reliable transfer of the minority principle to new conflicts. Remove positional shortcuts in learning to test identifiability.",
+  "next": "Examine the effect of contrastive training examples that separate a reliable individual from majority agreement.",
+  "counterfactual": "A pass would motivate robustness tests with probabilistic reliability.",
+  "cost": "108 calls on 12 scripted histories.",
+  "limits": "Choices repeated across few templates. Training patterns permit alternative rules. Pilot only.",
+  "credit": "#354 conflict handling failure, Codex sign reversal and unseen names.",
+  "evidence": "evidence/transfer_consensus.json"
+}

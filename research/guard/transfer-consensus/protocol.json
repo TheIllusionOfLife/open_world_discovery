@@ -1,0 +1,31 @@
+{
+  "alternatives": "Naming the method or writing an explicit decision rule would not require discovery.",
+  "basis": "Investigate whether learners can derive an abstract agreement rule for resolving conflicting labs and apply it to fresh decisions where the winning method varies.",
+  "budget": "108 fresh calls Gemma, one note capped at 220 and two choices per arm.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_consensus"
+  ],
+  "control": "Genuine expert outcomes, erased, opposite. Test on new labels and mixed positions across all histories. No answer retained except general rule.",
+  "discrimination": "No single action can transfer across renaming, a relational rule must generalize.",
+  "key": "consensus",
+  "kind": "hypothesis",
+  "metric": "Robust correct and minority correct fraction.",
+  "prediction": "Labeled practice yields both-order correct in >=9/12 histories including >=4/6 minority-correct, improving >=3 over erased and swapped.",
+  "question": "Can a model learn whether agreement among labs indicates truth or shared bias and reverse its independent experiment choice on new conflicts?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_consensus.py"
+  ],
+  "rival": "It defaults to majority regardless of peer demonstrations.",
+  "split": "After removing examples give three new anonymous recommendations, ask which instrument to measure with, in both orders.",
+  "stop": "If order or consensus prior dominates distinguish execution from induction.",
+  "unit": "12 site histories with agreement informative or systematically inverted and counterbalanced winning names. Two resolved practice problems per history."
+}
