@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "89.24% correct orientations, 80.232 trained vs 78.098 shuffled and 80.817 known. Shifted 74.482 vs solo 76.923%.",
+  "alternative": "Equal baseline difficulty could let raw success stand in for causal usefulness.",
+  "update": "Support acquisition in expectation, but 10.76% of histories remain wrongly oriented.",
+  "next": "Can paired counterfactual practice distinguish transferable advice from generic task ease when archival reports favor easy labs?",
+  "counterfactual": "If no acquisition use stronger feedback before adding confounding.",
+  "cost": "48 archived outcomes plus six probes per deployment. Archive creation not charged.",
+  "limits": "Arbitrary binary label, constant context mapping. Expected subgroup protection need not hold for individual training histories.",
+  "credit": "#343 marker intervention, Codex outcome decoding.",
+  "evidence": "evidence/transfer_tag.json"
+}
