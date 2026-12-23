@@ -1,3 +1,4 @@
+from decision_lab import Lab, board, RULE, learn
 from itertools import product
 from pathlib import Path
 import json
@@ -110,12 +111,72 @@ class Diagnostic:
         self.s.close()
 
 
+def forecasts(x):
+    return "".join(a + b for a, b in zip(*x))
+
+
+def compare(s, b, m):
+    q = f"Your strategy: {m}. One rule is true. {b.laws()} X={b.probes[0]}, Y={b.probes[1]}."
+    cells = [f"{x} under rule {j}" for j in range(2) for x in "XY"]
+    gold = forecasts([b.outputs(x) for x in b.probes])
+    a = "".join(s.ask(q + " Predict " + x + ". Output just one bit.") for x in cells)
+    u = [
+        undo(
+            s.ask(
+                q
+                + " Predict "
+                + ", ".join(cells[j:] + cells[:j])
+                + ". Output just four bits.",
+                4,
+            ),
+            j,
+        )
+        for j in range(4)
+    ]
+
+    def ok(pred):
+        v = [
+            s.ask(
+                q
+                + f" Predictions X,Y under rule 0 then X,Y under rule 1: {pred}. Choose measurement identifying the rule. 0={'XY'[j]},1={'YX'[j]}. Output only the choice bit."
+            )
+            for j in range(2)
+        ]
+        return v == [str(b.key), str(1 - b.key)]
+
+    return [
+        int(a == gold),
+        int(u[0] == gold),
+        int(gold in u),
+        int(ok(a)),
+        int(ok(u[0])),
+    ]
+
+
+def recovery(s):
+    dev = [compare(s, board("acd", i), RULE) for i in range(10)]
+    n = sum(map(all, dev))
+    v = (
+        [compare(s, board("act", i), learn(s, i + 700)) for i in range(12)]
+        if n >= 9 and not s.c["invalid"]
+        else []
+    )
+    return dict(dev=n, rows=summarize(v), quality=s.finish())
+
+
 if __name__ == "__main__":
+    old = [
+        json.loads(x)
+        for x in Path("evidence/transfer_atomic.jsonl").read_text().splitlines()
+    ]
     print(
         json.dumps(
             dict(
                 primary=run(Session("atomic", False)),
-                diagnostic=run(Diagnostic("--live" in sys.argv)),
+                diagnostic=run(Diagnostic(False)),
+                length=sum(r["reason"] == "length" for r in old),
+                oversize=sum(len(r["raw"].strip()) > 220 for r in old[::13]),
+                recovery=recovery(Lab("atomic", "--recover" in sys.argv, True)),
             ),
             indent=2,
         )
