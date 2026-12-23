@@ -1,0 +1,31 @@
+{
+  "alternatives": "Changing penalty heuristically or testing more learned policies cannot distinguish universal limits.",
+  "basis": "Can any randomized observation policy achieve the gain and protection thresholds simultaneously under the paid peer model?",
+  "budget": "Two teacher plus four local observations. No option to refund teacher.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_frontier"
+  ],
+  "control": "Optimize positive weighted sum of pooled and shifted utilities by exact finite-horizon planning. Compare targets and search neighboring solutions for feasible mixture. Six solo baseline.",
+  "discrimination": "A separating inequality covers even untested randomized learners because expected utility is linear.",
+  "key": "frontier",
+  "kind": "hypothesis",
+  "metric": "Upper bound on pooled utility conditional on shifted floor via weighted support function, tolerances 1e-7.",
+  "prediction": "No four-read strategy or lottery over strategies can gain 1 pp pooled while limiting shifted loss to 3 pp.",
+  "question": "Can any randomized observation policy achieve the gain and protection thresholds simultaneously under the paid peer model?",
+  "reject": "Reject impossibility with a feasible strategy, inconclusive if no separating bound or witness.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_frontier.py"
+  ],
+  "rival": "The chosen population utility alone caused harm and a protective mixture suffices.",
+  "split": "Freeze once for unseen trials. No access to shift labels, same 25% mixture.",
+  "stop": "If impossible seek new evidence before buying.",
+  "unit": "All randomized strategies using hidden compatibility and four adaptive reads after one anonymous recommendation as in #341."
+}
