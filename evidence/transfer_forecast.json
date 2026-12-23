@@ -1,0 +1,61 @@
+{
+  "original": [
+    [
+      9,
+      11,
+      8,
+      0,
+      0
+    ],
+    [
+      8,
+      9,
+      8,
+      0,
+      0
+    ]
+  ],
+  "integrity": {
+    "same_u": 12,
+    "same_note": 12,
+    "truncated": 0,
+    "oversize": 0
+  },
+  "completion": {
+    "completed": [
+      24,
+      24,
+      24
+    ],
+    "gate": true,
+    "truncated": 0,
+    "timeout": 0
+  },
+  "corrected": {
+    "dev": 9,
+    "invalid_dev": 0,
+    "paired": [
+      [
+        12,
+        11,
+        12,
+        12
+      ],
+      [
+        9,
+        10,
+        11,
+        11
+      ]
+    ],
+    "invalid_test": 0,
+    "quality": {
+      "calls": 188,
+      "tokens": 55352,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 0,
+      "overlong": 0
+    }
+  }
+}

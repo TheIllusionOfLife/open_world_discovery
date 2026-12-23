@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Original Gemma 9 vs 8 robust, final 8 vs 8 invalid for transfer (U clone 12/12, #359 notes repeated 12/12). Issue 362 Muse first submissions 24/24 each. Separate frozen Muse device test: dev 9/10. On fresh devices forecasts 12/12 exact, robust selection 12 vs 9 restatement. Final 11 vs 10. All 188 calls completed.",
+  "alternative": "Baseline can directly reason from raw device descriptions. A ceiling on downstream improvement is plausible.",
+  "update": "Withdraw original task interpretation. Corrected comparison meets the three-device design gain but final improvement of one misses two. No finding of no effect. Test whether decisions actually change with diagnostic location.",
+  "next": "Determine whether decisions track disagreement when the physical identity of the useful test is independently reassigned.",
+  "counterfactual": "With forecast accuracy and a joint benefit pursue transfer to another rule family.",
+  "cost": "108 original calls, 56 completed Muse calibration calls (one runtime OOM before resuming the interrupted request), then 80 execution and 108 pilot calls. No controls counted separately.",
+  "limits": "Original reused table was invalid. Correction changes model, prompts and domain, no pooling. Original role loss cannot be attributed to model. Only deliberation after the same instruction is compared. Independent pilot size small, target labels balanced, interpretation conditional on hand-designed hypotheses.",
+  "credit": "User-approved forecast proposal, Issue 298 private-rule criterion, #359 controls. Codex design.",
+  "evidence": "evidence/transfer_forecast.json"
+}

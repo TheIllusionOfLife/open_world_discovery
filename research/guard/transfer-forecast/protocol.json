@@ -1,0 +1,31 @@
+{
+  "alternatives": "More examples or directly recommending disagreement would blur whether anticipation is causal.",
+  "basis": "#359 peer robust 1/12 with a biased final menu. User requests testing self-generated rival predictions first.",
+  "budget": "12 times (one acquisition plus two arms of preparation, two choices, final prediction) =108 local Gemma calls under recorded 256-token cap.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_forecast"
+  ],
+  "control": "Paired restatement of instrument catalogue vs forecasting each probe under each hypothesis. Same cap and calls. Both answer orders. Oracle and final truth balanced.",
+  "discrimination": "Isolate anticipating outcomes from generic extra deliberation while learner controls both decisions.",
+  "key": "forecast",
+  "kind": "hypothesis",
+  "metric": "Both-order correct, primary and final success counts per arm. Exact paired differences descriptive only.",
+  "prediction": "Forecast beats restatement by >=3 of 12 order-robust informative choices, reaches 9/12 and wins >=2 additional unseen predictions.",
+  "question": "Does writing predicted observations under each rival before choosing a test improve unaided discrimination on unfamiliar panels after teaching?",
+  "reject": "Reject any miss, invalid choices fail. Track whether a correct forecast survives into design.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_forecast.py"
+  ],
+  "rival": "An equally long restatement suffices, or menu position dominates despite correct predictions.",
+  "split": "Erase teaching transcript, new shuffled identifiers and instruments. Retain only self-authored rule. Actual result given only after primary experiment selection.",
+  "stop": "On failure localize whether predictions or their use are missing.",
+  "unit": "12 new panels, one excluded station, two candidate experts. Balanced best alternative, hidden identity and first display slot. One saved personal rule from #359 style labeled example per panel."
+}
