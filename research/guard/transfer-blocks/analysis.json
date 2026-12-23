@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Historical 75.391 global random 79.627 blocked 79.696%. Block gains 4.31 pp [4.26,4.35] and .069 [.005,.133]. Shifted blocked 73.734 vs solo 76.923.",
+  "alternative": "Randomizing over the whole archive already cancels much temporal bias.",
+  "update": "Reject incremental block advantage. Examine whether an actual language model can independently choose informative randomized comparisons.",
+  "next": "Can an LLM retain a comparison principle learned from a peer and choose a valid experiment in a new field after examples are removed?",
+  "counterfactual": "Large incremental value would prioritize exact blocking as teaching content.",
+  "cost": "96 archive measurements and six deployment slots. No paired disturbances.",
+  "limits": "Orientation evaluated in canonical order with symmetric tie averaging. Deliberately adverse historical sorting. Scripted learners.",
+  "credit": "#346 known nuisance limitation, Codex time drift intervention.",
+  "evidence": "evidence/transfer_blocks.json"
+}
