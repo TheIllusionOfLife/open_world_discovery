@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Unseen decisions with self-authored prose 10/12, code 8/12, no memory 0/12. Correct ID occurs in 12 prose vs 9 code notes. All 24 saved.",
+  "alternative": "Generation can change which facts are retained as well as their presentation. Explicit verification is a strong cue.",
+  "update": "Prose helps vs no memory but misses the predicted three-case advantage over code. Separate retention of a given rule from deriving knowledge with new evidence.",
+  "next": "Test whether prospective prose rules can be induced by an agent that has to select its own informative experiment after peer demonstrations disappear.",
+  "counterfactual": "A large format gain would motivate testing cross-domain reproducibility of the representation effect.",
+  "cost": "96 fresh calls in 12 synthetic panels.",
+  "limits": "Small repeated schema and explicit certification. IDs found by substring, not proof of correct rule. No solo practice comparison.",
+  "credit": "#357 code-like notes and Codex format manipulation.",
+  "evidence": "evidence/transfer_formatting.json"
+}
