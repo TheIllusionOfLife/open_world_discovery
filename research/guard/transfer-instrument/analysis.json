@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Robust correct 5/12 genuine, 4/12 erased, 6/12 swapped. Coarse-best 0/6 all arms. Expected accuracy 73.96%, 71.04%, 73.96%. Saved notes 11,12,11.",
+  "alternative": "The six coarse-best notes often propose using both instruments, which is infeasible during evaluation.",
+  "update": "Gemma did not reliably acquire peer validation evidence in private memory. It failed all six cases requiring the less intuitive choice after contact.",
+  "next": "Investigate whether anticipating a one-measurement constraint during memory formation makes evidence actionable.",
+  "counterfactual": "A pass would motivate unseen sample drift tests.",
+  "cost": "108 calls across 12 histories, controlled synthetic validation counts.",
+  "limits": "Simulated scores supplied by author. Erased arm lacks info. No independent replication across model families.",
+  "credit": "#350 binding diagnosis, Codex conflicting calibration and randomized best resolution.",
+  "evidence": "evidence/transfer_instrument.json"
+}
