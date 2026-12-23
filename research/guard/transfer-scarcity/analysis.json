@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Same practice with neutral introduction 3/12, advance single-measurement constraint 11/12, wrong evidence plus constraint 0/12. Coarse 0,5,0 of six. Notes retained 11,12,12.",
+  "alternative": "Earlier tests supplied no advance resource information. #350 measured whether a blinded reader and actor agreed about existing notes. #351 manipulated validity of peer validation. Neither experiment changed when a learner discovers how many future measurements it can make.",
+  "update": "New causal intervention on planning before memory formation. Holding true peer scores fixed, disclosing future scarcity before learning raised correct independent choices from 3/12 to 11/12 (vs 0/12 inverted evidence with warning), meeting both thresholds. Source attribution remains unknown.",
+  "next": "Compare peer-sourced and self-generated calibration histories at equal cost while separating source attribution from the evidence itself.",
+  "counterfactual": "If ineffective, test basic numerical ranking separately.",
+  "cost": "108 fresh Gemma calls. Equal fixed validation budgets.",
+  "limits": "Material swaps within one schema. Unblinded wording. No new relation must be inferred after learning.",
+  "credit": "The 12 new histories test timing of disclosure. #351 supplied the observation that learners anticipated multiple measurements, not the effect of disclosing scarcity.",
+  "evidence": "evidence/transfer_scarcity.json"
+}

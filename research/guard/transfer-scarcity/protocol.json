@@ -1,0 +1,31 @@
+{
+  "alternatives": "Supplying a rule or imposing a particular choice at encoding could bypass remembering.",
+  "basis": "Investigate whether anticipating a one-measurement constraint during memory formation makes evidence actionable.",
+  "budget": "108 fresh calls, 256 tokens each.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_scarcity"
+  ],
+  "control": "Neutral reminder vs explicit announcement of one measurement vs inverted scores with same announcement. At test all have same one action limit.",
+  "discrimination": "Budget disclosure occurs only before note generation. No target action is provided.",
+  "key": "scarcity",
+  "kind": "hypothesis",
+  "metric": "Both-order correct count, coarse subset and valid notes.",
+  "prediction": "Prior one-shot warning beats neutral memory and wrong evidence by >=3 of 12 robust choices, with >=4/6 coarse-best correct.",
+  "question": "Does anticipating exclusive measurement access improve later independent judgment by changing what an agent remembers?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_scarcity.py"
+  ],
+  "rival": "General validation advice still overrides the announced constraint.",
+  "split": "Only private note retained before choosing on new specimens. Both orders.",
+  "stop": "If warning fails isolate ability to rank numbers directly.",
+  "unit": "12 new materials and balanced truth, Gemma. Source as #351."
+}
