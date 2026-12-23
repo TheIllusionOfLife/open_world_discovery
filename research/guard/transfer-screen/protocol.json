@@ -1,0 +1,31 @@
+{
+  "alternatives": "Free oracle trust and duplicating all peer trials cannot test selective refusal at cost.",
+  "basis": "#339 paired outcomes help over shuffle but lose 8.36 pp to solo for shifted labs. Test abstention before paying for costly alignment.",
+  "budget": "Six readings per lab solo. Gate prepays 24/12=2 for teacher only on acceptance, saving remaining units on rejection by using a two-reading pilot coupon credited to final purchase. Charge pilot separately.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_screen"
+  ],
+  "control": "Six optimal local trials vs blind acceptance vs gate vs independent coin at same acceptance. Teacher calibration purchased for one of 12 receivers, two readings each. Blind access gives same recommendation, unused probes discarded. Include free oracle alignment diagnostic.",
+  "discrimination": "The pilot is exercised against a real transferable instrument recommendation, unlike downstream label fitting.",
+  "key": "screen",
+  "kind": "hypothesis",
+  "metric": "Expected accuracy in percent by compatibility and pooled. Integrate over teacher errors and all pilot outcomes.",
+  "prediction": "Checking the recommended sensor twice, accepting on two successes and otherwise switching to four optimal local probes from scratch beats both six-probe solo and always accepting by >=1 pp each, with <=3 pp loss vs solo in incompatible labs.",
+  "question": "Can a recipient profitably reject an incompatible peer method using an early local check before buying full calibration?",
+  "reject": "Reject if either pooled margin <1 pp or incompatible loss >3 pp.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_screen.py"
+  ],
+  "rival": "Checking consumes measurements needed for local search. A fixed allocation wins.",
+  "split": "Train on resolved tasks. Freeze one preferred instrument for unseen tasks before task realization. No messages or labels in evaluation.",
+  "stop": "If gate fails isolate whether evidence or decision rule is limiting.",
+  "unit": "Exact distribution of labs with one reliable (.90) sensor among four (.55 others) for independent new binary tasks. Shared teacher sends best from six trials per sensor. In 25% of labs local best differs uniformly."
+}
