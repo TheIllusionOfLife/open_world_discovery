@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Known and hidden exposure both 76.58% (paired gain interval [0,0]), naive 68.77, omit 72.42, 30-label solo 81.51.",
+  "alternative": "With 20:2:2 exposure, any 12 published records have at least eight from the favorite. Its identity is already recoverable.",
+  "update": "Reject necessity. Explicit selection modeling restores usefulness vs ignoring but depends on privileged parameters. Avoid sending redundant metadata.",
+  "next": "Can a receiver learn to discount a peer's selective reports from previous resolved labs without knowing the publication model?",
+  "counterfactual": "A metadata premium would warrant charging for and evaluating explicit exposure disclosure.",
+  "cost": "4096 labs; 12 rows, 30 measurements; exact likelihood includes uniform tie selection. No learned weights.",
+  "limits": "Known mechanism and rates, synthetic learners; asymmetric extremes make the denominator identifiable, not a universal result.",
+  "credit": "#326 motivated missing denominator; Codex derived exact finite likelihood.",
+  "evidence": "evidence/transfer_denominator.json"
+}
