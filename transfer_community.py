@@ -71,8 +71,11 @@ def grid(i, n, m):
     return dict(shared=mean(shared), solo=mean(solo))
 
 
-def run(n, m):
-    v = [grid(i, n, m) for i in range(256)]
+REPEAT = range(10000, 14096)
+
+
+def run(n, m, ids):
+    v = [grid(i, n, m) for i in ids]
     out = report(v)
     if (n, m) == (8, 12):
         p = optimal(6)
@@ -83,6 +86,12 @@ def run(n, m):
 if __name__ == "__main__":
     print(
         json.dumps(
-            {f"{n}x{m}": run(n, m) for n, m in [(8, 12), (1, 12), (8, 1)]}, indent=2
+            {
+                label: {
+                    f"{n}x{m}": run(n, m, ids) for n, m in [(8, 12), (1, 12), (8, 1)]
+                }
+                for label, ids in [("primary", range(256)), ("replication", REPEAT)]
+            },
+            indent=2,
         )
     )
