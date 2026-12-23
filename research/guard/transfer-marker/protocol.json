@@ -1,0 +1,31 @@
+{
+  "alternatives": "More probes and learning priors alone do not add independent information.",
+  "basis": "Can a recipient use an independent local marker of context before spending any observations on peer access to beat solo without disproportionate harm?",
+  "budget": "Six per person including teacher when accessed, marker assumed existing. Charge one extra slot in sensitivity.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_marker"
+  ],
+  "control": "Permute marker at same marginal frequency, perfect marker, six-read solo, active without marker.",
+  "discrimination": "Marker directly changes detectability of domain mismatch before learning.",
+  "key": "marker",
+  "kind": "hypothesis",
+  "metric": "Pooled and shifted expected accuracy, compare permutation.",
+  "prediction": "With 85% symmetric accuracy, choosing active practice on predicted compatibility and solo otherwise gains >=1pp pooled and loses <=3pp shifted after contact.",
+  "question": "Does an independent precontact marker let learners benefit safely in unfamiliar settings?",
+  "reject": "Reject if either fails.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_marker.py"
+  ],
+  "rival": "Marker errors concentrate harm in unfamiliar labs.",
+  "split": "Choose before advice, then retain instrument only. New independent targets.",
+  "stop": "If successful investigate learning marker relevance.",
+  "unit": "Exact new binary outcomes at 25% shift as #341, marker independent of best instrument conditional on shift."
+}
