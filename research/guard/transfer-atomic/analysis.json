@@ -1,12 +1,12 @@
 {
-  "outcome": "negative",
-  "observation": "Primary 80/156 truncations, all 48 atomic and 48 first-joint cells invalid. Robust choices 2 vs 1 of 12. Supplemental constrained predictions all parse, exact 3 vs 0 (any joint order 4), robust choices 3 vs 6.",
-  "alternative": "Changing allowed text may induce first-option bias. No primary cognitive inference is possible from missing cells.",
-  "update": "Separate calls failed to improve autonomous choices under the original budget. Even with valid formatting in the diagnostic, the three exact tables do not produce a net selection gain.",
-  "next": "Test whether correct conditional information can causally improve experiment selection when competing representations disagree.",
-  "counterfactual": "If atomic predictions and designs improved jointly, test generalization to new task structures.",
-  "cost": "156 primary and separately frozen 144 diagnostic calls, 12 panels only.",
-  "limits": "Joint arm spends four prompts to assess order sensitivity but uses the first. Enumeration and output-length differences limit inference. Diagnostic never replaces primary.",
-  "credit": "#361 fixed choices. Codex divided forecasts, logged full invalid outputs and constrained control.",
+  "outcome": "inconclusive",
+  "observation": "Original Gemma 80/156 truncations. Diagnostic exact tables 3 vs 0. New Muse output format had no missing calls in 120 development requests but only 8 of 10 panels met full execution criterion, short of nine. Zero held-out panels tested.",
+  "alternative": "Residual execution failures cannot be separated from learning in this protocol.",
+  "update": "Suspend this hypothesis before testing transfer. Withdraw the old interpretation. This protocol cannot count as an independent completed study. No evidence of failure to learn.",
+  "next": "Pivot to verifiable independent execution of recorded predictions and measure whether these preserve information across tasks.",
+  "counterfactual": "A passed execution gate would have triggered the held-out comparison.",
+  "cost": "Prior 300 Gemma, 120 Muse development calls. No confirmatory calls.",
+  "limits": "Development performance alone never establishes a teaching effect.",
+  "credit": "Issue 362 stop rule, original.json retains old protocol unchanged.",
   "evidence": "evidence/transfer_atomic.json"
 }

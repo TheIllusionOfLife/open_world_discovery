@@ -16,5 +16,19 @@
     6,
     0,
     0
-  ]
+  ],
+  "length": 80,
+  "oversize": 0,
+  "recovery": {
+    "dev": 8,
+    "rows": [],
+    "quality": {
+      "calls": 120,
+      "tokens": 31186,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 0,
+      "overlong": 0
+    }
+  }
 }
