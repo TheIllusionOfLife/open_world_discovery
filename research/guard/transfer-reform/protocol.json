@@ -1,0 +1,31 @@
+{
+  "alternatives": "Shift device frequencies or feedback rules; these confound institution change.",
+  "basis": "If a previously selective source becomes representative, does a frozen reward-trained interpreter cause negative transfer by retaining obsolete distrust?",
+  "budget": "30 practice labels, 12 records, one training reward.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_reform"
+  ],
+  "control": "Factor training and test filter (success-first vs random). Same uniform draws per outcome index, chosen-action feedback, naive pooling, omission and funded solo.",
+  "discrimination": "Crossed policies identify report-distribution effects on a fixed receiver.",
+  "key": "reform",
+  "kind": "hypothesis",
+  "metric": "Accuracy, paired CI for reform vs omission using old table; examine naive and matched retraining.",
+  "prediction": "Frozen selective interpreter exceeds omission on selective reports but falls >=2 pp below omission after randomized disclosure, despite improvement for naive pooling.",
+  "question": "Can a more representative reporting policy at the source hurt a receiver still applying a learned correction for selective reports?",
+  "reject": "Reject if no sign reversal of that magnitude or naive does not improve.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_reform.py"
+  ],
+  "rival": "Removing selection bias improves any interpreter; only underlying device drift would cause damage.",
+  "split": "Reform train/test seeds; no device or exposure change. Freeze tables before changing sender.",
+  "stop": "A decline calls for identifying when old knowledge is obsolete. Without one do not assume distrust.",
+  "unit": "48 independent cohorts with 256 paired training and 128 test labs. Random and selected reports from same records, unchanged world."
+}

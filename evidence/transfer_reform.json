@@ -1,0 +1,16 @@
+{
+  "accuracy": {
+    "omit": 72.5065,
+    "solo": 81.5723,
+    "naive_selected": 68.9998,
+    "selected_selected": 73.6328,
+    "random_selected": 69.1715,
+    "naive_random": 77.4723,
+    "selected_random": 70.9814,
+    "random_random": 72.3999
+  },
+  "gap95": [
+    -1.979,
+    -1.0711
+  ]
+}
