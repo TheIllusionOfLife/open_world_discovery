@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Vote single 83.81%, random 87.43%, full mask=raw 88.53%, local 94.92%; closure 42.42%. Ambiguous 52.93%: mask 78.32 vs single 69.42. Pair closure 65.32%.",
+  "alternative": "Ordering explains much of the point estimate. Compatible laws still collide on sampled inputs.",
+  "update": "Reject 75% recovery. Stop widening messages. Change information acquisition.",
+  "next": "Can a peer deliberately choose informative measurements within its own context to make the transmitted law identifiable?",
+  "counterfactual": "75% recovery would have justified testing low-bit uncertainty codes.",
+  "cost": "1024 simulated devices, 8 labels each, 20 vs 5 bits excluding shared library.",
+  "limits": "Known finite family, stable rules only, mask equals raw posterior not oracle truth.",
+  "credit": "#320 tie rival and Codex finite mask intervention.",
+  "evidence": "evidence/transfer_ambiguity.json"
+}

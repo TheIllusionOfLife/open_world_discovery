@@ -1,0 +1,40 @@
+{
+  "pair": {
+    "all": {
+      "single": 98.4863,
+      "random": 98.7793,
+      "mask": 99.4751,
+      "raw": 99.4751,
+      "local": 100,
+      "ambiguous": 5.8594
+    },
+    "ambiguous": {
+      "single": 74.1667,
+      "random": 79.1667,
+      "mask": 91.0417,
+      "raw": 91.0417,
+      "local": 100,
+      "ambiguous": 100
+    },
+    "closure": 0.6532
+  },
+  "vote": {
+    "all": {
+      "single": 83.8135,
+      "random": 87.4289,
+      "mask": 88.5254,
+      "raw": 88.5254,
+      "local": 94.9219,
+      "ambiguous": 52.9297
+    },
+    "ambiguous": {
+      "single": 69.4188,
+      "random": 76.2495,
+      "mask": 78.321,
+      "raw": 78.321,
+      "local": 94.5111,
+      "ambiguous": 100
+    },
+    "closure": 0.4242
+  }
+}
