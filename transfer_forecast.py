@@ -1,3 +1,4 @@
+from decision_lab import recovery
 from pathlib import Path
 import json
 import sys
@@ -103,18 +104,6 @@ def integrity():
     )
 
 
-if __name__ == "__main__":
-    print(
-        json.dumps(
-            dict(
-                original=run(Session("forecast", "--live" in sys.argv)),
-                integrity=integrity(),
-            ),
-            indent=2,
-        )
-    )
-
-
 def passes(counts):
     return len(counts) == 3 and min(counts) >= 22
 
@@ -182,4 +171,18 @@ def completion(level, live=False):
         gate=passes(n),
         truncated=sum(v["reason"] == "length" for v in rows.values()),
         timeout=sum(v["reason"] == "timeout" for v in rows.values()),
+    )
+
+
+if __name__ == "__main__":
+    print(
+        json.dumps(
+            dict(
+                original=run(Session("forecast", "--live" in sys.argv)),
+                integrity=integrity(),
+                completion=completion(1),
+                corrected=recovery("--recover" in sys.argv),
+            ),
+            indent=2,
+        )
     )
