@@ -26,7 +26,7 @@ class Session:
         else:
             self.rows = iter(self.path.read_text().splitlines())
 
-    def ask(self, prompt):
+    def ask(self, prompt, options=None):
         body = dict(
             model=self.tag,
             prompt=prompt,
@@ -34,6 +34,8 @@ class Session:
             stream=False,
             options=dict(seed=713, temperature=0, num_ctx=8192, num_predict=256),
         )
+        if options:
+            body["format"] = dict(type="string", enum=options)
         req = dict(body=body, digest=self.digest, index=self.i, runtime="0.22.1")
         self.i += 1
         if self.out:

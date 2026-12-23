@@ -61,13 +61,30 @@ def score(j, policies, seed="commitment"):
     return summarize(rows)
 
 
-def run(s):
+def decode_json(s):
+    try:
+        v = json.loads(s)
+    except ValueError:
+        return None
+    return decode(v) if isinstance(v, str) else None
+
+
+def run(s, seed="commitment"):
+    opts = (
+        [op + str(k) for op in "HL" for k in range(13)]
+        if seed.endswith("_enum")
+        else None
+    )
+    parser = decode_json if opts else decode
     records = []
     for j in range(24):
-        rows = train(j)
-        policies = {k: decode(s.ask(request(rows, j, k))) for k in ARMS}
+        rows = train(j, seed)
+        policies = {k: parser(s.ask(request(rows, j, k), opts)) for k in ARMS}
         records.append(
-            dict(policies=policies, scores=score(j, dict(**policies, erm=erm(rows))))
+            dict(
+                policies=policies,
+                scores=score(j, dict(**policies, erm=erm(rows)), seed),
+            )
         )
     s.close()
     v = [r["scores"] for r in records]
@@ -80,4 +97,7 @@ def run(s):
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(Session("commitment", "--live" in sys.argv)), indent=2))
+    primary = run(Session("commitment", False))
+    diag = "commitment_enum"
+    diagnostic = run(Session(diag, "--diagnostic" in sys.argv), diag)
+    print(json.dumps(dict(primary=primary, diagnostic=diagnostic), indent=2))

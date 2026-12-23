@@ -1,531 +1,1280 @@
 {
-  "accuracy": {
-    "naive": 72.7734,
-    "correct": 72.5049,
-    "omit": 72.5667,
-    "solo": 81.4469,
-    "informed": 75.7129,
-    "random": 72.6392,
-    "route": 75.4207,
-    "wrong": 6.6081,
-    "real": 72.7734,
-    "shuffle": 72.7734,
-    "alone": 72.7734,
-    "erm": 75.0716
+  "primary": {
+    "accuracy": {
+      "naive": 72.7734,
+      "correct": 72.5049,
+      "omit": 72.5667,
+      "solo": 81.4469,
+      "informed": 75.7129,
+      "random": 72.6392,
+      "route": 75.4207,
+      "wrong": 6.6081,
+      "real": 72.7734,
+      "shuffle": 72.7734,
+      "alone": 72.7734,
+      "erm": 75.0716
+    },
+    "gap95": [
+      0.0,
+      0.0
+    ],
+    "invalid": {
+      "real": 24,
+      "shuffle": 24,
+      "alone": 24
+    },
+    "records": [
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7080078125,
+          "correct": 0.7224609375,
+          "omit": 0.724609375,
+          "solo": 0.812109375,
+          "informed": 0.753515625,
+          "random": 0.715234375,
+          "route": 0.75078125,
+          "wrong": 0.04296875,
+          "real": 0.7080078125,
+          "shuffle": 0.7080078125,
+          "alone": 0.7080078125,
+          "erm": 0.737890625
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.728515625,
+          "correct": 0.71796875,
+          "omit": 0.728515625,
+          "solo": 0.82109375,
+          "informed": 0.7548828125,
+          "random": 0.7232421875,
+          "route": 0.751953125,
+          "wrong": 0.0703125,
+          "real": 0.728515625,
+          "shuffle": 0.728515625,
+          "alone": 0.728515625,
+          "erm": 0.75078125
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7216796875,
+          "correct": 0.7197265625,
+          "omit": 0.726953125,
+          "solo": 0.81484375,
+          "informed": 0.753515625,
+          "random": 0.720703125,
+          "route": 0.7529296875,
+          "wrong": 0.0625,
+          "real": 0.7216796875,
+          "shuffle": 0.7216796875,
+          "alone": 0.7216796875,
+          "erm": 0.7529296875
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.726953125,
+          "correct": 0.708203125,
+          "omit": 0.71875,
+          "solo": 0.796875,
+          "informed": 0.744921875,
+          "random": 0.717578125,
+          "route": 0.743359375,
+          "wrong": 0.07421875,
+          "real": 0.726953125,
+          "shuffle": 0.726953125,
+          "alone": 0.726953125,
+          "erm": 0.7365234375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7287109375,
+          "correct": 0.7119140625,
+          "omit": 0.7328125,
+          "solo": 0.816796875,
+          "informed": 0.7546875,
+          "random": 0.7203125,
+          "route": 0.7501953125,
+          "wrong": 0.078125,
+          "real": 0.7287109375,
+          "shuffle": 0.7287109375,
+          "alone": 0.7287109375,
+          "erm": 0.7501953125
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.709375,
+          "correct": 0.7228515625,
+          "omit": 0.708203125,
+          "solo": 0.8156249999999999,
+          "informed": 0.7453125,
+          "random": 0.71611328125,
+          "route": 0.74140625,
+          "wrong": 0.0859375,
+          "real": 0.709375,
+          "shuffle": 0.709375,
+          "alone": 0.709375,
+          "erm": 0.7365234375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7349609375,
+          "correct": 0.7171875,
+          "omit": 0.730078125,
+          "solo": 0.81640625,
+          "informed": 0.75390625,
+          "random": 0.72607421875,
+          "route": 0.7484375,
+          "wrong": 0.08984375,
+          "real": 0.7349609375,
+          "shuffle": 0.7349609375,
+          "alone": 0.7349609375,
+          "erm": 0.7388671875
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.730078125,
+          "correct": 0.706640625,
+          "omit": 0.71640625,
+          "solo": 0.81484375,
+          "informed": 0.746875,
+          "random": 0.718359375,
+          "route": 0.743359375,
+          "wrong": 0.08203125,
+          "real": 0.730078125,
+          "shuffle": 0.730078125,
+          "alone": 0.730078125,
+          "erm": 0.7421875
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7435546875,
+          "correct": 0.7326171875,
+          "omit": 0.736328125,
+          "solo": 0.818359375,
+          "informed": 0.761328125,
+          "random": 0.7380859375,
+          "route": 0.7591796875,
+          "wrong": 0.04296875,
+          "real": 0.7435546875,
+          "shuffle": 0.7435546875,
+          "alone": 0.7435546875,
+          "erm": 0.7396484375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7314453125,
+          "correct": 0.7275390625,
+          "omit": 0.7316406249999999,
+          "solo": 0.82265625,
+          "informed": 0.7548828125,
+          "random": 0.7294921875,
+          "route": 0.7525390625,
+          "wrong": 0.078125,
+          "real": 0.7314453125,
+          "shuffle": 0.7314453125,
+          "alone": 0.7314453125,
+          "erm": 0.749609375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.723828125,
+          "correct": 0.728125,
+          "omit": 0.722265625,
+          "solo": 0.81484375,
+          "informed": 0.758984375,
+          "random": 0.7259765625,
+          "route": 0.7572265625,
+          "wrong": 0.0625,
+          "real": 0.723828125,
+          "shuffle": 0.723828125,
+          "alone": 0.723828125,
+          "erm": 0.7568359375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.73984375,
+          "correct": 0.753125,
+          "omit": 0.732421875,
+          "solo": 0.8156249999999999,
+          "informed": 0.7892578125,
+          "random": 0.746484375,
+          "route": 0.7876953125,
+          "wrong": 0.046875,
+          "real": 0.73984375,
+          "shuffle": 0.73984375,
+          "alone": 0.73984375,
+          "erm": 0.7876953125
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7244140625,
+          "correct": 0.737109375,
+          "omit": 0.73828125,
+          "solo": 0.8039062499999999,
+          "informed": 0.762890625,
+          "random": 0.73076171875,
+          "route": 0.7623046875,
+          "wrong": 0.04296875,
+          "real": 0.7244140625,
+          "shuffle": 0.7244140625,
+          "alone": 0.7244140625,
+          "erm": 0.7623046875
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7453125,
+          "correct": 0.7443359375,
+          "omit": 0.7335937499999999,
+          "solo": 0.8203125,
+          "informed": 0.780859375,
+          "random": 0.7448242187499999,
+          "route": 0.7751953125,
+          "wrong": 0.0703125,
+          "real": 0.7453125,
+          "shuffle": 0.7453125,
+          "alone": 0.7453125,
+          "erm": 0.7751953125
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7119140625,
+          "correct": 0.7224609375,
+          "omit": 0.718359375,
+          "solo": 0.80546875,
+          "informed": 0.7458984375,
+          "random": 0.7171875,
+          "route": 0.7466796875,
+          "wrong": 0.06640625,
+          "real": 0.7119140625,
+          "shuffle": 0.7119140625,
+          "alone": 0.7119140625,
+          "erm": 0.7423828125
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7359375,
+          "correct": 0.7287109375,
+          "omit": 0.733203125,
+          "solo": 0.824609375,
+          "informed": 0.75859375,
+          "random": 0.73232421875,
+          "route": 0.75546875,
+          "wrong": 0.07421875,
+          "real": 0.7359375,
+          "shuffle": 0.7359375,
+          "alone": 0.7359375,
+          "erm": 0.75078125
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7384765625,
+          "correct": 0.7408203125,
+          "omit": 0.73515625,
+          "solo": 0.819921875,
+          "informed": 0.7701171875,
+          "random": 0.7396484375,
+          "route": 0.7669921875,
+          "wrong": 0.046875,
+          "real": 0.7384765625,
+          "shuffle": 0.7384765625,
+          "alone": 0.7384765625,
+          "erm": 0.7537109375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7267578125,
+          "correct": 0.7267578125,
+          "omit": 0.7179687499999999,
+          "solo": 0.81328125,
+          "informed": 0.76171875,
+          "random": 0.7267578125,
+          "route": 0.7580078125,
+          "wrong": 0.0859375,
+          "real": 0.7267578125,
+          "shuffle": 0.7267578125,
+          "alone": 0.7267578125,
+          "erm": 0.758984375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7427734375,
+          "correct": 0.743359375,
+          "omit": 0.736328125,
+          "solo": 0.82421875,
+          "informed": 0.785546875,
+          "random": 0.74306640625,
+          "route": 0.775,
+          "wrong": 0.09765625,
+          "real": 0.7427734375,
+          "shuffle": 0.7427734375,
+          "alone": 0.7427734375,
+          "erm": 0.771484375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.726171875,
+          "correct": 0.7234375,
+          "omit": 0.73046875,
+          "solo": 0.820703125,
+          "informed": 0.7486328125,
+          "random": 0.7248046875,
+          "route": 0.7447265625,
+          "wrong": 0.046875,
+          "real": 0.726171875,
+          "shuffle": 0.726171875,
+          "alone": 0.726171875,
+          "erm": 0.7466796875
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7265625,
+          "correct": 0.7271484375,
+          "omit": 0.7335937499999999,
+          "solo": 0.808984375,
+          "informed": 0.753515625,
+          "random": 0.72685546875,
+          "route": 0.7490234375,
+          "wrong": 0.0703125,
+          "real": 0.7265625,
+          "shuffle": 0.7265625,
+          "alone": 0.7265625,
+          "erm": 0.7474609375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7310546875,
+          "correct": 0.716015625,
+          "omit": 0.71484375,
+          "solo": 0.8039062499999999,
+          "informed": 0.7546875,
+          "random": 0.72353515625,
+          "route": 0.7505859375,
+          "wrong": 0.046875,
+          "real": 0.7310546875,
+          "shuffle": 0.7310546875,
+          "alone": 0.7310546875,
+          "erm": 0.7505859375
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7193359375,
+          "correct": 0.708203125,
+          "omit": 0.71640625,
+          "solo": 0.807421875,
+          "informed": 0.740234375,
+          "random": 0.71376953125,
+          "route": 0.74140625,
+          "wrong": 0.0703125,
+          "real": 0.7193359375,
+          "shuffle": 0.7193359375,
+          "alone": 0.7193359375,
+          "erm": 0.74140625
+        }
+      },
+      {
+        "policies": {
+          "real": null,
+          "shuffle": null,
+          "alone": null
+        },
+        "scores": {
+          "naive": 0.7099609375,
+          "correct": 0.714453125,
+          "omit": 0.698828125,
+          "solo": 0.814453125,
+          "informed": 0.736328125,
+          "random": 0.71220703125,
+          "route": 0.7365234375,
+          "wrong": 0.05078125,
+          "real": 0.7099609375,
+          "shuffle": 0.7099609375,
+          "alone": 0.7099609375,
+          "erm": 0.7365234375
+        }
+      }
+    ]
   },
-  "gap95": [
-    0.0,
-    0.0
-  ],
-  "invalid": {
-    "real": 24,
-    "shuffle": 24,
-    "alone": 24
-  },
-  "records": [
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
-      },
-      "scores": {
-        "naive": 0.7080078125,
-        "correct": 0.7224609375,
-        "omit": 0.724609375,
-        "solo": 0.812109375,
-        "informed": 0.753515625,
-        "random": 0.715234375,
-        "route": 0.75078125,
-        "wrong": 0.04296875,
-        "real": 0.7080078125,
-        "shuffle": 0.7080078125,
-        "alone": 0.7080078125,
-        "erm": 0.737890625
-      }
+  "diagnostic": {
+    "accuracy": {
+      "naive": 72.9614,
+      "correct": 72.1289,
+      "omit": 72.5391,
+      "solo": 81.3118,
+      "informed": 75.4126,
+      "random": 72.5452,
+      "route": 75.061,
+      "wrong": 7.1126,
+      "real": 74.5874,
+      "shuffle": 74.3758,
+      "alone": 74.3538,
+      "erm": 74.6606
     },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
-      },
-      "scores": {
-        "naive": 0.728515625,
-        "correct": 0.71796875,
-        "omit": 0.728515625,
-        "solo": 0.82109375,
-        "informed": 0.7548828125,
-        "random": 0.7232421875,
-        "route": 0.751953125,
-        "wrong": 0.0703125,
-        "real": 0.728515625,
-        "shuffle": 0.728515625,
-        "alone": 0.728515625,
-        "erm": 0.75078125
-      }
+    "gap95": [
+      -0.0009,
+      0.468
+    ],
+    "invalid": {
+      "real": 0,
+      "shuffle": 0,
+      "alone": 0
     },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+    "records": [
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            0
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.72578125,
+          "correct": 0.7380859375,
+          "omit": 0.72265625,
+          "solo": 0.807421875,
+          "informed": 0.763671875,
+          "random": 0.73193359375,
+          "route": 0.756640625,
+          "wrong": 0.0859375,
+          "real": 0.756640625,
+          "shuffle": 0.7380859375,
+          "alone": 0.756640625,
+          "erm": 0.7556640625
+        }
       },
-      "scores": {
-        "naive": 0.7216796875,
-        "correct": 0.7197265625,
-        "omit": 0.726953125,
-        "solo": 0.81484375,
-        "informed": 0.753515625,
-        "random": 0.720703125,
-        "route": 0.7529296875,
-        "wrong": 0.0625,
-        "real": 0.7216796875,
-        "shuffle": 0.7216796875,
-        "alone": 0.7216796875,
-        "erm": 0.7529296875
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            10
+          ],
+          "shuffle": [
+            "H",
+            11
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.7333984375,
+          "correct": 0.744140625,
+          "omit": 0.7335937499999999,
+          "solo": 0.8097656249999999,
+          "informed": 0.7654296875,
+          "random": 0.73876953125,
+          "route": 0.7603515625,
+          "wrong": 0.078125,
+          "real": 0.7546875,
+          "shuffle": 0.7615234375,
+          "alone": 0.7603515625,
+          "erm": 0.7603515625
+        }
       },
-      "scores": {
-        "naive": 0.726953125,
-        "correct": 0.708203125,
-        "omit": 0.71875,
-        "solo": 0.796875,
-        "informed": 0.744921875,
-        "random": 0.717578125,
-        "route": 0.743359375,
-        "wrong": 0.07421875,
-        "real": 0.726953125,
-        "shuffle": 0.726953125,
-        "alone": 0.726953125,
-        "erm": 0.7365234375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            9
+          ],
+          "shuffle": [
+            "H",
+            9
+          ],
+          "alone": [
+            "H",
+            10
+          ]
+        },
+        "scores": {
+          "naive": 0.7244140625,
+          "correct": 0.7318359375,
+          "omit": 0.716796875,
+          "solo": 0.816015625,
+          "informed": 0.7650390625,
+          "random": 0.728125,
+          "route": 0.7638671875,
+          "wrong": 0.05078125,
+          "real": 0.751953125,
+          "shuffle": 0.751953125,
+          "alone": 0.7564453125,
+          "erm": 0.7564453125
+        }
       },
-      "scores": {
-        "naive": 0.7287109375,
-        "correct": 0.7119140625,
-        "omit": 0.7328125,
-        "solo": 0.816796875,
-        "informed": 0.7546875,
-        "random": 0.7203125,
-        "route": 0.7501953125,
-        "wrong": 0.078125,
-        "real": 0.7287109375,
-        "shuffle": 0.7287109375,
-        "alone": 0.7287109375,
-        "erm": 0.7501953125
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            10
+          ],
+          "shuffle": [
+            "H",
+            9
+          ],
+          "alone": [
+            "H",
+            9
+          ]
+        },
+        "scores": {
+          "naive": 0.7380859375,
+          "correct": 0.7314453125,
+          "omit": 0.72734375,
+          "solo": 0.819140625,
+          "informed": 0.7689453125,
+          "random": 0.734765625,
+          "route": 0.766015625,
+          "wrong": 0.05078125,
+          "real": 0.7595703125,
+          "shuffle": 0.75390625,
+          "alone": 0.75390625,
+          "erm": 0.7638671875
+        }
       },
-      "scores": {
-        "naive": 0.709375,
-        "correct": 0.7228515625,
-        "omit": 0.708203125,
-        "solo": 0.8156249999999999,
-        "informed": 0.7453125,
-        "random": 0.71611328125,
-        "route": 0.74140625,
-        "wrong": 0.0859375,
-        "real": 0.709375,
-        "shuffle": 0.709375,
-        "alone": 0.709375,
-        "erm": 0.7365234375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            9
+          ],
+          "shuffle": [
+            "H",
+            9
+          ],
+          "alone": [
+            "H",
+            10
+          ]
+        },
+        "scores": {
+          "naive": 0.715234375,
+          "correct": 0.705078125,
+          "omit": 0.72109375,
+          "solo": 0.814453125,
+          "informed": 0.736328125,
+          "random": 0.71015625,
+          "route": 0.7359375,
+          "wrong": 0.0390625,
+          "real": 0.717578125,
+          "shuffle": 0.717578125,
+          "alone": 0.722265625,
+          "erm": 0.735546875
+        }
       },
-      "scores": {
-        "naive": 0.7349609375,
-        "correct": 0.7171875,
-        "omit": 0.730078125,
-        "solo": 0.81640625,
-        "informed": 0.75390625,
-        "random": 0.72607421875,
-        "route": 0.7484375,
-        "wrong": 0.08984375,
-        "real": 0.7349609375,
-        "shuffle": 0.7349609375,
-        "alone": 0.7349609375,
-        "erm": 0.7388671875
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.7484375,
+          "correct": 0.7193359375,
+          "omit": 0.7160156249999999,
+          "solo": 0.823046875,
+          "informed": 0.7607421875,
+          "random": 0.73388671875,
+          "route": 0.7580078125,
+          "wrong": 0.09765625,
+          "real": 0.7580078125,
+          "shuffle": 0.7580078125,
+          "alone": 0.7580078125,
+          "erm": 0.7369140625
+        }
       },
-      "scores": {
-        "naive": 0.730078125,
-        "correct": 0.706640625,
-        "omit": 0.71640625,
-        "solo": 0.81484375,
-        "informed": 0.746875,
-        "random": 0.718359375,
-        "route": 0.743359375,
-        "wrong": 0.08203125,
-        "real": 0.730078125,
-        "shuffle": 0.730078125,
-        "alone": 0.730078125,
-        "erm": 0.7421875
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.731640625,
+          "correct": 0.730859375,
+          "omit": 0.724609375,
+          "solo": 0.810546875,
+          "informed": 0.7607421875,
+          "random": 0.73125,
+          "route": 0.7541015625,
+          "wrong": 0.0625,
+          "real": 0.7541015625,
+          "shuffle": 0.7541015625,
+          "alone": 0.7541015625,
+          "erm": 0.7423828125
+        }
       },
-      "scores": {
-        "naive": 0.7435546875,
-        "correct": 0.7326171875,
-        "omit": 0.736328125,
-        "solo": 0.818359375,
-        "informed": 0.761328125,
-        "random": 0.7380859375,
-        "route": 0.7591796875,
-        "wrong": 0.04296875,
-        "real": 0.7435546875,
-        "shuffle": 0.7435546875,
-        "alone": 0.7435546875,
-        "erm": 0.7396484375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            9
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.73046875,
+          "correct": 0.7056640625,
+          "omit": 0.71484375,
+          "solo": 0.81796875,
+          "informed": 0.7564453125,
+          "random": 0.71806640625,
+          "route": 0.756640625,
+          "wrong": 0.09375,
+          "real": 0.756640625,
+          "shuffle": 0.735546875,
+          "alone": 0.756640625,
+          "erm": 0.756640625
+        }
       },
-      "scores": {
-        "naive": 0.7314453125,
-        "correct": 0.7275390625,
-        "omit": 0.7316406249999999,
-        "solo": 0.82265625,
-        "informed": 0.7548828125,
-        "random": 0.7294921875,
-        "route": 0.7525390625,
-        "wrong": 0.078125,
-        "real": 0.7314453125,
-        "shuffle": 0.7314453125,
-        "alone": 0.7314453125,
-        "erm": 0.749609375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            10
+          ],
+          "shuffle": [
+            "H",
+            9
+          ],
+          "alone": [
+            "H",
+            9
+          ]
+        },
+        "scores": {
+          "naive": 0.7474609375,
+          "correct": 0.727734375,
+          "omit": 0.7355468749999999,
+          "solo": 0.828515625,
+          "informed": 0.76171875,
+          "random": 0.73759765625,
+          "route": 0.761328125,
+          "wrong": 0.078125,
+          "real": 0.7552734375,
+          "shuffle": 0.744921875,
+          "alone": 0.744921875,
+          "erm": 0.7552734375
+        }
       },
-      "scores": {
-        "naive": 0.723828125,
-        "correct": 0.728125,
-        "omit": 0.722265625,
-        "solo": 0.81484375,
-        "informed": 0.758984375,
-        "random": 0.7259765625,
-        "route": 0.7572265625,
-        "wrong": 0.0625,
-        "real": 0.723828125,
-        "shuffle": 0.723828125,
-        "alone": 0.723828125,
-        "erm": 0.7568359375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            11
+          ],
+          "shuffle": [
+            "H",
+            10
+          ],
+          "alone": [
+            "H",
+            10
+          ]
+        },
+        "scores": {
+          "naive": 0.7259765625,
+          "correct": 0.7287109375,
+          "omit": 0.729296875,
+          "solo": 0.802734375,
+          "informed": 0.7619140625,
+          "random": 0.72734375,
+          "route": 0.7595703125,
+          "wrong": 0.05859375,
+          "real": 0.7529296875,
+          "shuffle": 0.7443359375,
+          "alone": 0.7443359375,
+          "erm": 0.7595703125
+        }
       },
-      "scores": {
-        "naive": 0.73984375,
-        "correct": 0.753125,
-        "omit": 0.732421875,
-        "solo": 0.8156249999999999,
-        "informed": 0.7892578125,
-        "random": 0.746484375,
-        "route": 0.7876953125,
-        "wrong": 0.046875,
-        "real": 0.73984375,
-        "shuffle": 0.73984375,
-        "alone": 0.73984375,
-        "erm": 0.7876953125
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.728515625,
+          "correct": 0.72734375,
+          "omit": 0.7234375,
+          "solo": 0.8136718749999999,
+          "informed": 0.753125,
+          "random": 0.7279296875,
+          "route": 0.7501953125,
+          "wrong": 0.0703125,
+          "real": 0.7501953125,
+          "shuffle": 0.7501953125,
+          "alone": 0.7501953125,
+          "erm": 0.749609375
+        }
       },
-      "scores": {
-        "naive": 0.7244140625,
-        "correct": 0.737109375,
-        "omit": 0.73828125,
-        "solo": 0.8039062499999999,
-        "informed": 0.762890625,
-        "random": 0.73076171875,
-        "route": 0.7623046875,
-        "wrong": 0.04296875,
-        "real": 0.7244140625,
-        "shuffle": 0.7244140625,
-        "alone": 0.7244140625,
-        "erm": 0.7623046875
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            11
+          ]
+        },
+        "scores": {
+          "naive": 0.7267578125,
+          "correct": 0.701953125,
+          "omit": 0.7234375,
+          "solo": 0.811328125,
+          "informed": 0.733203125,
+          "random": 0.71435546875,
+          "route": 0.73046875,
+          "wrong": 0.06640625,
+          "real": 0.73046875,
+          "shuffle": 0.73046875,
+          "alone": 0.72578125,
+          "erm": 0.73046875
+        }
       },
-      "scores": {
-        "naive": 0.7453125,
-        "correct": 0.7443359375,
-        "omit": 0.7335937499999999,
-        "solo": 0.8203125,
-        "informed": 0.780859375,
-        "random": 0.7448242187499999,
-        "route": 0.7751953125,
-        "wrong": 0.0703125,
-        "real": 0.7453125,
-        "shuffle": 0.7453125,
-        "alone": 0.7453125,
-        "erm": 0.7751953125
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            11
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            10
+          ]
+        },
+        "scores": {
+          "naive": 0.723046875,
+          "correct": 0.7083984375,
+          "omit": 0.725,
+          "solo": 0.821875,
+          "informed": 0.735546875,
+          "random": 0.71572265625,
+          "route": 0.7337890625,
+          "wrong": 0.0703125,
+          "real": 0.730859375,
+          "shuffle": 0.7337890625,
+          "alone": 0.72734375,
+          "erm": 0.72734375
+        }
       },
-      "scores": {
-        "naive": 0.7119140625,
-        "correct": 0.7224609375,
-        "omit": 0.718359375,
-        "solo": 0.80546875,
-        "informed": 0.7458984375,
-        "random": 0.7171875,
-        "route": 0.7466796875,
-        "wrong": 0.06640625,
-        "real": 0.7119140625,
-        "shuffle": 0.7119140625,
-        "alone": 0.7119140625,
-        "erm": 0.7423828125
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            10
+          ],
+          "shuffle": [
+            "H",
+            11
+          ],
+          "alone": [
+            "H",
+            10
+          ]
+        },
+        "scores": {
+          "naive": 0.7533203125,
+          "correct": 0.703515625,
+          "omit": 0.7234375,
+          "solo": 0.79921875,
+          "informed": 0.751953125,
+          "random": 0.72841796875,
+          "route": 0.7474609375,
+          "wrong": 0.10546875,
+          "real": 0.730859375,
+          "shuffle": 0.7412109375,
+          "alone": 0.730859375,
+          "erm": 0.7474609375
+        }
       },
-      "scores": {
-        "naive": 0.7359375,
-        "correct": 0.7287109375,
-        "omit": 0.733203125,
-        "solo": 0.824609375,
-        "informed": 0.75859375,
-        "random": 0.73232421875,
-        "route": 0.75546875,
-        "wrong": 0.07421875,
-        "real": 0.7359375,
-        "shuffle": 0.7359375,
-        "alone": 0.7359375,
-        "erm": 0.75078125
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            11
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.7255859375,
+          "correct": 0.7125,
+          "omit": 0.72265625,
+          "solo": 0.808203125,
+          "informed": 0.7548828125,
+          "random": 0.71904296875,
+          "route": 0.75,
+          "wrong": 0.06640625,
+          "real": 0.75,
+          "shuffle": 0.750390625,
+          "alone": 0.75,
+          "erm": 0.7421875
+        }
       },
-      "scores": {
-        "naive": 0.7384765625,
-        "correct": 0.7408203125,
-        "omit": 0.73515625,
-        "solo": 0.819921875,
-        "informed": 0.7701171875,
-        "random": 0.7396484375,
-        "route": 0.7669921875,
-        "wrong": 0.046875,
-        "real": 0.7384765625,
-        "shuffle": 0.7384765625,
-        "alone": 0.7384765625,
-        "erm": 0.7537109375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            10
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.7197265625,
+          "correct": 0.748828125,
+          "omit": 0.728515625,
+          "solo": 0.821875,
+          "informed": 0.7716796875,
+          "random": 0.73427734375,
+          "route": 0.7708984375,
+          "wrong": 0.0546875,
+          "real": 0.7708984375,
+          "shuffle": 0.7650390625,
+          "alone": 0.7708984375,
+          "erm": 0.7673828125
+        }
       },
-      "scores": {
-        "naive": 0.7267578125,
-        "correct": 0.7267578125,
-        "omit": 0.7179687499999999,
-        "solo": 0.81328125,
-        "informed": 0.76171875,
-        "random": 0.7267578125,
-        "route": 0.7580078125,
-        "wrong": 0.0859375,
-        "real": 0.7267578125,
-        "shuffle": 0.7267578125,
-        "alone": 0.7267578125,
-        "erm": 0.758984375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            9
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.7384765625,
+          "correct": 0.73359375,
+          "omit": 0.734765625,
+          "solo": 0.81484375,
+          "informed": 0.7708984375,
+          "random": 0.73603515625,
+          "route": 0.7662109375,
+          "wrong": 0.078125,
+          "real": 0.7662109375,
+          "shuffle": 0.7521484375,
+          "alone": 0.7662109375,
+          "erm": 0.7578125
+        }
       },
-      "scores": {
-        "naive": 0.7427734375,
-        "correct": 0.743359375,
-        "omit": 0.736328125,
-        "solo": 0.82421875,
-        "informed": 0.785546875,
-        "random": 0.74306640625,
-        "route": 0.775,
-        "wrong": 0.09765625,
-        "real": 0.7427734375,
-        "shuffle": 0.7427734375,
-        "alone": 0.7427734375,
-        "erm": 0.771484375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            7
+          ],
+          "shuffle": [
+            "H",
+            10
+          ],
+          "alone": [
+            "H",
+            6
+          ]
+        },
+        "scores": {
+          "naive": 0.726953125,
+          "correct": 0.702734375,
+          "omit": 0.730078125,
+          "solo": 0.808203125,
+          "informed": 0.736328125,
+          "random": 0.71484375,
+          "route": 0.7353515625,
+          "wrong": 0.0625,
+          "real": 0.7099609375,
+          "shuffle": 0.72265625,
+          "alone": 0.7044921875,
+          "erm": 0.7353515625
+        }
       },
-      "scores": {
-        "naive": 0.726171875,
-        "correct": 0.7234375,
-        "omit": 0.73046875,
-        "solo": 0.820703125,
-        "informed": 0.7486328125,
-        "random": 0.7248046875,
-        "route": 0.7447265625,
-        "wrong": 0.046875,
-        "real": 0.726171875,
-        "shuffle": 0.726171875,
-        "alone": 0.726171875,
-        "erm": 0.7466796875
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            10
+          ],
+          "shuffle": [
+            "H",
+            10
+          ],
+          "alone": [
+            "H",
+            6
+          ]
+        },
+        "scores": {
+          "naive": 0.7197265625,
+          "correct": 0.7142578125,
+          "omit": 0.715234375,
+          "solo": 0.816796875,
+          "informed": 0.747265625,
+          "random": 0.7169921875,
+          "route": 0.7396484375,
+          "wrong": 0.0703125,
+          "real": 0.7318359375,
+          "shuffle": 0.7318359375,
+          "alone": 0.719140625,
+          "erm": 0.7392578125
+        }
       },
-      "scores": {
-        "naive": 0.7265625,
-        "correct": 0.7271484375,
-        "omit": 0.7335937499999999,
-        "solo": 0.808984375,
-        "informed": 0.753515625,
-        "random": 0.72685546875,
-        "route": 0.7490234375,
-        "wrong": 0.0703125,
-        "real": 0.7265625,
-        "shuffle": 0.7265625,
-        "alone": 0.7265625,
-        "erm": 0.7474609375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            11
+          ],
+          "alone": [
+            "H",
+            11
+          ]
+        },
+        "scores": {
+          "naive": 0.7306640625,
+          "correct": 0.723828125,
+          "omit": 0.729296875,
+          "solo": 0.8109375,
+          "informed": 0.7560546875,
+          "random": 0.72724609375,
+          "route": 0.7505859375,
+          "wrong": 0.05859375,
+          "real": 0.7505859375,
+          "shuffle": 0.7494140625,
+          "alone": 0.7494140625,
+          "erm": 0.7505859375
+        }
       },
-      "scores": {
-        "naive": 0.7310546875,
-        "correct": 0.716015625,
-        "omit": 0.71484375,
-        "solo": 0.8039062499999999,
-        "informed": 0.7546875,
-        "random": 0.72353515625,
-        "route": 0.7505859375,
-        "wrong": 0.046875,
-        "real": 0.7310546875,
-        "shuffle": 0.7310546875,
-        "alone": 0.7310546875,
-        "erm": 0.7505859375
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            11
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.7115234375,
+          "correct": 0.720703125,
+          "omit": 0.7140624999999999,
+          "solo": 0.796875,
+          "informed": 0.7447265625,
+          "random": 0.71611328125,
+          "route": 0.7416015625,
+          "wrong": 0.0859375,
+          "real": 0.740234375,
+          "shuffle": 0.7416015625,
+          "alone": 0.7416015625,
+          "erm": 0.740234375
+        }
       },
-      "scores": {
-        "naive": 0.7193359375,
-        "correct": 0.708203125,
-        "omit": 0.71640625,
-        "solo": 0.807421875,
-        "informed": 0.740234375,
-        "random": 0.71376953125,
-        "route": 0.74140625,
-        "wrong": 0.0703125,
-        "real": 0.7193359375,
-        "shuffle": 0.7193359375,
-        "alone": 0.7193359375,
-        "erm": 0.74140625
-      }
-    },
-    {
-      "policies": {
-        "real": null,
-        "shuffle": null,
-        "alone": null
+      {
+        "policies": {
+          "real": [
+            "H",
+            10
+          ],
+          "shuffle": [
+            "H",
+            10
+          ],
+          "alone": [
+            "H",
+            10
+          ]
+        },
+        "scores": {
+          "naive": 0.7431640625,
+          "correct": 0.7271484375,
+          "omit": 0.7515625,
+          "solo": 0.8171875,
+          "informed": 0.763671875,
+          "random": 0.73515625,
+          "route": 0.7599609375,
+          "wrong": 0.0859375,
+          "real": 0.75546875,
+          "shuffle": 0.75546875,
+          "alone": 0.75546875,
+          "erm": 0.759765625
+        }
       },
-      "scores": {
-        "naive": 0.7099609375,
-        "correct": 0.714453125,
-        "omit": 0.698828125,
-        "solo": 0.814453125,
-        "informed": 0.736328125,
-        "random": 0.71220703125,
-        "route": 0.7365234375,
-        "wrong": 0.05078125,
-        "real": 0.7099609375,
-        "shuffle": 0.7099609375,
-        "alone": 0.7099609375,
-        "erm": 0.7365234375
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            6
+          ]
+        },
+        "scores": {
+          "naive": 0.7216796875,
+          "correct": 0.704296875,
+          "omit": 0.724609375,
+          "solo": 0.812109375,
+          "informed": 0.7333984375,
+          "random": 0.71298828125,
+          "route": 0.7275390625,
+          "wrong": 0.06640625,
+          "real": 0.7275390625,
+          "shuffle": 0.7275390625,
+          "alone": 0.707421875,
+          "erm": 0.7185546875
+        }
+      },
+      {
+        "policies": {
+          "real": [
+            "H",
+            12
+          ],
+          "shuffle": [
+            "H",
+            12
+          ],
+          "alone": [
+            "H",
+            12
+          ]
+        },
+        "scores": {
+          "naive": 0.720703125,
+          "correct": 0.7189453125,
+          "omit": 0.721484375,
+          "solo": 0.812109375,
+          "informed": 0.7453125,
+          "random": 0.71982421875,
+          "route": 0.7384765625,
+          "wrong": 0.0703125,
+          "real": 0.7384765625,
+          "shuffle": 0.7384765625,
+          "alone": 0.7384765625,
+          "erm": 0.7298828125
+        }
       }
-    }
-  ]
+    ]
+  }
 }
