@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Peer, solo reflection, inverted: robust discriminating test 1,0,2 of 12. Primary informative 4,4,7. New sample correct 4,6,6. Flipped result 6,5,4. All 36 notes retained. All 180 calls stopped. Scripted discrimination possible on every panel.",
+  "alternative": "Position preference and encoding specific old symbols can break portability. Uninformative queries leave the source unresolved even with a true result.",
+  "update": "After contact ends, expert demonstrations fail to improve the agent's own experiment choices or subsequent judgments over solo. No benefit of true observations in aggregate. Reject every performance threshold.",
+  "next": "Stop at target. Before external replication, isolate whether self-generated hypotheses predict which result would discriminate between remaining candidates on balanced answer menus.",
+  "counterfactual": "A joint pass would warrant independent problem construction with balanced menus and new teachers.",
+  "cost": "180 calls, one observed test per primary choice. Alternate order and flipped branches diagnostic only.",
+  "limits": "One schematic training example repeated with different IDs. Final correct option A in eight of twelve. Flipping an uninformative outcome can contradict both candidates. No general model conclusion. Solo means self-reflection with ratings withheld.",
+  "credit": "#358 given identities worked only partially. Issue 298 asks for the learner's own design and response to actual outcomes. Codex worlds and answer key.",
+  "evidence": "evidence/transfer_inquiry.json"
+}
