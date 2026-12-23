@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Gemma both-order success 8/8 peer, 8/8 alone, 4/8 reversed. Notes retained 7,8,8 respectively. All 48 exam replies valid.",
+  "alternative": "Prior knowledge could explain the perfect self-practice arm. Chronology checked against the frozen protocols and actual records. The last sentence of each previous triple is an unanswered future question. The immediately preceding test manipulated time blocks in 8192 synthetic archives, measured a 0.069 pp gain and never generated a single note. It did not manipulate what a teacher says to a model.",
+  "update": "On new material designs after deleting peer examples Gemma chose correctly in both orders on 8/8 with peer feedback and 8/8 without. Difference 0 pp fails +25 pp. Inverted training labels 4/8. This is the first live learner in this series.",
+  "next": "Future experiment only, not yet performed: compare revision of an acquired misleading rule with and without local negative-control observations before new unaided decisions.",
+  "counterfactual": "With room and a clear teaching gain we would test delayed recall in structurally novel tasks.",
+  "cost": "72 fresh Gemma calls, logged and replayed.",
+  "limits": "Related materials share one task schema, not independent replications or new scientific fields. Synthetic teacher. Same model family as isolated supervisor.",
+  "credit": "Issue 298 independent design test. Codex invented eight domain pairs. Prior paper simulation supplied only the motivation. Isolated comparison of both measured hypotheses confirmed that this intervention had no prior result.",
+  "evidence": "evidence/transfer_design.json"
+}

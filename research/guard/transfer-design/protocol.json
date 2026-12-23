@@ -1,0 +1,31 @@
+{
+  "alternatives": "Direct hints leak the test method, archived simulations lack active model choice.",
+  "basis": "Can an LLM retain a comparison principle learned from a peer and choose a valid experiment in a new field after examples are removed?",
+  "budget": "72 calls, temperature zero, 256 generated tokens per call.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_design"
+  ],
+  "control": "Expert labels, inverted labels, unlabeled self practice. Same schedules. New materials and labels. No enum constraints.",
+  "discrimination": "Tests independent design choice by a real LLM with a privately written memory in place of scripts.",
+  "key": "design",
+  "kind": "hypothesis",
+  "metric": "Fraction of pairs with correct isolated choice in both orders.",
+  "prediction": "Self-written notes after labeled advice improve order-robust valid design choice by >=25 pp over both alone and reversed guidance, reaching 75%.",
+  "question": "Can an LLM retain a comparison principle learned from a peer and choose a valid experiment in a new field after examples are removed?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_design.py"
+  ],
+  "rival": "The model already chooses randomized assignments without teaching or follows option order.",
+  "split": "Training note <=220 characters, prior chat erased. New target question once in each order, invalid answers fail.",
+  "stop": "If no advantage inspect ceiling vs procedure execution before expanding.",
+  "unit": "Eight distinct source-target domain pairs for one local Gemma4:26b, two menu orders as controls only."
+}
