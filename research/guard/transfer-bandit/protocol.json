@@ -1,0 +1,31 @@
+{
+  "alternatives": "Unlimited retrospective answers are privileged; more history alters exposure. Randomized censoring isolates choice.",
+  "basis": "Can one noisy outcome for a chosen action replace full retrospective supervision, or does selective action feedback lock in bad advice?",
+  "budget": "30 base labels per lab plus one reward per training lab, 3 in full diagnostic.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_bandit"
+  ],
+  "control": "Same single random Bernoulli reward vector sampled, reveal one coordinate (naive pooled favorite or random) or all three to isolate censoring. Best-identity ceiling, omission, solo.",
+  "discrimination": "Same reward-generating process and inputs, only feedback visibility differs.",
+  "key": "bandit",
+  "kind": "hypothesis",
+  "metric": "New-bit accuracy and paired cohort CI for random vs chosen.",
+  "prediction": "One outcome on the naive favorite leaves performance below omission while randomized action feedback beats that learner by >=2 pp.",
+  "question": "Can a learner trained only on outcomes of its preferred actions escape a biased peer recommendation?",
+  "reject": "Reject joint lock-in if directed reaches omission or random advantage <2 pp.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_bandit.py"
+  ],
+  "rival": "Sparse outcomes alone suffice; steering which action gets feedback creates no additional lock-in.",
+  "split": "New bandit seeds; class-symmetric feature reward rates with Beta(1,1), unseen defaults .5; test after freeze.",
+  "stop": "If neither beats omission investigate why noisy supervision destroys transfer.",
+  "unit": "32 training cohorts, 256 labs and 128 fresh evaluation labs each, as #328."
+}
