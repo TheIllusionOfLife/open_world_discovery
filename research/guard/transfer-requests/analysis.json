@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Adaptive orientation 90.11 vs fixed 83.42 and resampled 49.68%. Unseen 80.280 vs 79.916%, difference CI .288 to .440 pp. Shifted 74.548 vs solo 76.923.",
+  "alternative": "A meaningful gain in sign learning is compressed into a small deployment effect.",
+  "update": "Reject 1 pp. Test learning without known difficulty prior rather than scaling active calls.",
+  "next": "Can an experimenter avoid relying on the known prior by asking a peer for randomized within-context comparisons that cancel unknown measurement bias?",
+  "counterfactual": "If the margin passed, prioritize learning the query policy directly.",
+  "cost": "96 independent archive readings, 6 deployment slots each.",
+  "limits": "Four possible choices at every step, eight latent worlds. Resampling worlds destroys associations in expectation, not a fixed permutation. Known nuisance prior favors active learner.",
+  "credit": "#345 independent noise deficit, Codex entropy acquisition policy.",
+  "evidence": "evidence/transfer_requests.json"
+}
