@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "New-site robust choices 3/12 across labs vs 6/12 first-site repeats and 5/12 second-site repeats. All 0 coarse. Majority rule 12 vs 8 vs 8. Original same-site prompts 3/6/6 successes out of 12 each.",
+  "alternative": "Ambiguous slash notation can obscure which instrument scored higher. Several notes describe generic correction instead of committing to one method.",
+  "update": "Independent sites carry sufficient information but Gemma failed to exploit it for a new site. Reject a diversity benefit for this learner.",
+  "next": "Investigate whether learners can derive an abstract agreement rule for resolving conflicting labs and apply it to fresh decisions where the winning method varies.",
+  "counterfactual": "A pass would motivate correlated artifacts instead of testing rule acquisition.",
+  "cost": "108 original calls plus 72 corrected choice calls reusing frozen notes.",
+  "limits": "Caught inherited same-site wording after first run. Frozen correction target.md before new-site test. Preserve both. Aggregate records synthetic, one reversal guaranteed.",
+  "credit": "#353 no attribution benefit, Codex replication model and new site correction.",
+  "evidence": "evidence/transfer_replicas.json"
+}
