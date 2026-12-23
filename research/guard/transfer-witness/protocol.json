@@ -1,0 +1,31 @@
+{
+  "alternatives": "Supplying identity or showing more cases leaves example informativeness unresolved.",
+  "basis": "Examine the effect of contrastive training examples that separate a reliable individual from majority agreement.",
+  "budget": "108 local calls. 2 training cases and one unseen decision per arm.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_witness"
+  ],
+  "control": "Two resolved examples. Second either puts trustworthy lab alone or keeps it agreeing. Diagnostic inputs with labels masked as additional control. Same verified outcomes across informative and redundant.",
+  "discrimination": "Unlike majorities the winning position varies. A witness identifies a reporter among first-case survivors.",
+  "key": "witness",
+  "kind": "hypothesis",
+  "metric": "Robust accuracy count and per-position distribution.",
+  "prediction": "On conflicts pitting a reliable dissenter against consensus, diagnostic teaching beats redundant and erased by >=3/12 each, reaching >=9/12.",
+  "question": "Does a deliberately discriminating peer example teach a lone trustworthy lab rule that redundant success stories cannot?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_witness.py"
+  ],
+  "rival": "The model treats any past group agreement as authoritative even after a decisive counterexample.",
+  "split": "At test use unfamiliar sensors, one report per lab, reliable position unchanged. Notes only. Both answer orders.",
+  "stop": "If no effect compare directly instructed identity to learned reliability.",
+  "unit": "12 histories, reliable reporter position cycles evenly, label order balanced. Fixed personal reliability persists within history."
+}
