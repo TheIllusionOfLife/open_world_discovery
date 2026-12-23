@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Primary 80/156 truncations, all 48 atomic and 48 first-joint cells invalid. Robust choices 2 vs 1 of 12. Supplemental constrained predictions all parse, exact 3 vs 0 (any joint order 4), robust choices 3 vs 6.",
+  "alternative": "Changing allowed text may induce first-option bias. No primary cognitive inference is possible from missing cells.",
+  "update": "Separate calls failed to improve autonomous choices under the original budget. Even with valid formatting in the diagnostic, the three exact tables do not produce a net selection gain.",
+  "next": "Test whether correct conditional information can causally improve experiment selection when competing representations disagree.",
+  "counterfactual": "If atomic predictions and designs improved jointly, test generalization to new task structures.",
+  "cost": "156 primary and separately frozen 144 diagnostic calls, 12 panels only.",
+  "limits": "Joint arm spends four prompts to assess order sensitivity but uses the first. Enumeration and output-length differences limit inference. Diagnostic never replaces primary.",
+  "credit": "#361 fixed choices. Codex divided forecasts, logged full invalid outputs and constrained control.",
+  "evidence": "evidence/transfer_atomic.json"
+}
