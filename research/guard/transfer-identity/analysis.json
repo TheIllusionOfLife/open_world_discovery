@@ -2,7 +2,7 @@
   "outcome": "negative",
   "observation": "Original 6/12, reordered 6/12, false audit 0/12 robust. Two losses and two gains on reordering. 12 true notes stopped within length but used code-like formats.",
   "alternative": "Verified prior protocol #356 had anonymous numbered positions, no names, no panels reordered at test, and no false certificate. The measured panel permutation effect here cannot be inferred from those observations. A rival to stable identity binding is sensitivity to display location, even with a correctly stored ID.",
-  "update": "Aggregate agreement with the accurate lab conceals four within-panel changes after display permutation. False audit 0/12 shows memory influences choices, yet 6/12 true reordered choices misses nine. Generated C#-style rules motivate a representation intervention.",
+  "update": "Reject reliable transfer of peer expertise to new independent sensor decisions after communication ends. With valid prior certification only 6 of 12 new problems were solved consistently against a required 9. The false certificate and order interventions are diagnostic controls. The evidence does not demonstrate improved scientific judgment over solo.",
   "next": "Evaluate how private memory representation affects independent deployment of verified source knowledge.",
   "counterfactual": "If stable across order at high accuracy investigate active source verification.",
   "cost": "96 local Gemma calls, no training examples beyond a scripted certificate.",
