@@ -1,0 +1,31 @@
+{
+  "alternatives": "Repeating #360 or reversing menu alone cannot distinguish name shortcuts.",
+  "basis": "Determine whether decisions track disagreement when the physical identity of the useful test is independently reassigned.",
+  "budget": "120 fresh calls including note and one forecast per assignment plus 4 choices per arm and panel, actually 12*2*7=168 calls maximum.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_switchback"
+  ],
+  "control": "Peer-labeled vs erased practice. Cross answer order and diagnostic location. Track stable U and stable V.",
+  "discrimination": "Swapping one candidate row between tests manipulates information independently of names, with the same total votes.",
+  "key": "switchback",
+  "kind": "hypothesis",
+  "metric": "Count all-four robust switches and stable naming shortcuts; no extra units for paired displays.",
+  "prediction": "After instruction >=8/12 panels follow the disagreement through both assignments and both answer orders, >=3 above self study.",
+  "question": "Do independent experimental choices respond causally to a change in predictions rather than a fixed experiment identity?",
+  "reject": "Reject either failure.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_switchback.py"
+  ],
+  "rival": "The learner chooses a stable name or the first described table.",
+  "split": "Keep private note only. New station names, description order alternates across panels. No scoring feedback.",
+  "stop": "If rigid, ask what kind of internal representation could support transfer.",
+  "unit": "12 matched new panels with one vote exchanged across tests, equal frequency of U and V useful. Same marginal colors per voter."
+}

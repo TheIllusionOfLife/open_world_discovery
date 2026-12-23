@@ -1,0 +1,65 @@
+{
+  "original": [
+    [
+      0,
+      4,
+      5,
+      0
+    ],
+    [
+      2,
+      3,
+      4,
+      0
+    ]
+  ],
+  "missing": {
+    "truncated": 38,
+    "notes": 3,
+    "blank": 76,
+    "hit_blank": 38,
+    "hit_present": 16
+  },
+  "corrected": {
+    "dev": 9,
+    "arms": [
+      [
+        9,
+        21
+      ],
+      [
+        9,
+        21
+      ]
+    ],
+    "quality": {
+      "calls": 252,
+      "tokens": 93627,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 30,
+      "overlong": 0
+    }
+  },
+  "replication": {
+    "dev": 10,
+    "arms": [
+      [
+        8,
+        21
+      ],
+      [
+        9,
+        22
+      ]
+    ],
+    "quality": {
+      "calls": 272,
+      "tokens": 100436,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 0,
+      "overlong": 0
+    }
+  }
+}
