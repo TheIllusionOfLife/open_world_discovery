@@ -1,5 +1,77 @@
+from functools import cache
+from random import Random
+from statistics import mean
+from transfer_selection import interval
+from transfer_reference import preferred, practice
+
 import json
 from transfer_posterior import accuracy, solve, optimal, D, P
+
+
+def choose(w, k):
+    return plan(tuple(w), k)
+
+
+@cache
+def plan(w, k):
+    if not k:
+        return max(enumerate(w), key=lambda x: x[1])
+    return max(
+        ((a, sum(plan(child(w, a, b), k - 1)[1] for b in (0, 1))) for a in range(4)),
+        key=lambda x: x[1],
+    )
+
+
+def child(w, a, b):
+    return tuple(
+        x * (18 if a == i else 11) if b else x * (2 if a == i else 9)
+        for i, x in enumerate(w)
+    )
+
+
+def canonical(local, hint):
+    return (local - hint) % 4
+
+
+def holdout(align=False):
+    r = Random("frontier")
+
+    def trial(s):
+        g = r.randrange(4)
+        order = r.sample(range(4), 4)
+        hint = order[
+            preferred(practice(r, [0.9 if i == g else 0.55 for i in order], 6))
+        ]
+        local = (g + r.randrange(1, 4)) % 4 if s else g
+
+        if align:
+            local = canonical(local, hint)
+            hint = 0
+
+        def pick(w, k):
+            while k:
+                a = choose(w, k)[0]
+                w = child(w, a, r.random() < (0.9 if a == local else 0.55))
+                k -= 1
+            return choose(w, 0)[0]
+
+        p = (P + 2 * D) / 3
+        j = pick([p if i == hint else (1 - p) / 3 for i in range(4)], 4)
+        a = pick([1] * 4, 6)
+        noise = r.random()
+        return int(noise < (0.9 if j == local else 0.55)) - int(
+            noise < (0.9 if a == local else 0.55)
+        )
+
+    normal = [trial(False) for _ in range(30000)]
+    shifted = [trial(True) for _ in range(30000)]
+    return {
+        name: (mean(v) * 100, interval(v))
+        for name, v in [
+            ("shifted", shifted),
+            ("pooled", [(3 * a + b) / 4 for a, b in zip(normal, shifted)]),
+        ]
+    }
 
 
 def point(w):
@@ -27,6 +99,8 @@ def run():
         default=None,
     )
     return dict(
+        physical=holdout(),
+        canonical=holdout(True),
         goal=goal,
         floor=floor,
         weight=k / 100,

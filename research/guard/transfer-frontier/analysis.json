@@ -1,12 +1,12 @@
 {
   "outcome": "negative",
-  "observation": "At weight 2 the maximizing pair is (.75971444,.73018579). Thus any randomized policy with shifted >=.73923476 has pooled <=.74161650 vs required .77923476. Shift alone can reach .769833. No feasible joint witness.",
+  "observation": "On 30000 new histories per group the safety-weighted transfer learner lost 3.154 pp pooled, 3.107 shifted vs independent six-read learning. The uniform prior leaves ties. Hint-first replay on same histories lost 1.873 pooled, 3.110 shifted. Exact weight-2 support (.759714,.730186) implies pooled <=.7416165 at shifted floor .739235, below required .779235. Shift alone can reach .769833.",
   "alternative": "The previous best mean learner might have sacrificed atypical labs unnecessarily. A hypothetical learner with (.780,.740) would satisfy both targets while staying below the earlier maximum mean .79273 and maximum shifted .76983. Neither single optimum ruled it out. This study rules it out because .780+2*.740 exceeds the maximum 2.2200861.",
-  "update": "Negative answer to the feasibility question. The frozen prediction of impossibility is supported. Mean and safety cannot both reach their targets under any adaptive learning rule with the purchased recommendation. End policy tuning, require new compatibility information.",
+  "update": "Held-out answers after contact show no joint improvement. The negative answer supports the prediction of infeasibility. Replacing the objective with extra weight for atypical learners costs ordinary learners accuracy. Try a new observation before contact.",
   "next": "Can a recipient use an independent local marker of context before spending any observations on peer access to beat solo without disproportionate harm?",
   "counterfactual": "A feasible lottery would motivate learning its weights from data.",
   "cost": "Two paid teacher plus four probes. 201 weights for bounds, any one valid separator suffices.",
-  "limits": "Finite sensor model and fixed paid subscription. Numerical roundoff much smaller than 3.76 pp separation. No universal transfer claim.",
+  "limits": "Primary empirical pooled gap differed by 2.20 pp from hint-first expectation. Diagnosed tie ordering at prior .25. Physical order expected -2.92 both. Aligned empirical gaps within 1.5 pp of expectations (-.95,-3.90), though pooled CI excludes the point prediction. Retained both. Only the exact weighted sum bounds all policies. Simulator only.",
   "credit": "#341 objective rival and Codex weighted Bellman bound.",
   "evidence": "evidence/transfer_frontier.json"
 }
