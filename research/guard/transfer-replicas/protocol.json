@@ -1,0 +1,31 @@
+{
+  "alternatives": "Extra observations or simply renaming a single record miss evidence diversity.",
+  "basis": "Determine whether independent replication across labs helps an agent distinguish systematic calibration artifacts from a portable method at fixed total effort.",
+  "budget": "108 fresh Gemma calls, 60 nominal checks per arm.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_transfer_replicas"
+  ],
+  "control": "Three unique labs vs three identical-size runs at first lab or at second lab. Same samples and announced constraint. Compare majority rule.",
+  "discrimination": "Multiple laboratories make persistent local reversals distinguishable despite equal aggregate cost.",
+  "key": "replicas",
+  "kind": "hypothesis",
+  "metric": "Robust choices and coarse counts. Independent unit scenario, no inferential extrapolation.",
+  "prediction": "With one outlying site per three, multi-site evidence beats same-site practice by >=3 of 12 robust choices, reaches 10/12, and beats repeated one-peer by >=2.",
+  "question": "Can cross-site replication teach a model a portable instrument preference when single-site calibration suffers a persistent artifact?",
+  "reject": "Reject any miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "transfer_replicas.py"
+  ],
+  "rival": "Contradictory evidence disrupts acquisition or source labels alone drive decisions.",
+  "split": "New target site free of local artifacts. No site metadata retained outside notes. Test both orders.",
+  "stop": "If successful stress correlated sources, else inspect conflict handling.",
+  "unit": "12 new specimen types, balanced true best and all three outlier positions crossed twice. Each record reports 9 vs 5/10 local correct. Outlier flips sign."
+}
