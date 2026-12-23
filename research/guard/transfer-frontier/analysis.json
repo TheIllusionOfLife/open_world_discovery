@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "At weight 2 the maximizing pair is (.75971444,.73018579). Thus any randomized policy with shifted >=.73923476 has pooled <=.74161650 vs required .77923476. Shift alone can reach .769833. No feasible joint witness.",
+  "alternative": "Uniformly poor skill cannot explain this since shifted alone clears the floor. The same response paths occur in both populations.",
+  "update": "The supporting inequality certifies incompatibility in this experiment even with arbitrary randomization. Seek independent evidence of compatibility.",
+  "next": "Can a recipient use an independent local marker of context before spending any observations on peer access to beat solo without disproportionate harm?",
+  "counterfactual": "A feasible lottery would motivate learning its weights from data.",
+  "cost": "Two paid teacher plus four probes. 201 weights for bounds, any one valid separator suffices.",
+  "limits": "Finite sensor model and fixed paid subscription. Numerical roundoff much smaller than 3.76 pp separation. No universal transfer claim.",
+  "credit": "#341 objective rival and Codex weighted Bellman bound.",
+  "evidence": "evidence/transfer_frontier.json"
+}
