@@ -1,12 +1,12 @@
 {
-  "outcome": "positive",
+  "outcome": "inconclusive",
   "observation": "Full shared 80.51%, balanced solo 70.92%, optimal fixed-six solo 76.9235%; +3.59 pp, community CI [2.9952,4.178]. 1x12 shared 80.65 vs solo 84.69, 8x1 81.05 vs 87.08.",
   "alternative": "The source and all receivers share the same optimal sensor. Economies reflect amortizing reusable information; no individual cognitive gain follows.",
-  "update": "Point estimate meets gate, interval does not certify a minimum 3 pp. Remove either axis and advantage disappears. Test heterogeneity.",
+  "update": "Review resolution: the frozen reject clause specifies the mean contrast and two losses on removing reuse axes. Observed mean +3.59 and both losses match that descriptive prediction. However the 95% lower bound 2.9952 is below 3. We cannot certify a population advantage of at least 3 pp. Report inconclusive on magnitude, no expansion. Investigate how easily even a positive sign disappears under heterogeneity.",
   "next": "How much recipient-specific variation in the best instrument destroys the cost-matched community gain?",
   "counterfactual": "If the efficient solo comparator won, stop the shared-calibration design rather than add heterogeneity.",
   "cost": "Full 576 readings per community for 96 predictions, 256 independent communities. No bit price. Reduced panels spend 352 or 312.",
-  "limits": "Idealized shared task law. DP optimal for independent six-step solo decisions with known rates, not pooled adaptive allocation. Source ordering canonical by symmetry.",
+  "limits": "No alteration of preregistered numerical criteria. Distinguish point-estimate pass from uncertainty around magnitude. Removing either axis was predicted to erase gains. DP optimal only for six measurements per isolated learner; identical goals favor reuse.",
   "credit": "#336 physical calibration deficit motivated cost pooling. Codex dynamic allocation comparator and crossed design.",
   "evidence": "evidence/transfer_community.json"
 }
