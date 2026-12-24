@@ -1,14 +1,27 @@
-[
-  [
-    5,
-    1
+{
+  "result": [
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      5,
+      0
+    ]
   ],
-  [
-    5,
-    0
-  ],
-  [
-    5,
-    0
-  ]
-]
+  "missing_by_log": {
+    "transfer_consensus": {
+      "calls": 108,
+      "notes": 36,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
+  }
+}

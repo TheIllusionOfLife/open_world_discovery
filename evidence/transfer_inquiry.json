@@ -331,5 +331,16 @@
     0,
     12,
     0
-  ]
+  ],
+  "missing_by_log": {
+    "transfer_inquiry": {
+      "calls": 180,
+      "notes": 36,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
+  }
 }

@@ -668,5 +668,16 @@
         "ceiling": 0.5
       }
     ]
+  },
+  "missing_by_log": {
+    "after_first": {
+      "calls": 56,
+      "notes": 0,
+      "length": 45,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }

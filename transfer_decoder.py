@@ -45,5 +45,11 @@ def run(s):
 
 
 if __name__ == "__main__":
+    from study_quality import report as with_quality
+
     s = Lab("decoder", "--live" in sys.argv, True)
-    print(json.dumps(dict(result=run(s), quality=s.finish()), indent=2))
+    print(
+        json.dumps(
+            with_quality(__file__, dict(result=run(s), quality=s.finish())), indent=2
+        )
+    )

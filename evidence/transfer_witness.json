@@ -1,17 +1,30 @@
-[
-  [
-    0,
-    1,
-    0
+{
+  "result": [
+    [
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      2
+    ]
   ],
-  [
-    0,
-    0,
-    0
-  ],
-  [
-    1,
-    0,
-    2
-  ]
-]
+  "missing_by_log": {
+    "transfer_witness": {
+      "calls": 108,
+      "notes": 36,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 9,
+      "other_stop": 0
+    }
+  }
+}

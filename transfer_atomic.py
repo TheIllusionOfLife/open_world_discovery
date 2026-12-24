@@ -165,18 +165,23 @@ def recovery(s):
 
 
 if __name__ == "__main__":
+    from study_quality import report as with_quality
+
     old = [
         json.loads(x)
         for x in Path("evidence/transfer_atomic.jsonl").read_text().splitlines()
     ]
     print(
         json.dumps(
-            dict(
-                primary=run(Session("atomic", False)),
-                diagnostic=run(Diagnostic(False)),
-                length=sum(r["reason"] == "length" for r in old),
-                oversize=sum(len(r["raw"].strip()) > 220 for r in old[::13]),
-                recovery=recovery(Lab("atomic", "--recover" in sys.argv, True)),
+            with_quality(
+                __file__,
+                dict(
+                    primary=run(Session("atomic", False)),
+                    diagnostic=run(Diagnostic(False)),
+                    length=sum(r["reason"] == "length" for r in old),
+                    oversize=sum(len(r["raw"].strip()) > 220 for r in old[::13]),
+                    recovery=recovery(Lab("atomic", "--recover" in sys.argv, True)),
+                ),
             ),
             indent=2,
         )

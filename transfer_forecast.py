@@ -175,13 +175,18 @@ def completion(level, live=False):
 
 
 if __name__ == "__main__":
+    from study_quality import report as with_quality
+
     print(
         json.dumps(
-            dict(
-                original=run(Session("forecast", "--live" in sys.argv)),
-                integrity=integrity(),
-                completion=completion(1),
-                corrected=recovery("--recover" in sys.argv),
+            with_quality(
+                __file__,
+                dict(
+                    original=run(Session("forecast", "--live" in sys.argv)),
+                    integrity=integrity(),
+                    completion=completion(1),
+                    corrected=recovery("--recover" in sys.argv),
+                ),
             ),
             indent=2,
         )

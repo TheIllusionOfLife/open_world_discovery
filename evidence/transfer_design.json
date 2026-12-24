@@ -13,5 +13,16 @@
     1,
     1,
     2
-  ]
+  ],
+  "missing_by_log": {
+    "transfer_design": {
+      "calls": 72,
+      "notes": 24,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 1,
+      "other_stop": 0
+    }
+  }
 }

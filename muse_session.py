@@ -124,7 +124,7 @@ class Session:
             raise ValueError("unexpected request")
 
 
-def main(run):
+def main(run, *, study=None):
     p = argparse.ArgumentParser()
     p.add_argument("path", type=Path)
     p.add_argument("--port", type=int, default=18517)
@@ -135,7 +135,13 @@ def main(run):
     s = Session(a.path, a.port if a.live or a.resume else None, a.resume)
     out = run(s)
     s.close()
-    print(json.dumps(dict(calls=len(s.keys), result=out), ensure_ascii=False, indent=2))
+    data = dict(calls=len(s.keys), result=out)
+    if study:
+        from study_quality import counts
+
+        with a.path.open() as f:
+            data["missing_by_log"] = {study: counts(study, map(json.loads, f))}
+    print(json.dumps(data, ensure_ascii=False, indent=2))
 
 
 def measure(m, z):

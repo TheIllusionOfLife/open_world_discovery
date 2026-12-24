@@ -30,5 +30,34 @@
       "invalid": 0,
       "overlong": 0
     }
+  },
+  "missing_by_log": {
+    "transfer_atomic": {
+      "calls": 156,
+      "notes": 12,
+      "length": 80,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "transfer_atomicformat": {
+      "calls": 144,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "lab_atomic": {
+      "calls": 120,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }

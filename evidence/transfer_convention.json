@@ -137,5 +137,16 @@
       "erm": 0.7671875,
       "solo": 0.807421875
     }
-  ]
+  ],
+  "missing_by_log": {
+    "transfer_convention": {
+      "calls": 64,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
+  }
 }

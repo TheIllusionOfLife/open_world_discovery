@@ -235,5 +235,16 @@
       "aloneBA": 0.4166666666666667,
       "aloneBAvalid": true
     }
-  ]
+  ],
+  "missing_by_log": {
+    "transfer_teach": {
+      "calls": 108,
+      "notes": 36,
+      "length": 3,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 1,
+      "other_stop": 0
+    }
+  }
 }
