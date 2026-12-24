@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from itertools import permutations, product
 import json
 from random import Random
+from statistics import mean
 import sys
 
 from after_worlds import plans, score
@@ -57,10 +58,13 @@ One machine is drawn with probability proportional to weight. Read two different
         return None
 
 
-def board(split, i, family, layout):
+def board(split, i, family, layout, *, roles=None):
     # Hidden roles are permuted separately from the table and the response menu.
     rng = Random(f"362/{split}/{family}/{i}")
-    roles = ORDERS[(i + 2 * family) % 6] if split == "unseen" else rng.choice(ORDERS)
+    if roles is None:
+        roles = (
+            ORDERS[(i + 2 * family) % 6] if split == "unseen" else rng.choice(ORDERS)
+        )
     mask = [rng.randrange(2) for _ in roles]
     rows = []
     # Order: two possible paths, only one determines failure. Interaction:
@@ -215,5 +219,97 @@ def report(live):
     return dict(recovery=recovery, initial=initial)
 
 
+def delegation_board(i, family):
+    return board(
+        "delegate362", i, family, LAYOUTS[0 if i < 6 else 7], roles=ORDERS[i % 6]
+    )
+
+
+def paired_choice(b, ask):
+    """Both paths share the displayed-text executor after the first choice."""
+    selected = b.choose(ask, RULE)
+    root = b.choose(execute_rule, RULE)
+
+    def tree(first):
+        return (first, *(b.choose(execute_rule, RULE, first, v) for v in (0, 1)))
+
+    mechanical = tree(root)
+    hybrid = tree(selected) if selected is not None else None
+    values = {t: score(b.rows, t) for t in plans()}
+    # Only the independent audit below can inspect enumerated scores.
+    if values[mechanical] != max(values.values()):
+        raise ValueError("machine did not optimize the displayed problem")
+    if hybrid and values[hybrid] != max(
+        v for t, v in values.items() if t[0] == selected
+    ):
+        raise ValueError("nonoptimal second choice")
+    return dict(
+        machine_plan=mechanical,
+        hybrid_plan=hybrid,
+        machine=values[mechanical],
+        hybrid=values[hybrid] if hybrid else None,
+        fixed=max(v for t, v in values.items() if t[1] == t[2]),
+        swapped=values[root, mechanical[2], mechanical[1]],
+    )
+
+
+def compare_execution(ask):
+    families = {"order": [], "vote": []}
+    for i in range(12):
+        for family, records in enumerate(families.values()):
+            records.append(paired_choice(delegation_board(i, family), ask))
+    summaries = {}
+    valid = True
+    for name, records in families.items():
+        averages = {
+            key: mean(row[key] for row in records)
+            for key in ("machine", "fixed", "swapped")
+        }
+        missing = sum(r["hybrid"] is None for r in records)
+        hybrid = None if missing else mean(r["hybrid"] for r in records)
+        gain = None if missing else round(100 * (averages["machine"] - hybrid), 8)
+        valid &= (
+            not missing
+            and round(averages["machine"] - averages["fixed"], 8) >= 0.05
+            and round(averages["machine"] - averages["swapped"], 8) >= 0.03
+        )
+        summaries[name] = dict(
+            **averages,
+            hybrid=hybrid,
+            gain_pp=gain,
+            missing=missing,
+            same_first=sum(
+                r["hybrid_plan"] is not None
+                and r["machine_plan"][0] == r["hybrid_plan"][0]
+                for r in records
+            ),
+        )
+    decision = "inconclusive"
+    if valid:
+        decision = (
+            "validate_full"
+            if all(f["gain_pp"] >= 3 for f in summaries.values())
+            else "below_margin"
+        )
+    return dict(decision=decision, families=summaries, records=families)
+
+
+def study(live):
+    past = report(False)
+    if past["recovery"]["execution"]["passed"]:
+        raise ValueError("fallback requires a failed gate")
+    lab = Lab("stage3_delegate", live, True)
+    diagnostic = compare_execution(lab.ask)
+    quality = lab.finish()
+    with lab.path.open() as f:
+        rows = list(map(json.loads, f))
+    diagnostic.update(
+        quality=quality,
+        missing=counts("lab_stage3_delegate", rows),
+        seconds=round(sum(r["elapsed"] for r in rows), 3),
+    )
+    return dict(mechanical_fallback=diagnostic, **past)
+
+
 if __name__ == "__main__":
-    print(json.dumps(report("--live" in sys.argv), indent=2))
+    print(json.dumps(study("--live" in sys.argv), indent=2))
