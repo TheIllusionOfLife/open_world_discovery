@@ -1,0 +1,138 @@
+"""Issue 362. Only --live may append to the local Muse record."""
+
+from dataclasses import dataclass
+from itertools import permutations, product
+import json
+from random import Random
+import sys
+
+from after_worlds import plans, score
+from decision_lab import Lab
+from study_quality import counts
+
+LAYOUTS = tuple(product((1, -1), repeat=3))
+ORDERS = tuple(permutations(range(3)))
+RULE = (
+    "Try every first test. For each result separately, choose the remaining test "
+    "maximizing the sum over its outcomes of the larger target weight total. "
+    "Choose the first test with greatest combined score across both branches."
+)
+
+
+@dataclass
+class Board:
+    rows: list
+    columns: tuple
+    codes: tuple
+    menu: tuple
+
+    def prompt(self, note, first=None, bit=None):
+        names = "LMN"
+        header = " ".join(names[k] for k in self.columns)
+        table = "\n".join(
+            " ".join(str(bits[k]) for k in self.columns) + f" {target} {weight}"
+            for bits, target, weight in self.rows
+        )
+        options = ", ".join(
+            f"{names[k]}={self.codes[k]}" for k in self.menu if k != first
+        )
+        task = "Choose the first test."
+        if first is not None:
+            observed = (
+                "result hidden, decide in advance" if bit is None else f"result {bit}"
+            )
+            task = f"First test {names[first]}, {observed}. Choose a different second test."
+        return f"""Private strategy: {note}
+One machine is drawn with probability proportional to weight. Read two different tests. You can adapt the second choice to the first result. Maximize expected target accuracy. The predictor uses weighted majority among matching rows.
+{header} target weight
+{table}
+{task} Options: {options}. Return only the two-bit code of your choice."""
+
+    def choose(self, ask, note, first=None, bit=None):
+        raw = ask(self.prompt(note, first, bit), 2)
+        if raw in self.codes:
+            choice = self.codes.index(raw)
+            if choice != first:
+                return choice
+        return None
+
+
+def board(split, i, family, layout):
+    # Hidden roles are permuted separately from the table and the response menu.
+    rng = Random(f"362/{split}/{family}/{i}")
+    roles = ORDERS[(i + 2 * family) % 6] if split == "unseen" else rng.choice(ORDERS)
+    mask = [rng.randrange(2) for _ in roles]
+    rows = []
+    # Order: two possible paths, only one determines failure. Interaction:
+    # a noisy parity reading tells whether the first two voters disagree.
+    weights = (61 + i // 6, 39 - i // 6) if split == "unseen" else (63 + i, 37 - i)
+    for flag, x, z in product(range(2), repeat=3):
+        y = int(x + (flag ^ x) + z >= 2) if family else (x, z)[flag]
+        for error, mass in enumerate((9, 1) if family else (1,)):
+            bits = (flag ^ error, x, z)
+            rows.append(
+                (tuple(bits[k] ^ mask[k] for k in roles), y, weights[flag] * mass)
+            )
+    rng.shuffle(rows)
+    columns, labels, menu = layout
+    return Board(
+        rows, (0, 1, 2)[::columns], ("00", "01", "10")[::labels], (0, 1, 2)[::menu]
+    )
+
+
+def check_board(b, ask):
+    best = max(plans(), key=lambda p: score(b.rows, p))
+    first = b.choose(ask, RULE)
+    moves = [first]
+    if first == best[0]:
+        moves.extend(b.choose(ask, RULE, first, bit) for bit in (0, 1))
+    return dict(key=best, actions=moves, passed=tuple(moves) == best)
+
+
+def execution(ask):
+    boards = []
+    failed = 0
+    for i in range(10):
+        trials = []
+        for layout in LAYOUTS:
+            trial = check_board(board("execute", i, i % 2, layout), ask)
+            trials.append(dict(layout=layout, **trial))
+            if not trial["passed"]:
+                failed += 1
+                break
+        boards.append(trials)
+        if failed == 2:
+            break
+    full = len(boards) - failed
+    return dict(
+        passed=full >= 9,
+        full=full,
+        failed=failed,
+        unattempted=10 - len(boards),
+        boards=boards,
+    )
+
+
+def run(lab):
+    gate = execution(lab.ask)
+    out = dict(execution=gate, stage3="unmeasured")
+    if gate["passed"]:
+        out["next"] = "task gate"
+    else:
+        out["next"] = "suspend stage 3; verified machine execution"
+    out["quality"] = lab.finish()
+    with lab.path.open() as f:
+        rows = list(map(json.loads, f))
+    out["missing"] = counts("lab_stage3", rows)
+    out["invalid_actions"] = sum(
+        a is None
+        for group in gate["boards"]
+        for trial in group
+        for a in trial["actions"]
+    )
+    out["seconds"] = round(sum(r["elapsed"] for r in rows), 3)
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(Lab("stage3", "--live" in sys.argv, True)), indent=2))
