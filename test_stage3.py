@@ -75,3 +75,24 @@ class Execution(unittest.TestCase):
         r = s.check_board(b, Mock(side_effect=[answer, answer, "11"]))
         self.assertEqual(r["actions"], [first, None, None])
         self.assertFalse(r["passed"])
+
+    def test_http_failure_is_recorded_once_and_never_retried(self):
+        import tempfile
+        from pathlib import Path
+        import json
+
+        with tempfile.TemporaryDirectory() as d:
+            lab = s.Lab("test362", False, True)
+            lab.path = Path(d) / "events"
+            lab.live = True
+            with unittest.mock.patch(
+                "decision_lab.api",
+                side_effect=RuntimeError("local inference failed: 500"),
+            ) as call:
+                self.assertEqual(lab.ask("test", 2), "")
+                call.assert_called_once()
+            row = json.loads(lab.path.read_text())
+            self.assertEqual(row["reason"], "http_500")
+            self.assertIsNone(row["tokens"])
+            self.assertEqual(lab.finish()["invalid"], 1)
+            self.assertEqual(s.counts("lab_stage3", [row])["http_error"], 1)
