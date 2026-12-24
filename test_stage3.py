@@ -103,3 +103,11 @@ class Execution(unittest.TestCase):
         self.assertEqual(failed["full"], 0)
         self.assertEqual(failed["unattempted"], 8)
         self.assertEqual(s.execution(s.execute_rule)["maximum_full"], 10)
+
+    def test_failed_requests_have_unknown_token_cost(self):
+        lab = s.Lab("stage3", False, True)
+        result = s.run(lab)
+        self.assertIsNone(result["quality"]["tokens"])
+        self.assertEqual(result["missing"]["http_error"], 2)
+        self.assertEqual(result["stage3"], "unmeasured")
+        self.assertEqual(result["execution"]["unattempted"], 8)
