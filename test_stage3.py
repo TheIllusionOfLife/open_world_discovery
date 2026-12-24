@@ -111,3 +111,16 @@ class Execution(unittest.TestCase):
         self.assertEqual(result["missing"]["http_error"], 2)
         self.assertEqual(result["stage3"], "unmeasured")
         self.assertEqual(result["execution"]["unattempted"], 8)
+
+    def test_recovery_keeps_transport_failures_separate(self):
+        original = {"quality": {"calls": 2}, "invalid_actions": 2}
+        recovery = {"quality": {"calls": 3}, "invalid_actions": 0}
+        with unittest.mock.patch("stage3.run", side_effect=[original, recovery]) as run:
+            result = s.report(False)
+        self.assertEqual(result["initial"], original)
+        self.assertEqual(result["recovery"], recovery)
+        self.assertEqual(
+            [c.args[0].path.stem for c in run.call_args_list],
+            ["lab_stage3", "lab_stage3_recovery"],
+        )
+        self.assertTrue(all(not c.args[0].live for c in run.call_args_list))
