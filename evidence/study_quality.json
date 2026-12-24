@@ -279,6 +279,15 @@
     "other_stop": 0,
     "http_error": 2
   },
+  "lab_stage3_recovery": {
+    "calls": 59,
+    "notes": 0,
+    "length": 0,
+    "timeout": 0,
+    "blank": 0,
+    "overlong_notes": 0,
+    "other_stop": 0
+  },
   "lab_switchback": {
     "calls": 252,
     "notes": 24,

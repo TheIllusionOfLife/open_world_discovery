@@ -1,81 +1,529 @@
 {
-  "execution": {
-    "passed": false,
-    "full": 0,
-    "maximum_full": 8,
-    "failed": 2,
-    "unattempted": 8,
-    "boards": [
-      [
-        {
-          "layout": [
-            1,
-            1,
-            1
-          ],
-          "key": [
-            2,
-            0,
-            1
-          ],
-          "actions": [
-            null
-          ],
-          "passed": false
-        }
-      ],
-      [
-        {
-          "layout": [
-            1,
-            1,
-            1
-          ],
-          "key": [
-            2,
-            1,
-            0
-          ],
-          "actions": [
-            null
-          ],
-          "passed": false
-        }
+  "recovery": {
+    "execution": {
+      "passed": false,
+      "full": 2,
+      "maximum_full": 8,
+      "failed": 2,
+      "unattempted": 6,
+      "boards": [
+        [
+          {
+            "layout": [
+              1,
+              1,
+              1
+            ],
+            "key": [
+              2,
+              0,
+              1
+            ],
+            "actions": [
+              2,
+              0,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              1,
+              -1
+            ],
+            "key": [
+              2,
+              0,
+              1
+            ],
+            "actions": [
+              2,
+              0,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              -1,
+              1
+            ],
+            "key": [
+              2,
+              0,
+              1
+            ],
+            "actions": [
+              0
+            ],
+            "passed": false
+          }
+        ],
+        [
+          {
+            "layout": [
+              1,
+              1,
+              1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              1,
+              -1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              -1,
+              1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              -1,
+              -1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              1,
+              1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              1,
+              -1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              -1,
+              1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              -1,
+              -1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              2,
+              1,
+              0
+            ],
+            "passed": true
+          }
+        ],
+        [
+          {
+            "layout": [
+              1,
+              1,
+              1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              1,
+              -1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              -1,
+              1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              -1,
+              -1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              1,
+              1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              1,
+              -1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              -1,
+              1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              -1,
+              -1,
+              -1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          }
+        ],
+        [
+          {
+            "layout": [
+              1,
+              1,
+              1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              0,
+              2,
+              1
+            ],
+            "passed": true
+          },
+          {
+            "layout": [
+              1,
+              1,
+              -1
+            ],
+            "key": [
+              0,
+              2,
+              1
+            ],
+            "actions": [
+              1
+            ],
+            "passed": false
+          }
+        ]
       ]
-    ]
+    },
+    "stage3": "unmeasured",
+    "next": "suspend stage 3; verified machine execution",
+    "display_check_layouts_per_board": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "quality": {
+      "calls": 59,
+      "tokens": 46931,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 0,
+      "overlong": 0
+    },
+    "missing": {
+      "calls": 59,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "invalid_actions": 0,
+    "actions": {
+      "first": {
+        "requests": 21,
+        "correct": 19
+      },
+      "second": {
+        "requests": 38,
+        "correct": 38
+      }
+    },
+    "seconds": 1707.138
   },
-  "stage3": "unmeasured",
-  "next": "suspend stage 3; verified machine execution",
-  "display_check_layouts_per_board": [
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8,
-    8
-  ],
-  "quality": {
-    "calls": 2,
-    "tokens": null,
-    "length": 0,
-    "timeouts": 0,
-    "invalid": 2,
-    "overlong": 0
-  },
-  "missing": {
-    "calls": 2,
-    "notes": 0,
-    "length": 0,
-    "timeout": 0,
-    "blank": 0,
-    "overlong_notes": 0,
-    "other_stop": 0,
-    "http_error": 2
-  },
-  "invalid_actions": 2,
-  "seconds": 666.821
+  "initial": {
+    "execution": {
+      "passed": false,
+      "full": 0,
+      "maximum_full": 8,
+      "failed": 2,
+      "unattempted": 8,
+      "boards": [
+        [
+          {
+            "layout": [
+              1,
+              1,
+              1
+            ],
+            "key": [
+              2,
+              0,
+              1
+            ],
+            "actions": [
+              null
+            ],
+            "passed": false
+          }
+        ],
+        [
+          {
+            "layout": [
+              1,
+              1,
+              1
+            ],
+            "key": [
+              2,
+              1,
+              0
+            ],
+            "actions": [
+              null
+            ],
+            "passed": false
+          }
+        ]
+      ]
+    },
+    "stage3": "unmeasured",
+    "next": "suspend stage 3; verified machine execution",
+    "display_check_layouts_per_board": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "quality": {
+      "calls": 2,
+      "tokens": null,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 2,
+      "overlong": 0
+    },
+    "missing": {
+      "calls": 2,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0,
+      "http_error": 2
+    },
+    "invalid_actions": 2,
+    "actions": {
+      "first": {
+        "requests": 2,
+        "correct": 0
+      },
+      "second": {
+        "requests": 0,
+        "correct": 0
+      }
+    },
+    "seconds": 666.821
+  }
 }

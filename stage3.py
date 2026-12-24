@@ -193,6 +193,18 @@ def run(lab):
         for trial in group
         for a in trial["actions"]
     )
+    # Branch choices are requested only when the first choice was correct.
+    actions = {
+        "first": dict(requests=0, correct=0),
+        "second": dict(requests=0, correct=0),
+    }
+    for group in gate["boards"]:
+        for trial in group:
+            for step, choice in enumerate(trial["actions"]):
+                stats = actions["first" if step == 0 else "second"]
+                stats["requests"] += 1
+                stats["correct"] += choice == trial["key"][step]
+    out["actions"] = actions
     out["seconds"] = round(sum(r["elapsed"] for r in rows), 3)
     return out
 

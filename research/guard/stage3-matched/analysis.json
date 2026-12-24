@@ -1,12 +1,12 @@
 {
   "outcome": "inconclusive",
-  "observation": "Issue #362 execution gate stopped. Both first actions on two different development boards returned HTTP 500 (Metal out of memory), no model responses, eight boards unattempted. Maximum possible fully correct boards 8 of 10, below 9. The displayed procedure executed by code matched exhaustive keys on 80/80 development layouts. No practice or unseen trial took place.",
-  "alternative": "Resource contention prevented observation. No evidence about the model's ability to execute the procedure or learn. The program checks the supplied rule and rendering only.",
-  "update": "Suspend #298 Stage 3. Neither completion on the earlier #305 prompts nor mechanical verification qualifies this experiment. Zero independent tested learning claims. Do not count the gate or the historical audit.",
-  "next": "Stop this pilot under the frozen rule. Retain the verified mechanical procedure. Any future model work requires isolated memory availability and a separately authorized protocol.",
-  "counterfactual": "Nine fully correct boards would have opened the task and error-specific practice checks before any paired trial.",
-  "cost": "Two attempts, approximately 667 seconds of requests including load. No retrials. Generated tokens unknown. Zero evaluation requests.",
-  "limits": "Both errors were infrastructure failures. First request reconstructed from ffdcb63 and the server log after the client raised before writing. Second recorded directly. Concurrent local runner observed, causality not isolated. No evidence for a treatment contrast or general model failure.",
-  "credit": "Owner follow-up to #362 and #298 specify the gates and contrasts. Codex adapted after_worlds and decision_lab, implemented the displayed-rule check and proposed early termination. Gemma 4 26B reviews separately from Muse.",
+  "observation": "The #362 user-authorized rerun obtained 59/59 normal Muse responses. First actions correct 19/21. Conditional second actions 38/38 after correct first actions. All eight layouts passed on boards 2 and 3. Board 1 failed at mapping reversal (request 7), board 4 at menu reversal (59). Even six further successes would yield only 8/10, below nine. Mechanical execution matched exhaustive keys on 80/80 development layouts.",
+  "alternative": "A failure to implement the supplied strategy consistently, including code mapping or order sensitivity, remains possible even with complete outputs. The two errors differ. No single cause or general model limitation is identified.",
+  "update": "The predicted execution prerequisite failed with actual answers. The previous HTTP failures no longer explain the missed gate in this separate rerun. Suspend stage 3 as specified. No paired training or evaluation was run. Zero independent learning claims verified.",
+  "next": "Stop this pilot. Retain the mechanically verified procedure for the #298 pivot. Do not expand personalization on this evidence.",
+  "counterfactual": "Nine fully correct boards would have opened task headroom and error-specific practice checks before the unseen comparison.",
+  "cost": "Recovery only: 59 calls, 23021 input and 46931 generated tokens, 1707.138 seconds, no transport retries or invalid actions. Separately preserved initial two HTTP 500 attempts (~667 s, generation cost unknown).",
+  "limits": "The user authorized a new run after two OOMs at e5b88ce. See recovery.md for the pre-run exception to no retries. Initial attempt 1 was reconstructed from the frozen request and server log. No pooling. Stop on second failed board; six unattempted. Second choices are conditional. This gate cannot establish a treatment effect, a null effect, or an unbiased accuracy rate.",
+  "credit": "Issue #362 and owner follow-up, #298, user request to retry during a gap in concurrent sessions. Codex adapted after_worlds and decision_lab, implemented visible-rule and exhaustive checks, and specified early termination. Separate reviewer Gemma 4 26B, subject Muse.",
   "evidence": "evidence/stage3.json"
 }
