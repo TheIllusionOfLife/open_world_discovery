@@ -401,3 +401,5 @@ jobs:
           for study in transfer_*.py study_quality.py stage3.py; do
             uv run python "$study" | diff - "evidence/${study%.py}.json"
           done
+      - name: Reproduce two-assay verification under binder shifts
+        run: uv run python binder_verification.py | diff - evidence/binder_verification.json
