@@ -66,6 +66,8 @@ class Lab:
             r.update(request=req, elapsed=time.monotonic() - start)
             with self.path.open("a") as f:
                 print(json.dumps(r), file=f)
+        self.last = r
+        self.fresh = self.i >= len(self.rows)
         self.i += 1
         self.c["calls"] += 1
         self.c["tokens"] += r["tokens"] or 0

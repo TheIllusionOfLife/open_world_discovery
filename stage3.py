@@ -294,17 +294,37 @@ def compare_execution(ask):
     return dict(decision=decision, families=summaries, records=families)
 
 
+def ask_with_recovery(original, retry, prompt, n):
+    """Replay every transport failure. Stop before another live retry on OOM."""
+    answer = original.ask(prompt, n)
+    row = original.last
+    while row["reason"] == "http_500" and not row["raw"]:
+        answer = retry.ask(prompt, n)
+        row = retry.last
+        if retry.fresh and row["reason"] == "http_500":
+            raise RuntimeError("retry failed; wait for free memory, then resume")
+    return answer
+
+
 def study(live):
     past = report(False)
     if past["recovery"]["execution"]["passed"]:
         raise ValueError("fallback requires a failed gate")
     lab = Lab("stage3_delegate", live, True)
-    diagnostic = compare_execution(lab.ask)
+    retry = Lab("stage3_delegate_retry", live, True)
+    diagnostic = compare_execution(lambda p, n: ask_with_recovery(lab, retry, p, n))
     quality = lab.finish()
-    with lab.path.open() as f:
-        rows = list(map(json.loads, f))
+    retry_quality = retry.finish()
+    rows = []
+    for session in (lab, retry):
+        if session.i:
+            with session.path.open() as f:
+                rows.extend(map(json.loads, f))
     diagnostic.update(
-        quality=quality,
+        initial_requests=quality,
+        transport_retries=retry_quality,
+        known_tokens=sum(row["tokens"] or 0 for row in rows),
+        unknown_token_costs=sum(row["tokens"] is None for row in rows),
         missing=counts("lab_stage3_delegate", rows),
         seconds=round(sum(r["elapsed"] for r in rows), 3),
     )
