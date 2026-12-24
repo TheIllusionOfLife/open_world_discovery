@@ -124,3 +124,26 @@ class Execution(unittest.TestCase):
             ["lab_stage3", "lab_stage3_recovery"],
         )
         self.assertTrue(all(not c.args[0].live for c in run.call_args_list))
+
+    def test_recovery_accuracy_against_rendered_instructions(self):
+        import json
+        from collections import Counter
+
+        lab = s.Lab("stage3_recovery", False, True)
+        hits = Counter()
+        for line in lab.rows:
+            row = json.loads(line)
+            prompt = row["request"]["body"]["messages"][0]["content"]
+            self.assertEqual(row["reason"], "stop")
+            self.assertLessEqual(row["elapsed"], 900)
+            first = prompt.splitlines()[-1].startswith("Choose the first test.")
+            hit = json.loads(row["raw"]) == s.execute_rule(prompt, 2)
+            hits[first, hit] += 1
+        self.assertEqual(hits, {(True, True): 19, (True, False): 2, (False, True): 38})
+        result = s.run(lab)
+        self.assertEqual(result["actions"]["first"], dict(requests=21, correct=19))
+        self.assertEqual(result["actions"]["second"], dict(requests=38, correct=38))
+        self.assertFalse(result["execution"]["passed"])
+        self.assertEqual(result["execution"]["full"], 2)
+        self.assertEqual(result["execution"]["unattempted"], 6)
+        self.assertEqual(result["execution"]["maximum_full"], 8)
