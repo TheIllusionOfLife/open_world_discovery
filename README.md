@@ -6,6 +6,10 @@ Our first question is how to choose an experiment that distinguishes competing e
 
 The [first human pilot (Blueprint A)](human_pilot_protocol.md) brings a volunteer's advice into this setting. The [two-episode external AI pilot](frontier_second_report.md) used six local histories and two approved batches of questions. It did not find a durable advantage over replay or reflection. Broader interaction with independently evolving communities remains untested.
 
+**[交流後の単独判断と欠測の再検証](transfer_review_ja.md)** · [実行確認](evidence/stage3.json) · [予備試験の総括](after_labels_report.md) · [欠測一覧](evidence/study_quality.json)
+
+[外部情報の再検証](retest_review_ja.md) · [経験談からの検査設計](lever_review_ja.md) · [MuseとGemmaでの再検証](encore_review_ja.md)
+
 **[MuseとGemmaは助言後に検査を選べるか・20件の総括](muse_review_ja.md)** · [Plan](muse_plan.md) · [Final study](muse_final_report.md) · [Results](evidence/muse_final.json)
 
 **[異論から対立仮説と実験を作れたか・20件の総括](split_review_ja.md)** · [Plan](split_plan.md) · [Final study](split_transfer_report.md) · [Results](evidence/split_transfer.json)

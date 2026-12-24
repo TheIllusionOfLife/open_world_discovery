@@ -1,0 +1,12 @@
+{
+  "outcome": "inconclusive",
+  "observation": "Issue #362 execution gate stopped. Both first actions on two different development boards returned HTTP 500 (Metal out of memory), no model responses, eight boards unattempted. Maximum possible fully correct boards 8 of 10, below 9. The displayed procedure executed by code matched exhaustive keys on 80/80 development layouts. No practice or unseen trial took place.",
+  "alternative": "Resource contention prevented observation. No evidence about the model's ability to execute the procedure or learn. The program checks the supplied rule and rendering only.",
+  "update": "Suspend #298 Stage 3. Neither completion on the earlier #305 prompts nor mechanical verification qualifies this experiment. Zero independent tested learning claims. Do not count the gate or the historical audit.",
+  "next": "Stop this pilot under the frozen rule. Retain the verified mechanical procedure. Any future model work requires isolated memory availability and a separately authorized protocol.",
+  "counterfactual": "Nine fully correct boards would have opened the task and error-specific practice checks before any paired trial.",
+  "cost": "Two attempts, approximately 667 seconds of requests including load. No retrials. Generated tokens unknown. Zero evaluation requests.",
+  "limits": "Both errors were infrastructure failures. First request reconstructed from ffdcb63 and the server log after the client raised before writing. Second recorded directly. Concurrent local runner observed, causality not isolated. No evidence for a treatment contrast or general model failure.",
+  "credit": "Owner follow-up to #362 and #298 specify the gates and contrasts. Codex adapted after_worlds and decision_lab, implemented the displayed-rule check and proposed early termination. Gemma 4 26B reviews separately from Muse.",
+  "evidence": "evidence/stage3.json"
+}

@@ -1,0 +1,81 @@
+{
+  "execution": {
+    "passed": false,
+    "full": 0,
+    "maximum_full": 8,
+    "failed": 2,
+    "unattempted": 8,
+    "boards": [
+      [
+        {
+          "layout": [
+            1,
+            1,
+            1
+          ],
+          "key": [
+            2,
+            0,
+            1
+          ],
+          "actions": [
+            null
+          ],
+          "passed": false
+        }
+      ],
+      [
+        {
+          "layout": [
+            1,
+            1,
+            1
+          ],
+          "key": [
+            2,
+            1,
+            0
+          ],
+          "actions": [
+            null
+          ],
+          "passed": false
+        }
+      ]
+    ]
+  },
+  "stage3": "unmeasured",
+  "next": "suspend stage 3; verified machine execution",
+  "display_check_layouts_per_board": [
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8
+  ],
+  "quality": {
+    "calls": 2,
+    "tokens": null,
+    "length": 0,
+    "timeouts": 0,
+    "invalid": 2,
+    "overlong": 0
+  },
+  "missing": {
+    "calls": 2,
+    "notes": 0,
+    "length": 0,
+    "timeout": 0,
+    "blank": 0,
+    "overlong_notes": 0,
+    "other_stop": 0,
+    "http_error": 2
+  },
+  "invalid_actions": 2,
+  "seconds": 666.821
+}

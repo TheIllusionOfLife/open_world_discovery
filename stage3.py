@@ -184,6 +184,8 @@ def run(lab):
     out["quality"] = lab.finish()
     with lab.path.open() as f:
         rows = list(map(json.loads, f))
+    if any(row["tokens"] is None for row in rows):
+        out["quality"]["tokens"] = None
     out["missing"] = counts("lab_stage3", rows)
     out["invalid_actions"] = sum(
         a is None
