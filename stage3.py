@@ -197,5 +197,11 @@ def run(lab):
     return out
 
 
+def report(live):
+    initial = run(Lab("stage3", False, True))
+    recovery = run(Lab("stage3_recovery", live, True))
+    return dict(recovery=recovery, initial=initial)
+
+
 if __name__ == "__main__":
-    print(json.dumps(run(Lab("stage3", "--live" in sys.argv, True)), indent=2))
+    print(json.dumps(report("--live" in sys.argv), indent=2))
