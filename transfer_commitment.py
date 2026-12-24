@@ -97,7 +97,14 @@ def run(s, seed="commitment"):
 
 
 if __name__ == "__main__":
+    from study_quality import report as with_quality
+
     primary = run(Session("commitment", False))
     diag = "commitment_enum"
     diagnostic = run(Session(diag, "--diagnostic" in sys.argv), diag)
-    print(json.dumps(dict(primary=primary, diagnostic=diagnostic), indent=2))
+    print(
+        json.dumps(
+            with_quality(__file__, dict(primary=primary, diagnostic=diagnostic)),
+            indent=2,
+        )
+    )

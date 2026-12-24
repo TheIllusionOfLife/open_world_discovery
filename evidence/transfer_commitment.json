@@ -1276,5 +1276,25 @@
         }
       }
     ]
+  },
+  "missing_by_log": {
+    "transfer_commitment": {
+      "calls": 72,
+      "notes": 0,
+      "length": 72,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "transfer_commitment_enum": {
+      "calls": 72,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }

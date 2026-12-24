@@ -61,5 +61,34 @@
       "invalid": 0,
       "overlong": 0
     }
+  },
+  "missing_by_log": {
+    "transfer_switchback": {
+      "calls": 168,
+      "notes": 24,
+      "length": 38,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 3,
+      "other_stop": 0
+    },
+    "lab_retest361": {
+      "calls": 272,
+      "notes": 34,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "lab_switchback": {
+      "calls": 252,
+      "notes": 24,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }

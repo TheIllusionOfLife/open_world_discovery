@@ -57,5 +57,34 @@
       "invalid": 0,
       "overlong": 0
     }
+  },
+  "missing_by_log": {
+    "transfer_forecast": {
+      "calls": 108,
+      "notes": 12,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "lab_forecast": {
+      "calls": 188,
+      "notes": 12,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "forecast_completion1": {
+      "calls": 56,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }

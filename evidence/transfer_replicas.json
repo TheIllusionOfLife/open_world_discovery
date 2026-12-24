@@ -31,5 +31,25 @@
     12,
     8,
     8
-  ]
+  ],
+  "missing_by_log": {
+    "transfer_newsite": {
+      "calls": 72,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    },
+    "transfer_replicas": {
+      "calls": 108,
+      "notes": 36,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 1,
+      "other_stop": 0
+    }
+  }
 }

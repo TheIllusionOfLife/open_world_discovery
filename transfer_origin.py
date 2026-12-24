@@ -35,4 +35,11 @@ def run(s):
 
 
 if __name__ == "__main__":
-    print(json.dumps(run(Session("origin", "--live" in sys.argv)), indent=2))
+    from study_quality import report as with_quality
+
+    print(
+        json.dumps(
+            with_quality(__file__, run(Session("origin", "--live" in sys.argv))),
+            indent=2,
+        )
+    )

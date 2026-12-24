@@ -158,13 +158,18 @@ def closed(s):
 
 
 if __name__ == "__main__":
+    from study_quality import report as with_quality
+
     print(
         json.dumps(
-            dict(
-                original=run(Session("switchback", False)),
-                missing=missing(),
-                corrected=corrected(Lab("switchback", False)),
-                replication=closed(Lab("retest361", "--retest" in sys.argv, True)),
+            with_quality(
+                __file__,
+                dict(
+                    original=run(Session("switchback", False)),
+                    missing=missing(),
+                    corrected=corrected(Lab("switchback", False)),
+                    replication=closed(Lab("retest361", "--retest" in sys.argv, True)),
+                ),
             ),
             indent=2,
         )

@@ -22,5 +22,16 @@
     "timeouts": 0,
     "invalid": 0,
     "overlong": 0
+  },
+  "missing_by_log": {
+    "lab_decoder": {
+      "calls": 240,
+      "notes": 48,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }
