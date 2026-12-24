@@ -45,6 +45,8 @@ def counts(name, rows):
             "limit", float("inf")
         ):
             out["timeout"] += 1
+        elif r["reason"] == "http_500":
+            out["http_error"] = out.get("http_error", 0) + 1
         elif r["reason"] == "length":
             out["length"] += 1
         elif r["reason"] != "stop":

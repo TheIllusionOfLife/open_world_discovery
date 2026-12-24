@@ -1,0 +1,2 @@
+time=2026-12-24T16:38:57.409+09:00 level=WARN source=sched.go:1735 msg="runtime OOM detected; expiring loaded models to clear memory before next request" model=manifest:48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156 error="mlx runner failed: panic: mlx: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory). at /Users/runner/work/ollama/ollama/build/darwin-sources/_deps/mlx-c-src/mlx/c/transforms.cpp:73"
+[GIN] 2026/12/24 - 16:38:57 | 500 |    7m50s |       127.0.0.1 | POST     "/api/chat"
