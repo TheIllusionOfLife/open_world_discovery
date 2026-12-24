@@ -398,6 +398,6 @@ jobs:
       - name: Replay transfer studies and audit missing responses
         run: |
           set -eo pipefail
-          for study in transfer_*.py study_quality.py; do
+          for study in transfer_*.py study_quality.py stage3.py; do
             uv run python "$study" | diff - "evidence/${study%.py}.json"
           done

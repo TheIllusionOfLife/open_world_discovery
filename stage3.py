@@ -107,6 +107,7 @@ def execution(ask):
     return dict(
         passed=full >= 9,
         full=full,
+        maximum_full=10 - failed,
         failed=failed,
         unattempted=10 - len(boards),
         boards=boards,
