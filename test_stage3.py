@@ -1,0 +1,60 @@
+import unittest
+from itertools import product
+from unittest.mock import Mock
+
+import stage3 as s
+from after_worlds import plans, score
+
+
+class Execution(unittest.TestCase):
+    def test_common_format_and_key(self):
+        for i, layout in product(range(10), s.LAYOUTS):
+            board = s.board("execute", i, i % 2, layout)
+            self.assertEqual(len(set(board.codes)), 3)
+            oracle = max(plans(), key=lambda p: score(board.rows, p))
+            for first, bit, expected in [
+                (None, None, oracle[0]),
+                (oracle[0], 0, oracle[1]),
+                (oracle[0], 1, oracle[2]),
+            ]:
+                a = board.prompt(s.RULE, first, bit)
+                self.assertEqual(
+                    a.replace(s.RULE, "own"), board.prompt("own", first, bit)
+                )
+                self.assertIn(board.codes[expected], a)
+                self.assertEqual(
+                    board.choose(
+                        lambda p, n: board.codes[expected], s.RULE, first, bit
+                    ),
+                    expected,
+                )
+            self.assertTrue(
+                s.check_board(
+                    board, Mock(side_effect=[board.codes[k] for k in oracle])
+                )["passed"]
+            )
+        self.assertLessEqual(len(s.RULE), 240)
+        self.assertEqual(len(s.LAYOUTS), 8)
+
+    def test_failed_layout_and_futility(self):
+        for reply in ("", "11", "000", "0"):
+            ask = Mock(return_value=reply)
+            result = s.execution(ask)
+            self.assertFalse(result["passed"])
+            self.assertEqual(result["failed"], 2)
+            self.assertEqual(ask.call_count, 2)
+            self.assertEqual(result["unattempted"], 8)
+
+    def test_threshold_and_missed_branch(self):
+        def judge(board, ask):
+            return dict(passed=ask())
+
+        with unittest.mock.patch("stage3.check_board", side_effect=judge):
+            r = s.execution(Mock(side_effect=[True] * 7 + [False] + [True] * 72))
+        self.assertTrue(r["passed"])
+        self.assertEqual(r["full"], 9)
+        self.assertEqual(len(r["boards"]), 10)
+        self.assertNotEqual(
+            s.board("execute", 0, 0, s.LAYOUTS[0]).rows,
+            s.board("unseen", 0, 0, s.LAYOUTS[0]).rows,
+        )
