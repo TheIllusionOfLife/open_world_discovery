@@ -60,3 +60,26 @@ class MechanicalFallback(unittest.TestCase):
             return worst(p, n) if len(p.splitlines()) < 15 else s.execute_rule(p, n)
 
         self.assertEqual(s.compare_execution(mixed)["decision"], "below_margin")
+
+    def test_retry_only_unanswered_server_errors(self):
+        original = Mock()
+        retry = Mock()
+        original.ask.return_value = ""
+        retry.ask.return_value = "01"
+        retry.last = {"reason": "stop", "raw": '"01"'}
+        for reason, raw in [
+            ("stop", ""),
+            ("length", ""),
+            ("timeout", ""),
+            ("http_500", "some text"),
+        ]:
+            original.last = {"reason": reason, "raw": raw}
+            self.assertEqual(s.ask_with_recovery(original, retry, "same", 2), "")
+        retry.ask.assert_not_called()
+        original.last = {"reason": "http_500", "raw": ""}
+        self.assertEqual(s.ask_with_recovery(original, retry, "same", 2), "01")
+        retry.ask.assert_called_once_with("same", 2)
+        retry.last = {"reason": "http_500", "raw": ""}
+        retry.ask.return_value = ""
+        with self.assertRaisesRegex(RuntimeError, "retry"):
+            s.ask_with_recovery(original, retry, "same", 2)
