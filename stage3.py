@@ -328,7 +328,29 @@ def study(live):
         missing=counts("lab_stage3_delegate", rows),
         seconds=round(sum(r["elapsed"] for r in rows), 3),
     )
-    return dict(mechanical_fallback=diagnostic, **past)
+    provenance = {}
+    for name, key in (("aborted_gate", "initial"), ("recovered_gate", "recovery")):
+        run_info = past[key]
+        provenance[name] = dict(
+            log="lab_stage3" if key == "initial" else "lab_stage3_recovery",
+            http_errors=run_info["missing"].get("http_error", 0),
+            valid_actions=run_info["quality"]["calls"] - run_info["invalid_actions"],
+            invalid_actions=run_info["invalid_actions"],
+            used_in_mechanical_fallback=False,
+        )
+    invalid = sum(f["missing"] for f in diagnostic["families"].values())
+    provenance["mechanical_fallback"] = dict(
+        logs=[lab.path.stem, retry.path.stem],
+        http_errors=diagnostic["missing"].get("http_error", 0),
+        valid_actions=lab.i - invalid,
+        invalid_actions=invalid,
+        retry_for_request=[
+            row["request"]["i"] + 1
+            for row in rows[: lab.i]
+            if row["reason"] == "http_500" and not row["raw"]
+        ],
+    )
+    return dict(provenance=provenance, mechanical_fallback=diagnostic, **past)
 
 
 if __name__ == "__main__":

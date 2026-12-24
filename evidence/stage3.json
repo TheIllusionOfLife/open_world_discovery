@@ -1,4 +1,34 @@
 {
+  "provenance": {
+    "aborted_gate": {
+      "log": "lab_stage3",
+      "http_errors": 2,
+      "valid_actions": 0,
+      "invalid_actions": 2,
+      "used_in_mechanical_fallback": false
+    },
+    "recovered_gate": {
+      "log": "lab_stage3_recovery",
+      "http_errors": 0,
+      "valid_actions": 59,
+      "invalid_actions": 0,
+      "used_in_mechanical_fallback": false
+    },
+    "mechanical_fallback": {
+      "logs": [
+        "lab_stage3_delegate",
+        "lab_stage3_delegate_retry"
+      ],
+      "http_errors": 3,
+      "valid_actions": 24,
+      "invalid_actions": 0,
+      "retry_for_request": [
+        2,
+        4,
+        5
+      ]
+    }
+  },
   "mechanical_fallback": {
     "decision": "below_margin",
     "families": {
