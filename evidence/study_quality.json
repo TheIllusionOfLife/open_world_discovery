@@ -279,6 +279,25 @@
     "other_stop": 0,
     "http_error": 2
   },
+  "lab_stage3_delegate": {
+    "calls": 24,
+    "notes": 0,
+    "length": 0,
+    "timeout": 0,
+    "blank": 0,
+    "overlong_notes": 0,
+    "other_stop": 0,
+    "http_error": 3
+  },
+  "lab_stage3_delegate_retry": {
+    "calls": 3,
+    "notes": 0,
+    "length": 0,
+    "timeout": 0,
+    "blank": 0,
+    "overlong_notes": 0,
+    "other_stop": 0
+  },
   "lab_stage3_recovery": {
     "calls": 59,
     "notes": 0,

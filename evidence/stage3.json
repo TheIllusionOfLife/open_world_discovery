@@ -1,4 +1,446 @@
 {
+  "mechanical_fallback": {
+    "decision": "below_margin",
+    "families": {
+      "order": {
+        "machine": 1.0,
+        "fixed": 0.8425,
+        "swapped": 0.5,
+        "hybrid": 0.9879166666666667,
+        "gain_pp": 1.20833333,
+        "missing": 0,
+        "same_first": 11
+      },
+      "vote": {
+        "machine": 0.95,
+        "fixed": 0.8425,
+        "swapped": 0.55,
+        "hybrid": 0.9412499999999999,
+        "gain_pp": 0.875,
+        "missing": 0,
+        "same_first": 11
+      }
+    },
+    "records": {
+      "order": [
+        {
+          "machine_plan": [
+            0,
+            1,
+            2
+          ],
+          "hybrid_plan": [
+            0,
+            1,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.815,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            0,
+            1,
+            2
+          ],
+          "hybrid_plan": [
+            0,
+            1,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.82,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            1,
+            0,
+            2
+          ],
+          "hybrid_plan": [
+            1,
+            0,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.825,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            2,
+            1,
+            0
+          ],
+          "hybrid_plan": [
+            2,
+            1,
+            0
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.83,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            1,
+            0,
+            2
+          ],
+          "hybrid_plan": [
+            1,
+            0,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.835,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            2,
+            0,
+            1
+          ],
+          "hybrid_plan": [
+            2,
+            0,
+            1
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.84,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            0,
+            1,
+            2
+          ],
+          "hybrid_plan": [
+            0,
+            1,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.845,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            0,
+            1,
+            2
+          ],
+          "hybrid_plan": [
+            0,
+            1,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.85,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            1,
+            2,
+            0
+          ],
+          "hybrid_plan": [
+            0,
+            2,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 0.855,
+          "fixed": 0.855,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            2,
+            0,
+            1
+          ],
+          "hybrid_plan": [
+            2,
+            0,
+            1
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.86,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            1,
+            0,
+            2
+          ],
+          "hybrid_plan": [
+            1,
+            0,
+            2
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.865,
+          "swapped": 0.5
+        },
+        {
+          "machine_plan": [
+            2,
+            0,
+            1
+          ],
+          "hybrid_plan": [
+            2,
+            0,
+            1
+          ],
+          "machine": 1.0,
+          "hybrid": 1.0,
+          "fixed": 0.87,
+          "swapped": 0.5
+        }
+      ],
+      "vote": [
+        {
+          "machine_plan": [
+            0,
+            1,
+            2
+          ],
+          "hybrid_plan": [
+            0,
+            1,
+            2
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.815,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            0,
+            2,
+            1
+          ],
+          "hybrid_plan": [
+            0,
+            2,
+            1
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.82,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            1,
+            0,
+            2
+          ],
+          "hybrid_plan": [
+            1,
+            0,
+            2
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.825,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            2,
+            1,
+            0
+          ],
+          "hybrid_plan": [
+            2,
+            1,
+            0
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.83,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            1,
+            2,
+            0
+          ],
+          "hybrid_plan": [
+            1,
+            2,
+            0
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.835,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            2,
+            0,
+            1
+          ],
+          "hybrid_plan": [
+            2,
+            0,
+            1
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.84,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            0,
+            2,
+            1
+          ],
+          "hybrid_plan": [
+            2,
+            1,
+            1
+          ],
+          "machine": 0.95,
+          "hybrid": 0.845,
+          "fixed": 0.845,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            0,
+            2,
+            1
+          ],
+          "hybrid_plan": [
+            0,
+            2,
+            1
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.85,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            1,
+            0,
+            2
+          ],
+          "hybrid_plan": [
+            1,
+            0,
+            2
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.855,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            2,
+            0,
+            1
+          ],
+          "hybrid_plan": [
+            2,
+            0,
+            1
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.86,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            1,
+            0,
+            2
+          ],
+          "hybrid_plan": [
+            1,
+            0,
+            2
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.865,
+          "swapped": 0.55
+        },
+        {
+          "machine_plan": [
+            2,
+            1,
+            0
+          ],
+          "hybrid_plan": [
+            2,
+            1,
+            0
+          ],
+          "machine": 0.95,
+          "hybrid": 0.95,
+          "fixed": 0.87,
+          "swapped": 0.55
+        }
+      ]
+    },
+    "initial_requests": {
+      "calls": 24,
+      "tokens": 26401,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 3,
+      "overlong": 0
+    },
+    "transport_retries": {
+      "calls": 3,
+      "tokens": 4665,
+      "length": 0,
+      "timeouts": 0,
+      "invalid": 0,
+      "overlong": 0
+    },
+    "known_tokens": 31066,
+    "unknown_token_costs": 3,
+    "missing": {
+      "calls": 27,
+      "notes": 0,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0,
+      "http_error": 3
+    },
+    "seconds": 2290.193
+  },
   "recovery": {
     "execution": {
       "passed": false,
