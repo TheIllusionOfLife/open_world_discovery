@@ -69,5 +69,16 @@
         "C": "Prioritize high-information splits, prune unlikely branches early, exploit symmetry and monotonicity, use quick bounds to discard dominated options, accept good feasible tree before time expires."
       }
     ]
+  },
+  "missing_by_log": {
+    "after_notes": {
+      "calls": 28,
+      "notes": 28,
+      "length": 0,
+      "timeout": 0,
+      "blank": 0,
+      "overlong_notes": 0,
+      "other_stop": 0
+    }
   }
 }

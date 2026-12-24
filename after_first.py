@@ -52,4 +52,4 @@ def run(s):
 
 
 if __name__ == "__main__":
-    main(run)
+    main(run, study="after_first")
