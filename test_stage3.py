@@ -96,3 +96,10 @@ class Execution(unittest.TestCase):
             self.assertIsNone(row["tokens"])
             self.assertEqual(lab.finish()["invalid"], 1)
             self.assertEqual(s.counts("lab_stage3", [row])["http_error"], 1)
+
+    def test_bound_does_not_count_unattempted_as_wrong(self):
+        failed = s.execution(Mock(return_value=""))
+        self.assertEqual(failed["maximum_full"], 8)
+        self.assertEqual(failed["full"], 0)
+        self.assertEqual(failed["unattempted"], 8)
+        self.assertEqual(s.execution(s.execute_rule)["maximum_full"], 10)
