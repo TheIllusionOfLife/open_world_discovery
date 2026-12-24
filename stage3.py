@@ -113,6 +113,65 @@ def execution(ask):
     )
 
 
+def execute_rule(prompt, n):
+    """Check the supplied procedure from visible text, without board metadata."""
+    lines = prompt.splitlines()
+    if n != 2 or len(lines) < 5 or lines[0] != "Private strategy: " + RULE:
+        raise ValueError("expected the instructed task")
+    names = lines[2].split()[:3]
+    data = []
+    for line in lines[3:-1]:
+        *values, y, w = map(int, line.split())
+        data.append((dict(zip(names, values, strict=True)), y, w))
+    task, menu = lines[-1].split(" Options: ")
+    options = dict(x.split("=") for x in menu.split(".")[0].split(", "))
+
+    def correct(rows, test):
+        return sum(
+            max(
+                sum(w for bits, y, w in rows if bits[test] == v and y == pred)
+                for pred in (0, 1)
+            )
+            for v in (0, 1)
+        )
+
+    def adaptive(first):
+        return sum(
+            max(
+                correct([r for r in data if r[0][first] == v], second)
+                for second in names
+                if second != first
+            )
+            for v in (0, 1)
+        )
+
+    if task.startswith("Choose the first"):
+        choice = max(options, key=adaptive)
+    else:
+        first, info = task.removeprefix("First test ").split(", ", 1)
+
+        def follow(second):
+            return sum(
+                correct([r for r in data if r[0][first] == v], second)
+                for v in (0, 1)
+                if info.startswith(("result hidden", f"result {v}."))
+            )
+
+        choice = max(options, key=follow)
+    return options[choice]
+
+
+def verify_display():
+    """Implementation check only. No learner data, no unobserved-board fill."""
+    return [
+        sum(
+            check_board(board("execute", i, i % 2, layout), execute_rule)["passed"]
+            for layout in LAYOUTS
+        )
+        for i in range(10)
+    ]
+
+
 def run(lab):
     gate = execution(lab.ask)
     out = dict(execution=gate, stage3="unmeasured")
@@ -120,6 +179,7 @@ def run(lab):
         out["next"] = "task gate"
     else:
         out["next"] = "suspend stage 3; verified machine execution"
+    out["display_check_layouts_per_board"] = verify_display()
     out["quality"] = lab.finish()
     with lab.path.open() as f:
         rows = list(map(json.loads, f))
