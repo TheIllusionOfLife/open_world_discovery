@@ -33,3 +33,11 @@ class Quality(unittest.TestCase):
             parent = q.parent(file.stem)
             report = json.loads(file.with_name(parent + ".json").read_text())
             self.assertEqual(report["missing_by_log"][file.stem], data[file.stem])
+
+    def test_after_results_keep_original_scoring_and_log_counts(self):
+        for file in Path("evidence").glob("after_*.jsonl"):
+            result = json.loads(file.with_suffix(".json").read_text())
+            self.assertIn("result", result)
+            self.assertEqual(
+                result["missing_by_log"][file.stem], q.audit(file.stem)[file.stem]
+            )
