@@ -1,0 +1,62 @@
+import unittest
+from collections import Counter
+from unittest.mock import Mock
+
+import stage3 as s
+from after_worlds import plans, score
+
+
+class MechanicalFallback(unittest.TestCase):
+    def test_balance_and_invariants(self):
+        prompts = set()
+        for family in (0, 1):
+            for start in (0, 6):
+                names, codes, positions = Counter(), Counter(), Counter()
+                for i in range(start, start + 6):
+                    b = s.delegation_board(i, family)
+                    prompts.add(b.prompt(s.RULE))
+                    a = b.choose(s.execute_rule, s.RULE)
+                    names[a] += 1
+                    codes[b.codes[a]] += 1
+                    positions[b.menu.index(a)] += 1
+                    for root in range(3):
+                        ask = Mock(return_value=b.codes[root])
+                        r = s.paired_choice(b, ask)
+                        ask.assert_called_once_with(b.prompt(s.RULE), 2)
+                        self.assertEqual(
+                            r["hybrid"],
+                            max(score(b.rows, t) for t in plans() if t[0] == root),
+                        )
+                        self.assertEqual(
+                            r["machine"], max(score(b.rows, t) for t in plans())
+                        )
+                        self.assertEqual(
+                            r["fixed"],
+                            max(score(b.rows, t) for t in plans() if t[1] == t[2]),
+                        )
+                for c in names, codes, positions:
+                    self.assertEqual(sorted(c.values()), [2, 2, 2])
+        self.assertEqual(len(prompts), 24)
+
+    def test_no_loss_and_missing(self):
+        perfect = s.compare_execution(s.execute_rule)
+        self.assertEqual(perfect["decision"], "below_margin")
+        for f in perfect["families"].values():
+            self.assertEqual(f["gain_pp"], 0)
+        bad = Mock(return_value="11")
+        missing = s.compare_execution(bad)
+        self.assertEqual(bad.call_count, 24)
+        self.assertEqual(missing["decision"], "inconclusive")
+        for f in missing["families"].values():
+            self.assertIsNone(f["gain_pp"])
+
+    def test_requires_both_families(self):
+        def worst(p, n):
+            return "01" if s.execute_rule(p, n) != "01" else "00"
+
+        self.assertEqual(s.compare_execution(worst)["decision"], "validate_full")
+
+        def mixed(p, n):
+            return worst(p, n) if len(p.splitlines()) < 15 else s.execute_rule(p, n)
+
+        self.assertEqual(s.compare_execution(mixed)["decision"], "below_margin")
