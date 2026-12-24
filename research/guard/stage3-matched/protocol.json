@@ -1,0 +1,30 @@
+{
+  "alternatives": "Reuse #364 binary reporter selection or run the full pilot without a competence check. Neither separates execution from learning on these new tasks.",
+  "basis": "#362 owner reply 8024862844 supersedes the stopped 20-study series. #305 rerun 24/24 submissions per arm only. #361 blank forecasts invalidate the proposed mechanism. #363 and #364 used different tasks. #298 stage 3 remains unmeasured.",
+  "budget": "Muse Glimmer 1.5 30B low 48d59e0e5f2d, Ollama 0.40.25, seed 1214001, T0, 4096 tokens, context 8192, 900s per request. Closed two-bit choices, open practice plans and notes. At most 240 execution (first and both branches), 12 practice, 36 notes and 288 evaluation calls. No retries. Gemma 4 26B independent reviewer only, no second subject until Muse qualifies.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Identical actual four-test practice and performance feedback. Equal word-count prompts and calls. Permute C questions bijectively for B without identical questions. Carry only own general strategy <=240 chars. Common weighted-majority predictor uses true observations. Compare best fixed, balance and immediate gain with optimal follow-up, advance commitment with same first, and exchange both binary branch actions.",
+  "discrimination": "Only matched practice plus a nonidentical yoked question and follow-up with communication removed isolates error specificity. Compare actual versus switched branch evidence and precommitment to distinguish adaptive benefit from fixed plans.",
+  "key": "stage3-matched-362",
+  "kind": "hypothesis",
+  "metric": "Unseen expected target accuracy over weighted hidden rows. Report paired C-A,C-B,B-A in points and SD, swap and pre contrasts, lost optimal plans and costs. If eligible fix confirmation n as max ceil((2.2414*paired SD in points/3)^2) across primary contrasts before new data.",
+  "prediction": "Error-matched C beats A and B in both families, both contrasts shrink under swapped observations and C gains more than A over advance commitment. Predict >=9/10 fully correct instructed boards.",
+  "question": "#362 交流後の未見予測で、本人の誤りに合わせた問いは単独練習と別履歴向けの問いの再利用をともに上回るか？",
+  "reject": "No escalation if either primary contrast is nonpositive in either family or either observation test fails. Any missing pilot actions or invalid notes make direction inconclusive. Gate failures leave learning unmeasured.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "stage3.py"
+  ],
+  "rival": "A generic reflection or replay works just as well. Apparent gains could be fixed label preferences, extra practice, or inability to execute at all.",
+  "split": "New seeded order-dependent faults and noisy interacting votes. Separate execution and unseen seeds. 10 calibration boards alternating families, 8 crossed column, code assignment and menu reversals each. Same prompts and decoding as evaluation, only an explicit general procedure in the private note slot. 12 unselected balanced unseen boards per family. Practice uses 12 independent weighted random truth tables.",
+  "stop": "#298 decision: if <9/10 boards correct in every layout and both branches, suspend stage 3 for verified machine execution. Stop when two boards fail, short-circuit failed boards. Count blank, timeout, truncation, invalid and excess length as failures. Before practice require per-family adaptive margins >=5pt vs best fixed and >=3pt vs both simple baselines, fixed name/letter/position and majority at chance. Before pilot require completed suboptimal practice and distinct B/C for all 12, otherwise redesign. If B matches C within 1pt and both beat A prefer retrieval. No confirmation in this PR.",
+  "unit": "12 independently seeded practice histories paired across A solo, B useful prompt from another history, C error-specific reflection. Average two new families within history. No credit for gates, layouts or rescoring."
+}
