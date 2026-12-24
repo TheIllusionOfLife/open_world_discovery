@@ -1,0 +1,30 @@
+{
+  "alternatives": "Repeating the learning gate would violate the stop. Reformatting synthetic menus tests execution again. Real shift and a limited assay budget isolate applicability.",
+  "basis": "After #365's execution failure #362 suspends personalization. Delegating every first action gained only 1.208 and 0.875 points despite losses of 14.5 and 10.5 on two tables. #298 calls for preventing misapplication. Here even a perfectly executed rule can transfer badly. Test where to spend scarce verification labels on actual strength measurements.",
+  "budget": "Two distinct target mix means revealed per selection, no refit or LLM subject. Fit four source OLS predictors with intercept and seven materials, adding respectively nothing, c/w, (c+s+f)/w, w/(c+s+f). Round predictions to six decimals before decisions. Tie by listed rule then hash order for mixes.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "First pick maximum predicted range. Adaptive second maximizes absolute gap of the two closest to first truth. Fixed second uses next largest full range. Also exact uniform unordered pairs, same first plus uniform remaining second, zero-label prediction mean and hindsight best single rule on test. For each pair select minimum summed squared assay error over all four. Report selected rules, winner frequencies, individual errors and regret. Rank by squared errors in integer millionths of MPa. Report a first-observation permutation control (all pool labels as surrogate first feedback for routing only, true pair labels for scoring), plus label-free source winner by leave-one-source-family-out macro RMSE refitted on full source.",
+  "discrimination": "Only adaptive versus fixed lets the observed label redirect assay two given identical first, candidates and selector. Random second controls targeting and averaging checks if selecting a single procedure is warranted.",
+  "key": "binder-verification",
+  "kind": "hypothesis",
+  "metric": "Mean of four family test RMSEs in MPa. Uniform controls average RMSE over pairs. Report paired gains (comparator minus adaptive) and strict wins on unrounded RMSE. Oracle for diagnostic headroom only.",
+  "prediction": "Choosing a second assay to separate the two closest rules after the first label reduces macro test RMSE by >=0.20 MPa versus BOTH precommitted maximum spread and exact mean uniform pairs, wins strictly against each on >=3/4 families and beats the zero-label equal ensemble in macro RMSE. Also require positive macro gains versus both uniform-second and permuted-feedback routing and the source winner to attribute gains to informed verification.",
+  "question": "材料が変わったとき、1件目の実測で候補を絞って次の検証先を選ぶと、予測式の誤用を減らせるか",
+  "reject": "Reject this finite decision rule on any missed condition. 0.20 MPa is a research allocation threshold (about 3% of the prior ~7 MPa error), not a safety tolerance or significance test.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "binder_verification.py"
+  ],
+  "rival": "Extreme disagreements can reflect unrepresentative outliers. A fixed pair, uniform pairs or simple averaging may transfer as well as tailoring a second assay to the first result.",
+  "split": "Use shake_lab.data() and mix(), only age 28. Average replicates per mix, use the rounded seven predictors. Hold out each entire family in turn. Within each target sort by sha256(('binder-v1/'+str(mix)).encode()). First floor(n/2) are assay pool, remaining mixes are untouched by selection in this fold. Fit only on all other families.",
+  "stop": "Score all families once. Missing/nonfinite data or fewer than two pool mixes or empty test makes study inconclusive. If supported consider independent validation of targeted verification for #298. Otherwise stop this policy and keep Stage 3 suspended. No design simulation credited.",
+  "unit": "Four held-out binder families (slag present x fly ash present), macro average. One mean 28-day label per rounded mix. Source sets overlap. No independent replication, prior repository use, no prospective or learning inference."
+}
