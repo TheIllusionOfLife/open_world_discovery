@@ -83,3 +83,45 @@ class MechanicalFallback(unittest.TestCase):
         retry.ask.return_value = ""
         with self.assertRaisesRegex(RuntimeError, "retry"):
             s.ask_with_recovery(original, retry, "same", 2)
+
+    def test_trace_valid_first_actions_separately_from_aborted_run(self):
+        import json
+        from pathlib import Path
+
+        out = s.study(False)
+        audit = out["provenance"]
+        self.assertEqual(audit["aborted_gate"]["http_errors"], 2)
+        self.assertEqual(audit["recovered_gate"]["valid_actions"], 59)
+        fallback = audit["mechanical_fallback"]
+        self.assertEqual(fallback["valid_actions"], 24)
+        self.assertEqual(fallback["invalid_actions"], 0)
+        self.assertEqual(fallback["http_errors"], 3)
+        self.assertEqual(fallback["retry_for_request"], [2, 4, 5])
+        folder = Path("evidence")
+        first = list(
+            map(
+                json.loads,
+                (folder / "lab_stage3_delegate.jsonl").read_text().splitlines(),
+            )
+        )
+        retries = list(
+            map(
+                json.loads,
+                (folder / "lab_stage3_delegate_retry.jsonl").read_text().splitlines(),
+            )
+        )
+        for n, r in zip(fallback["retry_for_request"], retries, strict=True):
+            self.assertEqual(first[n - 1]["reason"], "http_500")
+            self.assertEqual(first[n - 1]["request"]["body"], r["request"]["body"])
+            first[n - 1] = r
+        self.assertEqual(len(first), 24)
+        for i, row in enumerate(first):
+            self.assertEqual(row["reason"], "stop")
+            self.assertLessEqual(row["elapsed"], 900)
+            b = s.delegation_board(i // 2, i % 2)
+            selected = b.codes.index(json.loads(row["raw"]))
+            rec = out["mechanical_fallback"]["records"][("order", "vote")[i % 2]][
+                i // 2
+            ]
+            self.assertEqual(selected, rec["hybrid_plan"][0])
+            self.assertAlmostEqual(rec["hybrid"], score(b.rows, rec["hybrid_plan"]))
