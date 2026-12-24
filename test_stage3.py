@@ -58,3 +58,20 @@ class Execution(unittest.TestCase):
             s.board("execute", 0, 0, s.LAYOUTS[0]).rows,
             s.board("unseen", 0, 0, s.LAYOUTS[0]).rows,
         )
+
+    def test_mechanical_rule_from_displayed_text(self):
+        for i, layout in product(range(10), s.LAYOUTS):
+            b = s.board("execute", i, i % 2, layout)
+            self.assertTrue(s.check_board(b, s.execute_rule)["passed"])
+            first = b.choose(s.execute_rule, s.RULE)
+            self.assertIsNotNone(b.choose(s.execute_rule, s.RULE, first, None))
+        with self.assertRaises(ValueError):
+            s.execute_rule("not a board", 2)
+
+    def test_invalid_choice_not_imputed(self):
+        b = s.board("execute", 0, 0, s.LAYOUTS[0])
+        first = b.choose(s.execute_rule, s.RULE)
+        answer = b.codes[first]
+        r = s.check_board(b, Mock(side_effect=[answer, answer, "11"]))
+        self.assertEqual(r["actions"], [first, None, None])
+        self.assertFalse(r["passed"])
