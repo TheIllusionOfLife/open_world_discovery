@@ -403,3 +403,5 @@ jobs:
           done
       - name: Reproduce two-assay verification under binder shifts
         run: uv run python binder_verification.py | diff - evidence/binder_verification.json
+      - name: Replay external transfer of archived equations
+        run: uv run python external_formulas.py | diff - evidence/external_formulas.json
