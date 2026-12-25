@@ -41,3 +41,7 @@ for study in external_formulas recipient_fit archive_value; do
   uv run python "$study.py" | diff - "evidence/$study.json"
 done
 ```
+
+## 初回レビューへの回答
+
+258427b への初回判定は「前件と同じ問いで0勝・改善ゼロ」だった。[前件の事前計画](../recipient-fit/protocol.json)では対象データの正解を使って式を選ぶことを明示的に禁じた。各履歴で決まった式の係数だけを推定した前件に対し、今回は履歴をまたいだ候補集から受け手が式を選ぶ。本人向けの効果がなくても、蓄積した記録全体を検索する価値が残る可能性がある。候補集同士の比較は[前件の判断](../recipient-fit/analysis.json)の次の問いに記載され、測定は今回初めて行った。0勝・改善ゼロは近い配合を除いた追加検証に該当し、主比較は2勝・4同点だった。
