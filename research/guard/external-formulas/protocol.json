@@ -1,0 +1,30 @@
+{
+  "alternatives": "Do not spend more assays on #366's nearly interchangeable rules. Testing stage 3 again violates #362. The alternative of scoring more internal splits cannot test external transfer.",
+  "basis": "#366 rejected adaptive verification of four similar rules, with oracle gain 0.029 MPa. Do not retry label-guided verification. #109 saw 0.105 MPa vs continuation and 0.065 vs borrowed prompts on an internal test, but only 0.016 vs a reference. Test portability of archived work itself on another data collection, the #298 reuse pivot.",
+  "budget": "No target labels for training or selection. Six arms x eight source OLS fits with identical inputs except feature. Existing Gemma records, no subject inference. Use original intercept, seven materials, age and log1p(age), one archived feature. Round predictions to 8 decimals before scoring.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Continue, other, reference required. Report noise and linear, paired history shifts, external mix leave-one-out gain ranges, matched original test day-28 errors and whole original test reproduction. Check authorship via shake_audit.rebuild. Report whether fewer than one half of eligible mixes benefit for each comparison (average squared error per mix).",
+  "discrimination": "All historical training, feature decisions and interactions ended before the external table was introduced. Compare what transfers from differently prompted searches holding fitting and target information fixed. This is external prediction with executed artifacts, not replay of previous scores.",
+  "key": "external-formulas",
+  "kind": "hypothesis",
+  "metric": "Compute per-history test RMSE (MPa), then arithmetic mean across all eight, gain = comparator minus personal. No target adaptation. Any unavailable formula or malformed measurement invalidates the comparison.",
+  "prediction": "Mean per-history RMSE for personal improves by >=0.05 MPa over BOTH continued search and borrowed letters (other) on external 28-day strengths and strictly beats reference on mean RMSE. 0.05 is the #109 research margin.",
+  "question": "本人向けの問いから残った式は、別の実測データでも追加測定なしに強度予測を改善するか",
+  "reject": "Any failed comparison rejects adoption on this finite transfer. No inference about continued independent judgment. No significance claim.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "external_formulas.py"
+  ],
+  "rival": "A feature chosen after a tailored question may encode dataset or age patterns that do not survive a shift to new mixtures. A generic library or a borrowed message may be sufficient.",
+  "split": "Original shake_lab.split(i) training rows only per history, exact frozen expressions from shake_holdout.choices(). UCI Concrete Slump Test 182, all 103 rows excluding any 7-component mix within max absolute 10 kg/m3 of any original rounded mix (102 eligible by input-only audit). Age 28 fixed. No target strength or fresh-state outcomes used to fit, choose or calibrate. Sensitivity exclusion radius 20.",
+  "stop": "One pass. If successful retain this library for external reuse research under #298. Otherwise do not promote zero-label reuse. Keep learning pilot suspended.",
+  "unit": "External mix, one target per recipe. Eight matched historical fits on overlapping training data are paired scenarios, not independent samples. One external collection from the same author."
+}
