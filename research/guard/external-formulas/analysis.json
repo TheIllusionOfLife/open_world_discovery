@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Personal minus continued search RMSE changed from -0.10515 MPa on the original 227 test rows (-0.05985 on its 90 day-28 rows) to +0.16217 on the external 102 mixes. External mean per-history RMSE personal 5.98568, continue 5.82351, other 5.93250, noise 5.78507, linear 5.92492, reference 5.99030. Personal gains -0.16217 and -0.05318 miss both +0.05 requirements. It beats reference by 0.00462. Only 31 and 30 of 102 mixes improve over continue and other by history-averaged squared error.",
+  "alternative": "Matching source age leaves an internal benefit. Omitting any one target mix preserves the disadvantage vs continue (-0.1666 to -0.1439 MPa) and other (-0.0549 to -0.0505). The radius-20 subset (97) agrees. The disadvantage vs other is sensitive to training history 5, with a gain of -0.5477 there but 3 small positive differences and 4 ties elsewhere. Feature quality and coefficient transport are entangled.",
+  "update": "Reject zero-label deployment of these tailored artifacts for #298 on this collection. No conclusion about stage 3 or about all forms of shared knowledge.",
+  "next": "Can a recipient recover an advantage from the archived feature structure alone by estimating its own coefficients, compared with recalibrating source predictions and fitting the same local controls?",
+  "counterfactual": "If both gains cleared 0.05 and reference was beaten, prioritize independent zero-label replication rather than local fitting.",
+  "cost": "No target fitting labels or fresh subject inference. Six methods and eight paired histories. Reused archived Gemma records, audited choices from raw logs. No missing formulas or measurements. One overlap removed. Sensitivity and source calculations are not additional units.",
+  "limits": "Same dataset author, external observational collection, no independent lab claim. The 8 source histories share labels. Prompt content differs. Original results already known. This is transfer of executed equations, not evidence of learning by an AI.",
+  "credit": "Codex specified external transfer after #366. Earlier Gemma 4 searches used Codex letters. I-Cheng Yeh UCI Concrete Slump Test, CC BY 4.0. No LLM subject in this experiment. Local reviewer Gemma shares the historical generator family.",
+  "evidence": "evidence/external_formulas.json"
+}
