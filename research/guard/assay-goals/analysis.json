@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "After disconnection, equal-type mean gain +2.376 pp vs solo, +2.251 vs frequency-matched replay, +4.538 vs the student's modal constant. Red guided/solo/replay 64.888/61.501/62.975%, white 66.824/65.459/64.235%. Hindsight goal-conditioned ceiling exceeds best fixed by 5.782/5.795 pp red/white. All exploratory requirements passed, below 3 pp. Guided beats replay in 6/12 and 9/12 histories. Best fixed in red 66.412% exceeds guided.",
+  "alternative": "The peer's own recommendations score 70.323/72.393%. A student can retain the goal-action association without learning causal assay value. Success may reflect copying through exposure or tie biases, not use of practice feedback.",
+  "update": "Unlike #370, target-specific input has a measurable post-contact advantage over matched exposure under the prespecified criteria. This warrants testing mechanism, not claiming scientific independence or fixed-weight transfer.",
+  "next": "Are true outcome-action associations necessary for the guided advantage, or is copying the teacher's practice frequencies sufficient?",
+  "counterfactual": "Failure would prioritize measuring teacher competence and the uptake bottleneck, not attributing a mechanism to a gain.",
+  "cost": "Same 24 histories of 32 training cases. One assay and its reward per case. 16 recommendations per history. Peer saw complete panels on 271 red and 790 white, reference 406/1185. Test one assay per goal. All four goals scored on each of 294/1592 held mixes. No missing.",
+  "limits": "Retrospective real laboratory measurements. Same panels as #370, different endpoint choices. No external validation. Shared teacher and test within type, paired history ranges cross zero. Trainable policy, not LLM stage 3.",
+  "credit": "Codex introduced target variation after #370. Cortez et al., UCI Wine Quality CC BY 4.0. Gemma independently reviews.",
+  "evidence": "evidence/assay_goals.json"
+}
