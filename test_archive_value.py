@@ -18,12 +18,24 @@ class ArchiveTest(unittest.TestCase):
             self.assertEqual(len(items), 13)
         items = av.originals()
         self.assertEqual(len(items), 15)
-        for i, j in [(7, 3), (9, 1), (12, 6)]:
+        self.assertIn(items[2], archive)
+        self.assertNotIn(items[6], archive)
+        ratios7 = [feature(items[6], x) / feature(items[2], x) for x in external()]
+        self.assertGreater(max(ratios7) - min(ratios7), 0.02)
+        for i, j in [(9, 1), (12, 6)]:
             self.assertNotIn(items[i - 1], archive)
             factors = [
                 feature(items[i - 1], x) / feature(items[j - 1], x) for x in external()
             ]
             self.assertAlmostEqual(max(factors), min(factors))
+
+    def test_restore_seventh_without_changing_primary(self):
+        primary, _ = av.libraries()
+        swapped, full = av.sensitivity_libraries()
+        items = av.originals()
+        self.assertEqual(set(full), set(primary) | {items[6]})
+        self.assertEqual(len(full), 14)
+        self.assertEqual(swapped, [x for x in full if x != items[2]])
 
     def test_inner_partitions_are_complete_and_separate(self):
         train, held = next(folds(external()))
