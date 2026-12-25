@@ -1,0 +1,30 @@
+{
+  "alternatives": "Another personalization prompt would ignore #362. Choosing an archive winner directly on external outcomes would leak the target. Comparing equal-size libraries asks whether past interaction records add anything under a common selector.",
+  "basis": "Does the accumulated formula archive provide incremental predictive value over a matched simple library of hand-specified ratios when a recipient must select locally, or is the benefit obtainable without that history?",
+  "budget": "Same 85 labeled mixes per outer fit (fewer in sensitivity), 13 candidate fits per inner fold per side, identical training and OLS projectors, no extra observations, letters, subject LLM calls or target-driven feature creation. Diagnostic fits after selection have no influence on deployed score.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Archive = unique strings without spaces, first occurrence in shake_withdraw.ARMS then history order from choices(), dropping 1-based positions 7,9,12 of the 15 unique expressions because equivalent at fixed age to 3,1,6. Compare to 12 ratios for X in c,c+s,c+f,c+s+f in order and within X use X/w, X/(w+p), w/X. Allow shared features, report exact choices. Same additional linear fallback (0) first on each side. Also fixed binder/water and linear. Report equal average predictions of each library's twelve nonlinear fits. Report hindsight best per fold including fallback.",
+  "discrimination": "Unlike the per-history comparison in #368, this tests retrieval from pooled trajectories in competition with a procedural alternative needing no histories at selection time. Nested validation removes access to outer outcomes by the selector. Hand-designed ratios are informed by the earlier work, not a blind independent control.",
+  "key": "archive-value",
+  "kind": "hypothesis",
+  "metric": "Minimize sum of validation squared errors over all inner cases, predictions rounded to eight decimals, ties by list order. Pool held squared errors across mixes before square root. Gain = ratio RMSE minus archive RMSE. Wins use per-block RMSE. Regret = selected pooled RMSE minus pooled foldwise oracle RMSE.",
+  "prediction": "Local selection from the archive lowers pooled out-of-fold RMSE by >=0.05 MPa vs matched simple ratios, wins strictly on >=4/6 held blocks, beats local linear and the fixed binder/water feature, and retains positive gain over ratios under neighbor exclusion. Threshold carried from #367.",
+  "question": "受け手が式を選べる場合、過去の探索で蓄積した式は同数の単純な比より予測を改善するか",
+  "reject": "Reject adopting archive retrieval on any failed condition. Report best achievable per-block RMSE and validation regret for both sets as diagnostics, never as a deployable strategy. No claim of equivalence.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "archive_value.py"
+  ],
+  "rival": "The nonlinear gain in #368 might be available from obvious ratios. Alternatively the archive may contain better equations but local validation may fail to identify them.",
+  "split": "Reuse recipient_fit.folds on external(10), also repeat with exclusion=20. Within each outer training set, sort by sha256(('retrieve-v1/'+str(mix(r))).encode()) and distribute round-robin into five validation blocks. Never consult held labels for selection. Refit selected expression on full outer training data.",
+  "stop": "One pass. Stop at the 3-claim audit for #298. Only if all thresholds pass recommend testing archive selection on independent data. Otherwise do not expand the current library. Missing, invalid inputs or any inner training set under 12 render this inconclusive. No stage 3 claim.",
+  "unit": "102 previously observed UCI external mixes (no new replication), one outer prediction per mix, six dependent blocks. Candidate libraries and folds are not independent observations."
+}
