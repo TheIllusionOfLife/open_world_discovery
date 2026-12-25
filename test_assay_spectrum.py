@@ -14,9 +14,12 @@ class TestSpectra(unittest.TestCase):
     def test_held_band_cannot_change_training(self):
         _, teacher, train, _ = split()
         for t in GOALS:
-            flip = lambda rows: [
-                tuple(1 - v if j == t else v for j, v in enumerate(r)) for r in rows
-            ]
+
+            def flip(rows):
+                return [
+                    tuple(1 - v if j == t else v for j, v in enumerate(r)) for r in rows
+                ]
+
             self.assertEqual(
                 trial(teacher, train[:4], t, 7),
                 trial(flip(teacher), flip(train[:4]), t, 7),
