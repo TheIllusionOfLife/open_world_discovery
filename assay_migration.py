@@ -2,7 +2,6 @@
 
 from collections import Counter
 import json
-from statistics import mean
 from assay_goals import (
     COLORS,
     INDEX,
