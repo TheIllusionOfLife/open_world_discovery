@@ -1,0 +1,30 @@
+{
+  "alternatives": "Collecting new letters ignores the execution stop. Discarding the library now conflates coefficient transport and feature usefulness. An intercept alone would leave scale as a confound.",
+  "basis": "Can a recipient recover an advantage from the archived feature structure alone by estimating its own coefficients, compared with recalibrating source predictions and fitting the same local controls?",
+  "budget": "85 labeled mixes per recipient, no additional feature generation, no choice of feature using target labels. All six arms x eight histories x six folds. Predictions rounded to 8 decimals prior to loss. Sensitivity fewer labels. Missing cases, invalid fits or <12 training mixes make analysis inconclusive.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Use all six #367 arms. Refit intercept, seven ingredients and one feature at age 28 by shake_lab.residual (constant age columns drop). Also calibrate each frozen source model by fitting only intercept and slope to the same 85 mixes. Include raw frozen and report gains over refit linear to isolate structural value. Report paired per-history and drop-5 diagnostic.",
+  "discrimination": "Freeze expressions without sharing coefficients or test outcomes. Comparing calibration vs local refit and local controls at equal label cost separates affine transport from general local learning and incremental value of shared features.",
+  "key": "recipient-fit",
+  "kind": "hypothesis",
+  "metric": "Pooled held-out RMSE per history across 102 mixes, then average across histories. Comparator minus refit personal. Same statistic after dropping history index 5. Equal per-mix weights.",
+  "prediction": "The shared personal feature with freshly estimated coefficients beats its affine recalibration and locally refit continue and other by >=0.05 MPa each, strictly beats local linear and reference. Require positive mean gain over local continue and other even after dropping source history 5 (the #367 driver).",
+  "question": "元の係数を捨てて式の構造だけを渡すと、受け手は本人向けの問いから得た式を活用できるか",
+  "reject": "Any missed requirement rejects adopting personal feature transfer under this budget. Same 0.05 MPa practical margin as #367. Score all before deciding. No causal attribution to prompts.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "recipient_fit.py"
+  ],
+  "rival": "All #367 errors might reflect a global scale change handled by simple calibration. Alternatively any fresh local regression suffices, without information from personalized search.",
+  "split": "Use external_formulas.external(10). Sort by sha256(('recipient-v1/'+str(shake_lab.mix(r))).encode()). Round-robin across six folds of 17. Train each recipient on the other 85 mixes only. Never tune across folds or inspect held labels during fitting. Sensitivity: also remove any training mix within max coordinate difference 20 of a held mix per fold.",
+  "stop": "If all pass prioritize independent transfer of archived structure under #298. Otherwise stop promotion of these tailored equations. Keep stage 3 suspended.",
+  "unit": "102 external mixes, paired cross-fitted, eight historical expressions per arm. One previously evaluated dataset, no independent replications. Different question from #367, whose target label budget was zero."
+}
