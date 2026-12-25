@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Guided true minus replay true +3.104 pp red, +1.272 white. Correct credit assignment adds only +0.605 and +0.311 pp to those contrasts relative to conditional reward permutation. Actual guided 67.170/65.973% vs guided frequency copy 70.323/72.393%, a mean disadvantage of 4.787 pp. Frequency policy exactly matched teacher choices in all 96 goal-history cells under the fixed ties. Guided frequency ties averaged 0.083 per four goals in each type.",
+  "alternative": "Even shuffled rewards retain unequal exposure and sample-size effects. True feedback improves absolute guided accuracy vs its permutation, yet the improvement is similar for replay. Copying succeeds because a competent and consistent teacher dominates half the practice slots. This does not show feedback is universally unnecessary.",
+  "update": "Reject the joint necessity claim. #371's benefit survives in a simpler outcome-blind imitator. Distinguish benefit after contact from improvement due to understanding evidence. For #298 test when copying fails.",
+  "next": "When advice crosses between real wine types, can the learner spot and replace a locally inferior recommendation from its own practice outcomes without spoiling good advice?",
+  "counterfactual": "A clear feedback-specific advantage over copying would prioritize richer practice elicitation with a trusted teacher instead of studying teacher mismatch.",
+  "cost": "Same 24 histories with 32 actions, 16 guided slots. Training profiles reordered. Permutations exhaust each goal's reward assignments exactly, no new sample credit. No missing actions. No new assays or LLM subjects.",
+  "limits": "Same observational panels and goals as #371. Learner intervention tests mechanisms, not replication. One expert per wine type, deterministic low-index ties, shared held cases, no LLM stage 3.",
+  "credit": "Codex designed conditional randomization after #371. UCI Wine Quality, Cortez et al. CC BY 4.0. Gemma reviewer.",
+  "evidence": "evidence/assay_feedback.json"
+}
