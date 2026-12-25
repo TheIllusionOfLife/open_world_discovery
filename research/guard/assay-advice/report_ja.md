@@ -1,4 +1,4 @@
-# $(uv run python -c 'import json;print(json.load(open("research/guard/assay-advice/protocol.json"))["question"])')
+# 練習中だけ別の学習器に検査を勧めてもらうと、未知の試料で次の測定を自力で選べるか
 
 #298 の問いに戻り、練習後に助言を切った。赤・白それぞれ別の記録で学んだ教え手が、練習32例のうち16例だけ密度に応じて次の検査を提案した。受け手は選んだ検査の成否から学び、評価には密度帯別の4つの選択だけを残した。[実測データの出所](data.md)。
 
