@@ -1,0 +1,30 @@
+{
+  "alternatives": "Buying all labels again leaves inquiry passive. Choosing examples by realized prediction errors leaks outcomes. Opposing votes are available without target labels.",
+  "basis": "Can a recipient choose which local outcomes to request during contact, using disagreements between predictions to spend a limited label budget more effectively than random verification?",
+  "budget": "Same 32 complete predictor panels available in each practice batch, eight target outcomes per goal (32 requests per policy), four teacher choices. No hidden outcome in query priority. One assay per goal at test without teacher. Full-panel and copy are unequal-cost references.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Prioritize by number of other predictions opposing the foreign-teacher recommendation. Compare random order, generic vote split (min count), unmodified teacher, and full-panel update. Stable ties use common order. Use same selector as #373 with minimum improvement 1/8 over recommended action, choosing lower index on ties for best. Record switches, damaging changes, queries where predictions all agree, and identical selected sets.",
+  "discrimination": "This tests an active practice learner controlling the outcome requests themselves, unlike passive recipient override. A common training budget and generic uncertainty baseline distinguish teacher-conditioned information from simply picking controversial cases.",
+  "key": "assay-queries",
+  "kind": "hypothesis",
+  "metric": "Held binary accuracy averaged equally over goals, tie orders, batches, then types. Report per-type differences, paired batch ranges, and costs. Missing actions invalidate.",
+  "prediction": "With eight label requests per goal, teacher-specific disagreement priority beats matched uniform queries and goal-independent-of-teacher vote split priority by >=0.5 pp each in overall post-contact accuracy. Also beats pure copy and does not lose to uniform in either direction.",
+  "question": "助言と別の検査で予測が割れた試料を選んで正解を聞くと、交流後の検査選択は改善するか",
+  "reject": "Any missed condition rejects this active questioning rule, not all active learning. No benefit credited from ties. Disclosure of shared target profiles mandatory.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_queries.py"
+  ],
+  "rival": "Targeting disagreements may overrepresent unusual mixtures and amplify a poor challenger. Generic uncertainty or uniform querying may be as effective.",
+  "split": "Freeze assay_migration panels and roles. In each batch and each goal, compute the four candidate predictions using only the common reference and assay inputs. Draw eight queries without replacement. Matched repeat for 32 deterministic tie orders Random('ask/{color}/{batch}/{goal}/{repeat}') with indices starting at zero. Arithmetic mean over orders is one batch score.",
+  "stop": "If successful, test whether teacher-specific questions remain valuable with a cheaper predictor panel. If they fail, assess evidence of bias vs information redundancy before choosing a distinct next mechanism for #298.",
+  "unit": "Twelve disjoint 32-profile training batches per type, two transfer directions with teacher and targets from #373. One retained policy per learner per arm. Shared held panels, no replication."
+}
