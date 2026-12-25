@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Post-contact accuracy revised/copy/solo: red 66.079/64.456/66.532%, white 58.736/58.778/57.963%. Revised gains +0.790 pp vs copy, +0.160 vs solo (missed 0.5), +1.664 vs rotated advice. Red 10 repairs, 2 harms, 36 retained. White 5 repairs, 4 harms, 39 retained. Hindsight local improvement over foreign up to 2.976 pp red and 1.413 white.",
+  "alternative": "Opportunities for repair exist, but local learning alone already reaches 66.532% in red. In white replacement counts slightly favor repair, yet unequal loss sizes give a small net accuracy cost. A full local panel can waste verification labels where measurements lead to identical predictions.",
+  "update": "Do not adopt the fixed four-win override as an improvement over both controls. The student can sometimes correct an inappropriate foreign recommendation after training, with no robust advantage over solo.",
+  "next": "Can a recipient choose which local outcomes to request during contact, using disagreements between predictions to spend a limited label budget more effectively than random verification?",
+  "counterfactual": "A joint positive result would favor testing the existing rule with fewer input assays per practice case while keeping label coverage.",
+  "cost": "32 complete practice records per learner, including four assay values and four targets. Four teacher actions once. 24 disjoint student histories across types. One assay per evaluation goal, no communication. Zero missing. Copy is cheaper. Prior teacher data 271/790 panels.",
+  "limits": "Same profiles as #371 but separate goals including an ordinal quality score. Natural distribution shift and reference label thresholds differ. Shared held cases, two directions only. This tests trained decision rules rather than LLM judgment.",
+  "credit": "Codex proposed the domain mismatch test after #372. Cortez et al., UCI Wine Quality CC BY 4.0. Gemma reviewer.",
+  "evidence": "evidence/assay_migration.json"
+}
