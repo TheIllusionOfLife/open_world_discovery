@@ -407,3 +407,5 @@ jobs:
         run: uv run python external_formulas.py | diff - evidence/external_formulas.json
       - name: Replay local fitting of shared structures
         run: uv run python recipient_fit.py | diff - evidence/recipient_fit.json
+      - name: Replay nested selection from archives and simple ratios
+        run: uv run python archive_value.py | diff - evidence/archive_value.json
