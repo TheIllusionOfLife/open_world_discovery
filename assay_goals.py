@@ -12,31 +12,31 @@ TESTS = (0, 3, 6, 10)
 INDEX = range(4)
 
 
-def cutoffs(ref):
-    return {j: median(r[j] for r in ref) for j in GOALS + TESTS}
+def cutoffs(ref, goals=GOALS):
+    return {j: median(r[j] for r in ref) for j in goals + TESTS}
 
 
-def fit(ref):
-    cuts = cutoffs(ref)
+def fit(ref, goals=GOALS):
+    cuts = cutoffs(ref, goals)
     lookup = {}
     for a, j in enumerate(TESTS):
         for bit in (False, True):
             subset = [r for r in ref if (r[j] >= cuts[j]) == bit]
-            for t, k in enumerate(GOALS):
+            for t, k in enumerate(goals):
                 lookup[t, a, bit] = mean(r[k] >= cuts[k] for r in subset) >= 0.5
     return lambda t, a, r: lookup[t, a, r[TESTS[a]] >= cuts[TESTS[a]]]
 
 
 @cache
-def tables(color):
+def tables(color, goals=GOALS):
     ref, *parts = partition(color)
-    cuts = cutoffs(ref)
-    pred = fit(ref)
+    cuts = cutoffs(ref, goals)
+    pred = fit(ref, goals)
 
     def row(r):
         return tuple(
             tuple(pred(t, a, r) == (r[k] >= cuts[k]) for a in INDEX)
-            for t, k in enumerate(GOALS)
+            for t, k in enumerate(goals)
         )
 
     return tuple(tuple(map(row, p)) for p in parts)
