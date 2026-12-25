@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Mean cross-fitted RMSE in MPa over eight histories, 102 external mixes: personal frozen 5.98568, affine 5.42945, full local fit 2.55448. At equal local fitting budget, continue 2.46750, other 2.51050, noise 2.46998, reference 2.57230, linear 2.75495. Personal gains +2.87497 vs affine, +0.20047 vs linear and +0.01782 vs reference, but -0.08698 vs continue, -0.04399 vs other. Neither reaches +0.05. Excluding history 5, -0.03726 vs continue, +0.01187 vs other, violating the required joint direction.",
+  "alternative": "A new slope and offset alone recover little compared with refitting all coefficients. Yet the same local treatment helps even the linear control and continued search. After removing neighbors, train sizes 75-81, personal vs continue -0.08888 and vs other -0.04107 MPa. The age-28 feature structures contain redundancies. Benefit from a nonlinear feature need not depend on how a letter was tailored.",
+  "update": "Reject a special advantage for personalized structures under this local budget. Local fitting works across arms on these mixes. Continue features outperform local linear by 0.28745 MPa. The source coefficient shift alone does not explain the ranking. Keep stage 3 suspended.",
+  "next": "Does the accumulated formula archive provide incremental predictive value over a matched simple library of hand-specified ratios when a recipient must select locally, or is the benefit obtainable without that history?",
+  "counterfactual": "If personalization had passed the margins and the leave-history-out condition, seek independent data to validate recipient fitting of personal features specifically.",
+  "cost": "85 labels per fit, 17 evaluation mixtures per fold. Six folds, six arms, eight historical scenarios. No new LLM calls as subjects. No missing mixes or invalid fits. Neighbor exclusion is a sensitivity calculation only.",
+  "limits": "Same 102 measurements evaluated in #367 motivated this new question. Cross-fitted folds overlap in training, histories share inputs. The method comparisons are retrospective, not validation on an independent population. Only one age. No stage 3 behavior measured.",
+  "credit": "#367 motivated separating coefficients and structure. Codex designed the local recipient test. Uses I-Cheng Yeh's UCI data and archived Gemma feature expressions. Gemma reviewer shares historical generator family, no model subject here.",
+  "evidence": "evidence/recipient_fit.json"
+}
