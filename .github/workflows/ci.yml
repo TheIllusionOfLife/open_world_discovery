@@ -405,3 +405,5 @@ jobs:
         run: uv run python binder_verification.py | diff - evidence/binder_verification.json
       - name: Replay external transfer of archived equations
         run: uv run python external_formulas.py | diff - evidence/external_formulas.json
+      - name: Replay local fitting of shared structures
+        run: uv run python recipient_fit.py | diff - evidence/recipient_fit.json
