@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Guidance minus solo +1.678 points, vs shuffled advice +0.205 and vs permuted routing +0.558. Red 73.271% guided, 72.307% solo, 72.846% replay. White 84.223% guided, 81.831% solo, 84.239% replay. Missed replay margin and direction. Best density-quartile policy in hindsight beats best constant by only 0.680 points in red and zero in white.",
+  "alternative": "Teacher exposure can steer practice toward good assays without context-specific advice. A constant assay already captures almost all achievable accuracy in this policy class. Replay preserved action counts. No evidence here that context matching is necessary.",
+  "update": "Reject adoption of matched advice on this task. This actually trained a policy and tested independent decisions on recorded laboratory values after removing the teacher. It does not measure fixed-weight LLM stage 3 or personalization.",
+  "next": "Can an independent learner retain task-specific assay choice from a peer when the scientific target itself varies across unseen cases and the best fixed assay is insufficient?",
+  "counterfactual": "If both thresholds and routing had passed, test whether less costly partial feedback from a peer is sufficient for a single target.",
+  "cost": "Red/white reference 406/1185 profiles. Teacher 271/790 profiles with four follow-ups each. 12 disjoint histories of 32 per type, 16 recommendations each, one follow-up per practice case. Held sets 294/1592. All decisions observed, no invalid or missing. Offline counterfactuals from full panels, no new samples.",
+  "limits": "Student has trainable action statistics. Test uses only four retained choices and common predictor. Retrospective, shared teacher and evaluation sets, heterogeneous tasks not tested. No fixed-weight language model inference as subject.",
+  "credit": "Codex designed a contextual bandit experiment after #369. UCI Wine Quality by Cortez et al. CC BY 4.0. Independent model reviewer Gemma 4 26B.",
+  "evidence": "evidence/assay_advice.json"
+}
