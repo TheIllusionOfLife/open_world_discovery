@@ -1,14 +1,14 @@
 # Open World Discovery
 
-**他者と練習したAIは、助言を外した後も、未知の問題で何を測ればよいかを自分で判断できるか。** 同じだけ一人で練習した場合や、別の人向けの教材を使った場合と比べます。
+**外部からの刺激で、大規模言語モデル（LLM）の知的停滞を打破できるか。**
 
-小型の学習器では、本人の誤りに合わせた教材で予測が改善した例があります。最初の観測に応じて次の測定先を選ぶ力が伸びたかは未確認です。重みを固定した言語モデルでの効果は、まだ測れていません。
+LLMが似た仮説を繰り返すとき、人や別のAIからの問いや反例が新しい発想を生むか。その経験を次の問題にも生かし、自力で実験を選んで科学的発見を積み重ねられるかを研究しています。
 
-- **[図で読む研究の全体像](OVERVIEW.ja.md)**
-- [住宅の温湿度で練習順を比べる](research/guard/room-order/report_ja.md) ・ [大気観測で反例の選び方を比べる](research/guard/air-lessons/report_ja.md)
-- [研究目的と到達条件](https://github.com/TheIllusionOfLife/open_world_discovery/issues/298) ・ [現在の研究計画](https://github.com/TheIllusionOfLife/open_world_discovery/issues/381#issuecomment-8100466912)
-- [実験一覧と過去の報告 / Research index](RESEARCH_INDEX.md)
+コンクリートの強度予測では、別のAIが問いと誤差表を渡すと、停滞した5件のうち3件で未知の配合に対する予測が改善しました。助言がなくても新しい問題を解く力が伸びたかは、まだ分かりません。
+
+- **[1枚の図と短い研究レポート](OVERVIEW.ja.md)**
+- [停滞を破った実験](shake_review_ja.md) ・ [研究の5段階](https://github.com/TheIllusionOfLife/open_world_discovery/issues/298) ・ [今後の計画と先行研究](https://github.com/TheIllusionOfLife/open_world_discovery/issues/381#issuecomment-8100466912)
 
 ## Reproduce
 
-[再現手順 / Reproduce](RESEARCH_INDEX.md#reproduce)
+[実験一覧・過去の報告](RESEARCH_INDEX.md) ・ [再現手順](RESEARCH_INDEX.md#reproduce)
