@@ -1,0 +1,30 @@
+{
+  "alternatives": "More observation bins on #370 would tune a weak task. Giving the teacher at test would measure immediate aid. Varying the prediction question changes what constitutes an informative assay on the same real panel.",
+  "basis": "Can an independent learner retain task-specific assay choice from a peer when the scientific target itself varies across unseen cases and the best fixed assay is insufficient?",
+  "budget": "32 practice mixes each, 8 per goal with only selected reward, 16 advice messages per student in matched arms. Test one measurement for a given goal. Teacher and classifier use their own full panels. No subject LLM.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Teacher has all action outcomes per goal on peer set. Same Laplace learning and lower-index ties as #370. Solo seeded uniform. In every four-case training block use a seeded random permutation of the four goals. Guide all goals in even blocks only, shuffle the exact 16 recommendations across guided slots for replay. Identical random actions in odd blocks. Evaluate each frozen learner by goal, by most frequent action ignoring goal (low-index tie), and compare to teacher, hindsight constant, best per-goal, and balanced uniform. No teacher, logs or other test measurements available to the student.",
+  "discrimination": "Use supervised common predictor and actual bandit updates, varying just who routes practice actions. Post-contact goal removal and count-preserving replay distinguish learning task relevance from a popularity effect.",
+  "key": "assay-goals",
+  "kind": "hypothesis",
+  "metric": "Within each wine type average binary prediction accuracy across mixes, goals and histories then average types equally. Report paired history ranges, number of distinct actions, costs and missing effects.",
+  "prediction": "Guided learner exceeds uniform solo and exact count-matched shuffled advice by >=1 pp each on mean held accuracy, positive vs both within each wine type, beats its most frequent constant choice by >=3 pp, and best per-goal choices have >=5 pp headroom over best constant within both types.",
+  "question": "予測目標が変わるとき、練習中の助言から目的別の検査選択を学べるか",
+  "reject": "Any failed requirement rejects the practical claim here. Report 3 pp comparisons separately. Goal conditioning only, no inference on observation-dependent sequencing.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_goals.py"
+  ],
+  "rival": "One generally useful assay or exposure to its name may explain any benefit, as suggested by #370. Task-specific guidance should instead leave different choices for different goals.",
+  "split": "Use assay_advice.partition for each color. Predict >= reference median of pH, density, free sulfur dioxide, chlorides in that order. Actions fixed acidity, residual sugar, total sulfur dioxide, alcohol. Convert each reading to high/low at its reference median. Common predictor is reference majority target label conditional on that single binary action (ties high).",
+  "stop": "A win merits separating exposure to outcomes from copying recommendations under #298. Otherwise determine if the bottleneck was a weak peer or failed uptake. Keep #362 LLM experiment suspended.",
+  "unit": "Same non-overlapping profiles per role as #370. Twelve disjoint practice histories per type, held mixes shared across arms and histories. Evaluate all four goals for every held mix, not four independent samples."
+}
