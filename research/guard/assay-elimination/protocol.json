@@ -1,0 +1,29 @@
+{
+  "alternatives": "Do not repeat pilot on same signals or pool all target goals. Change physical site and remove all examples of held analyte from training.",
+  "basis": "When a teacher knows the least useful measurement, does communicating an exclusion instead of a favorite improve independent choice on unfamiliar prediction goals?",
+  "budget": "One two-bit tip, same practice and one reading per held decision. 32 common schedules per batch and fold. No seed selection.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "local_offline.py"
+  ],
+  "control": "Choose a CO, TEMP, DEWP or WSPM change bit to predict target bit directly. Source min and max accuracy over other three goals pooled, ties earliest. Student learns best Laplace-smoothed accuracy from 12 practice tasks cycling three goals, 10 consecutive batches. Every other trial constrain to source favorite, or uniform excluding worst, or exclude each other action and average. Solo always uniform. Use first permitted of identical shuffled menu per trial. Test unconstrained post contact. Direct favorite and fixed actions. Report source-extreme stability against held tied extrema.",
+  "discrimination": "Actual foreign teacher on other tasks, not a hindsight rule. Identical exploration; placebo exclusions measure the benefit of knowing what to avoid.",
+  "key": "assay-elimination",
+  "kind": "hypothesis",
+  "metric": "Average held accuracy then schedules and batches then goals then sites. Report paired site differences and missingness.",
+  "prediction": "Elimination beats positive recommendation, solo and same-size placebo by 0.5 percentage points each and beats direct positive reuse. Also improves on recommendation at >=8 of 12 sites. Source worst must remain worst more often than source best remains best.",
+  "question": "別地点で観測する物質が変わるとき、役に立ちにくい測器を除外して練習すると、推薦を頼るより良い選択が残るか",
+  "reject": "Any miss rejects adopting elimination for unseen pollutants. Report agreement ties and opportunity despite failure. No new goal feedback.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_elimination.py"
+  ],
+  "rival": "Elimination could transfer if different goals share poor probes but have different winners. In uncounted city pilot #378 both groups shared one best hour, making reuse unbeatable. Alternatively errors in learning from few trials dominate and deletion just narrows the menu.",
+  "split": "UCI Beijing 501. Noon, disjoint successive calendar pairs starting Mar 1 in each March-Feb year, keep both complete on PM2.5 SO2 NO2 O3 CO TEMP DEWP WSPM. Encode second >= first. Alphabetic next site teaches on first two years, student own site first 120 valid pairs year 3, evaluation all valid pairs year 4. Leave one of PM2.5 SO2 NO2 O3 out of both training phases per fold. Fail if insufficient rows.",
+  "stop": "If successful evaluate selective exploration. Otherwise check whether choosing between teachers replaces reliance on one ranking. No LLM stage claim.",
+  "unit": "12 sites rotated as recipients. Average over four held pollutant goals within site, no independent-city inference."
+}
