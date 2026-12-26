@@ -39,3 +39,11 @@ class TestTiming(unittest.TestCase):
             self.assertEqual(
                 actions["guided"][2 * i + 1 - i % 2], actions["solo"][2 * i + 1 - i % 2]
             )
+
+    def test_exposure_control(self):
+        controls = c.exposure_controls()
+        self.assertEqual(controls["variance"], controls["work8"])
+        self.assertEqual(controls["off8"]["hours"], [8, 16])
+        self.assertEqual(controls["work8"]["hours"], [16, 8])
+        for name in ("work8", "off8"):
+            self.assertNotEqual(controls[name]["guided"], controls[name]["replay"])
