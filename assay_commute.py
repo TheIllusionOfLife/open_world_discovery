@@ -8,7 +8,7 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from random import Random
-from statistics import mean
+from statistics import mean, pvariance
 from typing import NamedTuple
 
 from assay_advice import learn
@@ -106,6 +106,39 @@ def accuracy(held, policy):
     return mean(r.bits[HOURS[policy[r.work]]] == r.bits[17] for r in held)
 
 
+def exposure_controls():
+    peer, train, held = split()
+    by_var = tuple(
+        max(
+            range(4),
+            key=lambda j: pvariance(
+                int(days()[r.day][HOURS[j]]["cnt"]) for r in peer if r.work == w
+            ),
+        )
+        for w in (0, 1)
+    )
+    values = {}
+    scores = {(a, b): accuracy(held, (a, b)) for a in range(4) for b in range(4)}
+    for name, rule in [
+        ("off8", (1, 3)),
+        ("work8", (3, 1)),
+        ("variance", by_var),
+    ]:
+        runs = [
+            practice(train[12 * b : 12 * b + 12], rule, f"commute/{b}/{j}")
+            for b in range(10)
+            for j in range(64)
+        ]
+
+        values[name] = dict(
+            hours=[HOURS[j] for j in rule],
+            guided=mean(scores[p["guided"]] for p in runs),
+            replay=mean(scores[p["replay"]] for p in runs),
+            copy=scores[rule],
+        )
+    return values
+
+
 def run():
     peer, train, held = split()
     teacher = teach(peer)
@@ -142,6 +175,7 @@ def run():
         ceiling=max(scores.values()),
         paired_ranges={k: [min(v), max(v)] for k, v in diffs.items()},
         batches=batches,
+        post_hoc=exposure_controls(),
         missing_by_reason=dict(
             incomplete_pairs=sum(pairs(year)[1] for year in (2011, 2012)),
             invalid_action=0,
