@@ -1,0 +1,29 @@
+{
+  "alternatives": "Additional selection rules on previous data cannot reveal a decoding confound. More labels obscure benefit under scarcity.",
+  "basis": "Can a student use sparse local outcomes to learn when to invert an imported sensor reading instead of replacing the sensor, outperforming solo and direct reuse after contact?",
+  "budget": "One bit reward and reading per trial, 12 trials, one tip for guided, one held probe, 32 common schedules per batch. No teacher at test.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "local_offline.py"
+  ],
+  "control": "Four probes, source best unsigned across other three goals. Each block of four practices: solo permuted all four; guided replaces first two by source favorite, retains last two. Count success per probe with Beta(1,1); choose highest posterior accuracy over probes and both polarities, ties earliest then same direction. Unsigned ignores reversed actions. Also score source favorite directly and with calibration on all 12 outcomes for that probe. Log inversion and replacement.",
+  "discrimination": "New action space includes reversal with identical observations, fixed calibration tests whether any choice of probe is learned beyond reuse.",
+  "key": "assay-sign",
+  "kind": "hypothesis",
+  "metric": "Average accuracy across future pairs then schedules, batches, goals, sites. Count sites improving on O3. Report per goal.",
+  "prediction": "Guided signed learner beats guided replacement without sign, signed solo and direct teacher by >=1 pp each, improves over just calibrating a fixed teacher, and improves on unsigned for ozone at >=9 sites.",
+  "question": "教わった測器の値を逆向きに読むべき時を少数の練習で学べば、測器を替えるより有利か",
+  "reject": "Reject signed guided selection if any miss. Distinguish a decoding gain from acquiring a better measurement policy. No new independent data claim.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_sign.py"
+  ],
+  "rival": "A poor nominal recommendation may agree in reverse. Alternatively a different sensor really is better or sign calibration is equally good without teaching.",
+  "split": "Same Beijing pairs, years, rotating foreign peer and source ranking as #379. New intervention: 12 practice rewards now on recipient goal itself. Test same goal later year. 10 disjoint year-three batches per site from first 120. Reuses visible outcomes for exploration.",
+  "stop": "If wins test sign portability on unseen sites or data; otherwise isolate which role of peer knowledge, if any, can survive a change of task.",
+  "unit": "12 sites, 4 goals, paired primary contrasts across sites sharing days."
+}

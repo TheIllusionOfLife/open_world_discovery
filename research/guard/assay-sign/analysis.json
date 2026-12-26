@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Guided signed 66.946%, unsigned 69.950%, signed solo 66.960%, copy 68.794%, calibrated fixed 72.663%. Inverted 24.62%, changed instrument 45.42%. O3 signed 55.522 vs unsigned 58.547, solo 56.535, copy 36.642, fixed calibrated 52.978; signed beat unsigned at 0/12 sites.",
+  "alternative": "Adding polarity doubles the menu with few outcomes per alternative, increasing accidental winners. The fixed sensor spends all labels on one decoder. Neither observation establishes why individual errors occurred.",
+  "update": "Reject joint sign and probe search. It lost 3.005 pp versus unsigned and did not beat solo. Fixed calibration improved on direct reuse but still trailed substitution for ozone.",
+  "next": "Does separating the trials used to challenge a teacher from trials used to authorize a switch prevent costly overrides and improve on fixed calibration?",
+  "counterfactual": "A win would motivate testing transfer of learned polarity to a site without target practice.",
+  "cost": "1,890 future day pairs, 12 local goal observations per trial sequence, 10 batches times 32 schedules per goal-site. All actions scored. Teacher training fixed per #379.",
+  "limits": "Same Beijing archive, retrospective exploratory question. Shared meteorology, ties and sites. The comparator fixed to one probe receives the same label budget on different readings.",
+  "credit": "Codex after the O3 discrepancy in #379. Song Chen, UCI 501. Independent Gemma review.",
+  "evidence": "evidence/assay_sign.json"
+}
