@@ -1,0 +1,30 @@
+{
+  "alternatives": "Simply retesting #371 with new seeds would not isolate the feedback pathway. Removing all outcomes also changes the learner. Conditional reward permutation and a mode learner distinguish algorithm-specific use and broader necessity.",
+  "basis": "Are true outcome-action associations necessary for the guided advantage, or is copying the teacher's practice frequencies sufficient?",
+  "budget": "All arms use the same assigned 32 actions and real binary success values, with 8 per goal. Outcome-blind policy tracks most frequent action per goal, low index ties. Test one chosen assay each. No new measurements or LLM subject.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "For guided, shuffled-recommendation replay and solo, train actual Laplace model and compare it with the exact mean over uniform rearrangements of each goal's eight reward bits preserving successes and exposure. Enumerate combinations per goal and exploit additive accuracy. Report frequency-only choice and tie counter, direct peer and agreement, plus solo. No reward interventions at test.",
+  "discrimination": "This intervenes on the practice credit assignment channel never varied in #371. Its result decides whether retaining the teacher's action distribution alone could replace outcome-based training in this domain.",
+  "key": "assay-feedback",
+  "kind": "hypothesis",
+  "metric": "Average held accuracy equally over four goals, histories and types as in #371. Primary mechanism contrast is (real guided - real replay) - (permuted guided - permuted replay) per type and real guided - guided frequency-only overall. Report history contrasts, costs and missing.",
+  "prediction": "Real feedback increases the guided-minus-replay contrast by >=1 pp over within-goal randomized reward alignment in both colors AND the real guided learner beats outcome-blind frequency copying by >=1 pp overall. Require positive guided advantage over replay in both. This is a joint necessity claim.",
+  "question": "助言を受けた後の改善に、どの検査が成功したかを本人が学ぶ必要はあるか",
+  "reject": "Reject the joint claim on any missed test. Evaluate both components even on rejection. Loss of an effect in one update rule does not establish necessity for another rule.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_feedback.py"
+  ],
+  "rival": "The student's retained benefit can come from frequency-only mimicry. Even a learner with shuffled reward alignment might still favor frequent actions, or a mode-only learner could match the guided scores.",
+  "split": "Same roles as assay_goals. Shuffle only 384 training mixes with Random('feedback/'+color). Use schedule(teacher,'feedback/{color}/{i}') for each consecutive set of 32, i=0..11.",
+  "stop": "If both pass, prioritize exchange that elicits informative practice rather than copying in #298. If copying matches or wins, test limits of advice transfer where teacher reliability changes. Do not count a control as another discovery.",
+  "unit": "12 paired student histories per color. Same population, teacher, held mixes and endpoints as #371. Reassign practice profiles in a new order. These are algorithm interventions, not independent field replications."
+}
