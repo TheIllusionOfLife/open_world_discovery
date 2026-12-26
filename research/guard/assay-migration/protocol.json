@@ -1,0 +1,30 @@
+{
+  "alternatives": "Synthetic wrong teachers would set the harm by construction. Reusing already scored red/white goals risks selection on held errors. Cross teaching on new endpoints tests naturally mismatched knowledge.",
+  "basis": "When advice crosses between real wine types, can the learner spot and replace a locally inferior recommendation from its own practice outcomes without spoiling good advice?",
+  "budget": "All active learners use 32 local full panels (four assay readings and four outcome labels each). Teacher gives four choices once, no target labels. Student retains four choices at disconnection. One assay per target at test. Compare no-query pure copying as a cheaper baseline. Report matched information cost separately.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Solo takes best local accuracy per goal. Conservative learner retains foreign recommendation unless local best exceeds it by >=4 correct outcomes of 32. Compare foreign copy, shifted goal advice (rotate left once) using same threshold, local teacher, test oracle, and constant. Tie lower index. Tabulate improved, worse, equal among changed cells and total changes per direction.",
+  "discrimination": "#372 showed a frequency imitator was enough within domain. Here an actual learner uses paid paired local evidence to selectively overrule a foreign teacher, with task rotation to control regularization. Addresses avoiding misapplication beyond copying.",
+  "key": "assay-migration",
+  "kind": "hypothesis",
+  "metric": "Equal goal, history and direction weighted accuracy, selected assay after separation. Paired differences vs solo and imitation and shifted advice. Count repair/damage strictly by held accuracy, not index. Report opportunity above copying and paired ranges.",
+  "prediction": "A conservative recipient beats unconditional foreign imitation and equal local solo by >=0.5 percentage points each on average, loses <=1 pp to imitation in either direction, and beats receiving the same advice rotated by one goal. Correctly repaired decisions outnumber damaged decisions.",
+  "question": "別の種類の試料で覚えた検査を教わったとき、受け手は誤りを直し、有効な助言を残せるか",
+  "reject": "Any failure rejects this correction policy. If no damaging foreign choices exist, do not infer detection. Use the alternative scientific targets preselected here, not those with measured errors in #371.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_migration.py"
+  ],
+  "rival": "Cross-domain advice may already be good or apparent corrections may simply chase noise. Full reliance on recent local examples risks discarding useful knowledge.",
+  "split": "Reuse fixed assay_advice partitions, switch endpoints to previously unscored lab targets citric acid, volatile acidity, sulphates and quality. Candidates fixed acidity, sugar, total sulfur dioxide and alcohol. Above or equal to own reference median, binary majority predictor exactly as #371. Expert is per-goal best on opposite type peer partition using opposite reference. Evaluate student on own untouched test partition.",
+  "stop": "If successful, prioritize sparse verification in #298. If not, distinguish inadequate statistical evidence from lack of actual conflicts before further intervention. Do not extrapolate to fixed-weight AI.",
+  "unit": "Two real directions red to white and reverse. 12 disjoint recipient batches per color. Held observations and shared teacher are not independent histories."
+}
