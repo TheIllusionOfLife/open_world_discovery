@@ -74,11 +74,16 @@ class RoomOrder(unittest.TestCase):
             [p["order_range"] for p in b["histories"]], [[305, 373], [325, 339]]
         )
 
-    def test_full_replay_when_evidence_is_present(self):
+    def test_full_replay(self):
         evidence = Path("evidence/room_order.json")
-        if evidence.exists():
-            result = ro.run()
-            self.assertEqual(len(result["blocks"]), 16)
-            self.assertEqual(
-                json.loads(json.dumps(result)), json.loads(evidence.read_text())
-            )
+        result = ro.run()
+        self.assertEqual(len(result["blocks"]), 16)
+        self.assertEqual(
+            json.loads(json.dumps(result)), json.loads(evidence.read_text())
+        )
+        for b in result["blocks"]:
+            left, right = b["histories"]
+            self.assertEqual(left["order"], right["donor"])
+            self.assertEqual(right["order"], left["donor"])
+            for h in (left, right):
+                self.assertEqual(sum(n for _, n in h["solo_action_counts"]), 720)
