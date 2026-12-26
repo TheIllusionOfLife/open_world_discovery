@@ -4,8 +4,8 @@ import assay_sign as m
 
 class TestSign(unittest.TestCase):
     def test_sign(self):
-        self.assertEqual(m.fit([0] * 5, 0, [2] * 5), (2, True))
-        self.assertEqual(m.fit([0] * 5, 0, [2] * 5, False), (0, False))
+        self.assertEqual(m.fit([1] * 5, 0, [2] * 5), (2, True))
+        self.assertEqual(m.fit([1] * 5, 0, [2] * 5, False), (0, False))
         self.assertEqual(m.fit([0, 1], 0, [0, 0]), (0, False))
 
     def test_paired(self):
