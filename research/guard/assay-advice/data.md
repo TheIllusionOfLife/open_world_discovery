@@ -1,0 +1,3 @@
+# Recorded chemistry
+
+Paulo Cortez, A. Cerdeira, F. Almeida, T. Matos and J. Reis (2009), [Wine Quality](https://doi.org/10.24432/C56S3T), UCI Machine Learning Repository, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Extract winequality-red.csv and winequality-white.csv from the [source ZIP](https://archive.ics.uci.edu/static/public/186/wine+quality.zip) (SHA256 3ed56667f4b828242bd732d7d1dd7f2861e54432239d7fa63877014cbb0304d4), normalize CRLF to LF and rename to wine_red.csv and wine_white.csv. No other changes. The measured chemical values enable retrospective evaluation of alternative measurement policies. No new physical assays were performed.

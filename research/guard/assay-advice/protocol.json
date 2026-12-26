@@ -1,0 +1,30 @@
+{
+  "alternatives": "Repeating a failed menu gate or optimizing recipe formulas would not test post-contact experimental choice. A learned classifier alone could improve without choosing better experiments.",
+  "basis": "After #369, further selecting fixed equations would drift. Return to #298 in a new empirical environment. No #362 LLM test. A trainable contextual bandit must choose a real second assay on unseen cases, with no advice at test.",
+  "budget": "Density first, then one of fixed acidity, residual sugar, volatile acidity or sulphates. Predict alcohol >=10.5 via common 11 nearest neighbors on density and chosen reading standardized by population SD from classifier set. Teacher uses all four outcomes on its own partition. Each training case provides one action, its success and density quartile. Student fits Laplace rates per quartile/action and retains greedy policy only. One first and one followup assay at evaluation. No LLM subject.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Teacher recommends highest Laplace success by density quartile (classifier order statistics at n//4,n//2,3n//4, right bisect). Guided actions use recommendation on even zero-based training rows, seeded uniform random on odd. Replay shuffles the recommendations across even slots, keeping all exploration identical. Solo uses uniform random. Ties lower action index. Compare permuted held density for routing only, best single action in hindsight, density-only classifier, teacher and hindsight best-per-quartile accuracy. Preserve action frequencies.",
+  "discrimination": "Train matched reward-based policies on observed laboratory data. The only path from a peer into evaluation is through practice actions and learned response statistics. The same separate predictor is used for all treatments. Context permutation tests whether the learner actually uses its first observation.",
+  "key": "assay-advice",
+  "kind": "hypothesis",
+  "metric": "Fraction correct at unobserved alcohol threshold, averaged histories then types. Paired percentage point differences. Include distinct choices, success counts, paired ranges, missing reasons and teacher observation costs.",
+  "prediction": "After removing advice, contextual guidance beats both uniform solo practice and shuffled recommendation replay by >=1 percentage point each in mean held accuracy, positive vs both in red and white, and beats permuting test contexts by >=0.5 points overall. Practical exploratory margin. Report separately whether #298's larger 3-point effect occurs.",
+  "question": "練習中だけ別の学習器に検査を勧めてもらうと、未知の試料で次の測定を自力で選べるか",
+  "reject": "Any missed condition rejects adoption for this finite task. No LLM or personal-question inference.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_advice.py"
+  ],
+  "rival": "Any benefit may come from sampling good assays more often, regardless of context. Replay controls the exact recommended action counts.",
+  "split": "UCI Wine Quality 186, by type first row per unique numeric first ten inputs. Sort by sha256 of assay-v1/{color}/{tuple(first ten)}. First 30% floor for common classifier, next to floor(50%) for teacher, next 384 for 12 consecutive histories of 32, rest held. No test label used before scoring.",
+  "stop": "If positive test whether teaching can transfer without paying for a full-information specialist. Otherwise inspect whether any useful state-dependent choice was available before extending. No extra tuning on this test, no simulated credit.",
+  "unit": "Two wine types weighted equally. Twelve disjoint student histories per type, paired treatments, shared held mixes and teacher. Report paired ranges, not independent replications."
+}

@@ -409,3 +409,9 @@ jobs:
         run: uv run python recipient_fit.py | diff - evidence/recipient_fit.json
       - name: Replay nested selection from archives and simple ratios
         run: uv run python archive_value.py | diff - evidence/archive_value.json
+      - name: Replay independent measurement policies on recorded data
+        run: |
+          set -eo pipefail
+          for study in assay_*.py; do
+            uv run python "$study" | diff - "evidence/${study%.py}.json"
+          done
