@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Choosing disagreement with the foreign teacher gains +0.652 pp over random requests, but only +0.201 vs generic vote split and -0.492 vs copying. Red targeted/split/random/copy 64.426/63.846/63.091/64.456%. White 57.824/58.001/57.855/58.778%. White misses direction. Identical targeted and generic sets in 29.17% red and 75% white. Both omit all unanimous rows (random includes 17.55/40.15%).",
+  "alternative": "Generic and targeted selection often reveal the same outcomes. The recipient still overrides the expert harmfully on 21.22/20.31% of cells including unchanged ones in the denominator. Avoiding unanimous cases alone need not correct selection bias. No direct evidence that bias rather than noisy estimates caused the failure.",
+  "update": "Reject the teacher-specific sampling priority. A gain against random labels alone would overstate the evidence. The remaining concern for #298 is that even success on these tasks may store a small goal-to-assay table rather than a reusable principle.",
+  "next": "Can a learner infer a reusable measurement-selection rule from peer examples and apply it after contact to scientific targets that never received any recommendation?",
+  "counterfactual": "If both margins and the copy and direction criteria had passed, test acquiring the cheaper partial predictor panel needed for targeted inquiry.",
+  "cost": "32 local predictor panels with 4 readings each, 8 label requests per goal, 1 assay per held goal. 12 paired batches per type, 32 tie orders averaged per batch. Counts reuse actual measured outcomes. No missing. No new laboratory or subject LLM calls.",
+  "limits": "Same profiles, targets and teacher as #373. Goal-specific budget and shared test make this a mechanism check, no external replication. Non-LLM learning rule. No causal claim on selection bias.",
+  "credit": "Codex designed the active request test after #373. UCI Wine Quality CC BY 4.0. Independent reviewer Gemma.",
+  "evidence": "evidence/assay_queries.json"
+}
