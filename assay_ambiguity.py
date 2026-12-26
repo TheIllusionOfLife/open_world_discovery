@@ -3,7 +3,7 @@
 import json
 from random import Random
 from statistics import median, mean
-from assay_spectrum import A, GOALS, OFFSETS, GRID, score, profiles, greedy
+from assay_spectrum import A, GOALS, OFFSETS, GRID, score, profiles, greedy, spectra
 
 
 def roles(i):
@@ -90,7 +90,9 @@ def run():
         different={
             k: mean(r["different"][k] for r in rows) for k in rows[0]["different"]
         },
-        missing_by_reason=dict(incomplete_spectra=34, invalid_decision=0),
+        missing_by_reason=dict(
+            incomplete_spectra=len(spectra()) - len(profiles()), invalid_decision=0
+        ),
         rows=rows,
     )
 
