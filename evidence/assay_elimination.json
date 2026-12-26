@@ -1,0 +1,784 @@
+{
+  "outcome": "negative",
+  "mean": {
+    "solo": 0.6007394152532645,
+    "exclude": 0.6024515287643726,
+    "favor": 0.6006897323724394,
+    "placebo": 0.5977571753250001,
+    "copy": 0.6879361158373806,
+    "ceiling": 0.7711415331829169,
+    "worst_match": 0.75,
+    "best_match": 0.7083333333333334,
+    "source_tie": 0,
+    "held_tie": 0.08333333333333333
+  },
+  "wins": 6,
+  "gains": {
+    "Aotizhongxin": 0.014367378048780521,
+    "Changping": 0.0018089657738095122,
+    "Dingling": -0.0031015037593985495,
+    "Dongsi": -0.011431451612903265,
+    "Guanyuan": 0.016816406250000027,
+    "Gucheng": -0.004443670382165532,
+    "Huairou": -0.005324074074074092,
+    "Nongzhanguan": 0.0035471661490682482,
+    "Shunyi": -0.01141615316901412,
+    "Tiantan": 0.008129734848484893,
+    "Wanliu": 0.017627840909090975,
+    "Wanshouxigong": -0.005439082278481111
+  },
+  "complete_by_year": [
+    1619,
+    1897,
+    1918,
+    1890
+  ],
+  "sites": {
+    "Aotizhongxin": {
+      "solo": 0.6160823170731707,
+      "exclude": 0.614719893292683,
+      "favor": 0.6003525152439024,
+      "placebo": 0.6108295223577236,
+      "copy": 0.7027439024390244,
+      "ceiling": 0.7896341463414634,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Changping": {
+      "solo": 0.5795619419642857,
+      "exclude": 0.5887927827380952,
+      "favor": 0.5869838169642857,
+      "placebo": 0.5791914682539683,
+      "copy": 0.6607142857142857,
+      "ceiling": 0.7172619047619048,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0.5
+    },
+    "Dingling": {
+      "solo": 0.5980733082706766,
+      "exclude": 0.5977267387218045,
+      "favor": 0.600828242481203,
+      "placebo": 0.5974761121553884,
+      "copy": 0.6842105263157895,
+      "ceiling": 0.7556390977443609,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Dongsi": {
+      "solo": 0.5812449596774194,
+      "exclude": 0.5841280241935484,
+      "favor": 0.5955594758064516,
+      "placebo": 0.5795564516129033,
+      "copy": 0.6725806451612903,
+      "ceiling": 0.767741935483871,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0.25
+    },
+    "Guanyuan": {
+      "solo": 0.606494140625,
+      "exclude": 0.6062158203125,
+      "favor": 0.5893994140625,
+      "placebo": 0.6070686848958333,
+      "copy": 0.696875,
+      "ceiling": 0.7921875,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Gucheng": {
+      "solo": 0.600671775477707,
+      "exclude": 0.6055334394904459,
+      "favor": 0.6099771098726114,
+      "placebo": 0.5997727574309979,
+      "copy": 0.695859872611465,
+      "ceiling": 0.7770700636942676,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Huairou": {
+      "solo": 0.6086226851851851,
+      "exclude": 0.611574074074074,
+      "favor": 0.6168981481481481,
+      "placebo": 0.6069219393004115,
+      "copy": 0.6774691358024691,
+      "ceiling": 0.7438271604938271,
+      "worst_match": 0.75,
+      "best_match": 0.5,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Nongzhanguan": {
+      "solo": 0.5934976708074534,
+      "exclude": 0.597462150621118,
+      "favor": 0.5939149844720497,
+      "placebo": 0.5859989648033126,
+      "copy": 0.6940993788819876,
+      "ceiling": 0.782608695652174,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Shunyi": {
+      "solo": 0.6244993397887324,
+      "exclude": 0.6245983714788732,
+      "favor": 0.6360145246478873,
+      "placebo": 0.6186399647887324,
+      "copy": 0.7130281690140845,
+      "ceiling": 0.778169014084507,
+      "worst_match": 0.75,
+      "best_match": 0.5,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Tiantan": {
+      "solo": 0.5828077651515151,
+      "exclude": 0.5861458333333334,
+      "favor": 0.5780160984848485,
+      "placebo": 0.5766082702020202,
+      "copy": 0.646969696969697,
+      "ceiling": 0.7484848484848485,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0.25
+    },
+    "Wanliu": {
+      "solo": 0.6231912878787879,
+      "exclude": 0.6208380681818182,
+      "favor": 0.6032102272727272,
+      "placebo": 0.6189267676767677,
+      "copy": 0.7303030303030302,
+      "ceiling": 0.8257575757575757,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    },
+    "Wanshouxigong": {
+      "solo": 0.5941257911392406,
+      "exclude": 0.5916831487341772,
+      "favor": 0.5971222310126583,
+      "placebo": 0.592095200421941,
+      "copy": 0.680379746835443,
+      "ceiling": 0.7753164556962026,
+      "worst_match": 0.75,
+      "best_match": 0.75,
+      "source_tie": 0,
+      "held_tie": 0
+    }
+  },
+  "folds": {
+    "Aotizhongxin": [
+      {
+        "solo": 0.7318025914634146,
+        "exclude": 0.7219131097560976,
+        "favor": 0.7149199695121952,
+        "placebo": 0.7197154471544716,
+        "copy": 0.8719512195121951,
+        "ceiling": 0.8719512195121951,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6494664634146342,
+        "exclude": 0.6487042682926829,
+        "favor": 0.6534298780487805,
+        "placebo": 0.6497586382113821,
+        "copy": 0.7621951219512195,
+        "ceiling": 0.7621951219512195,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6162728658536586,
+        "exclude": 0.6198170731707318,
+        "favor": 0.5736280487804878,
+        "placebo": 0.6043254573170732,
+        "copy": 0.8109756097560976,
+        "ceiling": 0.8109756097560976,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.4667873475609756,
+        "exclude": 0.4684451219512195,
+        "favor": 0.4594321646341463,
+        "placebo": 0.46951854674796745,
+        "copy": 0.36585365853658536,
+        "ceiling": 0.7134146341463414,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Changping": [
+      {
+        "solo": 0.6200334821428571,
+        "exclude": 0.636142113095238,
+        "favor": 0.6290922619047619,
+        "placebo": 0.6168464781746031,
+        "copy": 0.7857142857142857,
+        "ceiling": 0.7857142857142857,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": true
+      },
+      {
+        "solo": 0.6071614583333333,
+        "exclude": 0.6127604166666667,
+        "favor": 0.6172061011904761,
+        "placebo": 0.6053137400793651,
+        "copy": 0.6964285714285714,
+        "ceiling": 0.6964285714285714,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6159598214285714,
+        "exclude": 0.636030505952381,
+        "favor": 0.6405133928571428,
+        "placebo": 0.6200892857142857,
+        "copy": 0.7261904761904762,
+        "ceiling": 0.7261904761904762,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.47509300595238096,
+        "exclude": 0.47023809523809523,
+        "favor": 0.4611235119047619,
+        "placebo": 0.47451636904761907,
+        "copy": 0.43452380952380953,
+        "ceiling": 0.6607142857142857,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": true
+      }
+    ],
+    "Dingling": [
+      {
+        "solo": 0.6630404135338346,
+        "exclude": 0.6661654135338346,
+        "favor": 0.675046992481203,
+        "placebo": 0.6660401002506265,
+        "copy": 0.7894736842105263,
+        "ceiling": 0.7894736842105263,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6432565789473684,
+        "exclude": 0.6350328947368421,
+        "favor": 0.6525140977443609,
+        "placebo": 0.6382127192982456,
+        "copy": 0.7669172932330827,
+        "ceiling": 0.7669172932330827,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6495535714285714,
+        "exclude": 0.655874060150376,
+        "favor": 0.6543937969924812,
+        "placebo": 0.6489505012531328,
+        "copy": 0.8045112781954887,
+        "ceiling": 0.8045112781954887,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.4364426691729323,
+        "exclude": 0.4338345864661654,
+        "favor": 0.4213580827067669,
+        "placebo": 0.43670112781954884,
+        "copy": 0.37593984962406013,
+        "ceiling": 0.6616541353383458,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Dongsi": [
+      {
+        "solo": 0.6782056451612903,
+        "exclude": 0.6873991935483871,
+        "favor": 0.7135887096774194,
+        "placebo": 0.6580913978494624,
+        "copy": 0.8451612903225807,
+        "ceiling": 0.8451612903225807,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6311491935483872,
+        "exclude": 0.6372580645161291,
+        "favor": 0.6509677419354839,
+        "placebo": 0.6329301075268817,
+        "copy": 0.7161290322580646,
+        "ceiling": 0.7161290322580646,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.620141129032258,
+        "exclude": 0.626875,
+        "favor": 0.6583669354838709,
+        "placebo": 0.6219690860215054,
+        "copy": 0.8258064516129032,
+        "ceiling": 0.8258064516129032,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.3954838709677419,
+        "exclude": 0.3849798387096774,
+        "favor": 0.35931451612903226,
+        "placebo": 0.4052352150537634,
+        "copy": 0.3032258064516129,
+        "ceiling": 0.6838709677419355,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": true
+      }
+    ],
+    "Guanyuan": [
+      {
+        "solo": 0.70435546875,
+        "exclude": 0.7009765625,
+        "favor": 0.6959960937499999,
+        "placebo": 0.7160481770833333,
+        "copy": 0.875,
+        "ceiling": 0.875,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.63830078125,
+        "exclude": 0.62634765625,
+        "favor": 0.6164453125,
+        "placebo": 0.6372526041666666,
+        "copy": 0.7375,
+        "ceiling": 0.7375,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.671875,
+        "exclude": 0.68166015625,
+        "favor": 0.65564453125,
+        "placebo": 0.6565885416666667,
+        "copy": 0.85,
+        "ceiling": 0.85,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.4114453125,
+        "exclude": 0.41587890625,
+        "favor": 0.38951171875,
+        "placebo": 0.4183854166666667,
+        "copy": 0.325,
+        "ceiling": 0.70625,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Gucheng": [
+      {
+        "solo": 0.7036624203821656,
+        "exclude": 0.7088176751592357,
+        "favor": 0.7302746815286625,
+        "placebo": 0.6967887473460722,
+        "copy": 0.8471337579617835,
+        "ceiling": 0.8471337579617835,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6071058917197452,
+        "exclude": 0.6099323248407643,
+        "favor": 0.6219347133757962,
+        "placebo": 0.6078954352441613,
+        "copy": 0.7197452229299363,
+        "ceiling": 0.7197452229299363,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6410031847133758,
+        "exclude": 0.6491640127388535,
+        "favor": 0.652547770700637,
+        "placebo": 0.6416202229299364,
+        "copy": 0.8343949044585988,
+        "ceiling": 0.8343949044585988,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.4509156050955414,
+        "exclude": 0.45421974522292996,
+        "favor": 0.43515127388535035,
+        "placebo": 0.45278662420382165,
+        "copy": 0.3821656050955414,
+        "ceiling": 0.7070063694267515,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Huairou": [
+      {
+        "solo": 0.6485532407407407,
+        "exclude": 0.6589506172839507,
+        "favor": 0.6549961419753086,
+        "placebo": 0.6497235082304527,
+        "copy": 0.7530864197530864,
+        "ceiling": 0.7777777777777778,
+        "worst_match": true,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6257908950617284,
+        "exclude": 0.6312307098765432,
+        "favor": 0.6380015432098766,
+        "placebo": 0.6241190843621399,
+        "copy": 0.7160493827160493,
+        "ceiling": 0.7160493827160493,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6995756172839506,
+        "exclude": 0.6984953703703703,
+        "favor": 0.7164544753086419,
+        "placebo": 0.6917502572016461,
+        "copy": 0.7901234567901234,
+        "ceiling": 0.7901234567901234,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.460570987654321,
+        "exclude": 0.4576195987654321,
+        "favor": 0.4581404320987654,
+        "placebo": 0.4620949074074074,
+        "copy": 0.4506172839506173,
+        "ceiling": 0.691358024691358,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Nongzhanguan": [
+      {
+        "solo": 0.6896933229813664,
+        "exclude": 0.694332298136646,
+        "favor": 0.6983695652173914,
+        "placebo": 0.6777109213250517,
+        "copy": 0.8509316770186336,
+        "ceiling": 0.8509316770186336,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6371312111801242,
+        "exclude": 0.6429541925465838,
+        "favor": 0.6394215838509316,
+        "placebo": 0.6290437370600414,
+        "copy": 0.7701863354037267,
+        "ceiling": 0.7701863354037267,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6065605590062112,
+        "exclude": 0.615819099378882,
+        "favor": 0.6124417701863354,
+        "placebo": 0.5976643374741201,
+        "copy": 0.7888198757763976,
+        "ceiling": 0.7888198757763976,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.4406055900621118,
+        "exclude": 0.43674301242236024,
+        "favor": 0.4254270186335404,
+        "placebo": 0.4395768633540373,
+        "copy": 0.36645962732919257,
+        "ceiling": 0.7204968944099379,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Shunyi": [
+      {
+        "solo": 0.6919014084507042,
+        "exclude": 0.6885563380281691,
+        "favor": 0.6900968309859155,
+        "placebo": 0.6777288732394366,
+        "copy": 0.8028169014084507,
+        "ceiling": 0.8098591549295775,
+        "worst_match": true,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6475572183098591,
+        "exclude": 0.6506382042253521,
+        "favor": 0.6899207746478873,
+        "placebo": 0.643669307511737,
+        "copy": 0.7887323943661971,
+        "ceiling": 0.7887323943661971,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6789832746478873,
+        "exclude": 0.6886883802816901,
+        "favor": 0.7099471830985915,
+        "placebo": 0.6705985915492958,
+        "copy": 0.8380281690140845,
+        "ceiling": 0.8380281690140845,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.47955545774647884,
+        "exclude": 0.4705105633802817,
+        "favor": 0.4540933098591549,
+        "placebo": 0.4825630868544601,
+        "copy": 0.4225352112676056,
+        "ceiling": 0.676056338028169,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Tiantan": [
+      {
+        "solo": 0.6694507575757576,
+        "exclude": 0.6837689393939393,
+        "favor": 0.6814962121212121,
+        "placebo": 0.6624621212121212,
+        "copy": 0.793939393939394,
+        "ceiling": 0.793939393939394,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": true
+      },
+      {
+        "solo": 0.6382386363636363,
+        "exclude": 0.6381439393939394,
+        "favor": 0.6411174242424242,
+        "placebo": 0.6346212121212121,
+        "copy": 0.7090909090909091,
+        "ceiling": 0.7090909090909091,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.616534090909091,
+        "exclude": 0.6310984848484849,
+        "favor": 0.6358901515151515,
+        "placebo": 0.6014520202020202,
+        "copy": 0.7696969696969697,
+        "ceiling": 0.7696969696969697,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.40700757575757573,
+        "exclude": 0.39157196969696967,
+        "favor": 0.353560606060606,
+        "placebo": 0.4078977272727273,
+        "copy": 0.3151515151515151,
+        "ceiling": 0.7212121212121212,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Wanliu": [
+      {
+        "solo": 0.7046212121212121,
+        "exclude": 0.6995265151515151,
+        "favor": 0.6693371212121212,
+        "placebo": 0.699854797979798,
+        "copy": 0.896969696969697,
+        "ceiling": 0.896969696969697,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6643749999999999,
+        "exclude": 0.6565340909090909,
+        "favor": 0.6582575757575757,
+        "placebo": 0.6582575757575757,
+        "copy": 0.7878787878787878,
+        "ceiling": 0.7878787878787878,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.7073674242424243,
+        "exclude": 0.7195454545454545,
+        "favor": 0.6958143939393939,
+        "placebo": 0.6984217171717172,
+        "copy": 0.8909090909090909,
+        "ceiling": 0.8909090909090909,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.41640151515151513,
+        "exclude": 0.40774621212121215,
+        "favor": 0.3894318181818182,
+        "placebo": 0.4191729797979798,
+        "copy": 0.34545454545454546,
+        "ceiling": 0.7272727272727273,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ],
+    "Wanshouxigong": [
+      {
+        "solo": 0.7372626582278481,
+        "exclude": 0.7247626582278481,
+        "favor": 0.7425237341772152,
+        "placebo": 0.7219409282700422,
+        "copy": 0.8734177215189873,
+        "ceiling": 0.8734177215189873,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.6113924050632912,
+        "exclude": 0.6056170886075949,
+        "favor": 0.6287974683544304,
+        "placebo": 0.6109572784810127,
+        "copy": 0.7278481012658228,
+        "ceiling": 0.7278481012658228,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.5935522151898734,
+        "exclude": 0.6027689873417721,
+        "favor": 0.6284414556962025,
+        "placebo": 0.5908623417721519,
+        "copy": 0.810126582278481,
+        "ceiling": 0.810126582278481,
+        "worst_match": true,
+        "best_match": true,
+        "source_tie": false,
+        "held_tie": false
+      },
+      {
+        "solo": 0.4342958860759494,
+        "exclude": 0.4335838607594937,
+        "favor": 0.3887262658227848,
+        "placebo": 0.44462025316455694,
+        "copy": 0.310126582278481,
+        "ceiling": 0.689873417721519,
+        "worst_match": false,
+        "best_match": false,
+        "source_tie": false,
+        "held_tie": false
+      }
+    ]
+  }
+}
