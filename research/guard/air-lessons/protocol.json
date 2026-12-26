@@ -1,0 +1,33 @@
+{
+  "alternatives": "Further order changes cannot address observed limited headroom. Another LLM pilot lacks recurring correctable errors. Straight teaching of a preferred probe cannot distinguish copying from adaptation.",
+  "basis": "Can a peer who selects counterexamples to the learner's current choices teach a better observation-dependent second measurement after withdrawal than equal solo sampling and useful examples selected for another history?",
+  "budget": "Each learner gets 8 warm plus 8 full panel examples. Teacher can screen 32 panels and observe two incumbent choices, sends only 8 rows. A sees first eight without screening. At deployment first observe TEMP rise then choose ONE of SO2 rise, O3 fall, DEWP rise, CO rise as prediction of PM2.5 rise or NO2 rise (strict signs). No LLM or new physical assay. This tests contemporaneous proxy choice on new windows, same goals.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_air_lessons"
+  ],
+  "control": "A solo, B exchanged. Also generic disagreement top 8 rows by min(ones,zeros) of 4 sensor signs, ties chronological. Stronger access references: teacher directly, learner all 40. Fixed probes, first alone and hindsight adaptive vs best fixed. For each learned policy compare true against pooled precommit and expected random assignment of its chosen actions retaining frequencies within held station-month-goal-history. Real readings score every action.",
+  "development": "Year one only. Starting with CO dominated the PM adaptive alternatives in hindsight so we used temperature first. Monthly hindsight adaptive premiums over best fixed 0.96 and 1.61 pp using all available month cells including small ones. On 128 eligible station-months, C vs B panels differed on >89% of histories and learned 2-state policies on >55% for each goal. Disagreement range bounds about 8.5 pp. Real headroom may be small. No confirmation claim.",
+  "discrimination": "The paired exchange preserves all lesson multisets across arms. Conditional and permuted choices isolate routing from probe popularity. Screening costs differ from A so generic and full access baselines qualify the interpretation.",
+  "key": "air-lessons",
+  "kind": "hypothesis",
+  "method": "Learn highest hit count by binary TEMP rise, pooled counts for precommit. Canonical first wins ties and empty. Teacher uses same rule on pool. C takes first eight after sorting pool descending by teacher correct minus warm learner correct under actual state, ties chronological. B takes exact partner C set. Retain equal sets. Fit once on warm plus 8 by counts. Same two C sets used exactly once each in B. Audit policies, selected indices, correct and harmful switches and actual overlap.",
+  "metric": "Accuracy mean over examples within cell then equal paired aggregation above. Percentage point C-A, C-B, B-A and adaptive differences (true minus permutation), paired percentile 95% intervals resampling whole months 10000 times seed 383. Descriptive. Report per-goal scores, matched action rates, corrections and harms. No thresholds on intervals.",
+  "prediction": "C exceeds A and B by >=0.5 percentage points each on mean held accuracy and positive per goal vs each. C margin over exact permutation positive and larger than A and B margins. C beats own pooled and generic overall. Separately flag deployment advantage only if also beats direct teacher and all 40.",
+  "question": "Can targeted counterexamples teach a learner to switch sensors after a temperature reading better than solo practice and another learner's lessons?",
+  "reject": "Any failed main criterion rejects the joint targeting claim. No distinct teaching sets, no different learned C/B actions or missing month makes mechanism inconclusive. Preserve nulls and wide intervals.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "air_lessons.py"
+  ],
+  "rival": "Personal errors identify useful contrasts, or selecting against one's current action skews rewards and ruins viable choices. Prior success in wine admitted frequency copy. #382 changed ordering with little net benefit so stop ordering. Here content changes and learning is order-invariant.",
+  "split": "UCI 501 hourly 12 stations. First year March 2013 through February 2014 development excluded. Next 36 months in order. At 00,06,13,18 compare +3 h same day (no noon used in #379). Keep complete pairs on TEMP SO2 O3 DEWP CO PM2.5 NO2. Retain all station-months with >=64 complete, count dropped windows and blocks. First 8 and next 8 warm two learners, next 32 form common teaching pool, every later window scored with no updates. Reset by station, month and goal.",
+  "stop": "One held evaluation. Failure stops this selection method without variants or more proxy PRs. Success calls for a new geographic dataset. Fixed-weight Stage 3 stays suspended under #362.",
+  "unit": "36 calendar months. Within month average retained stations, both goals and two histories equally. One city, descriptive paired uncertainty. No independent credit for windows, stations or goals."
+}
