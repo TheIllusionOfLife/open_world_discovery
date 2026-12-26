@@ -65,6 +65,15 @@ class RoomOrder(unittest.TestCase):
                 del day[key]
         self.assertEqual(plans, ro.plan(dev[:7]))
 
+    def test_development_joint_denominator(self):
+        b = ro.block("2016-01-12", list(ro.load().values())[:8])
+        self.assertEqual([max(r) - min(r) for r in b["hits"]], [34, 20, 51, 25])
+        self.assertEqual(b["reversal_positions"], [2])
+        self.assertEqual([p["order_joint_max"] for p in b["histories"]], [1, 0])
+        self.assertEqual(
+            [p["order_range"] for p in b["histories"]], [[305, 373], [325, 339]]
+        )
+
     def test_full_replay_when_evidence_is_present(self):
         evidence = Path("evidence/room_order.json")
         if evidence.exists():
