@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "12 sites, 48 site-goals. Eliminate 60.245%, recommend 60.069%, solo 60.074%, placebo 59.776%, copy 68.794%, hindsight per-goal maximum 77.114%. Elimination beats recommendation at 6 sites, -1.143 to +1.763 pp. Worst persists 36/48, best 34/48 allowing ties. Exploratory by goal: copy on O3 36.64%, best 69.66%, but for each other pollutant copy within 0.3 pp of best.",
+  "alternative": "Removal can preserve a more stable extreme, yet sparse local rewards can erase that advantage. On O3 the agreement decoder might reverse sign, so poor accuracy need not mean an uninformative sensor.",
+  "update": "Reject foreign exclusion. It won at 6/12 sites and lost to direct reuse 60.245 vs 68.794%. Most room to improve lies in O3, where copying fell below chance under a same-direction decoder.",
+  "next": "Can a student use sparse local outcomes to learn when to invert an imported sensor reading instead of replacing the sensor, outperforming solo and direct reuse after contact?",
+  "counterfactual": "Successful exclusion would motivate testing selective exploration of remaining instruments rather than changing the decoder.",
+  "cost": "1,619 and 1,897 complete teacher pairs; 120 per site of 1,918 practice pairs; 1,890 held pairs. 7,324 of 8,748 possible pairs complete. 12 training readings and one tip per episode, 32 schedules per batch, one held probe. No failed decisions.",
+  "limits": "Sites share weather and teacher roles. Paired trends use two dates and no causal intervention. Fixed direction may penalize informative inverse relationships. Observed goals motivate exploration, not confirmation.",
+  "credit": "Codex following #377 and excluded pilot #378. Song Chen (2017), UCI 501, CC BY 4.0. Independent model review.",
+  "evidence": "evidence/assay_elimination.json"
+}
