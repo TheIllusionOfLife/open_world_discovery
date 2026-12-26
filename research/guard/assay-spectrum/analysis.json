@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Guided 88.189%, solo 91.764%, cyclically scrambled advice 93.057%, lower adjacent 91.667%, upper adjacent 97.917%. Only 4000 Hz beats both matched controls. On unseen 1000 Hz guided 71.50%, instructor mode 62.50%. The student retains offset -2 in 235/384 batch-seed combinations there. Both practice targets recommended -2.",
+  "alternative": "Every teacher training target had a tie at the maximum. Peer accuracies on its 16 training spectra for 2000 Hz were 100/100/100/87.5% across offsets; 4000 Hz 93.75/93.75/87.5/93.75%. Low-index tie resolution forced an extreme offset. This may encode a tie convention rather than a transferable relation. Strong upper-adjacent performance also limits opportunity.",
+  "update": "Reject transferring this recommended offset. A retained policy can systematically hurt novel-target choices despite high absolute accuracy. The design rules out receiving a recommendation for the held target, but menus share some probe frequencies and target geometry is supplied.",
+  "next": "Does preserving the teacher's uncertainty across tied alternatives prevent harmful transfer to unseen targets beyond just randomizing its tie order?",
+  "counterfactual": "Joint success against matched advice and proximity would prioritize an independent second physical setting for the same transfer rule.",
+  "cost": "106 archived UCI airfoil conditions, 34 incomplete excluded by grid before scoring. 16 reference, 16 teacher, 24 practice and 16 test spectra. Eight observations per student including four guided actions. Six batches, 64 schedules, three rotations share data. No invalid decisions.",
+  "limits": "Only 16 held spectra, reused across targets. Per-band reference medians computed for scoring and standardized readings, never supplied as target outcomes to practice. Signed offsets supplied; not open-ended measurement invention or fixed-weight LLM learning.",
+  "credit": "Codex proposed unseen-frequency transfer after #374. Existing UCI Airfoil Self-Noise data via pulse_domains.parts. Gemma independent reviewer.",
+  "evidence": "evidence/assay_spectrum.json"
+}

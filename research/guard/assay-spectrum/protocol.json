@@ -1,0 +1,30 @@
+{
+  "alternatives": "Existing chemistry goals allow exact memorization. Another random split there would not isolate transferable structure. Spectra express general rules over relative frequency even when labels are new.",
+  "basis": "Can a learner infer a reusable measurement-selection rule from peer examples and apply it after contact to scientific targets that never received any recommendation?",
+  "budget": "Peer recommends its most accurate offset for each seen target from 16 peer spectra. Each of four practice profiles has one probe and feedback per seen target. Each test profile one selected probe, no teacher. Learner estimates Laplace success per relative offset from 8 observations and retains greedy offset only. Lower list index ties. 64 deterministic paired action seeds per batch, average not sample count.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "For each seed schedule four recommendations (two per practice target alternating guided profile parity), otherwise uniform probes. Solo all uniform sharing exploratory slots. Scramble the teacher via all 3 cyclic nonzero shifts of offset indices on guided slots only, average. Include both adjacent fixed choices and mean, direct most frequent peer offset with lower-index tie, best fixed offset hindsight per goal. Count candidate frequency name overlap across goals. No direct advice about held target.",
+  "discrimination": "The practice targets and probe menus are disjoint from the evaluation target and its two training target names are outside its menu. Some probe names can overlap between adjacent menus, so the transferred policy is explicitly restricted to a signed offset. No full reference data reaches that policy.",
+  "key": "assay-spectrum",
+  "kind": "hypothesis",
+  "metric": "Correct high/low classification, equal goal and batch means. Paired batch ranges. Report teacher and retained choice distributions, unique conditions, incomplete exclusions, all missing. Any invalid action invalidates the test.",
+  "prediction": "Teacher-routed practice beats uniform solo and a scrambled-offset teacher by >=1 pp each in mean unseen-target classification accuracy, with both directions positive on >=2/3 target frequencies. Also strictly beat always selecting the lower adjacent band and match or beat the average of choosing either adjacent band.",
+  "question": "助言のなかった周波数にも、どこを測るかという規則を移せるか",
+  "reject": "Reject transfer recommendation on any miss. Separately report absolute-name reuse feasibility, direct teacher mode and constant upper adjacent results. No claim for generic scientific discovery.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_spectrum.py"
+  ],
+  "rival": "An agent may only retain specific probe names, or simple proximity may do just as well. A transferred offset could systematically prefer the wrong side of a new target.",
+  "split": "UCI Airfoil Self-Noise via pulse_domains.parts(0). Require complete frequencies (630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300). Sort conditions by sha256('spectra-v1/'+str(key)), first 16 reference, next 16 peer, next 24 practice, last 16 held. Define high sound level by >= per-band reference median. Target indices 2,5,8. Only two non-held targets in all practice and teaching. Each target permits relative offsets -2,-1,+1,+2. Read probe bit as predicted target bit.",
+  "stop": "If conditions pass test a second physical setting. Otherwise inspect whether different target-local relationships or the student's estimator made global transfer unhelpful. Keep #298 focused on target novelty. No LLM learning inference.",
+  "unit": "One airfoil spectrum per unique experimental condition, 3 leave-one-target-out tasks with overlapping training sources. Six disjoint four-spectrum student batches in each. No count for rotations or permutations."
+}
