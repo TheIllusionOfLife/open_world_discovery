@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Set communication 91.970%, repeat 91.699%, independent draws 91.858%, solo 88.849%, fixed low tie order 90.925%, upper neighbor 94.444%. Set minus repeat +0.271 pp, vs independent draws +0.112 pp. Both miss thresholds. Losses vs solo fall from 4/12 to 2/12. Ties in 41.667% of teacher goal cells, distinct recommendations in 41.667% vs 23.633% for replacement.",
+  "alternative": "Fixed low-index choice is weaker and communicating alternatives sometimes prevents damage. But randomizing once already captures much of the gain. Local frequency proximity alone is stronger. Performance vs solo differs from #375 under new role assignments and is not attributable solely to tie messaging.",
+  "update": "Reject added practical benefit from this encoding under #298. The limited number of measured spectra and persistent proximity baseline make more tuning unattractive. Need a different empirical task with context where a local rule could fail.",
+  "next": "Can a learner transfer an informative nonlocal measurement choice from peer experience when daily activity has separate morning and evening peaks, beating both unguided practice and simple temporal proximity on unseen days?",
+  "counterfactual": "Clearing both margins and reducing harms would motivate testing a set-valued teacher on an independent physical panel.",
+  "cost": "Four rotated folds, 18 held spectra each, 18 teacher and 18 reference. Four disjoint batches of four students' practice profiles per fold. Two seen targets, 4 bits of teaching per target, 8 readings. 32 matched schedules per batch. 34 incomplete profiles excluded. No missing actions.",
+  "limits": "Same UCI spectra as #375. Each condition held once with three omitted goals. Non-independent folds. Signed offsets provided and high readings classified using reference medians. No fixed-weight LLM inference.",
+  "credit": "Codex proposed the communication intervention in response to the tie observation. UCI Airfoil Self-Noise via pulse_domains. Gemma reviews.",
+  "evidence": "evidence/assay_ambiguity.json"
+}

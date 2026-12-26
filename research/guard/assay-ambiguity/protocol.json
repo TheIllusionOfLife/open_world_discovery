@@ -1,0 +1,30 @@
+{
+  "alternatives": "Post-hoc picking a better offset on the sixteen #375 cases leaks outcomes. Sending more observations changes budget. A bounded four-bit message permits randomized alternatives with the same number of trials.",
+  "basis": "Does preserving the teacher's uncertainty across tied alternatives prevent harmful transfer to unseen targets beyond just randomizing its tie order?",
+  "budget": "Two guided slots per seen goal, either two 2-bit values or one 4-bit set, and two uniform-by-seed exploration slots per seen goal. One probe and reward per student trial. Retain a Laplace-greedy signed offset only. Each held frequency gets one probe.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Pair first random best and all exploration choices. Send the same best twice, independent draws with replacement, or full tied set enabling a second different random best if available. Also solo, deterministic low index and just upper neighbor. Alternate guided slots as #375. Report tie rates, realized distinct choices, target-fold losses vs solo, accuracy by fold.",
+  "discrimination": "The unplanned rival arose because all original teacher targets tied. This manipulates which counterfactual alternatives reach the student, not merely tie scoring at deployment. Compare loss of usable information under single-choice advice with an equally sized stochastic message.",
+  "key": "assay-ambiguity",
+  "kind": "hypothesis",
+  "metric": "Proportion of held high/low targets predicted correctly after disconnection. Average schedules then batches then 12 target-folds. Paired differences. Fail on missing.",
+  "prediction": "Sampling two distinct tied options when possible improves mean held accuracy by >=1 pp vs one randomly resolved repeated recommendation and >=0.5 pp vs two independent draws with replacement. Also no worse than solo and strictly fewer losses vs solo across 12 target-by-fold comparisons than repeated choice.",
+  "question": "教え手が同点候補をすべて残して伝えると、1つだけ選んで伝えるより未経験の測定で失敗を減らせるか",
+  "reject": "Any missed condition rejects set communication for this finite benchmark. No credit for shuffling or repeated trials.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_ambiguity.py"
+  ],
+  "rival": "The damage in #375 could be purely a fixed tie-order artifact. Randomly communicating a single best action per goal or drawing two with replacement might remove it without representing uncertainty as a set.",
+  "split": "As #375: high vs reference median at each frequency, withhold one target from contact. First 16 of 18 student spectra form four batches of four. Hold all 18 for scoring. Teacher identifies tied-best signed offsets separately on the two seen goals. Seed 32 matched schedules per batch.",
+  "stop": "If all pass, pursue uncertainty communication on a fresh physical panel. Otherwise check whether limited gains remain beyond simple proximity and move away from further tuning spectra. No stage 3 claims.",
+  "unit": "72 complete spectra from #375. 4 disjoint outer tests of 18. Rotate four roles on the ordered spectra, fold i held, i+1 reference, i+2 teacher, i+3 student modulo four. Three targets per fold. Same spectra revisited in other roles, a new intervention not independent replication."
+}
