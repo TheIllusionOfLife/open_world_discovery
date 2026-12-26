@@ -1,0 +1,30 @@
+{
+  "alternatives": "More permutations of identical weekday advice are uninformative. Holding the task constant would miss transfer. Compare different teacher message semantics on real split customer segments and an untaught hour.",
+  "basis": "When a teacher knows the least useful measurement, does communicating an exclusion instead of a favorite improve independent choice on unfamiliar prediction goals?",
+  "budget": "Equal 2-bit teacher choice (or none for solo). One probe and outcome per practice task and one probe per test. No communication during test. 128 common random schedules per batch. Log exclusions and invalid choices.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "Expert ranks all probes on 116 training outcomes from opposite segment, ties earliest. Solo uniform on 24 practice actions (12 pairs x two goals). Same exploratory slots. In alternate slots (as #377) favorite forces highest, veto samples uniformly over three except lowest, placebo means three other possible exclusions separately with equal weight. Seeded common random permutation per slot, first permitted. Learner Laplace mean per action using all 24 rewards, ties earlier, no veto at test. Compare direct favorite, hindsight best constant and report action frequencies including switching back to banned action.",
+  "discrimination": "Intervenes on recommending versus excluding one probe with equal channel and observation budget. Wrong exclusions control for reduced choice set. Learner must choose freely after advice ends.",
+  "key": "assay-veto",
+  "kind": "hypothesis",
+  "metric": "Average accuracy for 17h crossing prior-week count across dates, paired schedules, batches then classes. Report paired batch ranges and information cost.",
+  "prediction": "Foreign veto guidance beats foreign favorite, solo and a uniformly misplaced veto by >=0.5 pp each across segments, with positive gains over favorite in both directions. Require the trained veto learner to beat the simple rule of direct favorite copying.",
+  "question": "別の利用者層の経験から、最良の観測を教わるより失敗しやすい観測を教わる方が転用に強いか",
+  "reject": "Any miss rejects veto adoption for cross-segment transfer. If the same data drive both segments report them as dependent. Report outcomes of shifted controls even on failure.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_veto.py"
+  ],
+  "rival": "A positive example may anchor useful practice better than ruling out one bad action. A generic reduction in choices could also look beneficial.",
+  "split": "Bike Sharing split as #377 but separate untested casual and registered changes instead of pooled counts. Teacher sees only opposite class on 58 early 2011 pairs, student practices on own class on next 120, 2012 test own class 17h change never trained. Training targets 18/19, probes 7,8,12,16 as #377. Pool across day types to test class advice directly.",
+  "stop": "If veto passes investigate learning from failures in independent data. Otherwise identify whether practice routed by a peer was worth more than retaining a default. Distinguish informative outcomes from frequencies per #298.",
+  "unit": "Two rider classes on the same 180 held dates. Ten disjoint matched student batches per class. Shared reference dates and teacher. Schedules averaged, not samples."
+}

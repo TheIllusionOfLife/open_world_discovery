@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Held veto - favorite -0.649 pp, vs solo +0.370, vs misplaced veto +0.548 and vs direct copy -4.662. Registered veto/favorite/copy 72.243/72.705/75.556%. Casual 75.101/75.935/81.111%. Both teachers ranked 16h best and 8h worst. In both future segments 16h was best and 7h worst. Learners picked the excluded hour after disconnection 16.09/19.61% of schedules.",
+  "alternative": "Teacher ordering at the bottom failed to transfer, whereas the top generalized to both segments. Wrong exclusions are a matched control and reveal a small positive effect. Sampling alternatives is costly when the teacher already knows the best measurement.",
+  "update": "Do not favor exclusions in these cross-segment data. Direct imitation is already optimal within this menu. To learn about judgement beyond copying, use an empirical problem where teacher recommendations vary across sources and can conflict.",
+  "next": "Can a learner decide which of two peers to trust from their practice errors and select better measurements at a new physical site after both peers leave?",
+  "counterfactual": "A veto advantage over all controls would motivate testing transfer of exclusions across an independent panel with a larger action menu.",
+  "cost": "58 early teacher pairs, 10 batches of 12 practice pairs, one probe for each of 2 goals per pair, one 2-bit suggestion. 180 future held pairs for each segment, 128 matched schedules per batch. Six incomplete date pairs excluded. No missing actions.",
+  "limits": "Same days as #377. Two rider subgroups are dependent. Teacher and student population plus target hour change jointly. No conclusion about vetoes when expertise is unreliable at the top. No LLM stage 3.",
+  "credit": "Codex specified message polarity after #377. UCI Bike Sharing, Hadi Fanaee-T CC BY 4.0. Gemma reviewer.",
+  "evidence": "evidence/assay_veto.json"
+}
