@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "All 16 blocks completed. Held accuracy C 63.168%, B 63.100%, A 63.241%, copy 62.149%, prior 61.515%. C-B +0.068 pp (95% -1.228 to +1.421), C-A -0.073 (-1.240 to +1.108), B-A -0.141. C trailed both in room 9. Joint best on reversal pairs C 4/50, B 6/50, A 10.70%. Different schedules in 14 blocks. Of 128 choices C changed 36 vs B, improving 17 and harming 19. Practice rescore C 70.30% vs B 70.43%.",
+  "alternative": "Ten blocks shared their first lesson. Large early updates may spoil good decisions. The 69.13% hindsight order bound cannot be deployed.",
+  "update": "Reject the personalized-order hypothesis. The review correctly identified both unmet margins and joint losses. Only 12 extra hits over B vs 177 required. Neither practice nor transfer supports expanding this mechanism. Stop ordering studies for this learner.",
+  "next": "Can a peer who selects counterexamples to the learner's current choices teach a better observation-dependent second measurement after withdrawal than equal solo sampling and useful examples selected for another history?",
+  "counterfactual": "If matching passed, replicate on another building before changing the teaching mechanism.",
+  "cost": "32 histories, 6 warm and 6 common tasks, full panel feedback for all. Teacher ranks 6 errors. Solo averaged over 720 one-pass orders. 4 held sensor choices each, 138 comparisons per choice, zero missing.",
+  "limits": "Single home, overlapping readings. Wide descriptive block intervals cannot establish equivalence. Calibration uses day 7 targets. No adaptive second action or LLM claim. Development correction 0fefd92 before held scoring.",
+  "credit": "Issue #381, Mettler et al., Liu et al., Candanedo UCI 374 CC BY 4.0. Codex implementation. Independent raw reconstruction confirmed all scores.",
+  "evidence": "evidence/room_order.json"
+}

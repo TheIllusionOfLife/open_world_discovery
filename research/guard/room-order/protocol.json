@@ -1,0 +1,33 @@
+{
+  "alternatives": "More LLM calibration lacks stable teachable errors. Scrambled recommendations conflate content and fit. A new site with no teacher would test acquisition but miss interaction.",
+  "basis": "#381 and #298. #371 gains admit frequency copying (#372), #374 loses to copy. #379 advice was constant. Muse has zero eligible histories so fixed-weight Stage 3 stays suspended under #362. Test the narrower order mechanism on real held readings and new goals with no advisor at test.",
+  "budget": "Per learner zero-initialized shared linear policy, 6 warm + 6 common full feedback tasks once each. Teacher sees six warm-policy choices on common tasks and all six reward vectors, sends order only. Each deployment goal uses one channel for 138 same-day comparisons, no missing allowed. One-hour rise (> lag 6, flat is nonrise). Predict target rise by concurrent sensor rise. Channel order T,RH for rooms 2,4,8 in that order, ties first.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_room_order"
+  ],
+  "control": "A solo uniform order (exact mean over 720 orders, not model averaging). C descending lost hits of warm choice vs best on each lesson, ties canonical. B swap C orders within block including matches. Same content and updates. Also direct reuse of highest total hits by T/RH on shared day 6, and prior-day best per target. Record identical orders, first lessons, actions, fixes and harms vs B, calibration switches and fixed six scores.",
+  "development": "Excluded Jan12-19 only, no tuning. Enumerating all 720 permutations per learner gave test hit ranges 305-373 and 325-339 of 552. C vs B changed 5/8 choices with three higher, one lower, one same. Best joint success under any order 2/2 and 0/2. Direct reuse 341, prior 372, oracle 373. This block alone has tiny headroom vs prior. Report mechanism (C vs A,B) separately from practical adoption (incl prior and reuse). Do not assume general feasibility or reroll held blocks.",
+  "discrimination": "Crossing the same orders with two genuine learner states estimates the benefit of matching without selecting deliberately poor donors. New targets limit goal lookup. Strong non-social baselines challenge practical adoption.",
+  "key": "room-order",
+  "kind": "hypothesis",
+  "method": "Feature vector per candidate: prior-day agreement hits minus 69, twice last 69 hits minus 69, 69 minus absolute gap in rise counts, 69 if same modality, six channel indicators times 69. Max dot product. For each task if selected action suboptimal add best minus chosen feature vector times 1..6 in warm and 6..1 in lesson order. No update on tied optimal. Only final weights retained. Save warm and taught weights, actions, order, hit vectors. Exact uniform solo average over final decisions.",
+  "metric": "Average across goals and histories then blocks. Report C-B,C-A,B-A percentage points and descriptive paired percentile 95% intervals resampling whole blocks 10000 times seed 381. Show strict reversals denominator, ties accepted, no discards from prediction. Hindsight ceiling, stable and switched prior-day winners, teacher and training outcomes separate. One action per goal, no claim about two-step adaptation. For reversal contrasts use same draws, ratio of summed successes to summed opportunities, skip zero denominators only in bootstrap and report counts. Report attainable order envelope and difference for C-B vs action-disagreement bound.",
+  "prediction": "C exceeds both B and A in mean day-8 accuracy by >=1 percentage point each, positive separately on both rooms, and beats both in joint optimal selection rate on room T/RH pairs with disjoint day-8 optimal sets. Also exceeds both direct reuse and prior-day best overall.",
+  "question": "Does teaching the largest personal measurement mistakes first improve later sensor choices over another learner's lesson order and solo practice?",
+  "reject": "Miss any joint condition: do not adopt. Identical B/C orders throughout or no reversal pairs leaves the corresponding mechanism unresolved. Negative contrasts do not establish equivalence. Pilot thresholds, not confirmation.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "room_order.py"
+  ],
+  "rival": "The examples or calibration suffice. Matching their order to a learner helps training without transferring better choices.",
+  "split": "UCI 374 ordered complete 144-row days. Exclude first 8 for development (Jan 12-19). Next 128 in disjoint eights. Within each, days 1->2 and 3->4 warm two separate learners. Both use 5->6 lessons. Only T/RH of rooms 1,3,7 train, in room then T,RH order. Day 7 is local calibration (including new target readings), day 8 scored only on T/RH of rooms 5 and 9 never taught. No feedback or teacher during exam. Day arrows use prior day features and next day hits. No cross-block state.",
+  "stop": "One evaluation, no tuning, no replacements. Stop personalization for this learner if joint rule fails. Reconsider mechanism from discrepancy between training and transfer. Success needs independent replication. Development only: day 8 of first excluded block has 20 to 66 hits between best and worst per new goal, both T/RH pairs have disjoint winners. No new LLM trials.",
+  "unit": "One chronological eight-day pair of warm histories. 16 disjoint blocks in one house. Never count overlapping windows, arms, orders or goals as independent."
+}
