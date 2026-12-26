@@ -1,0 +1,30 @@
+{
+  "alternatives": "Repeating the wind-tunnel analysis risks fitting proximity. A same-hour random split could permit memorizing the target. Here the prediction hour and future dates are both absent from practice.",
+  "basis": "Can a learner transfer an informative nonlocal measurement choice from peer experience when daily activity has separate morning and evening peaks, beating both unguided practice and simple temporal proximity on unseen days?",
+  "budget": "58 complete peer pairs, 12 practice pairs with two actions each and 12 tips. 64 matched seeds per batch averaged. One reading plus historical baselines per test pair. No future counts at decision. No added physical samples.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest"
+  ],
+  "control": "One measured change bit from 7,8,12,16 predicts same-day target change. Teacher pools 18/19 success by current workingday and selects most accurate hour. Student observes one reward per pair per training goal. Adviser assigns one of two slots per training pair (alternate goal by index); solo uniform, replay shuffles exact advised slots, share all exploration. Learn Laplace action success within workday flag, tie earlier hour. Test unsupervised with two retained actions. Swap workday assignments, report teacher alone, fixed hours and hindsight contextual best.",
+  "discrimination": "Tests nonlocal knowledge across times. Calendar context and repeat activity might make remote probes useful. Matched advice shuffle, proximity and context swap separate that mechanism from indiscriminate copying.",
+  "key": "assay-commute",
+  "kind": "hypothesis",
+  "metric": "Held accuracy equally over dates, seeds and batches. Paired batch ranges and morning fraction. Log excluded incomplete pairs and invalid decisions. Incomplete split invalidates result.",
+  "prediction": "Context-guided learner beats solo and within-batch advice replay by >=1 pp each in average unseen 17h accuracy, beats nearest 16h by >=1 pp, gains over its own workday-swapped policy, and assigns at least 25% of held decisions to morning (7h or 8h).",
+  "question": "別の時間帯で教わった測定方針から、未経験の夕方の需要を予測するための観測時刻を選べるか",
+  "reject": "Reject adopting nonlocal transfer if any miss. Report specifically whether the peer even recommended morning. No absolute accuracy claim or independent LLM inference.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "assay_commute.py"
+  ],
+  "rival": "Recent demand may always be most useful. A schedule heard during practice may merely favor a popular hour or be invalid on a new year and target.",
+  "split": "UCI Bike Sharing hour.csv total count. For each year order by date, take days with zero-based day-of-year modulo 14 >=7, pair with same hour seven days earlier, require 7,8,9,12,15,16,17,18,19 present on both. First 58 usable 2011 pairs peer, next 120 ten consecutive batches of 12. All usable 2012 pairs evaluation. Label count >= week-ago value by hour. Teacher and learner only see targets 18 and 19 in training. Evaluation exclusively 17.",
+  "stop": "If all pass investigate how a learned temporal relation withstands changing schedules. Otherwise inspect fixed-rule ceiling and teacher transfer before further study of #298. Do not optimize hours on these results.",
+  "unit": "Paired dates 7 days apart, no repeated day. Ten disjoint practice batches, each sharing same peer and held days. Context available from calendar. One city, retrospective."
+}
