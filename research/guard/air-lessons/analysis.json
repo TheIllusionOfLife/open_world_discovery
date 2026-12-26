@@ -1,0 +1,12 @@
+{
+  "outcome":"negative",
+  "observation":"Partial gain, failed adaptive mechanism. Across 36 held months C 68.184%, B 67.218%, A 67.158%. C-B +0.966 pp [0.702,1.230], C-A +1.026 [0.679,1.368]. Both goals improve. After breaking state-action pairing C-B remains +0.904 pp. True minus permutation C +0.460, B +0.398, A +0.676 pp. C minus own pooled -0.879 pp. Generic 67.680%, teacher 68.997%, all 69.432%, fixed CO 72.152%. Matched vs exchanged sensors differ 31.108%, 6.836% corrected and 5.870% harmed.",
+  "alternative":"Matching may improve which sensors are used most often. Conditional fitting splits 16 observations and can discard a strong fixed choice. The marginal decomposition cannot establish why. Hindsight adaptive minus single-probe best only 1.447 pp.",
+  "update":"Reject targeting as a way to improve adaptive choice. Retain the measured predictive advantage over exchanged lessons and equal student practice. It fails against a pooled decision and the adaptive gain is smaller than solo. Do not deploy.",
+  "next":"Stop this method and further proxy variants. Return to #381 only if stable, correctable subject errors can be identified while #362 remains in force.",
+  "counterfactual":"An adaptive advantage passing every registered criterion would motivate replication outside Beijing before generalizing.",
+  "cost":"8 warm plus 8 full panels per learner. Teacher screens 32, sends 8. Two observations at deployment. Of 432 station-months 6 excluded, 3667 incomplete windows, 281 complete dropped, 28212 held. No new physical measurements or LLM calls.",
+  "limits":"One city, same targets on later windows, correlated months and complete-case selection. Different hours from #379 but shared dates. Descriptive intervals. Algorithmic teacher and trainable learner, no fixed-weight LLM result.",
+  "credit":"Issue #381 and #298 observation intervention, Codex design after #382. Song Chen, UCI 501 CC BY 4.0. Separate raw archive reconstruction verified actions, scores and intervals.",
+  "evidence":"evidence/air_lessons.json"
+}
