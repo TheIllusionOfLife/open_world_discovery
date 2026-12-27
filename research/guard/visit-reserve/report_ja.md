@@ -21,6 +21,8 @@
 uv run python visit_reserve.py --extract /tmp/demand.zip | diff - evidence/reserved_hours.csv
 ```
 
+**前回との違い**　前回の試験では、測れた範囲の履歴から優先順位を決めると、平均誤差は下がっても、持ち回りより予測が悪い地点が過半数を占めました。今回は、異なる曜日で再測定の枠を確保し、引き継いだ予測の適用をもっと多くの地点で見直せるようにしました。追加観測は予測水準の補正にも使うため、採否の変更だけによる効果は分かりません。
+
 [事前計画](protocol.json) ・ [測定記録](../../../evidence/visit_reserve.json) ・ [判断と次の問い](analysis.json)
 
 ```sh
