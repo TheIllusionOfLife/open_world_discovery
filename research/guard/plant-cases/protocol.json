@@ -1,0 +1,33 @@
+{
+  "alternatives": "Re-prompting Muse violates the stop. Another small teaching variant repeats #383. Pure consensus tests imitation, not whether received evidence can screen a formerly unhelpful prescription.",
+  "basis": "OVERVIEW.ja.md, #362 and #298 explicitly allow verified procedure reuse after failed qualification. Muse horizon-choice invalidated (cef5837, no answers and no credit). No personalization or confirmation. In forge_transfer real counterexample revisions lost to fixed coverage C on plant output. A losing rule could still win predictably in a subset. Test the archived Gemma revision against C using disjoint real data.",
+  "budget": "3-NN regression and one batch of three extra labels per held panel plus 12 base. Peer archive reveals outcomes of all alternatives on 56 source panels at 45 condition labels each. Reuse off line, no new physical measurements or subject LLM calls. All trained comparisons share archive budget; C and unconditional rule need none.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_plant_cases"
+  ],
+  "control": "A=coverage C. B=the actual changed Gemma real formula at forge_freeze record 1 zero-based. Ties first in all comparisons. Compute expected loss under random batch, best fixed A/B on source, and independent acceptance with the same rate on held disagreements (exact mean over rate-preserving permutations). Report candidate and two-policy hindsight bounds, never choose using them.",
+  "diagnostics": "Before held scoring apply frozen retriever to development with the source set. No tuning. Show B-A development effects, agreement counts, and constrained oracle when >=10 disagree, maximize gain among policies accepting 5..D-5 via signed gain order. For held decisions also shuffle source gains 256 times seed 38102 retaining vectors to describe evidence dependence. No extra acceptance criteria. Same-rate gain is a convex combination of A/B gains, not independent corroboration.",
+  "discrimination": "The earlier test always applied each rule. Here the decision is whether advice should be used in context. The matched-rate intervention breaks alignment with the measurement opportunity while holding frequency fixed. On the eight development panels five choices differ; B helps once (+3.28) and hurts four times; maximum selective gain over C 0.41, over both and matched rate >=0.25 attainable. Limited feasibility evidence, no held outcomes examined.",
+  "key": "plant_cases",
+  "kind": "hypothesis",
+  "method": "Min-max each input on 21 non-target inputs per panel, width zero use one. Round Euclidean distance to 12 digits then index. Use forge_transfer D C S T descriptors and forge_author.scale, choices. On disagreement use signed vector x[B]-x[A]. Peer stores that vector plus realized loss(A)-loss(B) for each source disagreement. Accept B iff mean gain in five nearest such records (Euclidean, index ties, all if fewer, empty fallback A) positive, else A. Agreement stays. No tuning. Report switches and favorable and harmful effects.",
+  "metric": "Per-panel loss 100 times 3-NN MAE on 24 targets after addition divided by MAE before (invalid if zero). Macro paired gain in these units relative to A, B and same-rate shuffled choice. Paired descriptive percentile 95% intervals over 5000 whole-panel resamples seed 38101, fixed source, recomputing matched rate. No claim of population significance.",
+  "prediction": "The five-neighbor policy improves over A and B each by >=0.25 loss units, and over equal-rate random routing by >=0.25, changing decisions in >=5 held disagreements in each direction (at least 5 accept and 5 decline).",
+  "question": "Can records of when a peer’s measurement rule helped guide selective reuse on unseen power-plant panels?",
+  "reject": "Miss any joint criterion rejects deployment. No route variation leaves targeting unidentifiable. Report gains conditional on switches alongside unconditional. Do not change k or cutoffs after results.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "plant_cases.py"
+  ],
+  "rival": "Coverage dominates or switches merely alter how often the weak rule is used. Successes on similar measurement opportunities need not predict its advantage.",
+  "split": "Pin forge_power.txt b1cb1603 and forge_freeze.json 27897632. Group by four inputs, average duplicate outputs. Exclude all 1200 conditions in forge_transfer.split(power). Shuffle sorted remaining tuples Random(\"horizon/power\"). Consecutive groups of 45: first 8 development only, next 56 source, next 120 held, omit remaining 47. No cross-panel inputs. First 12 labeled, next 9 in three sequential candidate triples, final 24 visible inputs only for prediction. Never use held outcomes for switches.",
+  "stop": "One deployment test on this partition. If it fails stop this retrieval method and decide from attainable gains and realized harms whether to change the source of evidence. Success requires a different site for confirmation. Keep #362 in force.",
+  "unit": "One nonoverlapping 45-condition panel. 120 held panels in one plant, not independent sites or repeated decisions. Retrospective measurement selection. No subject model or claim about autonomous learning."
+}
