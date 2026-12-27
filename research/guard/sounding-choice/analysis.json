@@ -8,5 +8,6 @@
   "cost": "1964 source and 695 development records of 11 temperatures. 1372 held profiles x 5 operational readings, 3 concealed targets, 1 spare candidate, 2 unused. 2694608 source distances for held profiles. Equal deployment labels, unequal access to archives and computation.",
   "limits": "Selected from eight configurations on one dev station. Two Pacific stations and 24 shared months, descriptive uncertainty. Complete-case retrospective queries only. No real-time balloon protocol, retention of learned skill, language-model or law-discovery claim.",
   "credit": "Durre et al. (2016), NOAA NCEI IGRA v2, DOI 10.7289/V5X63K0Q. Codex conditional action design after #401, paired correspondence motivated by #381.",
-  "evidence": "evidence/sounding_choice.json"
+  "evidence": "evidence/sounding_choice.json",
+  "review_response": "The numerical objection is incorrect: in millionths of one degree the site-equal observed slope gain is 54797 against a 50000 threshold, excess 4797. For matched it is 278308 against 100000. Both individual slope gains are strictly positive. The preregistered criterion applies the margin to the mean only and requires a positive sign at each site. Both proportions meet both limits. We agree that a transferable advantage over local extrapolation remains uncertain: its descriptive lower bound (.00388) is below the .05 margin. The report explicitly calls this a candidate passing the prespecified descriptive gate on this sample, not confirmation of population superiority. No metric, threshold or outcome changed."
 }
