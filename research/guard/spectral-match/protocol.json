@@ -1,0 +1,31 @@
+{
+  "alternatives": "More tests on known clients do not address cold start. Single-model transfer cannot reveal identification among multiple donors. Conditioning local and donor baselines on the same three values isolates borrowing.",
+  "basis": "Without a full prior local record, can the recipient choose diagnostic measurements to identify a useful donor procedure from a library, beating a generic average and equally measured solo judgement?",
+  "budget": "Spend 3 of 10 frequency labels on each curve. Score indices 1,3,5,7; three extra counterfactuals. Upfront 340 archival values shared. No live calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_spectral_match"
+  ],
+  "control": "Measure indices 0,9 first. Borrow six source curves closest by absolute endpoint difference mismatch (8 decimals). Choose q of 2,4,6,8 maximizing population variance of their residuals from endpoint interpolation on log Hz. Then take three of six nearest in this residual at measured q. Curvature and variance comparisons rounded 10 digits, lex first ties, stable prior order in rerank. At each target add to recipient 3-anchor log-linear interpolation the mean donor residual from each donor's own 3-anchor interpolation. Compare identical anchors with no residual, all 34, all six, three nearest by source-range-scaled Euclidean four descriptors. Also exact uniform q and reassignment of q among curves at same chord, rerun selection at each. Retrospective oracle best triple of six at actual q. Indices zero-based. Reassignment uses all observed q choices at the same chord including self. Only scoring reads test indices. Other candidate labels only for retrospective uniform and permutation controls.",
+  "discrimination": "Prior equal cost favored owning a complete record. Test where that is unavailable. Source leave-angle/chord-group-out dev loss .836 vs solo 1.218, all 1.061, six .934, descriptors .942, uniform 1.245, triple oracle .626 (34 curves). Five dev external chord curves q frequencies 4/1, proposed loses to mean on all five. Real risk that source relationships will not generalize. External dev loss 1.835 vs 1.667 local, 1.521 mean, 1.700 six, 1.806 descriptors. Reassignment gain .076. Even best triple loss about 1.483 leaves <.05 vs mean there. This limits external promise and motivates reporting ceilings. Earlier unrelated pulse task had access to same raw rows, no prior spectral matching or held-effect tuning.",
+  "key": "spectral_match",
+  "kind": "hypothesis",
+  "metric": "Held curve mean absolute dB error, paired comparator minus proposed pooled and by chord. 5000 resamples seed 38114 of angle groups within chord, average all curves in draw. Descriptive 95% ranges. Show q use, largest improvement, oracle headroom.",
+  "prediction": "Library matching supported if pooled gains >=0.05 dB vs solo, all 34, six, descriptor and uniform q, positive vs solo and average at each chord. Attribute observation-specific design only if also >=.05 vs within-chord reassignment with >=2 distinct q per chord.",
+  "question": "Can a recipient spend three observations to identify which transferred spectrum shapes to borrow for an unseen airfoil, when no local full profile is available?",
+  "reject": "Miss any primary gate rejects using this matching protocol. Limited oracle room or q variation constrains interpretation. Results internal to one archive.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "spectral_match.py"
+  ],
+  "rival": "A wrong match is hazardous. Interpolating three local observations or using average donor curvature may generalize as well. The frequency mix could explain any apparent diagnostic benefit.",
+  "split": "Existing UCI 291 pulse_air.txt SHA 0aeabfa6 used earlier for a different formula task. Form unique (angle,chord,speed,thickness) keys with all ten frequencies 630,800,1000,1250,1600,2000,2500,3150,4000,5000 Hz. Chords .1524/.2286 supply 34 spectra, .0508 dev 5, entirely separate chords .0254/.1016/.3048 test 14/14/10 (14 angle-chord groups). No fitting on held spectra.",
+  "stop": "If even an ideal match is limited, stop selecting among those shapes. Robust gains would motivate a new apparatus. No language model inference.",
+  "unit": "One complete spectrum. Group uncertainty by chord and incidence angle, resample angles within each chord. Repeated air speeds are related. Same wind tunnel."
+}
