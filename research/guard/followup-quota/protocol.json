@@ -1,0 +1,31 @@
+{
+  "alternatives": "All clients remeasured in #395 cannot identify allocation under scarcity. Another hourly pair comparison would leave that question unanswered. Use a coupled decision and real loss on unseen days.",
+  "basis": "With only enough budget to remeasure some clients, does using an unusual first observation to allocate follow-up improve independent prediction over committing based on past variability?",
+  "budget": "Each arm gets all 259 first 04:15 readings plus exactly floor(259/4)=64 evening 18:15 readings, 323 daily. Common 8 historical pairs per client. Spare 195 evening outcomes per day for evaluation only. No test labels or unchosen afternoon readings used in decisions.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_followup_quota"
+  ],
+  "control": "Without follow-up anchor #394 source shape at first reading if initial same-weekday 4-bit majority (last tie) accepts, otherwise flat. With follow-up use #394 two-reading acceptance and centering. Priority N absolute deviation of first reading from same-weekday historical median. Compare P mean absolute historical first deviation about median, R mean absolute mismatch of four past evening-minus-first differences from memorized expected difference (zero if declined), descending rounded 8 digits then lower ID. Also uniform exact marginal and average of all 8 same-weekday N schedules reassigned to each day (preserves meter frequencies and quota). Report no/all follow-up and exact best 64 diagnostic. Uniform and date reassignment average losses, not predictions. Reassignment is retrospective. Hours before 18:15 are reconstructed, not forecast.",
+  "discrimination": "New deployment choice of where to use a limited second observation. Dev 37 clients, quota 9. N vs P +.00662/+.00052, R -.03499/-.02643 (zero wins), uniform -.00251/-.00579, matched -.00160/+.00135. Hindsight improves on N .04193/.03667. Strong persistence rival with limited Wednesday room vs R (~.00694). No held dates scored. Dev symmetric difference vs R 14.75/14.25 of 18 possible, no cutoff ties. R oracle room .00250-.01448 and .00026-.01919 daily. Possible aggregate margin but high risk. No adjustment.",
+  "key": "followup_quota",
+  "kind": "hypothesis",
+  "metric": "Daily mean log MAE across all meters. Comparator minus N by day type and pooled, week paired bootstrap 5000 seed 38110 95% descriptive. Report better days, harm from chosen follow-ups, set overlap and room vs oracle per control.",
+  "prediction": "Recommend N only with gains >=.005 pooled and positive each weekday versus P,R, uniform and date-reassigned N. Require mean symmetric difference vs R >=20 meters per day.",
+  "question": "When only one quarter can receive a second measurement, should the recipient use surprising first readings to allocate that scarce opportunity rather than rely on historical variability?",
+  "reject": "Any missing primary gate rejects surprise priority on this cohort. A positive N over no follow-up would not establish added value of reacting to the first observation.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "followup_quota.py"
+  ],
+  "rival": "The largest errors in the external shape may persist on the same clients, or a surprising reading may shift the entire day together. Past mismatch may target avoidable loss better than first-reading novelty.",
+  "split": "UCI 321 #394 fixed 2013 source. A new season starting Mon 2014-07-07, first four Wed and four Sun readings at 04:15 and 18:15 only for history, next eight per type held. ID residue 2 dev 37, 3..9 held 259 (familiar clients, fresh dates). Log readings as load_contrast. All histories fixed before evaluation. Predict 12 odd hours at :15.",
+  "stop": "On failure stop surprise ranking in this setting. If successful, isolate whether the transferred knowledge contributes to that advantage.",
+  "unit": "Calendar week with all meters and both weekdays clustered. One shared quota per day couples clients. Eight held weeks conditional on a fixed fleet."
+}
