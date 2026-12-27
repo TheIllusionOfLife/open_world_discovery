@@ -1,0 +1,31 @@
+{
+  "alternatives": "Frequency assignment in #400 collapsed, so isolate a received fixed design with no prediction transfer. A single budget b=2 made proposed and G3 identical. Removing one candidate still gave identical choices, while restricting to three yielded only two differences out of twenty menus. Vary measurement budget instead and include all nontrivial budgets.",
+  "basis": "Can past specimens teach a fixed measurement design that improves a recipient's own interpolation on new specimens, without borrowing any output estimates?",
+  "budget": "Teach once with 8x14 values. For each budget b=1..5 take endpoints index 0,13 plus b candidates from 2,4,6,8,10,12. Test unqueried odds 1,3,5,7,9,11. Compare independent alternatives at equal operational cost, total grid used only retrospectively. No interactive model calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_hull_design"
+  ],
+  "control": "For each b choose fixed subset with minimum mean linear interpolation MAE on six targets over teaching hulls, lex first after rounding 10 places. Only indices reach recipient. Same local linear interpolation everywhere. Exact uniform subset average, G1/G2/G3 minimize squared differences to equal spacing in Froude^p (integer scaled by 1000; lex first), and H3/H4/H6 minimize same target interpolation MAE on assumed response (Froude/.45)^p rounded 9 places lex first. Descriptive best subset per test hull with hindsight.",
+  "discrimination": "Teach mean 1.516 vs G1 2.670 G2 1.620 G3 1.603 H3 1.975 H4 1.591 H6 1.539. Two dev 1.511 vs G1 2.318, uniform 3.053, G2 1.460, G3 1.427, H3 1.882, H4 1.484, H6 1.440. Oracle 1.344. Contrasts against geometry are feasible on source but high risk elsewhere, no held matching scores seen. Teaching uniform loss 3.600. Source is optimized in-sample; external development is exploratory due to design overlap checks, and will not count as confirmation.",
+  "key": "hull_design",
+  "kind": "hypothesis",
+  "metric": "Paired mean control minus taught MAE in archived residual resistance units. Average across budgets per hull and then hulls. Show individual gains per budget, fixed design overlaps, leave-one-hull-out ranges, best and worst gains and oracle room. Include all 62 subsets in optimization across budgets. Report dev per-budget gains and leave-one-teaching-hull-out design changes. Compare positive gains at 10 decimals to avoid scoring numerical ties.",
+  "prediction": "Useful vs uniform designs if >=.05 over G1 and uniform and strictly positive vs each for at least 9 of 12 hulls. Distinct empirical design advantage only if additionally >=.01 vs each G2,G3,H3,H4,H6. Margins on average across budgets. No separate credit for individual budgets.",
+  "question": "Can transferring only a fixed table of sampling locations learned from other hulls improve local interpolation on new hulls beyond simple spacing and convex response assumptions?",
+  "reject": "Miss any primary gate rejects usefulness vs basic design. Any failed stronger comparator prevents concluding empirical information was needed. Report forced ties.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "hull_design.py"
+  ],
+  "rival": "Common steep curvature alone determines useful locations. An analyst could achieve similar performance with an untaught nonlinear grid. Other hull outputs might be unnecessary.",
+  "split": "UCI 243 evidence/pulse_yacht.txt SHA e4941968 previously used in pulse for other regressions. Group five geometry fields, sort keys. First field -2.3: first eight lexicographic keys teach and two remaining dev. All other first-field values held, 12 distinct hulls. All 14 Froude numbers .125..450 at .025 step required. Only layout counted for held.",
+  "stop": "If a simple convex proxy explains the gains stop claims about inheriting the design specifically. Strong added value would motivate a different physical family.",
+  "unit": "Hull geometry, average across 5 budget settings first, 12 held hulls. Not 60 independent trials. Same facility. No independence from older archive-level tasks."
+}
