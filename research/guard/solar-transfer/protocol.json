@@ -1,0 +1,31 @@
+{
+  "alternatives": "Same-site split would miss transport. UCI 551 explicitly shares the original plant. A fresh forecast would confound input availability.",
+  "basis": "Does the plant casebook support zero-local-history adoption at a different power plant, or is usefulness specific to its source site?",
+  "budget": "Per panel 12 base labels, 3 acquired and 24 target outcomes for evaluation, 6 additional retrospective controls. Historical 2520 labels counted once. 16 development panels. No local advisor calibration or subject calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_solar_transfer"
+  ],
+  "control": "Lock plant_cases 6a4682d: A distance coverage, B Gemma revision, choose B on predicted gain >0 using five similar thermal records, 3-NN regression. Rate-matched random allocation within site; random batch, same-input A/B oracle and constrained oracle. Shuffle thermal disagreement gains 256 times seed 38102. Also test reliance on any one source via descriptive deletion of each of 56, no re-selection.",
+  "discrimination": "Source chemistry of the process, response and sensors change. Only decision descriptors and archive survive. UCI 551 rejected before downloading. On 8 dev panels/site 4 and 3 disagreements. Oracle gains vs A 2.725 and 1.741, vs B 4.302 and 0.513. Actual gains vs A +1.141, +0.417, vs B +2.718, -0.810. No parameter changes. This tests transport of an algorithmic record, not LLM transfer.",
+  "key": "solar_transfer",
+  "kind": "hypothesis",
+  "metric": "Same panel loss after/before MAE x100, same paired contrasts and 5000 panel bootstrap per site seed 38101 as #387. Report switches, harms, counterfactual gains, leave-one-held-panel gain ranges vs A and paired source-shuffle gains. These are descriptive intervals, no site population test.",
+  "prediction": "At each site transported method improves >=0.25 loss units over both fixed policies and matched rate, with at least five actual accepts and five declines among disagreements per site. All gates descriptive.",
+  "question": "Can a thermal plant's history guide measurement choices at renewable installations before any local advice outcomes are collected?",
+  "reject": "Any miss rejects transport to these two sites. If too few switches or bounded gain <0.25, do not infer absence of useful information.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "solar_transfer.py"
+  ],
+  "rival": "The gain in #387 came from source-specific patterns or chance. Transported switches will not outperform both fixed actions at both solar sites.",
+  "split": "Linca et al PV-Generation-Dataset revision e14509a8c7f8d12a63afbedb052a8f6caa8c98fa. Per site require nonblank ghi_wm2, solar_elevation_deg, temp_c, humidity_pct, active_power_kw and elevation >5. These four inputs in order, kW target. Sort UTC ascending, shuffle Random(\"plant-transport/\"+k) for k=a,b. Consecutive 45s. First 8 panels per site dev already seen. All remaining full panels scored (124 and 89), 25 and 4 trailing rows dropped. No local fitting of archive. Same 56 source panels as #387. No held outcomes used for selection.",
+  "stop": "Keep #362 suspended. Failure stops this transfer rule. Reassess need for local evidence. Success motivates a cost test. Never tune on held panels.",
+  "unit": "One 45-hour disjoint panel within site. Sites reported separately. Shared weather prevents treating sites or hours as independent replications."
+}
