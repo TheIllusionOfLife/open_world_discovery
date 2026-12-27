@@ -1,0 +1,31 @@
+{
+  "alternatives": "Hard selection had little room vs averaging last time. Simply averaging with another ratio would not test how independent measurement choices enable repair.",
+  "basis": "Does choosing measurements representative of the target inputs to calibrate the offset of a transported response law improve on passive blending, untargeted calibration and local refitting?",
+  "budget": "Once 384 paired source readings. Each day/room predicts two outcomes, 3 paired measurements, no initial labels. 39 target pairs for scoring, extra 6 retrospective for random comparator. Raw uses none. No live assistance.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_room_offset"
+  ],
+  "control": "One frozen standardized ridge per variable on 384 prior rows as rival_probe.fit with 6-decimal predictions. Choose 3/9 without seeing candidate outcomes: minimum Euclidean distance between mean of triple and mean of targets on six inputs minmax-scaled over the 48, divisor 1 if constant. Round distances 10 decimals first lexicographic tie. Add mean selected residual to frozen source. Compare identical offset on uniform triplet (exact expectation over 84), raw transfer, recipient ridge fit only on chosen 3, flat mean of chosen 3 and passive 50/50 raw/local blend.",
+  "discrimination": "Tests a new mechanism, observe to correct a level rather than to select a winner. Dev 16 room-days per output representative MAE .53264/2.66394 vs random .64375/2.82159 (wins 16/15), raw 2.71658/6.28630, local .23720/2.10785 (only one win each), flat .33360/2.53619, blend 1.38702/3.58868. High risk of full adoption failure. Mean positive gains vs local .07369/.25852. No held calibration used. Positive parts divided by ALL 16 panels, not conditional. Dev rooms 5/9 gains vs random T +.0807/+.1415 RH +.1950/+.1203; vs local T -.0731/-.5178 RH -.5127/-.5995. No closest-triple ties, mean rank T 27.1/20.6 RH 35.4/34.4 of 84. Local wins for the proposed method only in room 5. High risk is informative for distinguishing sampling from transfer.",
+  "key": "room_offset",
+  "kind": "hypothesis",
+  "metric": "Target MAE in Celsius and RH percentage points separately. Mean control minus corrected across day-room panels by output, break down by room. Paired 95% descriptive percentile intervals resample 15 blocks 5000 seed 38107. Count harm vs raw and wins vs random.",
+  "prediction": "Representative offset value if gains against random correction and raw >=0.01 C and >=0.10 RH for respective tasks and both rooms positive per output. Adopt external procedure only if also meets those margins and signs vs local, flat and blend. Two necessary dimensions of one decision.",
+  "question": "Can a recipient transport a peer room's sensor-response slopes by measuring three representative conditions to correct just the level, outperforming passive averaging, indiscriminate calibration and fitting locally?",
+  "reject": "No adoption if any margin or room sign fails. No conversion of a representative-sampling advantage into a transfer claim. No Stage 3 inference.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "room_offset.py"
+  ],
+  "rival": "The source has different slopes. Centering the calibration sample might help offset estimates but a local constant or local fit using identical observations could already do as well.",
+  "split": "UCI 374 as room_order raw digest. First 136 complete days, hours :00 and :30, levels not earlier sign task. First 8 days (384) teach room 1 from SENSORS 2/4/8 temperature and humidity. Next 8 days room 5/9 development. Last 120 days same recipients held, fresh continuous responses for this study, dates overlap former order study. Daily shuffle 48 rows Random(f'offset/{i}') zero-based day, first 9 candidates, other 39 target observations. Same shuffle across rooms. Inputs are known transductively in advance, 39 targets disjoint from candidate rows. Previous date access from sign work informed recording structure and room IDs only. No prior continuous calibration scores used to choose design or margins.",
+  "stop": "Failure versus local or flat ends this transported slope method even if calibration helps. Full support warrants checking changed buildings.",
+  "unit": "Eight successive full days clustered across both receiving rooms and both outcomes, 15 held blocks of a single dwelling. Day-level tasks, no independence across rooms."
+}
