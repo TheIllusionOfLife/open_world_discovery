@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "142 held panels each O3,CO. Disagreement probe gains vs uniform +1.124 [-0.238,2.478] (+0.662/+1.587), vs local +3.814 (-2.488/+10.115) fails, peer +9.865, matched +6.079, blend -7.345 [-9.702,-5.100], refit -5.861. Local to peer switches O3 60 (27 helped,33 harmed,19 missed) CO 77 (58 helped,19 harmed,25 missed). Even hindsight hard choice beats blend by only 0.434 pooled.",
+  "alternative": "Blending can cancel errors with no additional labels. Large disagreements may be unrepresentative. Hyperlocal small-sample fits can be unstable. Direction over uniform alone does not establish a general effect.",
+  "update": "Stop choosing a single winner from disagreement checks. Equal blending is competitive even with the best fixed-rule choice per panel. Determine whether acquiring observations to correct a systematic discrepancy in an imported procedure can deliver value over passive blending.",
+  "next": "Does choosing measurements representative of the target inputs to calibrate the offset of a transported response law improve on passive blending, untargeted calibration and local refitting?",
+  "counterfactual": "A win over both selection and practical alternatives would instead motivate testing hard choice in an unrelated environment.",
+  "cost": "Source 4461 rows, 43 reused development panels. 284 held tasks with 12+3 labels each, 6816 target and 1704 spare outcomes. Fixed and blend use no probes. Exact 84-triple expectation retrospective. No live calls.",
+  "limits": "12 correlated months, one city, known test inputs. Same stations as previous study with disjoint target periods. Rate matched retrospective. Oracle is confined to one choice per panel. No model learning evidence.",
+  "credit": "#298 procedure reuse and OVERVIEW on separating rival predictions. Song Chen UCI 501 CC BY 4.0. Codex ridge and selection test.",
+  "evidence": "evidence/rival_probe.json"
+}
