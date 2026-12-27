@@ -5,7 +5,7 @@
   "update": "Reject priority by morning surprise. Historical disagreement predicted useful places to verify better than surprise. It remains unclear whether that strategy is feasible when prior observations themselves are rationed.",
   "next": "If the recipient starts without complete paired histories and observes only its own selected follow-ups, can it learn where to verify the transferred profile more effectively than equal rotation?",
   "counterfactual": "Wins across controls would justify testing how much outside information the surprise-based allocation needs.",
-  "cost": "4144 historical paired measurement events (8 pairs per client = 2072 pairs, 4144 individual readings), 5168 held operational readings, 3120 spare and 49728 held targets. Source 14208 already spent. Retrospective. No live model.",
+  "cost": "2072 historical pairs (8 per client, 4144 individual readings), 5168 held operational readings, 3120 spare and 49728 held targets. Source 14208 already spent. Retrospective. No live model.",
   "limits": "Eight shared weeks, previously seen clients, retrospective estimates on odd hours before and after the second reading. Intervals descriptive. No attribution of gains to model learning or to the transfer itself.",
   "credit": "Artur Trindade UCI 321 CC BY 4.0. #395 distinguished centering from measurement allocation. Codex shared quota and empirical priority rules.",
   "evidence": "evidence/followup_quota.json"
