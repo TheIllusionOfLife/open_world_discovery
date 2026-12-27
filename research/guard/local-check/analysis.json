@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "323 turbine panels. Loss A 86.727, B 86.065, precommitted mixed M 84.977, checked 85.581. Gains +1.147 [-0.516,2.753], +0.484 [-0.413,1.418], -0.604 [-1.951,0.748], matched +0.010 [-0.736,0.763]. vs M +0.319 in 2014 and -1.498 in 2015. 66/29 and 55/40 accept/decline. Against M these changed 56 for better and 65 for worse. B/M oracle losses 80.982 and 81.799, enough room. Eight repeated inputs in held 2014, none 2015, no dropped predictions.",
+  "alternative": "Mixing may diversify measurements without detecting when the recommendation works. The apparent value of M could be due entirely to the receiving algorithm's individual coverage choices rather than the peer.",
+  "update": "Reject this one-probe check. Neither beating A and B nor the large number of changed actions establishes productive feedback. Stop checking by this LOO criterion. M remains exploratory.",
+  "next": "Does the archived peer actually contribute to the mixed allocation, or can the recipient's own greedy coverage search do as well without any advice?",
+  "counterfactual": "An advantage over M and random routing in addition to A and B would motivate external replication of the check itself.",
+  "cost": "323 x 15 operational labels including the pilot, 7752 evaluation values and 1938 retrospective alternatives. 1080 development. No new physical measurements or LLM calls. Existing formula cost excluded.",
+  "limits": "One turbine, time-correlated, repeated conditions. Within-block shuffled transductive measurement selection. No real-time forecasting, no learned solo LLM behavior. #362 suspended.",
+  "credit": "Issue #298 misapplication question, prior #388, Gemma formula from forge_freeze, Codex check. UCI 551 CC BY 4.0. Gemma reviewer also shares formula family.",
+  "evidence": "evidence/local_check.json"
+}
