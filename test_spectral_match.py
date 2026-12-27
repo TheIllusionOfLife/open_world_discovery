@@ -38,3 +38,9 @@ class Match(unittest.TestCase):
         self.assertEqual(x, json.loads((m.ROOT / "spectral_match.json").read_text()))
         for r in x["curves"]:
             self.assertLessEqual(r["loss"]["oracle"], r["loss"]["ours"] + 1e-10)
+
+    def test_chord_comparisons_are_complete(self):
+        z = m.run()["summary"]
+        for row in z["chord"]:
+            self.assertEqual(set(row), set(z["loss"]))
+        self.assertAlmostEqual(z["chord"][0]["matched"], 0)
