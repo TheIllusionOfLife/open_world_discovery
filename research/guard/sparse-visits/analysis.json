@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Primary passes with no free history. Active cumulative MAE .25402. Gains Wed/Sun vs rotating .00634/.00905, vs arbitrary .00784/.00877, pooled .00769/.00831 (16 of 16 paired starts positive both). Continued updating fails .005 vs first visit freeze +.00136 and matched week-five freeze +.00085 despite symmetric differences 25.04/18.66. Average 88.03 of 259 revisited after week five. Worst 26 mean .64293 vs rotation .71693. Rotation has lower loss for 147.625 clients on average.",
+  "alternative": "A few high-loss clients can drive the mean while many lose. The recipient may identify persistent high need quickly. Further updates are selective and eventually blind to changes among clients that stop receiving visits.",
+  "update": "Partial self-collected history can improve allocation on average relative to equal rotation and arbitrary concentration. Do not endorse continual updating from this comparison. Early prioritization leaves many clients unobserved. Track the distribution of consequences as well as the mean.",
+  "next": "Does reserving some visits for long-unseen clients reduce the number harmed by priority allocation without giving up its aggregate benefit over rotation?",
+  "counterfactual": "If sufficient histories had required unrestricted observations, stop using this ranking. A strong matched snapshot win would favor ongoing adaptation rather than questioning concentrated early commitment.",
+  "cost": "323 readings on each of 24 days including initialization, 7752 per full policy. Same 14208 transferred training readings, 74592 target readings and 4680 spare per policy. 16 paired order permutations for sensitivity only.",
+  "limits": "One fixed 259-meter system and two linked schedules. No independent replications from seeds, no cost-free experience and no independent LLM claims. Worst deciles can differ across arms.",
+  "credit": "Artur Trindade UCI 321 CC BY 4.0. #396 identified the history cost. Codex sparse feedback design. Week-five snapshot prompted by preregistration review.",
+  "evidence": "evidence/sparse_visits.json"
+}
