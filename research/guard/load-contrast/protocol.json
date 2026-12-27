@@ -1,0 +1,31 @@
+{
+  "alternatives": "Better intercept fitting cannot rescue a wrong shape. Measuring arbitrary pairs cannot directly test the predicted excursion. Include generic 12h separation and simpler rules in this study.",
+  "basis": "Can a recipient deliberately measure a pair with a large predicted contrast to falsify an exaggerated response and selectively withhold transfer while retaining genuinely useful cases?",
+  "budget": "14,208 historical kW readings once, two labels per held meter-day, ten spare for counterfactuals, 12 targets. Exact uniform over 66 pairs. No live contact.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_load_contrast"
+  ],
+  "control": "Use pair of even hours maximizing absolute profile difference, 8 decimals lex first. Compare observed difference to predicted vs zero in absolute error, 8 decimals tie -> flat. Forecast heard profile or flat, each centered on pair mean and matching observed mean. Same pair always transfer, flat, half-strength, retrospective matched adoption rate per day type and transfer on matching sign only. Exact random pair uses same test and centering on that pair. Generic fixed pair 02/14 same test. Also local solo taking the two contrasted readings and predicting higher-profile hour value from 08 inclusive to 20 exclusive and other otherwise. Candidate pair 04/18 in both regimes.",
+  "discrimination": "New question of misapplication when the acquired shape could overreact. Dev 148 days per type adopt 119/106 and actual helpful 117/102. Gains vs always .0208/.0289, flat .114/.109, random .033/.041, half .054/.052. Fixed 02/14 slightly better than max (.00032/.00350), local loses .00257/.02774, sign loses .00560/.00926. Prospective full success uncertain. No test outcomes inspected. Dev benefit retained .993/.978 and harm avoided .946/.916 by magnitude. Rate gains .0391/.0516 are convex combinations. Identical hours across day types mean no attribution to adaptive hour choice vs fixed 04/18. Specificity only relative to listed controls.",
+  "key": "load_contrast",
+  "kind": "hypothesis",
+  "metric": "MAE on 12 unseen log loads, gain comparator minus test pooled and by day type, 95% descriptive meter percentile intervals 5000 seed 38108. Retained sum positive flat-minus-transfer gains and prevented sum negative magnitude relative to all available with chosen pair. Count helpful and harmful transfers refused and retained. Intervals on pooled paired gains, and on each day type. Magnitude ratios over all 592 meter-days per type, rows weighted equally. Summarize benefits and harms separately. No inference about other dates.",
+  "prediction": "Selective reuse supported only if each day type gains >=.005 against always, flat, random and rate matched, keeps >=75% of possible benefits and prevents >=50% of possible harm. Stronger claim that the specific experiment merits deployment also requires pooled >=.005 and both signs positive vs half, fixed 02/14, local and sign rule.",
+  "question": "Can a recipient withhold an exaggerated transferred daily load profile after measuring its largest predicted contrast, preserving useful transfers while avoiding harmful ones?",
+  "reject": "Any primary miss rejects this applicability filter here, zero denominators fail. Secondary miss prohibits specific design recommendation even if conditional use works.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "load_contrast.py"
+  ],
+  "rival": "A filter may discard good cases or simply change the acceptance rate. A routine night/day check, two-level prediction, half-strength advice or unguided verification could do as well.",
+  "split": "UCI 321 Artur Trindade. Column ID mod 10 0 or 1 teacher 74, 2 dev 37, 3..6 held 148, rest excluded by design. Four weeks starting Monday Jan 7 2013 source, Jan 6 2014 dev/test. Wed and Sun only. Each hour at :15 log(1+kW) rounded 8 decimals, retain zeros. Mean 24-value source profile per day type rounded 8. Even hours 12 candidates, odds 12 target.",
+  "stop": "If only selectivity passes, separate applicability information from specificity of measurement design. If even selectivity fails, retire contrast testing here. Full win would need a new setting.",
+  "unit": "Meter, averaging four Wednesdays and four Sundays within meter, days shared across meters. No time population inference."
+}
