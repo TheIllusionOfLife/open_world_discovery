@@ -1,0 +1,31 @@
+{
+  "alternatives": "Re-scoring January as another result would be a control of #394. Another choice of clock hours cannot test persistence. New history and unseen dates allow repeated information to compete with updating.",
+  "basis": "Is current evidence needed to avoid transfer mistakes on a given meter, or does remembering that meter's previous decisions work as well on new days?",
+  "budget": "Every policy sees two current readings for level centering. Only the online test uses them for adoption. Four historical bits per meter/day type from 8 prior readings, all same rule. 1776 test client-days each 2 labels, 12 odd-hour targets. No use of remaining hours. 14208 source readings already spent.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_meter_memory"
+  ],
+  "control": "The current 04:15/18:15 rule of #394 vs retaining majority decision of first four same weekdays, repeating last observed decision and rolling majority of last four, ties most recent. History is updated with decisions under the contrast rule even if never executed. Also compare analytical random permutation of current decisions across eight dates within each meter/day type (exact rate), always peer, always flat. All use identical current level. Report hindsight best constant per meter-daytype separately.",
+  "discrimination": "#394 addressed conditional use without recipient history. Now a new deployment situation where persistent recipient memory is available. Dev 9/37 and 5/37 switch. Gains Wed/Sun initial -.00014/+.00212, last +.00253/+.00057, rolling +.00072/-.00009, within-rate +.00215/+.00152. Small dev gains despite always gains +.015/+.038 motivate test of stable-type explanation. High risk of failure. Dev maximum gain from hindsight daily choice vs first .00367/.00453, last .00634/.00298, roll .00453/.00232. Within-rate best reallocation .00310/.00231. Even favorable-only gains all below .005. Thus dev offers limited practical room even at perfect choice. Retain threshold and split to quantify whether this persists on new clients. Held opportunity unknown.",
+  "key": "meter_memory",
+  "kind": "hypothesis",
+  "metric": "Loss MAE log(1+kW), paired gain of current vs control on 12 target hours. Mean by day type and pooled, paired meter bootstrap 5000 seed 38109 with descriptive 95% intervals. Count meters changing decisions within held dates. Positive gain favors current. Report gain contributions and oracle room. For each control report mean positive part of actual gains and daily oracle gain. For within-meter permutation also give best hindsight assignment at fixed number of adoptions. If a ceiling falls short, attribute practical failure to limited room on these data, not just decision quality.",
+  "prediction": "Require >=.005 per day type vs first, last, rolling, and within-client rate, plus >=10 switching meters each. Keep .005 of #394. Claim only incremental use of current evidence for conditional reuse, no claim of label savings.",
+  "question": "Is observing today's contrast necessary once the recipient remembers this client's past decisions? Test continued screening against a durable client-specific decision.",
+  "reject": "Any miss rejects requiring daily adoption updates here. Report if low attainable gains limit interpretation. Failure is not evidence of equivalence.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "meter_memory.py"
+  ],
+  "rival": "Differences between meters, stable over time, yield the earlier screening advantage. History can replace current evidence for the adoption decision despite aggregate advantage over global frequency.",
+  "split": "UCI 321 archived 2013 source and 04/18 rule in load_contrast 50d3ea0 frozen. Start Monday Apr 7 2014, Wed and Sun separately. First four weeks history with only two probe readings, next eight evaluation. Dev meter ID residue 2 (37); held residue 7,8,9 mod 10 (111). New dates; no fitting on Jan recipient data.",
+  "stop": "On failure stop recommending daily re-evaluation without checking stable case memory. On success ask whether clients can learn which changes matter with fewer observations.",
+  "unit": "Meter, 111 previously unused meters, paired within day type over eight test weeks. Same 16 days across clients. No time population inference."
+}
