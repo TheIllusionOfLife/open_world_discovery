@@ -8,5 +8,6 @@
   "cost": "2520 historical condition labels, 1800 selected labels including base, 2880 target values for scoring, 720 unselected labels for retrospective controls, 360 development. No subject calls or physical measurements. A and B require no archive.",
   "limits": "One site, conditional intervals fix the source and pool. Development gain vs A was -0.564. No cost parity with fixed policies. #362 still suspended. Prior development attempt had no usable answers after three GPU failures and receives zero credit.",
   "credit": "Issue #298 pivot, archived Gemma revision after Codex counterexamples from forge_freeze. P. Tüfekci and H. Kaya UCI CCPP data CC BY 4.0. Codex designed the case comparison. Gemma also reviews, no fresh subject.",
-  "evidence": "evidence/plant_cases.json"
+  "evidence": "evidence/plant_cases.json",
+  "review_response": "At 6c000c2 the reviewer correctly objected to inferring general efficacy. We do not infer it. The objection adds a criterion absent from the preregistration. Frozen protocol metric explicitly states descriptive intervals with fixed source and no claim of population significance. The prediction and passed() test require only sample gains >=0.25 (0.555, 1.000, 0.683) and >=5 accept and decline (17 and 42). The measured finite-panel prediction passes. Efficacy in a population is inconclusive, every interval includes zero and replication could reverse the decision. Do not deploy. No reclassification, new thresholds or changed data."
 }
