@@ -47,7 +47,13 @@ class Transport(unittest.TestCase):
             self.assertEqual(
                 results[0],
                 pc.contrasts(
-                    [(r["gain"], pc.choose(r, st.source()[1:])["accept"]) for r in dev]
+                    [
+                        (
+                            r["gain"],
+                            pc.choose(pc.describe(t), st.source()[1:])["accept"],
+                        )
+                        for r, t in zip(dev, st.blocks("b")[:8], strict=True)
+                    ]
                 ),
             )
 
