@@ -47,6 +47,8 @@
 uv run python sparse_visits.py --extract /tmp/demand.zip | diff - evidence/sparse_hours.csv
 ```
 
+**この試験の範囲**　水曜・日曜の12週で検証したのは、測れた範囲の履歴で再測定先を決める効果と、順位を更新し続ける効果です。長く測っていない地点への枠の確保は結果を受けて初めて立てた問いで、この試験には含みません。
+
 [事前計画](protocol.json) ・ [測定記録](../../../evidence/sparse_visits.json) ・ [判断と次の問い](analysis.json)
 
 ```sh
