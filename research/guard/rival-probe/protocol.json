@@ -1,0 +1,31 @@
+{
+  "alternatives": "More search weights cannot directly test adoption. A probe to select subsequent measurements (#389) tested a different action. Here probes only decide which entire explanation to keep.",
+  "basis": "When choosing between a transported predictor and a local predictor, does measuring where they disagree improve later procedure choice over unguided verification and unconditional use?",
+  "budget": "One upfront pair of coefficients sets from 4461 paired rows. Recipient uses 12 initial, three probes from nine, 24 disjoint outcomes for scoring, six retrospective spare labels for controls. Zero additional model calls. Fixed and blend do not need probe labels. All are within budget. Prediction cases disjoint within month, not chronological forecasting.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_rival_probe"
+  ],
+  "control": "On six features fit independent local (12 rows) and transported (source pooled) standardized linear ridge models, intercept unpenalized, population SD (0 -> 1), sum squares penalty 1, no clipping. Freeze both before probes, predictions rounded 6 decimals. Top 3 absolute disagreements (round difference to 6 decimals, lowest index first), choose lower probe MAE, local ties. Compare expected same check on uniform triples (all 84), always local, always transported, and targeting-independent acceptance at observed rate per output across all panels. Also equal blend and local fit on same 15. No labels at deployment beyond probes.",
+  "discrimination": "New handoff object is a fitted prediction rule. Only acquired observations can choose the explanation. On 43 dev panels per output 18 and 27 adoptions, gains vs uniform +0.786/-1.255, constant local -1.276/+6.999, constant peer +12.793/+0.569. Oracle losses 86.36/86.90 vs 100 midpoint. Equal blend better by over six each, high risk of failure. No held measurement seen. Equal-panel dev oracle gains versus blend +1.278/+3.136, refit +3.033/+9.862, rate +12.491/+12.281. Prospective superiority uncertain.",
+  "key": "rival_probe",
+  "kind": "hypothesis",
+  "metric": "Panel task loss = 100 times test MAE / mean of frozen peer and local test MAEs. Paired control minus choice pooled, by goal and monthly 95% descriptive cluster bootstrap 5000 seed 38106. Report useful/harmful switches, missed benefits, test oracle choosing best frozen, and paired wins vs random. No denominator or missing month invalidates. Rate-matched loss is peer loss times unweighted fraction of all panels adopting for that output plus local times complement, retrospective only. Evaluate it with the same month weighting. Test MAEs computed from 6-decimal predictions, with exact probe tie evaluated in integer millionths. Descriptive random triple expectation uses all candidates but no individual arm sees spare labels.",
+  "prediction": "Verification supported only with >=0.5 pooled and positive per goal versus uniform check, both fixed and adoption-rate control. Require >=10 adoptions and 10 declines per goal. Practical use also requires same margins vs blend and refit.",
+  "question": "Does spending three labels where a transferred prediction and a local one disagree help the recipient choose the better procedure on unseen cases?",
+  "reject": "Any primary miss rules out claiming disagreement-driven procedure selection here. No practical claim on missing the extra controls. Report imprecision.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "rival_probe.py"
+  ],
+  "rival": "Largest disagreements may be exceptional, and committing to one explanation can waste the value of verification relative to a uniform check, averaging or local refitting.",
+  "split": "As site_weights 2f8e9f5. Fixed source on 4461 early rows at sites 1-4, first year, dev sites 5,6 first year 43 panels. Held sites 7-12 ONLY months 36..47 (2016-03..2017-02), identical complete fields and hours, same deterministic within-month grouping and seed. New labels disjoint from #391. Max 144 panels.",
+  "stop": "On failure stop this disagreement-plus-winner rule. A robust win including practical controls would justify external transport to unrelated processes.",
+  "unit": "One calendar month, same-city stations and outputs clustered. Two tasks O3 and CO per panel. Average tasks then panels then months, never treat swap designs or repeated scoring as replicates."
+}
