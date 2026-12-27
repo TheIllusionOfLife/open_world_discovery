@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "38 new-to-protocol spectra at three held chords. MAE dB 1.35156. Gains vs solo +.05632 [-.111,.253], all +.03826, prior six -.03179, descriptors +.29304, uniform +.13054, reassignment -.00219 [-.0197,.0076]. Vs solo by chord -.0143,+.2965,-.1811. Diagnostic band 1600 Hz in 33, 1000 Hz in 5. Only longest chord varied. Ideal post-hoc triple error .94022, room vs all .44960. Primary and specificity fail.",
+  "alternative": "The library has some favorable donor triples in hindsight, but a single interior discrepancy can be ambiguous. A generally useful fixed frequency may account for performance against randomized frequency. Shared conditions and few angles limit generalization.",
+  "update": "Reject donor matching by this diagnostic. Lack of frequency variation limits an inference about recipient-specific action. The useful information might instead be where an independent interpolation needs an extra measurement, without transferring response values.",
+  "next": "Can past specimens teach a fixed measurement design that improves a recipient's own interpolation on new specimens, without borrowing any output estimates?",
+  "counterfactual": "Robust gains including reassignment and all chord comparisons would support a new-apparatus donor identification test.",
+  "cost": "340 archived values, 5 development spectra. Held 114 operational labels, 152 scored, 114 spare. Twenty donor triples per hindsight calculation. No live language model.",
+  "limits": "Earlier pulse work used the same raw archive for a different regression question. Complete frequency panels only, 14 chord-angle clusters, same tunnel. Descriptive sample. No LLM learning claim.",
+  "credit": "Brooks, Pope and Marcolini, UCI 291 CC BY 4.0. Codex protocol motivated by #399 pairing and #381 correspondence check.",
+  "verification": "A missing within-chord reassignment entry was caught before publication. Regression test added. First chord matched gain is zero. Raw decisions, primary and pooled comparisons remained identical.",
+  "evidence": "evidence/spectral_match.json"
+}
