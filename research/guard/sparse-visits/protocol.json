@@ -1,0 +1,31 @@
+{
+  "alternatives": "Previous data had four complete pairs per meter first. Subsampling those after scoring would miss path dependence. Here both historical acquisition and later use share one quota, plus compare to one-pass commitment.",
+  "basis": "If the recipient starts without complete paired histories and observes only its own selected follow-ups, can it learn where to verify the transferred profile more effectively than equal rotation?",
+  "budget": "All arms each day get 259 morning and 64 evening readings including first visits. Odd hours and 195 spare evening readings per day for retrospective scoring and comparisons, inaccessible to policies. No complete history. Same 14208 source readings as #394.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_sparse_visits"
+  ],
+  "control": "For each wd 2/6 and seed 0..15 shuffle sorted IDs Random(f'visit/{wd}/{seed}'). Active visits unobserved first, then highest mean absolute contrast mismatch as #396 from last up to 4 selected visits only, rounded 8, ties original shuffle. Morning-only uses accepted shape anchored at 04 (default accept at start, majority of available last four with most recent tie). Two observations use #394. Compare round-robin continuous cyclic groups of 64 in shuffle, arbitrary concentration (active first 5 weeks then always first 64 in shuffle), and frozen ranking (active first 5 then rank once from first selected observation per client and hold). Each updates prediction memory only on its own paid evening visits. Also compare fifth: freeze the exact active ranking at the end of week 5, applying that same set weeks 6-12, still update prediction memory. Use same 04/18 and acceptance rounding as #394. Dev quota floor(37/4)=9 fills initial coverage in five weeks.",
+  "discrimination": "Prior #396 motivates an online information constraint, not another ranking sweep. Dev 37 meters 16 shuffles: active vs rotation +.01393/+.00803 but vs frozen +.00041/+.00017. Mean distinct revisits in last 7 weeks only 10.31/12.0 of 37. Feedback may lock out relevant clients. Limited generalization, no Stage 3 inference. Dev vs arbitrary +.01094/+.00852 (15/16 and 16/16 gains), vs fifth +.00017/+.00023 (6 and 9 wins, 3 and 0 ties), mean symmetric differences vs fifth .929/2.286. Ceiling 18 dev vs 128 held. Little reason to expect large revision value, no threshold change.",
+  "key": "sparse_visits",
+  "kind": "hypothesis",
+  "metric": "Cumulative mean log MAE across all 12 weeks including first visits. Comparator minus active per weekday and equally pooled. Show all paired seed gains and range, post-week-5 coverage, number with no later visits, and worst client decile mean loss (top ceiling 10% by 12-week mean per arm). No population CI. Show within-meter win count vs active by seed as a paired supplement to arm-specific tails. All reconstruction retrospective.",
+  "prediction": "Support learning from rationed experience only if pooled gains >=.005 vs round-robin and arbitrary concentration, both weekdays positive and >=12/16 paired seeds positive pooled per contrast. Continued updating specifically requires same vs frozen and mean of >=5 clients changing (symmetric difference active vs frozen per post-5 day). For a continued-updating claim require all frozen comparisons including the same margin and switching gate against fifth as well.",
+  "question": "With no free history, can the recipient learn where to verify a transferred profile from only the follow-ups it actually selected, improving cumulative reconstruction over equal rotation?",
+  "reject": "Any primary miss rejects using partial histories here. Do not claim value of ongoing revisions if only primary passes. Report concentration costs even if mean improves.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "sparse_visits.py"
+  ],
+  "rival": "The advantage of historical mismatch may depend on complete paid histories. Concentrating on any clients or freezing the first available ranking may work as well as feedback-driven choice.",
+  "split": "UCI 321 same historical profile and cohorts as #396, new 12 weeks from Mon 2014-10-06 (Oct 8 to Dec 28 Wed/Sun). Keep 04:15,18:15 and 12 odd-hour :15 log(1+kW) values only. 37 dev IDs residue 2, 259 held residue 3..9. Reset all memories for each trajectory and weekday. No earlier local data.",
+  "stop": "On primary failure stop prioritizing by selectively observed mismatch. A failure vs frozen alone favors testing the dangers of early commitment.",
+  "unit": "One paired 12-week fleet trajectory per weekday. 16 paired initial permutations as sensitivity, never count seeds or dates as independent replication. Same meters, two correlated schedules."
+}
