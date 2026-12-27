@@ -37,6 +37,21 @@ class Daily(unittest.TestCase):
         self.assertEqual(len(v), 74)
         self.assertEqual(sum(m.changed(x["results"]) for x in v), 14)
 
+    def test_pooled_counts_each_meter_once(self):
+        z = m.run()
+        sets = [
+            {
+                r["meter"]
+                for r in z["records"]
+                if r["wd"] == wd and len({x["adopt"] for x in r["results"]}) > 1
+            }
+            for wd in [2, 6]
+        ]
+        self.assertEqual(len(sets[0] & sets[1]), 15)
+        self.assertEqual(
+            z["summary"]["conditions"]["all"]["switching"], len(sets[0] | sets[1])
+        )
+
     def test_replay(self):
         z = m.run()
         self.assertEqual(len(z["records"]), 222)
