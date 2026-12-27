@@ -41,6 +41,15 @@ class Quota(unittest.TestCase):
         self.assertNotEqual(c["now"], d["now"])
         self.assertEqual(c["risk"], d["risk"])
 
+    def test_exclude_meter_353_tie_on_august_17(self):
+        w, z, g = next(a for a in q.collect(q.load(), False) if a[:2] == (6, 5))
+        tied = next(x for x in g if x["id"] == 353)
+        self.assertAlmostEqual(tied["single"], tied["double"], 14)
+        result = q.evaluate([(w, z, g)])[0]
+        for k, n in (("now", 11), ("past", 15)):
+            self.assertIn(353, result["actions"][k])
+            self.assertEqual(result["harms"][k], n)
+
     def test_replay(self):
         v = q.run()
         self.assertEqual(v, json.loads((q.ROOT / "followup_quota.json").read_text()))
