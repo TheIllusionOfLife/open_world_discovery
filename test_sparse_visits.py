@@ -41,4 +41,13 @@ class Visits(unittest.TestCase):
 
     def test_replay(self):
         z = s.run()
+        summary = z["summary"]
+        self.assertNotIn("passed", summary["arms"]["adapt"])
+        for k in s.ARMS[1:]:
+            self.assertAlmostEqual(
+                summary["arms"][k]["mean_gain"],
+                summary["arms"][k]["loss"] - summary["arms"]["adapt"]["loss"],
+            )
+        self.assertTrue(summary["primary"])
+        self.assertFalse(summary["continuing"])
         self.assertEqual(z, json.loads((s.ROOT / "sparse_visits.json").read_text()))
