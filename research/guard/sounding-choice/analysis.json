@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "On 709 San Diego and 663 Quillayute profiles, the 1964-case lookup chose 200 hPa 640/709 and 306/663 times. Site-equal MAE 2.61332 C. Gains .39062 vs fixed 200, .26388 vs calendar, .66276 vs uniform, .27831 vs reassigned and .05480 vs local slope. Positive by site. Slope gains .08475/.02484, month resampling [.00388,.11668] pooled. Matched ceiling .43495. Missing scheduled days 21/67.",
+  "alternative": "Local gradients account for much of the benefit; only 52/709 and 148/663 choices differ from that heuristic. Geographic, seasonal or completeness patterns may mediate the remaining association. Monthly reassignment controls the frequency of each action, not physical mechanisms.",
+  "update": "On two unseen stations after handoff, choosing the pressure level from four temperatures by matching past profiles beats always measuring 200 hPa by .391 C. Reassigning identical action counts within each site and year-month costs .278 C. The gain over a local slope heuristic is only .055 C, just above the .05 margin. Retain conditional lookup as a benchmark for this archive.",
+  "next": "Can an unaided recipient that discards the external library after learning a small rule retain useful conditional measurement choices on new stations, compared with a local heuristic, training with broken case correspondence, and full lookup?",
+  "counterfactual": "A failure against the slope control or reassignment would stop case lookup and shift attention to when local geometry alone determines where to measure.",
+  "cost": "1964 source and 695 development records of 11 temperatures. 1372 held profiles x 5 operational readings, 3 concealed targets, 1 spare candidate, 2 unused. 2694608 source distances for held profiles. Equal deployment labels, unequal access to archives and computation.",
+  "limits": "Selected from eight configurations on one dev station. Two Pacific stations and 24 shared months, descriptive uncertainty. Complete-case retrospective queries only. No real-time balloon protocol, retention of learned skill, language-model or law-discovery claim.",
+  "credit": "Durre et al. (2016), NOAA NCEI IGRA v2, DOI 10.7289/V5X63K0Q. Codex conditional action design after #401, paired correspondence motivated by #381.",
+  "evidence": "evidence/sounding_choice.json"
+}
