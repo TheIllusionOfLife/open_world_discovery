@@ -88,6 +88,25 @@ def record(k, y, table):
     )
 
 
+def common_grid(test, table):
+    """Retrospective bound. The primary decision has already been made."""
+    out = []
+    for n, row in enumerate(table, 1):
+        scores = {
+            p: fmean(error(y, p) for _, y in test) for p in combinations(SLOTS, n)
+        }
+        best = min(scores, key=scores.get)
+        out.append(
+            dict(
+                n=len(scores),
+                indices=list(best),
+                mae=scores[best],
+                gain_over_H6=scores[row["H6"]] - scores[best],
+            )
+        )
+    return out
+
+
 def run():
     source, dev, test = read()
     table = [designs(source, b) for b in range(1, 6)]
@@ -127,6 +146,7 @@ def run():
         omitted=changes,
         dev=[record(k, y, table) for k, y in dev],
         hulls=hulls,
+        posthoc_common_grid=common_grid(test, table),
     )
 
 
