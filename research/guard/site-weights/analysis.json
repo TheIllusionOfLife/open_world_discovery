@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "24 months, 284 panels with two outcomes each. Gains vs swapped +0.311 [-0.256,0.835], average +0.445 [-0.182,1.082], equal +0.037 [-0.423,0.453], local +0.218 [-0.281,0.755]. O3 +0.650/+0.755/+0.109/+0.584, CO -0.027/+0.134/-0.035/-0.148. Sets changed vs swap 205/284 each. Positive parts 1.14 to 2.76. Failed pooled equal, local and multiple CO conditions.",
+  "alternative": "Squared marginal correlations can be redundant and a distance that suits selection may not fit an unweighted predictor. Correct against swapped alone does not establish incremental information. The two pollutant effects may also differ by chance.",
+  "update": "Stop weighting acquisition with the other stations' correlations. A difference in measured inputs does not show where rival explanations make different predictions. Focus on the recipient's ability to test an external prediction against its own before reusing it.",
+  "next": "When choosing between a transported predictor and a local predictor, does measuring where they disagree improve later procedure choice over unguided verification and unconditional use?",
+  "counterfactual": "Consistent gains vs every comparator would prioritize replication of selection weights across cities with accounting for source cost.",
+  "cost": "4461 paired source rows and 43 development panels. Per held task 12+3 labels, 24 evaluated and six extra counterfactual labels. 8520 operational label values total at held sites. No live model or physical measurements.",
+  "limits": "Shared city and calendar with earlier sign studies, disjoint hours. Joint availability filter, transductive features, adjacent months. No independent model learning or Stage 3 claim.",
+  "credit": "Song Chen UCI 501 CC BY 4.0. Codex goal-specific acquisition, free choice motivated by #390, reuse branch of #298.",
+  "evidence": "evidence/site_weights.json"
+}
