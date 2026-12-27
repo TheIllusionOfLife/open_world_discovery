@@ -22,6 +22,8 @@
 uv run python profile_cost.py --extract /tmp/demand.zip | diff - evidence/cost_hours.csv
 ```
 
+**費用についての結論**　この差が生じたのは、新たに記録を作る回数をそろえた場合です。すでにある外部の記録を低い費用で利用できる場合や、同じ記録を何度も転用できる場合の採否は保留します。
+
 [事前計画](protocol.json) ・ [測定記録](../../../evidence/profile_cost.json) ・ [判断と次の問い](analysis.json)
 
 ```sh
