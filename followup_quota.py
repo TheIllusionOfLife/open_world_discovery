@@ -112,14 +112,19 @@ def load():
     return lc.parse(p.read_text().splitlines())
 
 
+def change_units(row):
+    # Inputs and profiles have eight decimal places. Centering uses two
+    # readings and the score averages 12 absolute errors.
+    return round((row["double"] - row["single"]) * 2 * 12 * 10**8)
+
+
 def evaluate(groups):
     days = []
     schedules = [choose(g, "now") for _, _, g in groups]
     for wd, z, g in groups:
         actions = {k: choose(g, k) for k in ["now", "past", "risk"]}
         actions["oracle"] = [
-            r["id"]
-            for r in sorted(g, key=lambda x: x["double"] - x["single"])[: len(g) // 4]
+            r["id"] for r in sorted(g, key=change_units)[: len(g) // 4]
         ]
         loss = {k: cost(g, set(v)) for k, v in actions.items()}
         loss["uniform"] = uniform(g)
@@ -127,7 +132,7 @@ def evaluate(groups):
         loss["none"] = cost(g, set())
         loss["all"] = fmean(r["double"] for r in g)
         harms = {
-            k: sum(r["double"] > r["single"] and r["id"] in v for r in g)
+            k: sum(change_units(r) > 0 and r["id"] in v for r in g)
             for k, v in actions.items()
         }
         overlap = {k: len(set(actions["now"]) & set(v)) for k, v in actions.items()}

@@ -2,7 +2,7 @@
   "summary": {
     "loss": 0.2607323874298182,
     "difference": 90.5,
-    "harms": 213,
+    "harms": 212,
     "stats": {
       "past": {
         "gain": 0.002187566584218148,
@@ -3013,8 +3013,8 @@
         "oracle": 17
       },
       "harms": {
-        "now": 12,
-        "past": 16,
+        "now": 11,
+        "past": 15,
         "risk": 7,
         "oracle": 0
       }
