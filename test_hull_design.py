@@ -30,3 +30,13 @@ class Designs(unittest.TestCase):
         z = h.run()
         self.assertEqual(len(z["hulls"]), 12)
         self.assertEqual(z, json.loads((h.ROOT / "hull_design.json").read_text()))
+
+    def test_common_grid_limit_distinct_from_per_hull_oracle(self):
+        result = h.run()
+        audit = result["posthoc_common_grid"]
+        self.assertEqual(sum(a["n"] for a in audit), 62)
+        for actual, design in zip(audit, result["designs"], strict=True):
+            self.assertEqual(actual["indices"], design["H6"])
+            self.assertAlmostEqual(actual["gain_over_H6"], 0)
+        self.assertTrue(result["summary"]["passed"])
+        self.assertFalse(result["summary"]["additional"])
