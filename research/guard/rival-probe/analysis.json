@@ -8,5 +8,6 @@
   "cost": "Source 4461 rows, 43 reused development panels. 284 held tasks with 12+3 labels each, 6816 target and 1704 spare outcomes. Fixed and blend use no probes. Exact 84-triple expectation retrospective. No live calls.",
   "limits": "12 correlated months, one city, known test inputs. Same stations as previous study with disjoint target periods. Rate matched retrospective. Oracle is confined to one choice per panel. No model learning evidence.",
   "credit": "#298 procedure reuse and OVERVIEW on separating rival predictions. Song Chen UCI 501 CC BY 4.0. Codex ridge and selection test.",
-  "evidence": "evidence/rival_probe.json"
+  "evidence": "evidence/rival_probe.json",
+  "review_response": "The first reviewer correctly identifies failure against blending and refitting. These are the prespecified negative findings, not grounds to claim usefulness. The primary condition independently fails on O3 versus local (-2.488). Both summary.passed and summary.practical are false. We reject and stop this probe-and-select mechanism even though a narrower contrast against random is positive. The trial answers a distinct empirical question with a negative decision. Neither predictions nor observations nor thresholds were changed. The intervals are descriptive, without a significance claim."
 }
