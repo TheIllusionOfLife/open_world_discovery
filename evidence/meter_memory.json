@@ -124,7 +124,7 @@
         }
       },
       "all": {
-        "switching": 46,
+        "switching": 31,
         "best_shuffle": 0.00317333506885792,
         "over_best_constant": -0.002507013081831832,
         "comparisons": {

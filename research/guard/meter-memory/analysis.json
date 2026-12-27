@@ -8,5 +8,6 @@
   "cost": "1776 history readings, 3552 test probes, 21312 target readings, 14208 existing source readings. Dev 37 meters. Previous decisions cost two observations per week-day type. No savings measured, no live assistance.",
   "limits": "New clients and spring dates but same Portuguese dataset, shared calendar and weekday-specific history. Intervals descriptive. Hindsight and randomized controls are diagnostic only.",
   "credit": "Artur Trindade UCI 321 CC BY 4.0. Codex history contrast motivated by #394, correspondence control by #298 and #381.",
-  "evidence": "evidence/meter_memory.json"
+  "evidence": "evidence/meter_memory.json",
+  "review_response": "Confirmed double counting in the pooled switching field. Deduplicating the 15 meters present in both changing sets corrects 46 series to 31 meters. Test reproduced 46 vs 31 before fix. The weekday switch counts, all losses, intervals, decisions and thresholds are unchanged."
 }

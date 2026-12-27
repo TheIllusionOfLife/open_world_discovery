@@ -141,7 +141,7 @@ def run():
                 ),
             )
         info[str(wd or "all")] = dict(
-            switching=sum(changed(g) for g in groups),
+            switching=sum(any(changed(g) for g in sets) for sets in group.values()),
             best_shuffle=fmean(map(ceiling, groups)),
             over_best_constant=fmean(
                 min(fmean(x[k] for x in g) for k in ["peer", "flat"])
