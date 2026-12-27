@@ -1,0 +1,31 @@
+{
+  "alternatives": "Counting the unreachable meters from #397 would miss causal effects of reassigning visits. Different thresholds on previous data are not a new test. Here intervention restores observation opportunities in a longer independent schedule.",
+  "basis": "Does reserving some visits for long-unseen clients reduce the number harmed by priority allocation without giving up its aggregate benefit over rotation?",
+  "budget": "Same 259+64 readings per evaluated day from first week, 12 targets per meter, 195 spare evenings for evaluation only. 14208 historical source readings. No additional assistance.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_visit_reserve"
+  ],
+  "control": "Use sparse_visits procedures exactly (seed 0..7, weekday 1 or 5), pure priority, continuous rotation, and after 5 priority weeks reserve 16/64 (2/9 dev) per date after first taking top 48 by current priority. Remaining 16 chosen from rest by earliest last visit, ties initial order. Random alternative sample uniformly without replacement from remaining IDs in initial order via Random(f'reserve/{wd}/{seed}/{t}') t zero-based, equal reserved slots. All arms maintain private histories. Unused evening labels and odd-hour outcomes cannot affect actions, memory or operational predictions. Differences from random reservation include feedback-mediated effects.",
+  "discrimination": "New endpoint and rival suggested by benefits concentrated on a minority. Dev T/S harm rates priority .412/.392, reserve .365/.365, random .361/.365. Reserve gain vs rotation .01959/.00892. All 37 reached vs 16/18 priority after initialization but protection gate at risk. No threshold selected on held meter data. Dev harm declines by 14 and 8 net of 296 client-starts per weekday. Mean gains vs priority .00407/.00240 and random .00200/.00207. No structural barrier to full success, but protection weak on dev.",
+  "key": "visit_reserve",
+  "kind": "hypothesis",
+  "metric": "Compared with same initial order rotation, a harmed meter's 26-week log MAE is >=.005 worse (round difference 12 decimals); also report any worsening, last 21 week unique revisits, per arm means, ranges across order starts, client losses and paired differences per weekday. Same .005 practical scale as #397. These are measurement prediction errors, not physical harms. Show paired counts moving into and out of worse outcomes vs priority. A net 208 fewer among 4144 client trajectories needed vs priority, 83 vs random. The trajectories are not independent.",
+  "prediction": "Retain reservation if share harmed falls by >=.05 (about 13 clients per 259, less than one day's reserved capacity) vs priority pooled with positive change on both weekdays, reserves save >=.005 pooled MAE vs rotation with positive gains on both, and lose at most .002 to priority pooled. Attribute specifically to oldest first only on additionally reducing harm >=.02 vs random reservation with noninferior mean (loss difference <=.002).",
+  "question": "After learning to prioritize locations, does protecting a quota for the longest unseen clients reduce the prevalence of harm while keeping the mean benefit over rotation?",
+  "reject": "A single primary miss rejects this remedy. If pure priority fails to improve on rotation or harm share is below .05, disclose weak motivation or limited room. Separate reach from actual benefit.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "visit_reserve.py"
+  ],
+  "rival": "Revisiting a location does not guarantee improvement. Concentration may be necessary for large gains. Random outreach may confer similar protection without tracking the last visit.",
+  "split": "UCI 321 ID split of sparse_visits 7c8866d. Unused Tuesdays and Saturdays for 26 weeks starting 2014-06-30, day-specific source four weeks from 2013-01-07 same weekdays, same 04:15 and 18:15 and odd scoring hours. Familiar meters and calendar context, different measurement days. No prior recipient memory. 37 dev and 259 held.",
+  "stop": "Failure stops this remedy. A joint pass would prioritize testing protection where initial advice becomes obsolete.",
+  "unit": "One client over a 26-week trajectory per day type. Fleet coupled by quota. Average all 259 clients per trajectory and weight the two schedules equally. Eight paired starts as sensitivity, no independent repetition claim."
+}
