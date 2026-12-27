@@ -188,6 +188,9 @@ def run():
                 "wins_vs_active",
             )
         }
+        if k == "adapt":
+            summary[k] = averages
+            continue
         summary[k] = dict(
             **averages,
             gains=pair,
@@ -201,7 +204,12 @@ def run():
         summary[k]["passed"] and summary[k]["difference"] >= 5 for k in ARMS[3:]
     )
     return dict(
-        summary=dict(primary=primary, continuing=continuing, arms=summary),
+        summary=dict(
+            primary=primary,
+            continuing=continuing,
+            gain_definition="comparator MAE minus adapt MAE; positive favors adapt",
+            arms=summary,
+        ),
         records=records,
     )
 

@@ -8,5 +8,6 @@
   "cost": "323 readings on each of 24 days including initialization, 7752 per full policy. Same 14208 transferred training readings, 74592 target readings and 4680 spare per policy. 16 paired order permutations for sensitivity only.",
   "limits": "One fixed 259-meter system and two linked schedules. No independent replications from seeds, no cost-free experience and no independent LLM claims. Worst deciles can differ across arms.",
   "credit": "Artur Trindade UCI 321 CC BY 4.0. #396 identified the history cost. Codex sparse feedback design. Week-five snapshot prompted by preregistration review.",
-  "evidence": "evidence/sparse_visits.json"
+  "evidence": "evidence/sparse_visits.json",
+  "review_response": "The reviewer interpreted the zero self-contrast as a primary failure. Removed that redundant self-comparison in reporting. Exact comparator losses minus active are 0.2617120 - 0.2540192 = 0.0076928 vs rotation and 0.2623252 - 0.2540192 = 0.0083060 vs arbitrary. Both exceed 0.005 with positive day-type means and all 16 paired seeds positive. Only the separate continued-update claim failed vs both frozen controls. Verified records and all real contrasts unchanged."
 }
