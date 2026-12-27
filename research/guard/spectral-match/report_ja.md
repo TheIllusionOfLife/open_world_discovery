@@ -24,6 +24,8 @@
 
 [原資料と変換](../../../pulse_domains_protocol.md)は以前の回帰式の実験と共通です。Brooks, Pope & Marcolini (1989), [UCI 291](https://doi.org/10.24432/C5VW2C), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。
 
+今回の比較で評価したのは、途中の1回で参考にする翼を絞り込む判断です。測る場所だけを引き継いだときの価値は、この比較からは分かりません。
+
 [事前計画](protocol.json) ・ [測定記録](../../../evidence/spectral_match.json) ・ [判断と次の問い](analysis.json)
 
 ```sh
