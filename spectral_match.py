@@ -133,7 +133,7 @@ def run():
         chord_summary.append(
             {
                 k: fmean(r["loss"][k] - r["loss"]["ours"] for r in sample)
-                for k in curves[0]["loss"]
+                for k in sample[0]["loss"]
             }
         )
     primary = ["solo", "mean", "prior", "desc", "uniform"]
