@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "On 36 unmarked pairs, one trace 10, solo 10, false 8, all 15. One vs solo W/L/T 1/1/16 and vocabulary gains +1/0/-1. One correct addresses 19 vs floor 26. Marked pairs 1/18 vs solo 2/18. No primary floor clears. Across all 54 including marked, full annotation 22 vs solo 12 (descriptive).",
+  "alternative": "Exclusion alone can raise expected address accuracy to 18. One trace did not exceed the demanding bound. Complete annotations may support direct storage but the unmarked full arm still solved only 15 pairs given 29 correct addresses.",
+  "update": "Reject extension to unannotated decisions under sparse traces. Full marking is a useful acquisition lead, not a rescue. Even with every row identified during training, independent comparison remains unreliable.",
+  "next": "Retire sparse marking. Test if a recipient trained with complete traces can generalize an operation to unseen record names rather than repeat a finite key.",
+  "counterfactual": "Had the sparse route passed we would test transfer beyond bijections. The observed full-vs-sparse pattern instead favors investigating what is actually stored under complete examples.",
+  "cost": "720 attempts. One of 72 notes (solo, history index 5) contained digits and was blanked, all 648 actions valid. 180 calls per arm, no retries. All histories scored.",
+  "limits": "Only three vocabulary blocks and one deterministic model. Ten pairs tie in aggregate, not an equivalence result. Complete teaching is descriptive only. Simulated observations and fixed meaning per cue within each history.",
+  "credit": "Codex adapted the #422 memory task and #423 self-filtered execution. Gemma wrote the new notes and made all later choices.",
+  "evidence": "evidence/single_anchor.json"
+}
