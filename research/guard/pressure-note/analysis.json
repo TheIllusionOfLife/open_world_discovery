@@ -8,5 +8,6 @@
   "cost": "1964 historical profiles, 695 reused for development. 1226 profiles x five temperatures per policy. Three scored and three spare or unused levels. Five integers for deployment vs 1964 archive rows, 64 shuffled-training controls share the same observations. Held procedure uses no site histories.",
   "limits": "Two sites, 24 calendar months, 194 and 42 scheduled days unavailable or incomplete. Descriptive gate only. Supervised fit to gains rather than imitation of the teacher's behavior. Test-time observation budget matched, computational costs differ. No LLM or field deployment claim.",
   "credit": "Durre et al. IGRA v2 NOAA NCEI. #402 established conditional querying. Codex designed the small supervised rule, withdrawal test and outcome-shuffle control following #381.",
-  "evidence": "evidence/pressure_note.json"
+  "evidence": "evidence/pressure_note.json",
+  "review_response": "We agree that the replacement prediction fails. The primary decision is already negative: no replacement at either station, even though the smaller rule still beats weaker controls. The pooled descriptive uncertainty interval includes zero, so a claim of statistically significant inferiority is unwarranted. These results falsify the prespecified sample-based replacement criterion and rule out the proposed savings here. No new measurement, threshold change or positive result is needed to count a completed falsification. Subsequent research would retain the full archive."
 }
