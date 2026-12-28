@@ -54,3 +54,29 @@ class Offset(TestCase):
             json.loads(json.dumps(report)),
             json.loads((x.ROOT / "local_offset.json").read_text()),
         )
+
+    def test_frozen_raw_decisions_and_gain(self):
+        """Recover the uncorrected #405 policy and contrast from changed decisions."""
+        from statistics import fmean
+
+        result = json.loads((x.ROOT / "local_offset.json").read_text())
+        deltas = []
+        for i, site in enumerate(result["records"]):
+            day_gain = []
+            for row in site:
+                impacts = []
+                for p, choices in zip((0.25, 0.75, 1.25), row["buy"], strict=True):
+                    raw = row["forecast"] > round(p * 10**10)
+                    self.assertEqual(choices[-1], raw)
+                    own = row["forecast"] + result["summary"]["offsets"][i] > round(
+                        p * 10**10
+                    )
+                    self.assertEqual(choices[i], own)
+                    impacts.append((own - raw) * (row["saving"] - p))
+                day_gain.append(fmean(impacts))
+            deltas.append(fmean(day_gain))
+            self.assertAlmostEqual(deltas[-1], result["site"][i]["gain"]["raw"], 8)
+        self.assertAlmostEqual(fmean(deltas), result["summary"]["gain"]["raw"], 8)
+        self.assertEqual(sum(v > 0 for v in deltas), 3)
+        self.assertLess(fmean(deltas), 0.005)
+        self.assertFalse(result["summary"]["passed"])
