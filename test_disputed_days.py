@@ -82,3 +82,14 @@ class Study(unittest.TestCase):
         self.assertEqual(a["outcome"], "positive" if s["passed"] else "negative")
         self.assertEqual(a["adoption"], "pay" if s["pay"] else "do not pay")
         self.assertEqual((s["passed"], s["pay"]), (True, False))
+
+    def test_offline_accounting(self):
+        from pathlib import Path
+
+        folder = Path(m.__file__).parent / "research/guard/disputed-days"
+        a = m.json.loads((folder / "analysis.json").read_text())
+        s = m.run()["summary"]
+        n = s["n"] * (len(m.c.Q) - 2)
+        self.assertEqual(a["offline_above_deployment"], n)
+        self.assertIn(str(n), a["cost"])
+        self.assertIn(f"{n:,}", (folder / "report_ja.md").read_text())
