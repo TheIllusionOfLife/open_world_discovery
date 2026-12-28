@@ -35,3 +35,14 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "summer_refusal.json").read_text().strip()
         )
+
+    def test_information_in_checked_examples(self):
+        evidence = m.run()
+        self.assertEqual(
+            evidence["summary"]["pilot_information"],
+            {"agree": 182, "both_wrong": 8, "help": 14, "harm": 12},
+        )
+        self.assertEqual(
+            evidence["sites"][72634]["audit"]["information"],
+            {"agree": 25, "both_wrong": 5, "help": 3, "harm": 3},
+        )
