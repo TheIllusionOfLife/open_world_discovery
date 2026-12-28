@@ -263,6 +263,24 @@ class StatusError(RuntimeError):
         self.status, self.payload = status, payload
 
 
+def valid_count(x):
+    return type(x) is int and x >= 0
+
+
+def usage(payload):
+    try:
+        data = json.loads(payload)
+    except (ValueError, RecursionError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {
+        dest: data[k]
+        for dest, k in (("tokens", "eval_count"), ("inputs", "prompt_eval_count"))
+        if valid_count(data.get(k))
+    }
+
+
 def api(port, path, body=None, limit=30):
     conn = HTTPConnection("127.0.0.1", port, timeout=limit)
     try:
@@ -276,7 +294,26 @@ def api(port, path, body=None, limit=30):
         data = response.read()
         if response.status != 200:
             raise StatusError(response.status, data)
-        return json.loads(data)
+        try:
+            value = json.loads(data)
+            if path == "chat":
+                if (
+                    not isinstance(value, dict)
+                    or not isinstance(value.get("message"), dict)
+                    or not isinstance(value["message"].get("content"), str)
+                    or not isinstance(value.get("done_reason"), str)
+                    or value.get("done", True) is not True
+                    or "error" in value
+                    or any(
+                        not valid_count(value.get(k))
+                        for k in ("eval_count", "prompt_eval_count")
+                        if k in value
+                    )
+                ):
+                    raise ValueError("malformed response")
+        except (ValueError, RecursionError) as exc:
+            raise StatusError(response.status, data) from exc
+        return value
     finally:
         conn.close()
 
@@ -350,7 +387,8 @@ class Record:
             info = dict(
                 raw=exc.payload.decode("utf-8", errors="surrogateescape"),
                 http_status=exc.status,
-                reason=f"http_{exc.status}",
+                reason="malformed" if exc.status == 200 else f"http_{exc.status}",
+                **usage(exc.payload),
             )
         except TimeoutError:
             info = dict(raw="", reason="timeout")
