@@ -1,0 +1,31 @@
+{
+  "alternatives": "Recalibrating #405 on its two evaluation records would be retrospective. A second test of rank or a different charge would not isolate recipient-specific feedback. New within-site experience, paired misassignment and a one-year separation test a prospective adaptation claim.",
+  "basis": "Can a recipient use a short period of local verification to improve later unaided stopping decisions more than using a correction learned for another site, a shared correction, or leaving the transferred estimates alone?",
+  "budget": "2021 audit: 48 full profiles per site, 9 used temperatures per profile including independent evaluation of both readings and three scoring levels, 2 unused screening levels. Same aggregate 288 cases for own, swapped or pooled, no audit needed for raw. Frozen one-number offsets. 2022-23 operational choices see the source procedure, offset, stated price and the current 5 readings only. Additional reading charged .25,.75,1.25 as in #405, no subsequent feedback. Report break-even pilot cost comparing cumulative deployment gain to raw divided by 432 labels at each site. No monetary claim.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_local_offset"
+  ],
+  "control": "For each local calibration day compute realized reduction from sixth reading minus V5 forecast rounded as in #405. Store mean residual rounded 10 decimals. At deployment add the constant to #405 V5 (round to 10 decimals), buy on strict excess over price. Compare frozen own, each other station separately (mean of other five = wrong), equally pooled mean of the six offsets rounded to 10 decimals, and zero (raw). Exactly same first choices and cost across policies per purchase. Include expected uniform reassignment of own purchases within each site, year-month, price and first pressure as a diagnostic. No refit or selective use of offsets.",
+  "discrimination": "#405 measured different forecast biases (.281/.105). Exploratory old 12 UTC records of eight previously scored sites, first year 48 calibration days and second year evaluation: mean benefits vs raw .00307, pooled .00324 and wrong .00661, 378/40320 assignments tied or better. Thus the full criterion is at risk, particularly vs pooled. Six new sites span wider climatic variation and a different time of day. Test one fixed offset with no search on them. This evaluates procedural adaptation, not LLM learning. Preflight on all 28 overlapping subsets of six of the eight exploratory sites: 2 pass all criteria, 21 meet rank, all 28 have one matching assignment tie (identity) within 1e-10 and additive headroom in pooled comparisons. Positive site counts span 3-5 raw, 3-6 pooled, 4-6 wrong. Thus possible but at risk. Thresholds unchanged.",
+  "key": "local_offset",
+  "kind": "hypothesis",
+  "metric": "Use #405 charged MAE, comparing wrong, pooled and raw loss minus own. For assignment rank, count permutations with total six-site mean no larger than correct assignment plus 1e-10. Report the full 6x6 table, every action change vs unadjusted, price-specific purchases, signed marginal prediction bias before and after, and hindsight best site-specific additive offset (all tied prefixes through breakpoints across prices) as a diagnostic upper bound only. Store integer 1e-10 C units for forecasts and corrections at deployment for deterministic equality. Compute best additive offset by equal breakpoint groups over all profile-price pairs at a site. Quantify support of the within-group reassignment by counting days in mixed strata. Wrong compares five individual losses, not an averaged correction. Track changes and W/L/T by price vs raw.",
+  "prediction": "If the local error carries over, own beats wrong, pooled and raw by >=.005 C-equivalent each averaged across stations, with positive gain on >=4/6 stations per contrast and correct assignment among best 36 of 720 including ties. Require all criteria together. .005 corresponds to at least 3.65 C-equivalent saved per 730 eligible days or about five middle-priced extra readings. Actual calibration costs assessed separately.",
+  "question": "Can 48 local verification profiles teach a recipient a useful site-specific correction for later unaided stopping, beyond using the same correction learned for another recipient, a common correction, or no correction?",
+  "reject": "Any miss rejects site-specific correction as a general decision improvement for this sample, even if it lowers forecast bias. Report if the loss criterion cannot be reached by an additive offset in hindsight. Do not infer the mechanism from a single region, count correlated prices or promote an ex post rule.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "local_offset.py"
+  ],
+  "rival": "A persistent average forecast error need not bias decisions near a price. Common shrinkage, random offset differences or shared weather may matter more than correctly matching the recipient. A fitted local offset could amplify noise.",
+  "split": "Use the original 1964-case Oakland source. Six previously unused US stations 91285 Hilo, 72201 Key West, 72357 Norman, 72597 Medford, 72712 Caribou, 70261 Fairbanks at 00 UTC. Same complete 11 pressure levels. For each site, order eligible 2021 dates and take indices floor((2j+1)*N/96), j=0..47 zero based, abort for N<48 or empty deployment. Freeze correction before 2022-23 evaluation. Geography deliberately broad and launch hour differs from source. Dates can share weather with previous data, no held profiles reused.",
+  "stop": "End this 20-unit campaign after verification and final audit. Recommend further transfer of local offsets only if the gate passes and break-even cost is plausible. Otherwise abandon this correction and state what was and was not established by the series.",
+  "unit": "Six stations, equal weight. All eligible deployment days within each site weighted equally, average the three #405 prices on each day. Report all station losses and leave-one-station-out contrasts (omit from evaluation only); all 720 permutations of six offsets as a descriptive assignment comparison, not randomized inference. Joint 24 calendar-month interval via sounding_choice.intervals seed 38120 with empty station-months retaining zero weight."
+}
