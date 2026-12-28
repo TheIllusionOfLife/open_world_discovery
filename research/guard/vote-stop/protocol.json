@@ -1,0 +1,31 @@
+{
+  "alternatives": "A fixed small cap like #412 does not protect against sign reversals. Testing additional caps repeats that question. Here the stopping rule and exact decision are common; the hypothesis concerns ordering using only already known information.",
+  "basis": "Can a recipient identify when the cheap proxy would change the wrong decision and spend limited verification effort selectively, instead of buying labels everywhere?",
+  "budget": "Known complete profiles. Screen all 2024 days using 100,70,50 values. Checking the true coldest of seven costs the other four. Forecast pair 100+70 vs 100+50 as #412. Verify one disputed case at a time. Operational cost 3N+4V, no hard cap, two-bin deployment. Additional archive label values for replay and hindsight counted separately. No claim about field collection feasibility.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_vote_stop"
+  ],
+  "control": "On each screened day list possible vote values from observed coldest among 100,70,50 and each of 300,250,200,150. Each vote is correct(50 policy) minus correct(70 policy). Start from summed lower L and upper U. If L>0 accept, if U<=0 decline. Otherwise query a case with nonzero width, replace interval by actual vote and repeat. Preorder once. If initial summed proxy vote positive, prioritize largest proxy minus lower; else largest upper minus proxy. Ties chronological. Other orders use identical bounds: chronological, largest width then chronological, and uniform random order integrated exactly by counting unresolved prefixes. Baselines verify every forecast disagreement and no verification (proxy).",
+  "discrimination": "On ten earlier 00 UTC training sets, directed costs 64 labels vs 79 chronological, 73 width, 79.17 random, 158 disputes. Earlier six 12 UTC sets 35 vs 45,41,48.49,79. Compared also nonzero-vote ordering in development. Earliest archive examples with disagreement, not claims about LLM learning. Structural savings possible even if the 2025 vote never changes.",
+  "key": "vote_stop",
+  "kind": "hypothesis",
+  "metric": "Compare total label purchases needed to reproduce full-label acceptances, strict positive score to switch as #412. Verify bounds contain truth at all steps. Random cost=sum over prefix sizes of probability L<=0<U after a uniform unordered subset. Report customer-facing accuracy over all 2025 cases for proxy, full and ordered. Track corrections, harm and no-change; no efficacy claim from a reduction in cost.",
+  "prediction": "No incorrect certificate. At least 8% fewer total purchases than each of chronological, width and random exact stopping and at least 40% fewer than verifying all forecast disputes. Must have positive baseline cost for all. All required.",
+  "question": "Can a recipient use the direction of a cheap proxy vote to order selective verification so as to recover the fully verified measurement decision with fewer label purchases than other exact stopping rules?",
+  "reject": "Any missed saving, invalid bound or wrong decision rejects the resource claim. Report any cases where proxy never changed. Do not endorse verification unless there is additional decision value.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "vote_stop.py"
+  ],
+  "rival": "The gain may come entirely from interval stopping and ruling out impossible labels. Proxy-directed ordering could also be costly precisely where the initial vote is wrong.",
+  "split": "Old #411 and #412 2025 training for development. Reconstruct previously unscored 12 UTC June-August 2024 and 2025 at 91285,72201,72357,72493,72694,72403,72528,72293,72520,72645 with the frozen #407 decoder and #410 southern action options. Earlier dates treated as a retrospective stress test of the 2025 design. Eleven benchmark southern sites lacking prior same-hour summer usage considered, 72597 missing 2025 excluded by dates only. >=30 complete profiles per summer required. Some 00 UTC development summers overlap calendar dates. Only 2024 controls ordering and decision, score later 2025 separately.",
+  "stop": "No further tuning of this ordering. Use decision changes to judge whether exact verification is worth pursuing or whether the central issue is later transfer from earlier evidence.",
+  "unit": "Ten sites, sum of verifications as resource metric. Require exact decisions site by site. Also report paired count savings and leave-one-site-out totals. Equal-site later accuracy with eligible days equally weighted within station is a separate practical diagnostic."
+}
