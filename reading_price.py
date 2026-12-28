@@ -128,12 +128,23 @@ def gate(sites):
     ) and all(s["reduction"] >= 0.25 and s["regret"] <= 0.03 for s in sites)
 
 
+def calendar(rows):
+    """Keep the common 24-month sampling frame, including empty site-months."""
+    observed = x.blocks(rows, "V5", RIVALS)
+    for year in (2024, 2025):
+        for month in range(1, 13):
+            observed.setdefault(
+                f"{year}{month:02d}", dict(n=0, sums=dict.fromkeys(RIVALS, 0))
+            )
+    return observed
+
+
 def run():
     ref = b.source(x.load()[0])
     sites, rows = zip(
         *(evaluate(z, ref) for z in x.read(PATH, SHA, SITES)), strict=True
     )
-    blocks = [x.blocks(z, "V5", RIVALS) for z in rows]
+    blocks = [calendar(z) for z in rows]
     return x.package(
         dict(
             summary=dict(
