@@ -276,3 +276,17 @@ class RecordedChoices(unittest.TestCase):
                     self.assertEqual(found["optimal"], best == tuple(tree))
                     self.assertEqual(found["role"], role)
         self.assertIsNone(next(logs, None))
+
+
+class LayoutBaselines(unittest.TestCase):
+    def test_fixed_rank_uses_legal_fallback(self):
+        base = h.baselines()
+        self.assertEqual(set(base), {"position", "code"})
+        for group in base.values():
+            self.assertEqual(len(group), 6)
+            self.assertTrue(all(v["stable"] == 0 for v in group))
+            self.assertEqual(
+                sorted(v["hits"] for v in group), [225, 225, 227, 227, 230, 230]
+            )
+        self.assertEqual(base["code"][0]["hits"], 230)
+        self.assertEqual(base["position"][0]["hits"], 225)
