@@ -1,0 +1,33 @@
+{
+  "alternatives": "No other Gemma version, no contact with held-out trials. An old Muse memory failure gives no baseline. Layout or code bias can resemble attraction to short-term evidence. Compare both semantic errors across rotations with balance held equal among the two suboptimal options.",
+  "basis": "Stop. Retire the fitted SF correction and close the shared coefficient question. Neither retuning nor another comparison on these labels.",
+  "budget": "12 panels x 2 views x 2 arms x (start and both results even after a legal mistake), up to 144 decisions. Local gemma4:26b muse_session digest 5571076f3d70, Ollama 0.22.1 port 11434, think false, seed 1214001, temp 0, ctx 4096, num_predict 32, timeout 900 s. Two-bit JSON enum restricted to legal answers lexically sorted. Retain any invalid, skip descendants if first invalid. Up to two exact retries of empty HTTP 500 only, log every attempt. Trivial formatting smoke only. No learning across calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_gemma_horizon"
+  ],
+  "control": "No advice vs the same general counting rule as 2ac8fa2. No example, loss totals, rank or feedback. For each color assign optimal, lure, foil to consecutive lexicographic permutations of LMN. First view original row order, LMN columns and menu, codes 00 01 10 by letter. Second reverse rows, rotate letters L->M->N->L, columns and menu LMN, codes 01 10 00 by letter. Use same choice coding within a view. Solo first iff panel plus view even. Reset context each decision, reveal chosen first and true bit to each follow-up. Record each action and exact majority prediction value. The legal enum changes between follow-ups to exclude the used code. No reasoning trace.",
+  "design": "Pre-inference correction of view 2 so choices change names, positions and codes. Balance all roles within each color and layout. Each role maps to each name, position, and code twice per color. Stable constant-code or constant-name cannot track a role in both. Development-only enumeration yields red starts 24 36 48 60 72 84 and white 0 12 24 36 48 60. Each lure or foil costs one correct row of 12 even with perfect follow-up, four stable repairs alone permit 8/288 = 2.78pp. A unique adaptive optimum implies both branches can incur loss when the correct first is chosen, so different diagnoses are possible. Counts of stable errors do not by themselves identify an internal algorithm. Verified jointly attainable before Gemma scoring using the earlier design code. All panels support all diagnoses. Assigning solo four lure starts with best continuations, one bit-zero regret then seven optimal and rule always optimal gives excess 4, reduction 4, +4.167 pp, two diagnoses and both gates. This constructed bound is not evidence.",
+  "discrimination": "Equal opportunity cost and balance isolate an observable preference conditional on these tables. Paired prompts test whether an outside procedure removes it. Association with immediate accuracy is not proof of internal reasoning. Passing development is not itself a scientific unit.",
+  "key": "gemma_horizon",
+  "kind": "hypothesis",
+  "metric": "Count same semantic first on both views per role, switches, matched fixes/harms and paired accuracy delta (integer correct counts / 288). Also apply #381 separately: rule optimal both views >=11/12, solo both suboptimal corrected both >=4/12, >=2 distinct largest-regret locations among those repairs in first view (start then branch 0 then 1 break ties), no invalids. Record unchanged error types across panels and views. Enumerate attainable errors, name, code, position baselines. No new credit for this gate. Stable identity requires two fully valid trees. Invalid trees retained, report available-case means and number of pairs only, no pass if incomplete.",
+  "prediction": "Across 12 panels solo chooses lure on BOTH views on >=4 more panels than both-view foil, rule reduces stable lure count by >=4 AND raises mean paired expected accuracy >=2pp. No invalids. This joint descriptive screen predicts a specific repeated mistake and net recovery, not retained learning.",
+  "question": "With the candidate regressions retired, does Gemma 4 26B repeatedly favor an immediately accurate test over an equally costly distractor in new two-stage wine experiments, and can a general planning rule dislodge this bias?",
+  "reject": "Reject the joint signature if any threshold missed on complete data. Invalid decisions make mechanism inconclusive and fail development. No conditional rescue on selected errors. Report stable identity, opposite shifts and both colors.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "gemma_horizon.py"
+  ],
+  "rival": "Layout instability, a ceiling or generic counting errors yield few consistent first-choice mistakes or as many stable choices of the matched foil. Advice may also change behavior without improving prediction.",
+  "rule": "For each start and each result, keep matching rows. For each remaining test, split those rows by its bit. In each subgroup count the less frequent target (zero if pure); add both counts. Pick the smaller sum for that branch. Start with the test minimizing the two selected branch sums combined.",
+  "split": "UCI wine, assay_advice.partition first subset medians, second only in consecutive blocks of 12. Skip prior 2ac8fa2 starts red 0 12 132 144 204 and white 132 144 180 204 228 252 276. First six eligible blocks per color, first lexicographic feature triple from columns 0..9 then target 0..10 outside triple. Bits >= median. Unique optimal tree among 12 and adaptive >=5pp over fixed, >=3pp over balance and greedy with optimal continuation. Unique greedy start (lure) is wrong, optimal start has minimum immediate score. Other wrong start (foil) has same optimal continuation value and absolute imbalance as lure. No assessment or confirmation set. Reuse the panel generator of halted horizon-choice cef5837. That Muse session obtained zero decisions and earns zero credit. Gemma has not been scored on these selected layouts.",
+  "stop": "If the specific stable bias is absent, retire that mechanism. If it is present, assess whether it repeats in other panels. No personal trial unless #381 and all #362 qualification gates are met by the same model. This is a stand-alone question about immediate choice behavior, not retention or a comparison to Muse.",
+  "unit": "One disjoint twelve-row wine panel, six per color. Repeated renderings, answers, branches and arms are paired within panel. Observations are actual fixed-weight Gemma 4 26B selections on finite empirical distributions."
+}
