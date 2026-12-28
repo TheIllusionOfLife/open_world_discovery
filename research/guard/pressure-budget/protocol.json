@@ -1,0 +1,31 @@
+{
+  "alternatives": "Making a larger compressed rule would rerun the failed replacement logic. Remeasuring only days of disagreement lacks equal cost. Here the value of an extra label, not selection between two free alternatives, is the target.",
+  "basis": "When the retained rule and live case lookup disagree, is that a useful signal for which profiles deserve a scarce second pressure reading, beyond allocating the same extra readings by uncertainty or direct historical value?",
+  "budget": "Every profile gets four anchors and #402 lookup-selected fifth from 200/300. Per site-month n, buy the other level on floor(n/7) profiles, matching the roughly 15% decision conflict in #403. Selection executed on a batch of completed profiles, no operational balloon claim. Three scoring levels inaccessible, 700/70 unused. One shared archive of 1964 cases and learned #403 rule. All budgeted arms have access to the same information.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_pressure_budget"
+  ],
+  "control": "Compute historical reduction from buying the other level under the fixed observed first choice on each source row. V5 ranks profiles by the mean reduction among 50 nearest source anchors INCLUDING observed fifth temperature (same pressure, distance on all five tenths, tie earlier date). V4 uses same action and case values but only four anchors in distance. D prioritizes disagreement between #403 note and #402 full lookup. Also compare small absolute gap in #402 two expected losses, disagreement with slope, largest and smallest absolute fifth deviation from line 500 to 100, uniform and exact reassignment of V5 quotas within site-month and first choice. Use decreasing priority, score rounded to ten decimals before breaking ties uniformly. Ceiling sorts actual marginal gains, same quota even if harmful. No source row is a query: both possible first choices scored on every source row; use the column corresponding to the held query's action. For n<7 make no purchases. V5 reassignment averages fractional selection probabilities within each first-choice group. Uncertainty uses the rounded values of both lookup means. Report both gates, any ceilings, monthly gains and harmful purchases.",
+  "discrimination": "#403 saw 182 disagreements, 69 favoring the rule and 113 lookup. Day-specific utility of an extra reading unknown. Development 95 slots, 90 conflicts. Reductions vs no extra: D .176, uncertainty .188, V4 .169, V5 .256, slope conflict .147, large/small bends .039/.143, uniform .112, reassignment .116, hindsight .365. V5 is the stronger prospective hypothesis, D a substantive alternative. Active costs equal, this tests the value of conditioning on the purchased observation in ranking decisions. On dev D expects to purchase 67 conflict days. V5 overlap D 25.24, V4 48 out of 95; harmful purchases V5 7 vs D 19.79. No overlap in station or dates between archive and recipients.",
+  "key": "pressure_budget",
+  "kind": "hypothesis",
+  "metric": "MAE C for 400,250,150 using local log-pressure interpolation as in #402. After the additional reading use 300 and 200 simultaneously, bracketing each target with its nearest measured levels. Average gains over all days, comparator loss minus value policy. Also report expected count of bought readings increasing error, no-extra loss, fraction of attainable positive gain above equal allocation and disagreements. Exact expected losses over ties in every score.",
+  "prediction": "Based on Salem, V5 should beat D, V4, lookup uncertainty, slope disagreement, both local bends, reassignment and uniform by at least .03 C each in equal-site mean, each positive at both sites. Margin represents about .21 C per extra measurement. Also require >=.10 C pooled vs no extra, positive at both. Choose a value estimator only on full pass. Show gains of D relative to uniform and uncertainty to distinguish a weakly useful warning from a good allocator.",
+  "question": "When an inherited rule and lookup disagree, should that profile get a scarce extra measurement, or does predicting its incremental value from historical cases using the actual fifth reading yield more accurate independent decisions?",
+  "reject": "Any miss rejects V5 deployment. If D beats all budgeted methods including V5 by the same .03 at both-site mean with positive signs at both sites and beats no-extra by .10 with same sign condition, prefer D. Otherwise consider neither established on a V5 miss. Explicitly flag insufficient headroom if hindsight cannot meet any required margin.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "pressure_budget.py"
+  ],
+  "rival": "Disagreement might flag errors but can also reflect two equally useful options. Confidence in the original choice, value predicted from anchors, or a local bend could suffice. Even a second reading can make interpolation worse.",
+  "split": "Oakland 2010-15 source and Salem 2016-17 reused development only. IGRA 12 UTC complete 11 levels as #402. Unused Pittsburgh 72520 and Green Bay 72645 in 2022 and 2023. All comparisons on same eligible rows, complete-case hindsight limitation.",
+  "stop": "Stop using disagreement for rationing unless it wins. If V5 wins, investigate whether the archive's direct estimates can guide the recipient where future verification has a different cost. If neither works, stop both allocators.",
+  "unit": "One monthly batch at one site, all complete profiles weighted equally within site then sites equally. 24 year-months shared. Paired 5000 month resamples via sounding_choice.intervals, seed 38118. Descriptive sample only."
+}
