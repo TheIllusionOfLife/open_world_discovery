@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "111 held meters x 16 days. Current MAE .20339/.20816. Gains Wed/Sun vs first .00207/.00115, last .00213/.00211, rolling .00113/.00090, within-client rate .00223/.00165, always .01599/.03689. Switchers 26/20. Yoked pooled +.00194 [.00107,.00298], rolling .00102 [.00005,.00221]. With the observed counts even perfect daily allocation gains at most .00320/.00314 vs random permutation (<.005), verified by enumeration. Daily oracle vs rolling .00554/.00486. Primary rejected.",
+  "alternative": "Small incremental alignment gain consistent with some within-client signal. Current adoption frequencies and losses limit returns. A stable client tendency can explain much of aggregate screening advantage, without proving that history is equivalent or optimal.",
+  "update": "Stop requiring adoption to be reconsidered every day. The current observations were still necessary for centering in every arm so this did not test saving measurement costs. Move to selective follow-up under a common resource limit.",
+  "next": "With only enough budget to remeasure some clients, does using an unusual first observation to allocate follow-up improve independent prediction over committing based on past variability?",
+  "counterfactual": "Large consistent gains would justify routine fresh verification and motivate cheaper ways to obtain it for everyone.",
+  "cost": "1776 history readings, 3552 test probes, 21312 target readings, 14208 existing source readings. Dev 37 meters. Previous decisions cost two observations per week-day type. No savings measured, no live assistance.",
+  "limits": "New clients and spring dates but same Portuguese dataset, shared calendar and weekday-specific history. Intervals descriptive. Hindsight and randomized controls are diagnostic only.",
+  "credit": "Artur Trindade UCI 321 CC BY 4.0. Codex history contrast motivated by #394, correspondence control by #298 and #381.",
+  "evidence": "evidence/meter_memory.json",
+  "review_response": "Confirmed double counting in the pooled switching field. Deduplicating the 15 meters present in both changing sets corrects 46 series to 31 meters. Test reproduced 46 vs 31 before fix. The weekday switch counts, all losses, intervals, decisions and thresholds are unchanged."
+}
