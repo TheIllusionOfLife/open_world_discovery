@@ -43,3 +43,12 @@ class Price(TestCase):
             json.loads(json.dumps(c.run())),
             json.loads((x.ROOT / "reading_price.json").read_text()),
         )
+
+    def test_missing_month(self):
+        day = {"day": "20240105", "loss": {"V5": 3, **{k: 4 for k in c.RIVALS}}}
+        z = c.calendar([day])
+        self.assertEqual(len(z), 24)
+        self.assertEqual(z["202503"], {"n": 0, "sums": dict.fromkeys(c.RIVALS, 0)})
+        self.assertEqual(z["202401"]["n"], 1)
+        self.assertEqual(sum(t["n"] for t in z.values()), 1)
+        self.assertEqual(z["202401"]["sums"]["V4"], 1)
