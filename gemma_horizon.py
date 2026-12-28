@@ -292,10 +292,21 @@ def api(port, path, body=None, limit=30):
             {"Content-Type": "application/json"},
         )
         response = conn.getresponse()
+        # read1 delivers payload bytes before the next chunk boundary or network
+        # read can fail. A missing CRLF belongs to framing, never the payload.
+        received = bytearray()
         try:
-            data = response.read()
-        except IncompleteRead as exc:
-            raise StatusError(response.status, exc.partial, incomplete=True) from exc
+            while block := response.read1(65536):
+                received.extend(block)
+        except (HTTPException, OSError) as exc:
+            if isinstance(exc, IncompleteRead) and not response.chunked:
+                received.extend(exc.partial)
+            raise StatusError(
+                response.status, bytes(received), incomplete=True
+            ) from exc
+        data = bytes(received)
+        if response.length:
+            raise StatusError(response.status, data, incomplete=True)
         if response.status != 200:
             raise StatusError(response.status, data)
         try:
@@ -393,7 +404,9 @@ class Record:
             info = dict(
                 raw=exc.payload.decode("utf-8", errors="surrogateescape"),
                 http_status=exc.status,
-                reason="incomplete"
+                reason="timeout"
+                if isinstance(exc.__cause__, TimeoutError)
+                else "incomplete"
                 if exc.incomplete
                 else "malformed"
                 if exc.status == 200
