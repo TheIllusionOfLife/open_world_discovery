@@ -4,6 +4,7 @@ from functools import cache
 from itertools import combinations
 import sys
 from code_rotation import h, available, CODES, replay
+from code_rotation import ROOT as ROOT
 
 STARTS = (240, 264, 288, 300, 324, 336, 348, 360, 396, 408, 420, 432)
 
