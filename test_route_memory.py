@@ -72,3 +72,17 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "route_memory.json").read_text().strip())
+
+
+class AmbiguousNotes(unittest.TestCase):
+    def test_list_after_single_arrow_is_not_one_address(self):
+        g = m.histories()[0]
+        self.assertEqual(
+            m.parse("amber->lake, park, hill\nteal->hill\nruby->park", g),
+            [None, "hill", "park"],
+        )
+        self.assertEqual(
+            m.parse("amber->lake or park; teal->hill, ruby ->lake", g),
+            [None, "hill", "lake"],
+        )
+        self.assertIsNone(m.parse("amber->lake amber->park, hill", g)[0])
