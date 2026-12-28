@@ -347,3 +347,36 @@ class Transport(unittest.TestCase):
                     self.assertEqual(log.ask("p", "rule"), "")
                     self.assertEqual(log.totals["rule"]["attempts"], 1)
                 api.assert_called_once()
+
+
+class Interruptions(unittest.TestCase):
+    def test_inflight_blocks_resumption(self):
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(h, "api", side_effect=KeyboardInterrupt()) as send,
+        ):
+            path = Path(d) / "sample.jsonl"
+            with self.assertRaises(KeyboardInterrupt):
+                h.Record(path, True).ask("test", "solo")
+            marker = path.with_name(path.name + ".pending")
+            self.assertEqual(json.loads(marker.read_text())["request"]["arm"], "solo")
+            with self.assertRaisesRegex(RuntimeError, "unresolved"):
+                h.Record(path, True).ask("test", "solo")
+            send.assert_called_once()
+
+    def test_stale_live_record_cannot_repeat_completed_call(self):
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(
+                h,
+                "api",
+                return_value={"message": {"content": "00"}, "done_reason": "stop"},
+            ) as send,
+        ):
+            path = Path(d) / "sample.jsonl"
+            stale = h.Record(path, True)
+            self.assertEqual(h.Record(path, True).ask("test", "solo"), "00")
+            with self.assertRaisesRegex(RuntimeError, "changed"):
+                stale.ask("test", "solo")
+            self.assertEqual(h.Record(path, True).ask("test", "solo"), "00")
+            send.assert_called_once()
