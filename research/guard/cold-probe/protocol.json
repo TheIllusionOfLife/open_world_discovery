@@ -1,0 +1,31 @@
+{
+  "alternatives": "Another interpolation-cost adjustment retains #406's failed target. Direct retention comparison is premature without knowing that the inherited search has value. A hidden-only coldest-of-three diagnosis had little adaptive advantage on development.",
+  "basis": "The completed #406 retired a site-specific additive calibration. #402 showed a transferable choice for interpolation but supplied four measurements up front. #381 requests separation of immediate accuracy from useful later tests. #298 permits testing verified reusable procedures after the LLM calibration stop. Prior attempt 60f06a6 with this question stopped for incomplete months at 00 UTC in 2024-25, no credit, no policy score released. Preserve the stop and exclude all those observations. Test the unchanged claim once on separate 2022-23 observations.",
+  "budget": "All policies see exactly two distinct temperature bins, then use the same frozen pair decoder. No calendar, site or raw archive retained by decision rule. Seven possible measurements in order (300,250,200,150,100,70,50 hPa). Score identification of minimum raw temperature over those seven, first in listed order on ties. Each level has seven source cuts at sorted zero-based indices floor(n*j/8) for j=1..7, bin via bisect_right. Source n=1964 complete profiles.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_cold_probe"
+  ],
+  "control": "Use first in listed order for all ties. For each ordered distinct pair and two bins predict modal target in source cell, fallback first-bin mode if empty then global. At each first bin select second probe maximizing source correct count there. Lookahead root maximizes sum of these counts. Greedy root instead maximizes first-bin-only source correct count, then same conditional second optimization. Fixed selects best source ordered pair. Compare to best fixed pair per station chosen in hindsight (all 42, undeployable). Destroy correspondence by averaging all second-action permutations within station and YYYYMM exactly, keeping the true two measured bins for decoding. Include first-only performance, support and win/loss diagnostics.",
+  "discrimination": "Exploratory Salem development considered 2-16 bins and 3,5,7 target levels. Seven levels and eight bins give distinct lookahead 100 and greedy 300 hPa roots. Of 695 days lookahead .5151, source fixed .4532, greedy .4115, exact broken .47947, best fixed .4921. Feasible but margin over broken is small. Only date coverage screened at 00 UTC for the immediately preceding two-year block before this registration. N=648/643/631/701, each with 24 months, outcomes unseen. On Salem first-only .2849 vs .3137 greedy, no fallback, paired gains/worsenings 166/123 fixed, 130/58 greedy and 149/133 hindsight. Oracle margin over broken .3493. All probes cost one bin by convention. Same policy, coverage requirement and gates as discarded period. No confirmation on LLM calibration data. This tests independent measurement selection by an algorithm, not human or LLM retention.",
+  "key": "cold_probe",
+  "kind": "hypothesis",
+  "metric": "Equal-site accuracy gains over fixed, greedy, within-month reassignment and per-site hindsight fixed, in fractions. Also report action mix, joint-empty decoder frequency, target ties, paired reversals, site-month contributions and attainable reassignment benefit from scoring every second option as an oracle diagnostic. Bootstrap estimates describe variation and do not change decisions.",
+  "prediction": "At least .05 vs source fixed, .03 vs greedy and .03 vs reassignment in equal-site means, all three strictly positive at >=3 sites each, and positive mean vs hindsight fixed. Operational margins borrow the scale from #381, not a pass on its calibration. Require all gates.",
+  "question": "Can a recipient that retains an archive-derived two-step search rule identify the coldest of seven measured pressure levels at other stations better than fixed sampling and immediate-accuracy search after all contact and examples have been removed?",
+  "reject": "Any miss rejects general transfer at this margin. Record whether failure comes from poor root, switching or shifted decoding rather than substituting a new rule. No LLM claim.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "cold_probe.py"
+  ],
+  "rival": "The only useful inheritance is which levels are usually cold. Seasonal mixture or the common decoder may explain apparent adaptive gains. Accuracy after one reading could suffice to choose the first probe.",
+  "split": "NOAA IGRA existing 12 UTC Oakland 2010-15 source, Salem 2016-17 development only. Lock before scoring 00 UTC 2022-23 at 72293,72797,72520,72645, same complete 11 levels as sounding_choice. No feedback at deployment. Selected contrasting coasts and interior, other years/launch times at these stations used in prior work. Stop as inconclusive if any site under 300 complete cases or missing an entire month.",
+  "stop": "Stop this policy after one evaluation. If successful, ask whether a smaller recipient can acquire the decision from demonstrations. On failure, use measured decision and decoder errors to choose a different mechanism, without retuning on these sites.",
+  "unit": "Four stations equally weighted, complete profiles within station equally weighted. Treat dates and stations as dependent. Report every station, leave-one-station-out means and descriptive 95% calendar-month bootstrap contrasts (24 months resampled jointly 2000 times, Random(407), redraw if any site missing)."
+}
