@@ -581,3 +581,42 @@ class PolicyBoundaries(unittest.TestCase):
         response.begin()
         self.assertTrue(response.verified_empty)
         response.close()
+
+
+class FinishedResponses(unittest.TestCase):
+    def test_validate_framing_even_for_valid_json(self):
+        from unittest.mock import Mock
+        from io import BytesIO
+
+        data = b'{"message":{"content":"01"},"done_reason":"stop","eval_count":4}'
+        size = f"{len(data):x}".encode()
+        chunk = b"Transfer-Encoding: chunked\r\n\r\n" + size + b"\r\n" + data
+        length = f"Content-Length: {len(data)}\r\n".encode()
+        for body, valid in [
+            (chunk + b"\r\n0\r\n", False),
+            (chunk + b"\r\n0\r\n\r\n", True),
+            (chunk + b"zz0\r\n\r\n", False),
+            (chunk + b"\r\n0\r\nX-Trace: 8\r\n", False),
+            (length + length + b"\r\n" + data, False),
+            (length + b"\r\n" + data, True),
+        ]:
+            with (
+                self.subTest(body=body),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "HTTPConnection") as http,
+            ):
+                sock = Mock()
+                sock.makefile.return_value = BytesIO(b"HTTP/1.1 200 OK\r\n" + body)
+                res = h.CheckedResponse(sock)
+                res.begin()
+                http.return_value.getresponse.return_value = res
+                for live in (True, True, False):
+                    log = h.Record(Path(d) / "raw", live)
+                    self.assertEqual(log.ask("p", "solo"), "01" if valid else "")
+                    self.assertEqual(
+                        log.rows[0]["reason"], "stop" if valid else "incomplete"
+                    )
+                    self.assertEqual(log.totals["solo"]["tokens"], 4)
+                    if not valid:
+                        self.assertEqual(log.rows[0]["raw"].encode(), data)
+                http.assert_called_once()
