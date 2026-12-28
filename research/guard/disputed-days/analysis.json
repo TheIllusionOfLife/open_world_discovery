@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "In 10 stations, 826 training days and 807 later cases, disagreement teaching raises expected informative examples from 14.59 to 51.66 out of 120 (3.54 times) and later accuracy from .70775 to .71632 (+.00857). Both primary gates pass. Gains over always and never .00611 and .03405. The label-free proxy scores .71663. Payment gate fails (-.00031 vs proxy).",
+  "alternative": "Six sites improve, two tie, two lose. Omission gains range .00562 to .01042. At 72518 the three-level proxy favors rejection by one while verified outcomes favor acceptance by one. At 91285 no training forecast differs. The 3-level proxy is competitive on average even though it can reverse decisions.",
+  "update": "At fixed supervision budget, select examples by prediction disagreement. Positive +.86 points and 3.54 times as many informative cases. Do not pay for this rule in preference to using the three screening temperatures alone. The oracle over deployment reaches .72878 and verification of every prior dispute reaches .72641.",
+  "next": "Can a recipient identify when the cheap proxy would change the wrong decision and spend limited verification effort selectively, instead of buying labels everywhere?",
+  "counterfactual": "If exposure rose without accuracy, stop pursuing example selection and test persistence. If the proxy had lost by the specified margin, evaluate cost recovery. Its near tie makes targeting costly verification the issue.",
+  "cost": "Both arms 2478 temperature readings for screening plus 480 for 120 labels. Proxy saves the 480. Deployment 1614 readings. Offline integration needs four additional levels for all 158 disputes, not a deployable training policy. Archive processed 7096 soundings including 1787 summer records of which 154 were incomplete.",
+  "limits": "Earlier development selected 12 labels. Shared weather and previously studied locations at other dates/hours. Exact expectations over sampling remove Monte Carlo error only. This is algorithmic teaching, not an LLM learning comparison.",
+  "credit": "NOAA IGRA v2. Codex used #411's disagreement breakdown and #381's withdrawal criterion. Advisory emphasized the proxy ceiling and the two separate decisions.",
+  "evidence": "evidence/disputed_days.json"
+}
