@@ -321,7 +321,7 @@ class Transport(unittest.TestCase):
                 patch.object(h.time, "sleep"),
             ):
                 f = Path(d) / "raw"
-                first = Mock(status=status)
+                first = Mock(status=status, verified_empty=retry)
                 first.read1.side_effect = [body, b""]
                 first.length = None
                 ok = Mock(status=200)
@@ -568,3 +568,16 @@ class PolicyBoundaries(unittest.TestCase):
             self.assertTrue(caught.exception.payload.startswith(b"start"))
             self.assertLess(len(caught.exception.payload), 15)
             self.assertLess(monotonic() - start, 0.4)
+
+    def test_verified_empty_response_requires_complete_headers(self):
+        from unittest.mock import Mock
+        from io import BytesIO
+
+        sock = Mock()
+        sock.makefile.return_value = BytesIO(
+            b"HTTP/1.1 500 Failed\r\nContent-Length: 0\r\n\r\n"
+        )
+        response = h.CheckedResponse(sock)
+        response.begin()
+        self.assertTrue(response.verified_empty)
+        response.close()
