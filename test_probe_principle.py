@@ -135,3 +135,17 @@ class Study(unittest.TestCase):
         self.assertEqual(result["bad_actions"], 1)
         self.assertEqual(result["oracle"]["accuracy"], 71 / 72)
         self.assertEqual(m.run(lambda *_: "")["summary"]["peer"]["accuracy"], 0)
+
+    def test_crossed_note_diagnostic(self):
+        g = m.histories()[0]
+        z = g["test"][0][0]
+        name = z["names"][z["target"]]
+        self.assertEqual(m.read_literal(m.prompt(g, z, "Choose HEAT variation.")), name)
+        for invalid in ("load or heat", "gain", "heatwave", ""):
+            self.assertEqual(m.read_literal(m.prompt(g, z, invalid)), "")
+        v = json.loads(m.render())
+        for a in m.ARMS:
+            self.assertEqual(v["literal_check"][a]["pairs"], 0 if a in m.LEARN else 36)
+            self.assertEqual(
+                v["literal_check"][a]["abstain"], 72 if a in m.LEARN else 0
+            )
