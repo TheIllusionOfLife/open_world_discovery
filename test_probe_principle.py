@@ -1,3 +1,4 @@
+import json
 import unittest
 import probe_principle as m
 
@@ -71,3 +72,30 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "probe_principle.json").read_text().strip()
         )
+
+    def test_displayed_oracle(self):
+        with (m.ROOT / "probe_principle.jsonl").open() as log:
+            requests = [json.loads(line)["request"] for line in log]
+        expected = [
+            z["names"][z["target"]]
+            for g in m.histories()
+            for pair in g["test"]
+            for z in pair
+        ]
+        for arm in ("field", "oracle"):
+            texts = [
+                req["body"]["messages"][0]["content"]
+                for req in requests
+                if req["arm"] == arm
+            ]
+            self.assertEqual(len(texts), 72)
+            self.assertEqual([m.check_display(x) for x in texts], expected)
+            self.assertEqual(
+                m.check_display(
+                    "Your own note: unknown\n" + texts[0].split("\n", 1)[1]
+                ),
+                "",
+            )
+            # A note with the wrong field cannot receive credit.
+            wrong = texts[0].replace("heat", "load", 1)
+            self.assertNotEqual(m.check_display(wrong), expected[0])
