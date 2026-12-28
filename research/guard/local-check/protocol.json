@@ -1,0 +1,31 @@
+{
+  "alternatives": "Retrain #387 locally (needs hundreds of labels) or add a free diagnostic (unfair). Instead a fixed-label experiment with a real decision after an observation.",
+  "basis": "Can a recipient spend one of a fixed measurement budget on a local check of a peer recommendation and still outperform direct adoption and spending every measurement on solo prediction?",
+  "budget": "12 known and exactly three newly chosen labels, 24 target labels score 3NN, 6 extra for counterfactuals. No site histories, no inference or physical experiments. A solo and B archived formula use same label budget.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_local_check"
+  ],
+  "control": "Use plant_cases.describe and distances for A coverage and B Gemma. Label first the B member k giving largest total nearest-distance reduction across target inputs. If A=B use those three. Else finish B only if adding k strictly reduces sum of leave-one-out 3NN absolute errors over 12 base rows. If rejected, greedily add two from A by the same coverage objective updating known set, ties first. Retain k for prediction. Compare A, B and always rejecting after k (M, the fixed mixed batch). Also random acceptance among disagreements with same acceptance rate per year, and hindsight better of B/M.",
+  "discrimination": "On 24 dev panels A 84.257 B 83.968 M 79.747 adaptive 83.632, oracle 76.396. 13 disagreements, 10 accept. Opportunity exists but fixed M is strong. Unlike #388 the signal is a measured local outcome, not a transferred score. Tests a verification strategy, not the model itself.",
+  "key": "local_check",
+  "kind": "hypothesis",
+  "metric": "100 times after/before target MAE per panel, invalid for zero denominator. Pooled panel-weighted paired gains vs A B M and within-year matched rate. 5000 descriptive percentile bootstrap draws resampling panels separately within years, recompute rate, seed 38103. Report realized fixes/harms vs M, missingness, repeated inputs, year splits and oracle room.",
+  "prediction": "Gains >=0.25 units over A, B and M pooled and positive vs all three each year. At least 10 accepts and 10 declines among disagreements per year. Positive vs matched rate pooled.",
+  "question": "Does using one of three new labels to check a peer proposal help more than spending all three directly?",
+  "reject": "Any miss rejects paying for this verification step. If no variation or inadequate oracle bound, restrict interpretation. No claim of transfer by an LLM.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "local_check.py"
+  ],
+  "rival": "Benefits may come from the mixed batch itself rather than verifying. A single new label may poorly approximate gains on unseen targets.",
+  "split": "UCI 551 turbine.zip 55fdb1ac. AT AP AH AFDP predict TEY. Keep rows including repeated weather. First 24 full panels from 2011 development. Skip remaining 2011-13. All full panels 2014 and 2015 held, last 3 and 4 unused. Shuffle inside each with Random(f\"local-check/{year}/{i}\") zero-based. Same physical plant as #387, later years and different target. No forecasting.",
+  "stop": "No tuning on 2014-15. Check whether the observation was useful or a mixed allocation alone was enough before choosing another claim. #362 stays suspended.",
+  "unit": "Nonoverlapping chronological 45-record panels within year at one turbine. 159 and 164 held. Descriptive, serial correlation, no independent-site claim."
+}
