@@ -99,3 +99,23 @@ class Study(unittest.TestCase):
             # A note with the wrong field cannot receive credit.
             wrong = texts[0].replace("heat", "load", 1)
             self.assertNotEqual(m.check_display(wrong), expected[0])
+
+    def test_matched_diagnostics(self):
+        data = json.loads(m.render())
+        notes = data["notes"]
+        self.assertEqual(len({n["peer"] for n in notes[:3]}), 1)
+        success = {a: set() for a in m.ARMS}
+        for i, (g, d) in enumerate(
+            zip(data["histories"], data["actions"], strict=True)
+        ):
+            for j, pair in enumerate(g["test"]):
+                for a in m.ARMS:
+                    if all(
+                        d[a][2 * j + v] == z["names"][z["target"]]
+                        for v, z in enumerate(pair)
+                    ):
+                        success[a].add((i, j))
+        for a in ("oracle", "field"):
+            self.assertEqual(len(success[a] - success["peer"]), 10)
+            self.assertEqual(len(success["peer"] - success[a]), 3)
+            self.assertEqual(36 - len(success["peer"] | success[a]), 23)
