@@ -110,7 +110,7 @@ def run(ask):
                     missing += j is None
         results.append(ans)
     if missing:
-        return dict(summary=dict(passed=None, missing=missing), choices=results)
+        return dict(summary=dict(passed=None, missing=missing))
     groups = [
         {a: score(p, d[a]) for a in h.ARMS}
         for p, d in zip(items(), results, strict=True)

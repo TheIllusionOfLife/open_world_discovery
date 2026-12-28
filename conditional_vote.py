@@ -105,7 +105,7 @@ def run(ask):
                     missing += r not in LABELS
         decisions.append(choices)
     if missing:
-        return dict(summary=dict(missing=missing, passed=None), choices=decisions)
+        return dict(summary=dict(missing=missing, passed=None))
     rows = [
         {a: score(p, d[a]) for a in ARMS}
         for p, d in zip(cases(), decisions, strict=True)

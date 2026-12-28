@@ -48,6 +48,8 @@ def replay(stem, study, live=False):
     result = study(log.query)
     if log.i != len(log.rows):
         raise ValueError("unused attempt")
+    if result["summary"]["passed"] is None:
+        return json.dumps(result, separators=(",", ":"))
     usage = {}
     for r in log.rows:
         total = usage.setdefault(r["request"]["arm"], Counter())
@@ -126,7 +128,7 @@ def run(ask):
                         missing += val is None
         choices.append(acts)
     if missing:
-        return dict(summary=dict(passed=None, missing=missing), choices=choices)
+        return dict(summary=dict(passed=None, missing=missing))
     rows = [
         {a: score(p, d[a]) for a in ARMS} for p, d in zip(data, choices, strict=True)
     ]
