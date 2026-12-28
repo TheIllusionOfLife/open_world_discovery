@@ -1,3 +1,4 @@
+import json
 import unittest
 import evidence_override as m
 
@@ -139,3 +140,23 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "evidence_override.json").read_text().strip()
         )
+
+    def test_rule_contrasts(self):
+        # Even a perfect implementation of selective reliance gets zero weak-wrong.
+        data = json.loads(m.render())
+        h = data["summary"]["hits"]
+        ref = data["controls"]["reference"]
+        self.assertTrue(m.accept(ref["hits"], ref["by_block"]))
+        self.assertEqual(ref["hits"]["weak_wrong"], 0)
+        # Either component suffices to reject on these observations.
+        self.assertFalse(m.accept(h, ref["by_block"]))
+        self.assertFalse(m.accept(ref["hits"], data["summary"]["by_block"]))
+        for a, agree in (("weak_wrong", [23, 23]), ("strong_wrong", [23, 1])):
+            counts = [
+                sum(
+                    m.baseline(g, a, strategy) == s[a]
+                    for g, s in zip(data["histories"], data["states"], strict=True)
+                )
+                for strategy in ("copy", "reference")
+            ]
+            self.assertEqual(counts, agree)
