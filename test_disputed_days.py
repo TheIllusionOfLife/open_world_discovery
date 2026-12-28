@@ -68,3 +68,17 @@ class Study(unittest.TestCase):
             self.assertEqual(
                 [r[1] for r in summer_screen.archive(Path(d), 72201)], ["20250602"]
             )
+
+    def test_primary_and_adoption_are_separate(self):
+        from pathlib import Path
+
+        a = m.json.loads(
+            (
+                Path(m.__file__).parent / "research/guard/disputed-days/analysis.json"
+            ).read_text()
+        )
+        s = m.run()["summary"]
+        self.assertEqual(a["outcome_scope"], "fixed-label selection versus uniform")
+        self.assertEqual(a["outcome"], "positive" if s["passed"] else "negative")
+        self.assertEqual(a["adoption"], "pay" if s["pay"] else "do not pay")
+        self.assertEqual((s["passed"], s["pay"]), (True, False))
