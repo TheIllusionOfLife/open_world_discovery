@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Across 12 histories and 36 twin pairs, correct traces 4, solo 2, wrong 1. By vocabulary 4/2/1 and 0/0/0. Peer gains 2 and 3 miss 6 and 9, level below 24. Peer addresses 29/72 vs 19 and 11. Correct stored mappings 12/36 vs 2 and 4. All 36 notes and 216 actions valid.",
+  "alternative": "Memo fidelity and execution both matter. All 21 unambiguous peer entries were followed twice, including nine incorrect. Eight of twelve correctly stored associations yielded only one correct joint action, four yielded both. This conditional breakdown is selected.",
+  "update": "Reject usable independent transfer with this joint response. Trace assistance can leave correct entries but the model often repeats its sensor despite the target row reversing. Do not generalize from a few notes.",
+  "next": "Stop this joint response policy. Test whether separating memory retrieval from numerical comparison improves independent decisions after teaching ends, with full cost controls.",
+  "counterfactual": "Robust twin success would warrant novel-key transfer. Failures despite correct entries motivate testing execution separately from acquisition.",
+  "cost": "36 notes plus 216 decisions. Solo/peer/wrong 84 calls each, input 9720/9396/9324 and output 696/600/588. Only each own <=240-character note retained. No retries.",
+  "limits": "Synthetic nonpersonalized memory aid. Same key reused within history on new measurements. Unknown generalization. Peers provide extra row information, wrong traces are invertible. No claim of weight learning or Stage 3.",
+  "credit": "Codex adapted #421 misrouting and Issue #298 withdrawal controls. Gemma generated all private notes and decisions. Secondary parser corrected to count only unambiguous associations. No primary call or score changed.",
+  "evidence": "evidence/route_memory.json"
+}
