@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Raw 1/12 complete panels, counts 0/12, swapped 0/12. Per-action majority hits 28,29,19 of 48. Empirical utility 152,154,135 out of 288. Counts gain 2 vs raw and 19 vs swapped (floors 15,29). Counts second layout always selects L. No panel fully inverted by corrupted reports.",
+  "alternative": "There is room below the empirical optimum 188/288. Counts outscore misassigned summaries on 10 panels with two ties. A positional or code shortcut can mask evidence use. No general judgment about numerical competence.",
+  "update": "Reject sufficiency of even correct frequencies under this interface. The zero reversals on both layouts and marginal gains over raw evidence cannot be explained by a raw ceiling. Avoid relying on unaudited coded predictions.",
+  "next": "End the count handoff. Can the model verify a proposed measurement conclusion against the reported evidence when the response describes its judgment directly?",
+  "counterfactual": "If correct counts had recovered consistent decisions, seek independent production of the summary. The observed collapse calls for separating verification from choosing a class.",
+  "cost": "144 valid calls, 48 per source. Inputs 4608 raw, 3888 counts, 3888 swapped. 240 output tokens each, zero retries. No new measurements.",
+  "limits": "Teacher is a deterministic tally. Selected empirical tables condition on opposite majorities. Row order and code assignment are paired. No retention, no internal cause.",
+  "credit": "Cortez et al UCI Wine Quality 10.24432/C56S3T CC BY 4.0. Codex tested upstream evidence use after #418.",
+  "evidence": "evidence/conditional_vote.json"
+}
