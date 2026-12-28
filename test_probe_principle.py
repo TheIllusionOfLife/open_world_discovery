@@ -149,3 +149,13 @@ class Study(unittest.TestCase):
             self.assertEqual(
                 v["literal_check"][a]["abstain"], 72 if a in m.LEARN else 0
             )
+
+    def test_distinct_messages_bound(self):
+        data = json.loads(m.render())
+        by_block = [
+            len({n["peer"] for n in data["notes"][i : i + 3]}) for i in (0, 3, 6, 9)
+        ]
+        self.assertEqual(by_block, [1, 3, 3, 3])
+        # Distinct notes bound the number of distinct correct paired actions
+        # for each otherwise identical menu within a block.
+        self.assertEqual(3 * sum(by_block), 30)
