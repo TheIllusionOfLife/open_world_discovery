@@ -4,6 +4,7 @@ from collections import Counter
 from functools import cache
 from itertools import combinations
 import json
+import os
 from pathlib import Path
 from statistics import median
 import sys
@@ -292,11 +293,11 @@ def check_model():
 class Record:
     def __init__(self, path, live):
         self.path, self.live = path, live
-        self.rows = (
-            [json.loads(s) for s in path.read_text().splitlines()]
-            if path.exists()
-            else []
-        )
+        self.marker = path.with_name(path.name + ".pending")
+        if live and self.marker.exists():
+            raise RuntimeError("unresolved inference attempt")
+        self.prefix = path.read_bytes() if path.exists() else b""
+        self.rows = [json.loads(s) for s in self.prefix.splitlines()]
         self.i = 0
         self.totals = {
             a: Counter(
@@ -323,6 +324,14 @@ class Record:
         }
 
     def send(self, req):
+        # A crash at any point leaves evidence and disables automatic resubmission.
+        with self.marker.open("x") as f:
+            if (self.path.read_bytes() if self.path.exists() else b"") != self.prefix:
+                self.marker.unlink()
+                raise RuntimeError("log changed during collection")
+            print(json.dumps(dict(index=self.i, request=req)), file=f)
+            f.flush()
+            os.fsync(f.fileno())
         start = time.monotonic()
         try:
             z = api(PORT, "chat", req["body"], 900)
@@ -356,8 +365,13 @@ class Record:
         ) as exc:
             info = dict(raw="", reason="failed", error=type(exc).__name__)
         row = dict(request=req, elapsed=round(time.monotonic() - start, 4), **info)
-        with self.path.open("a") as f:
-            print(json.dumps(row), file=f)
+        line = (json.dumps(row) + "\n").encode()
+        with self.path.open("ab") as f:
+            f.write(line)
+            f.flush()
+            os.fsync(f.fileno())
+        self.prefix += line
+        self.marker.unlink()
         self.rows.append(row)
         print(
             self.i,
