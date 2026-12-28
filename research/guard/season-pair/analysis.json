@@ -1,6 +1,6 @@
 {
   "outcome": "positive",
-  "observation": "Across 3505 days from 11 sites and 132 equally weighted site-months, regional accuracy .56930. Gains over static latitude .00591, pooled season .01830, shifted .01470 and swapped .04243. All four margins cleared. Static wins 6/11, five losses. Omission sensitivity: 7/11 pass all margins. Ordinary within-site day weighting gives +.00541 vs static.",
+  "observation": "Across 3505 days from 11 sites and 132 equally weighted site-months, regional accuracy .56930. Gains over static latitude .00591, pooled season .01830, shifted .01470 and swapped .04243. All four margins cleared. Regional beats static at 6/11 sites and loses at 5. Omission sensitivity: 7/11 pass all margins. Ordinary within-site day weighting gives +.00541 vs static.",
   "alternative": "September through November produce +.02372 vs static across sites, while June through August contribute -.000064 and the rest tie. The autumn intervention affects only two northern sites. The regional rule loses .00316 to each site's retrospectively best constant on average.",
   "update": "Accept the transferred seasonal schedule for this panel only. Time alignment clears the rotation gate and the practical static gain is 0.59 points. Five site losses and four failing omissions preclude treating the seasonal change as universally safe.",
   "next": "Where a regional calendar hurts, can a recipient use its own past errors to decide when to decline changes more effectively than a recipient of another site's error history?",
