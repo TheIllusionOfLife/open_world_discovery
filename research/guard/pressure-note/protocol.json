@@ -1,0 +1,31 @@
+{
+  "alternatives": "Collecting more stations for full lookup alone would only extend #402. Running the teacher at every decision would not test retention. A small parameter-only recipient is a direct test of what survives after removal of all cases, with false teaching as a counterfactual.",
+  "basis": "Can an unaided recipient that discards the external library after learning a small rule retain useful conditional measurement choices on new stations, compared with a local heuristic, training with broken case correspondence, and full lookup?",
+  "budget": "1964 Oakland cases. Each has 4 anchors, 2 options, 3 targets used, two additional levels for completeness. 695 shared dev profiles. At deployment only four anchor readings then 1 of 2 levels per policy. Same calendar and offline information charges as #402. No deployment access to source records except full-lookup arm. Only five signed integers and an inner product for retained inference, fixed program shared. No live model.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_pressure_note"
+  ],
+  "control": "Learn by least squares on archive gain loss(300)-loss(200) in C, intercept plus 4 temperatures in C (850,500,100,50), L2 penalty sum of squared slopes, intercept unpenalized, no standardization. Store coefficients rounded to nearest integer after multiplying by 10000. Dot with [10,*integer observations in tenths], positive chooses 200 else 300. Score frozen choices from a separate process with only note and anchors. Compare #402 nearest 50, slope and global fixed. 64 broken-training rules keep same anchor and outcome marginal per source year-month, permute gains within chronological groups by one Random(38117+j) per rule j=0..63. Report expected single-rule performance and individual range. Also exact reassignment of retained decisions within each site-year-month from #402. Shuffles use source rows sorted by date, chronological year-month groups, one shuffle per group. Eligibility determined by evaluator before action selection. Frozen training and interpolation unchanged.",
+  "discrimination": "Development on Salem uses this one linear specification. Note [43670,-673,2547,252,-397]. MAE 2.73475 vs lookup 2.75855, slope 2.82320, broken mean 3.21250, matched 3.16208, fixed 3.22604, oracle 2.34785. 62.01% choose 200. #402 gained only .055 over slope on its own West test. Here both geography and period differ. This is algorithmic retention, not LLM learning or a hardware trial. Salem feasibility: 48/42/605 win/loss/tie vs lookup and 67/34/594 vs slope (tie tolerance 1e-10), 21 mixed months, .64337 matched ceiling and broken range 3.1770 to 3.2260. All gates achievable together. Direct supervised fit to realized error differences, no claim that lookup behavior was imitated.",
+  "key": "pressure_note",
+  "kind": "hypothesis",
+  "metric": "MAE C at 400,250,150 hPa with exactly the same interpolation as #402. Gains comparator minus retained, pooled and separately. Also show per-site action counts, disagreements vs live and slope, mixed months, hindsight optimum under matched assignment, unconstrained oracle. No threshold on intervals.",
+  "prediction": "Retain only if equal-site gains >=.05 vs slope and >=.10 vs fixed, matched and broken-training mean, each positive at both stations. Require both actions >=5% each site. Require MAE at most .05 C worse than full lookup at each site and pooled. To claim performance inherited from useful full retrieval, require full lookup to beat the fixed rule by >=.10 pooled with positive gains on both sites.",
+  "question": "Can a recipient learn five coefficients once from a peer station, then choose measurements at unseen eastern stations without archive access, retaining the performance of live case lookup and beating unaided slope extrapolation and learning from mismatched examples?",
+  "reject": "Any miss rejects retaining this rule as a portable replacement. Separately report failure of retrieval itself, insufficient action diversity or too little assignment headroom. The noninferiority decision is descriptive on this sample only. Do not count compression or deployability alone.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "pressure_note.py"
+  ],
+  "rival": "The apparent benefit may require a persistent example library, simple geometry, or seasonal frequencies that survive breaking the pairing of observations with outcomes. A linear rule can extrapolate incorrectly at distant climates.",
+  "split": "Use the original Oakland training source and Salem development records from #402. Unseen sites Dulles USM00072403 and Buffalo 72528 in 2020-2021. Same IGRA completeness and levels, no other sites or deployment history. No access to deployed performance while fitting.",
+  "stop": "If noninferiority or utility fails, stop this replacement strategy. Otherwise investigate whether the recipient can independently detect when to disregard a learned rule.",
+  "unit": "12 UTC profile. Site-specific mean and equal-site average. Uncertainty via sounding_choice.intervals with shared 24 paired calendar months, seed 38117, 5000 draws descriptive only. Shuffles share all actual observations."
+}
