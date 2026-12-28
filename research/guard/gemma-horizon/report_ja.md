@@ -16,6 +16,8 @@
 
 [Cortez ほか、UCI Wine Quality](https://doi.org/10.24432/C56S3T) を [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づき、[収録した赤・白の測定値](../assay-advice/data.md) から抽出し、別標本の中央値で二値化した。 [144回の応答](../../../evidence/gemma_horizon.jsonl) はすべて有効で再送なし。入力は単独15,168、手順19,344トークン、出力は各360。両分岐を採点し、同じ行の再表示は標本数に加えない。元の実行は `uv run python gemma_horizon.py --live`。以下は推論なしで要求と応答を照合し再採点する。
 
+査読後に、送信前の記録、本文が空の HTTP 500 に限る再送、破損した応答の保存を検査した。保存済みの全回答は正常終了しており、再計算で得点と判定の一致を確認した。配置で選択が変わる原因までは特定できない。
+
 ## 再現
 
 ```sh
