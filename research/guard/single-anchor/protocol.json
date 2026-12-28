@@ -1,0 +1,32 @@
+{
+  "alternatives": "Replaying the 12 old notes cannot diagnose independent acquisition. Perfect annotations test direct storage only. One informative mark allows a distinction between rote storage and effects on decisions not explicitly marked.",
+  "basis": "The frozen floors passed. Test acquisition on genuinely new histories with new vocabularies and independently assigned mappings before attempting broader transfer.",
+  "budget": "720 fresh Gemma calls via route_memory.Session. 18 histories x four conditions x (1 private note 128 tokens +3 lookups +6 sensor comparisons, each 32 tokens), same nonthinking settings. Exactly one attempt. All notes before lookups, all lookups before filtered comparisons. At each pass rotate solo,one,false,all left by i mod 4 then cue then original/twin. h.Record transport. Same route_memory.clean note limit 240 and parser. Invalid notes empty. Invalid lookup uses first name as dummy and forces both losses. Any invalid decision a loss. More than 5% invalid notes or decisions separately means inconclusive. No new prompts after failure.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_single_anchor"
+  ],
+  "control": "Same route_memory.practice solved exercises. No teacher mark in solo. One correct supporting-record line on the designated cue in one, next name cyclically on that cue in false. All three correctly annotated in all as independent check of previous acquisition. After withdrawal only the model note passes. Use pointer_use.retrieve and compare(filtered=True) on the model's address. No teacher correction. Contrast results on the same two non-designated cues in all four arms.",
+  "design": "A priori exact exclusion diagnostic. Enumerate 2^18 equiprobable guesses of the two remaining bijections, granting perfect arithmetic, vs fixed name solo (4 per family) and wrong mark plus uniform exclusion expectation (3 per family). >=26 addresses requires >=13 correct histories. Only 12,616 of 262,144 draws (4.81%) can reach that address bound and therefore at most that many can pass jointly. Explicitly enumerate the full gate in tests. This addresses one specified random exclusion null, not all cognitive shortcuts or a statistical claim on representative samples.",
+  "discrimination": "Solo has the same informative outcome observations. Correct vs false marks separate correspondence from quantity. Gains on unrelated names alone may reflect exclusion, so include the exclusion expectation. A finite key in external memory is not a newly learned general law or personalized teaching.",
+  "key": "single_anchor",
+  "kind": "hypothesis",
+  "metric": "Unmarked cues only. Count correct addresses out of 36 and correctly naming the address and larger sensor on BOTH test versions out of 36. Report paired history W/L/T, totals per family, marked cue scores separately, parsed mappings, invalids and token costs. For every history the two unmarked assignments conditional on the mark are balanced in its family. Uniform random among remaining two names with perfect arithmetic expects 18 addresses and pairs. Constant response sensor zero pairs.",
+  "prediction": "One beats solo and false by >=4 correct unmarked twin pairs each, >=19 unmarked pairs and >=26 unmarked addresses (exceeds the uniform exclusion 95th percentile), and positive pair gain over solo in at least two of three families. Attainable with 36 perfect pairs vs 12 fixed-address and 18 exclusion-only. Descriptive thresholds not significance. Report all vs solo as descriptive reference only.",
+  "question": "On newly acquired histories, does one worked example marked with the relevant record improve later independent decisions for the two unmarked cues beyond eliminating the named record?",
+  "reject": "Reject diffusion of useful evidence on any miss. Keep marked-only learning, complete teaching reference and actual misapplication costs separate. Never rescue the claim by including marked records.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "single_anchor.py"
+  ],
+  "rival": "A learner may store only the shown association. Exclusion alone raises chance address accuracy from one third to one half on the unmarked cues. A copied wrong mark may be harmful. Even complete worked examples might fail to transfer.",
+  "split": "Cue -> record vocabulary sets coral jade pearl -> pinecone ridge dune, flute drum horn -> oak elm ash, fog rain snow -> pond field road. Within each family shuffle the lexicographic six index permutations by Random('anchor/map/'+str(block)), block=0,1,2. Mark cue index=block within that family. For history i use Random('anchor/case/'+str(i)), sample 9 highs from 51..89 then 9 from 551..889. Per cue in listed order, generate training then test. Each draws first winning side with randrange(2), assigns highs by record order and shuffles rows. Training counts sum 100 and both distractors favor the opposite side so answers identify the association without help. Held sums 1000, both distractors favor L iff i+j even. Swap only target values for the twin. No previous tables, memories or evaluations. No call index visible.",
+  "stop": "If sparse teaching fails, stop expecting propagation and use full-annotation outcomes and error locations to determine whether independent acquisition is worth pursuing. If successful test dependence on the one-to-one constraint.",
+  "unit": "18 matched simulated histories across three vocabulary families, all six permutations once per family. Score two unmarked cue pairs per history. Paired decisions, not 720 independent observations."
+}
