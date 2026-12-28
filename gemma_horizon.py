@@ -389,6 +389,34 @@ def design():
     return out
 
 
+def baselines():
+    """Follow a fixed ranking, taking the highest remaining test on both branches."""
+    from itertools import permutations
+
+    result = {}
+    for by in ("position", "code"):
+        rows = []
+        for order in permutations(range(3)):
+            hits = stable = 0
+            for i, p in enumerate(select()):
+                starts = []
+                for v in (0, 1):
+                    b = display(p, i, v)
+                    ranked = [
+                        b.columns[j]
+                        if by == "position"
+                        else b.codes.index(format(j, "02b"))
+                        for j in order
+                    ]
+                    a, f = ranked[:2]
+                    starts.append(a)
+                    hits += evaluate(p, (a, f, f))["hits"]
+                stable += starts[0] == starts[1]
+            rows.append(dict(priority=order, hits=hits, stable=stable))
+        result[by] = rows
+    return result
+
+
 def collect(live=False):
     if live:
         check_model()
@@ -405,7 +433,13 @@ def collect(live=False):
         raise ValueError("unused requests")
     for totals in log.totals.values():
         totals["seconds"] = round(totals["seconds"], 4)
-    return dict(result=summary(data), quality=log.totals, choices=data, panels=design())
+    return dict(
+        result=summary(data),
+        quality=log.totals,
+        choices=data,
+        panels=design(),
+        baselines=baselines(),
+    )
 
 
 def render(live=False):
