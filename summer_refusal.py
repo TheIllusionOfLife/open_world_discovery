@@ -5,6 +5,7 @@ from itertools import permutations
 from statistics import mean
 import json
 import cold_probe as c
+import summer_screen
 import latitude_rule as l
 import site_pair as p
 from sounding_choice import ROOT, read
@@ -169,6 +170,7 @@ def run():
             )
             <= 144,
         ),
+        screen=summer_screen.budget(SITES, studies, data),
         omit={
             k: [
                 float(mean(g["own"] - g[k] for j, g in enumerate(gains) if i != j))
