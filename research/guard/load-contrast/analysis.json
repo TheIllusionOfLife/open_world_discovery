@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Primary selective reuse passed. 148 held meters, 1184 meter-days, MAE .21841. Wed/Sun gains over always .01227/.02595, flat .12388/.12441, uniform .04152/.04888, rate .02396/.04591. Pooled vs always .01911 [.01173,.02723]. Preserved 99.60/99.35% potential benefit by magnitude, prevented 87.86/92.35% potential harm, 22 helpful refused and 65 harmful accepted. Specificity failed vs routine .00267 [-.00218,.00798] below .005, despite pooled half +.06039, sign +.00702 and local +.02085.",
+  "alternative": "A stable client type may explain which profiles transfer, rather than sensitivity to what is happening today. The peak-trough pair equals the same 04/18 schedule both days. Matched rate controls only overall frequency.",
+  "update": "Retain the conditional refusal result on this archive, not a recommendation to optimize the hour pair. A useful falsification can be confused with deciding once for a client. Isolate the contribution of same-day evidence within the same meter.",
+  "next": "Is current evidence needed to avoid transfer mistakes on a given meter, or does remembering that meter's previous decisions work as well on new days?",
+  "counterfactual": "Primary failure would retire contrast screening. Passing the separate specificity condition would prioritize testing generalization of hour selection itself.",
+  "cost": "14208 historical readings, 296 development meter-days. Held 2368 measured readings, 14208 scored, 11840 spare. Exact uniform integration is retrospective. No model calls.",
+  "limits": "Shared 8 calendar days, Portuguese meters, retrospective profile estimation, no simultaneous intervals or Stage 3 learning. Method and alternative 02/14 chosen with development data. Individual customers may be related.",
+  "credit": "Artur Trindade UCI 321 CC BY 4.0. #298 misapplication, #393 observation about excessive variation. Codex contrast design.",
+  "evidence": "evidence/load_contrast.json"
+}
