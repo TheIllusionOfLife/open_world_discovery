@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "620 Pittsburgh and 716 Green Bay profiles with 80 and 93 extra readings. MAE 2.33149 C vs conflict 2.43056, gap 2.38594, four-anchor value 2.40388, matched 2.45726 and no extra 2.55940. V5 gains .10440/.09375 over conflict, .06646/.07832 vs V4 and .0554/.0535 vs gap. All gates pass. Conflict beats uniform .03068 but loses .04462 to gap. V5 13 harmful purchases vs 34.07 expected for conflict. 55.73% of available improvement vs uniform. Both alternatives had headroom.",
+  "alternative": "Disagreement is a weak warning, not a measure of expected gain from the extra observation. Nearest-case estimates based on the actual selected reading capture residual shape differences. The procedure could rank cases well without calibrating the absolute gain of a reading.",
+  "update": "After handoff, using the fifth measurement to estimate marginal value from outside cases reduced error by .099 C over prioritizing disagreements and .072 over a value estimate omitting that measurement. Retain that ranking at a fixed batch quota. It captures about 56% of attainable improvement over uniform allocation on two sites.",
+  "next": "Without access to the rest of a batch, can a recipient decide on each profile whether to stop or buy the second level at a stated price, using the absolute value of the transferred estimate rather than only its ranking?",
+  "counterfactual": "A win for disagreement would motivate testing cheap conflict signals without transferring calibrated benefits. A joint failure would end both allocation rules.",
+  "cost": "1964 source cases and 695 reused development. 1336 x five observed temperatures plus 173 extra per active policy. 4008 targets. No extra and hindsight are offline benchmarks. Two retrievals of 50 cases per profile for V5.",
+  "limits": "Monthly retrospective batches, fixed capacity, two correlated stations, whole profiles screened before action. Conditional comparisons under the original first-choice rule. No actual monetary returns, live balloon scheduling, or LLM retention.",
+  "credit": "NOAA NCEI IGRA, Durre et al. #403 action conflict, #402 local interpolation. Codex marginal-value contrast following the #298 reuse question.",
+  "evidence": "evidence/pressure_budget.json"
+}
