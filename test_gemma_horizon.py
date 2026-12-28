@@ -452,3 +452,36 @@ class PartialEvidence(unittest.TestCase):
             self.assertEqual(h.Record(f, False).ask("p", "solo"), "00")
             self.assertEqual(f.read_bytes(), raw)
             send.assert_called_once()
+
+
+class Wire(unittest.TestCase):
+    def test_http_framing_truncation(self):
+        from http.client import HTTPResponse
+        from unittest.mock import Mock
+        from io import BytesIO
+
+        data = b'{"eval_count":17}'
+        chunk = b"Transfer-Encoding: chunked\r\n\r\n"
+        for body in (
+            chunk + b"20\r\n" + data,
+            chunk + b"2\r\n" + data[:2] + b"\r\n20\r\n" + data[2:],
+            chunk + b"11\r\n" + data + b"\r",
+            b"Content-Length: 40\r\n\r\n" + data,
+        ):
+            with (
+                self.subTest(body=body),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "HTTPConnection") as http,
+            ):
+                sock = Mock()
+                sock.makefile.return_value = BytesIO(b"HTTP/1.1 200 OK\r\n" + body)
+                response = HTTPResponse(sock)
+                response.begin()
+                http.return_value.getresponse.return_value = response
+                for live in (True, True, False):
+                    r = h.Record(Path(d) / "attempts", live)
+                    self.assertEqual(r.ask("q", "rule"), "")
+                    self.assertEqual(r.rows[0]["raw"].encode(), data)
+                    self.assertEqual(r.rows[0]["reason"], "incomplete")
+                    self.assertEqual(r.totals["rule"]["tokens"], 17)
+                http.assert_called_once()
