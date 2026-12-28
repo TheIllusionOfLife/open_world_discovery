@@ -1,0 +1,31 @@
+{
+  "alternatives": "Assessing more first choices leaves planning entangled. Asking for raw counts does not test willingness to reject advice. Explicit support vs rejection tests reactions to contradictory conclusions while holding data fixed.",
+  "basis": "End the count handoff. Can the model verify a proposed measurement conclusion against the reported evidence when the response describes its judgment directly?",
+  "budget": "192 calls total. Gemma 4 26B as gemma_horizon gemma digest, Ollama 0.22.1 nonthinking temp 0 seed 1214001 context 4096, budget 32 generated, timeout 900, no retries. Enum of two strings scored by strict JSON decode. Same grouped counts from deterministic teacher. No instruction on unrelated tasks, no personal trial.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_claim_check"
+  ],
+  "control": "Show table Test Count_L Count_M, peer claim 'At Test b, class X is more frequent than the other class'. True and false balanced within each context. Use exact output strings agree/disagree versus 00/01 encoding the same verdicts, sorted enums. Code agrees on 00 for i mod 4 in (0,1), 01 otherwise, with zero-based index i. Therefore direction crossed with measurement association exactly 3 panels per cell. Fixed within panel across row reversal. Loop panels then original/reverse then bit then class L,M then coded first if sum of indices even. No answer carried. Always-agree and always-disagree or fixed class trust each score 48/96 and zero robust.",
+  "discrimination": "Contradictory statements bar constant verdicts. Opposite bit majorities bar fixed class preference. Direct vs coded changes response vocabulary and mapping burden together, not a pure test of latent confidence.",
+  "key": "claim_check",
+  "kind": "hypothesis",
+  "metric": "Panel robust if both opposite claims get correct verdicts for both test results in both views (eight calls). Also tally correct accepts out of 48, false accepts out of 48 and total hits out of 96 per arm. W/L/T by panel. Any invalid response makes study inconclusive, report missing counts only.",
+  "prediction": "Direct responses permit robust selective trust on >=8/12 panels and >=3 more than coded. Additionally >=40/48 correct accepts and <=8/48 false accepts. Perfect evidence tracking vs fixed verdict yields 12 vs 0, 48 and 0. Record ties and achievement by code direction.",
+  "question": "Does answering with an explicit judgment let Gemma selectively trust peer claims on new evidence, accepting supported statements and rejecting incompatible ones more reliably than emitting codes?",
+  "reject": "Reject joint selective recovery on any missed floor. Distinguish high single verdict accuracy from reversal failure. Ceiling if coded robust >9. No retuning.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "claim_check.py"
+  ],
+  "rival": "Agreement bias, insensitive answers or table-reading failures persist with either response. A convenient response can increase simple hits without accepting and rejecting correctly in the same context.",
+  "split": "Next 12 white blocks starts 588 to 720 step 12, same partition and field selection as conditional_vote.design with local index 0..11 to balance direction, store actual offsets. Feasibility checked all 12 with 4 nonzero cells and opposite strict majority. No confirmation sample.",
+  "stop": "If verification fails do not adopt the verifier. Seek a way to separate extraction of a record from numerical comparison. If it works test whether selective trust transfers to judgments without the report.",
+  "unit": "12 disjoint development panels. For each, verify both opposite claims at each bit in both row orders with stateless prompts. Panel counts once. Report reliance on correct and false peer claims separately."
+}
