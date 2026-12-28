@@ -1,0 +1,31 @@
+{
+  "alternatives": "Earlier binder verification already rejected adaptive two-stage range queries on old UCI family splits. Prior #413 proxy checks changed no downstream decisions. Publication-level shifts can affect absolute predictions alike. Two-sample contrasts specifically probe differences in shape between the prior Gemma responses, with measurement choice and decision rule separated.",
+  "basis": "Where proxy evidence is less direct, can a few discriminating measurements actually change which candidate explanation is retained and improve predictions? Test a choice between archived concrete-strength hypotheses on new mixtures rather than extending the atmospheric proxy.",
+  "budget": "A=continue and B=personal from shake_holdout.choices, only the three stalled Gemma histories with differing final expressions (1,2,5). Fit each expression using its original shake_lab split and external_formulas.predict, average three predictions per arm then round to 1e-6 MPa as integers. No local coefficients. For each publication see only pool predictors and then exactly two pool labels. Target labels for offline evaluation only. This is retrospective scoring of archived LLM proposals, no new model generation.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_mix_contrast"
+  ],
+  "control": "For each pool let d=A-B. Select the pair i,j maximizing abs(d_i-d_j), then choose lower absolute error on y_i-y_j. Absolute-gap control selects two greatest abs(d) (maximize sum), same decision. Uniform averages held RMSE over all pool pairs with same decision. Use first pair in combinations order on ties, A for candidate ties. Also compare raw two-point SSE selection on the treatment pair, each fixed arm, simple (c+s+f)/w feature trained and averaged over same splits, and retrospective better arm. Use actual reported MPa differences for scores rounded to micro units after averaging replicates.",
+  "discrimination": "Eight development publications, same group split and pair objective, preliminary floating precision: 7.7256 vs 7.8040 absolute, 7.7524 uniform, 7.7540 raw, 7.8916 A, 7.7575 B, 8.0727 ratio and 7.6554 oracle. Examined single histories too but keep all three differing histories. Thin margins and shared research groups limit transfer. The initial preview row belongs to development. Only predictor and availability checks used on evaluation. Preflight micro-integer development replay: .078424 and .026774 primary gains. Three of eight pairs differ, two decisions change. No selection error ties. Held-prediction contrast RMS by development reference .699,.878,.854,.455,.904,.315,.245,1.033. A selections over all queries 3/6,15/21,2/3,28/91,8/10,1/3,6/6,0/3. Removing one development paper jointly passes 5/8. This limitation is retained. No calibration on the 26 evaluation papers.",
+  "key": "mix_contrast",
+  "kind": "hypothesis",
+  "metric": "Equal-publication mean of held contrast RMSE, comparator minus proposed. Also report candidate selections and reversals, wins/losses/ties, regret against retrospective best, fraction of different query choices and achievable savings. Separate whether a superior selection rule justifies measuring two additional labels.",
+  "prediction": "Primary: improve >=.05 MPa vs absolute-gap selection and >=.02 vs exact random pairs. Both required to support the design. Additional adoption check requires >=.02 vs each fixed arm and simple ratio as well. These small floors evaluate predictive differences only, not structural or safety relevance.",
+  "question": "Can a recipient choose between archived Gemma hypotheses by measuring a maximally discriminating pair of concrete mixtures and predict strength differences better on other mixtures in the same publication?",
+  "reject": "Any primary miss rejects design superiority even if archived features are valuable. Report adoption separately. No optimization of expressions, thresholds or new split after opening evaluation labels.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "mix_contrast.py"
+  ],
+  "rival": "The largest absolute prediction gaps or any two observations might suffice. Large discrepancies may be extrapolation errors rather than useful evidence. Using the better frozen arm or a simple ratio could dominate local selection.",
+  "split": "Liu, Mo & Lee Mendeley V2 DOI 10.17632/npwgdyy4np.2, SCM-based concrete.xlsx SHA256 905abfc3c02e036b21fec9ac161e3519b940220b14780036b567b8f1da3a8f28. Use reported positive cylinder strength at 28 days, positive cement and water, nonnegative components, silica fume zero. Resolve merged reference cells and normalize DOI to lowercase suffix including prefix 10., else full lower URL. Round seven predictors via shake_lab.mix. Exclude max-distance <=10 to any old shake or slump predictor tuple and exclude keys found in multiple eligible references. Average duplicates within reference. Eight development references with first retained Excel row <=458, remaining 26 evaluation, no scoring before freeze. SHA256 of 'scm-contrast/'+str(key) ascending within reference. First floor(n/2) query pool, all others held. Abort on failed group counts.",
+  "stop": "If informative selection fails despite sufficient opportunity, test whether the candidate explanations themselves omit relevant structure. If successful, ask whether benefits survive transfer to independent references without paid verification.",
+  "unit": "Equal weight per normalized publication reference with >=6 eligible unique formulations. All unordered pairs of the held mixtures within publication form one RMSE in MPa. These pairs and three archived histories are not independent units. Report paired changes, selections, omissions and descriptive publication bootstrap 2000 draws Random(414), percentile indices 49 and 1949."
+}
