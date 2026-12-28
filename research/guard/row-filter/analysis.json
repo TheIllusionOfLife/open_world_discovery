@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Complete tables full 4, selected 11, wrong 0 of 16. Hits 42/59/6 of 64 respectively. Correct selection gains seven complete tables and 17 and 53 verdicts, clearing three margins. It misses 12 complete by one, so joint recovery fails. All 192 valid.",
+  "alternative": "Correct evidence helps greatly, but wrong single-row evidence reverses outcomes. The model accepts all 32 true and 5 false claims on the right row, all 32 false on the wrong one. Shorter prompts alone cannot ensure success.",
+  "update": "Reject sufficiency under the 12-panel reliability rule. Keep the 17-hit retrieval benefit and 53-hit misrouting loss as conditional evidence. Five single-row errors preclude a pure lookup account.",
+  "next": "End reliance on supplied rows. Ask if a recipient can retrieve and compare the right evidence itself without a peer conclusion to endorse.",
+  "counterfactual": "Full passage would justify pursuing independent filtering as the sole missing operation. Residual false agreement warrants isolating evidence extraction and numerical selection without endorsement.",
+  "cost": "192 real Gemma calls on simulated tables, no invalids or retries. Inputs 4544/4032/4032 and outputs 294/297/282. Deterministic peer reads one table and supplies one row.",
+  "limits": "New synthetic paired batches, fixed totals, no personal advice, withdrawal or inference about scientific populations. Full vs selected changes length too. Corruption tests the consequence of deliberate error, not its prevalence.",
+  "credit": "Codex designed a controlled row-interference experiment following the false acceptances in #420. Same pinned model and direct responses.",
+  "evidence": "evidence/row_filter.json"
+}
