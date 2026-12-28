@@ -38,3 +38,20 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "season_pair.json").read_text().strip())
+
+    def test_direction(self):
+        from pathlib import Path
+
+        report = m.json.loads(
+            (
+                Path(m.__file__).parent / "research/guard/season-pair/analysis.json"
+            ).read_text()
+        )
+        rows = m.run()["by_site"].values()
+        wins = sum(r["static"] > 0 for r in rows)
+        losses = sum(r["static"] < 0 for r in rows)
+        self.assertEqual((wins, losses), (6, 5))
+        self.assertIn(
+            f"Regional beats static at {wins}/{len(rows)} sites and loses at {losses}",
+            report["observation"],
+        )
