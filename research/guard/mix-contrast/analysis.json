@@ -3,12 +3,13 @@
   "observation": "26 publication groups, 125 queryable and 135 held mixtures. Contrast RMSE 6.75047 MPa vs absolute 6.76463 (+.01417), uniform 6.82875 (+.07829), raw 6.82520. Fixed A 7.02606, B 6.86564, ratio 7.22918. Twenty-three different queries but only nine different selections against absolute (4 wins, 5 losses, 17 ties). Removing one reference gives -.03319 to +.04160 vs absolute, always below .05.",
   "alternative": "Two costly losses can outweigh many ties. Absolute and contrast selection can disagree but candidate choice has a limited effect. Best held arm per reference scores 6.63250, leaving at most .13213 above absolute, so the .05 threshold was attainable in principle.",
   "update": "Reject the pair design. Its +.01417 MPa advantage over absolute gaps misses .05 in all omissions, although uniform gain .07829 clears .02 and both fixed hypotheses lose on average. Retire this selector. Even perfect local selection leaves most contrast error unexplained.",
-  "next": "Does the archive omit a transferable interaction that explains the within-study residuals shared by both candidate ensembles? Test whether learning a new explanation on development references changes predictions outside them.",
+  "next": "Stop the two-query contrast selector under its prespecified failure rule. In a separate future test, assess whether a shared omitted effect limits both candidates. No new explanation or score is counted here.",
   "counterfactual": "With both floors met we would test transport of the selector without local verification. With the selector rejected, investigate shared candidate shortcomings before spending on more local labels.",
   "cost": "Each selector uses 52 pool labels (two per publication). The absolute-gap control needs 23 outside the proposed pair set, so the two touch 75 distinct formulations. Raw SSE reuses the proposal. Only the other 50 of 125 pool labels are exclusive to offline enumeration. Score 135 separate held formulations. Zero target fitting labels for fixed arms and ratio. No new model calls.",
   "limits": "Development selected 3 differing histories, 8 references and contrast target. Some publications may share groups, external observations are heterogeneous. Paired differences remove a common additive offset, not all confounding. Neither physical mechanism nor language-model retention inferred.",
   "credit": "Liu, Mo and Lee, Mendeley Data v2, DOI 10.17632/npwgdyy4np.2, CC BY 4.0. Yeh UCI concrete data. Codex compared archived Gemma 4 responses with and without earlier Codex questions after #413.",
   "evidence": "evidence/mix_contrast.json",
   "control_union": 75,
-  "enumeration_only": 50
+  "enumeration_only": 50,
+  "review_response": "No change of research question in this experiment. Its preregistered stop field explicitly calls for retiring selection and considering omitted structure if informative selection fails despite sufficient opportunity. Both conditions hold. The best attainable assignment would have gained .13213 above absolute, yet the observed .01417 fails the descriptive .05 margin. That is not a statistical significance test."
 }

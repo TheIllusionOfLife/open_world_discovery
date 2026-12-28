@@ -33,6 +33,8 @@
 
 元資料からは `uv run --with openpyxl==3.1.5 python mix_contrast.py "SCM-based concrete.xlsx" | diff - evidence/scm_panels.json` で入力を照合できる。
 
+事前計画の停止条件では、誤差を減らす余地があるのに配合の選び方が基準を満たさなければ、この手順を棄却すると定めた。絶対差法から事後最良の選択までの余地は0.132 MPaあり、目標0.05 MPaを超える。今回の結論はこの手順の棄却までで、候補にない構造の有無は未検証である。
+
 ## 再現
 
 ```sh
