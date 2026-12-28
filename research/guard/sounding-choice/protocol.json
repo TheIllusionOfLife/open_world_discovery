@@ -1,0 +1,31 @@
+{
+  "alternatives": "Another fixed grid after #401 has little diagnostic value. A donor-identity study could conflate borrowing responses with choosing locations. Here only actions depend on the archive.",
+  "basis": "On a separate physical archive of vertical profiles, does the recipient improve by linking an early reading to the next measurement using inherited cases, compared with both the best historical fixed action and the same actions reassigned across profiles?",
+  "budget": "Four measured temperatures at 850 500 100 50 hPa and only one of 300 or 200 per policy, native targets concealed. One other potential reading for offline evaluation. Archive 11 readings x 1964 and dev 11 x 695 incl 700 and 70 unused for scoring. This is query selection in a completed recording, no proposal to fly backwards or save physical launches.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_sounding_choice"
+  ],
+  "control": "Rank source cases by squared Euclidean distance of the 4 anchor temperatures in native integer tenths C (tie earlier date). Choose lower mean recorded action loss on nearest 50. Compare global and calendar-month best level learned on full source (round mean loss 10 decimal places, tie 300 for all choices), uniform mean, and exact expected error under uniform permutation of chosen levels within site year-month, reevaluating each profile's own selected readings. Local rival extrapolates 850-500 and 100-50 lines in log pressure, picks where the absolute gap between extrapolations is smaller. All use identical local interpolation. Absolute slope gaps rounded to ten decimals for this local tie-break too. For uncertainty, use ordered year-months and one Random(38116) with choices(k=24) per draw.",
+  "discrimination": "Considered eight anchor/candidate configurations on development data. Targeted a changing decision and excluded two unaffected targets. Dev (approximate float distances) 300 vs 200 counts 336/359, MAE 2.759 vs fixed 3.226, seasonal 3.121, local 2.823, matched gain .434 vs attainable .646 and oracle loss 2.348. One dev site only, possibly optimistic. Test limits at two climatically different stations. Preflight exact development replay confirms .639 gain vs uniform, losses 3.569/3.226, wins/losses/ties 273/86/336 and 241/95/359, monthly 189/84/422, slope 96/69/530, 21 of 24 mixed months. Outcome rules unchanged.",
+  "key": "sounding_choice",
+  "kind": "hypothesis",
+  "metric": "Per profile mean absolute temperature error C at 400 250 150 hPa under straight line interpolation in log pressure with 4 local anchors and the chosen fifth reading. Score comparator minus inherited MAE. Show per-site actions, monthly paired sums, both raw action losses, and retrospective best per profile, best constant in hindsight and optimal assignments preserving the observed two counts within site-year-month. Sort loss300-loss200 descending to give the 200 slots. Hindsight for headroom only.",
+  "prediction": "The inherited rule gains at least .10 C against each of fixed, month-only, matched reassignment and uniform, .05 against local slope, every one positive at each site. These are operational margins at a recorded tenth or half thereof for the strongest control. Require both actions >=5% at both sites. Report sampling uncertainty separately.",
+  "question": "Can a recipient use only a library from another station to choose the next pressure level from initial temperatures, improving local reconstruction on new vertical profiles beyond fixed, seasonal, reassigned and local-slope choices?",
+  "reject": "Any miss rejects cross-site deployment. Diagnose correspondence only if gain vs matched >=.10 pooled, positive at both sites and both actions >=5% per site. If best matched assignment cannot meet this margin, mark insufficient resolution. Show missing-day counts. No larger learning or hardware claim.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "sounding_choice.py"
+  ],
+  "rival": "A fixed or seasonal choice may suffice. Warm and cold sites may need different rules. The intersection of two extrapolated local temperature gradients might identify the useful band without outside cases.",
+  "split": "NOAA IGRA v2.2 standard levels with reported temperature at 850 700 500 400 300 250 200 150 100 70 50 hPa, no -8888/-9999, one value per level. Oakland USM00072493 2010-2015 transfers 1964 profiles. Salem 72694 2016-17 dev 695. San Diego 72293 and Quillayute 72797 both 2018 and 2019 held. No deployment feedback, tuning or site pooling of targets. Complete-case selection retrospective.",
+  "stop": "Stop this case lookup on rejection. If it works including the slope rival, test whether that decision can be retained after discarding the original cases.",
+  "unit": "One complete 12 UTC archived sounding. Score site means then equal-weight two sites. Report paired calendar-month block resampling across sites (5000 draws with replacement of 24 year-months, seed 38116, pool days within site, central order stats 125 and 4874 as descriptive interval). Shared weather and two sites prevent population inference."
+}
