@@ -322,11 +322,14 @@ class Transport(unittest.TestCase):
             ):
                 f = Path(d) / "raw"
                 first = Mock(status=status)
-                first.read.return_value = body
+                first.read1.side_effect = [body, b""]
+                first.length = None
                 ok = Mock(status=200)
-                ok.read.return_value = (
-                    b'{"message":{"content":"00"},"done_reason":"stop"}'
-                )
+                ok.length = None
+                ok.read1.side_effect = [
+                    b'{"message":{"content":"00"},"done_reason":"stop"}',
+                    b"",
+                ]
                 http.return_value.getresponse.side_effect = [first, ok]
                 answer = "00" if retry else ""
                 for live in (True, True, False):
@@ -335,7 +338,7 @@ class Transport(unittest.TestCase):
                     self.assertEqual(log.totals["rule"]["attempts"], 1 + retry)
                     self.assertEqual(log.totals["rule"]["http_500"], int(status == 500))
                 self.assertEqual(http.call_count, 1 + retry)
-                first.read.assert_called_once()
+                self.assertTrue(first.read1.called)
                 self.assertEqual(log.rows[0]["http_status"], status)
                 self.assertEqual(
                     log.rows[0]["raw"].encode("utf-8", "surrogateescape"), body
@@ -417,7 +420,8 @@ class PartialEvidence(unittest.TestCase):
                 patch.object(h.time, "sleep"),
             ):
                 response = Mock(status=status)
-                response.read.side_effect = IncompleteRead(partial, 32)
+                response.chunked = False
+                response.read1.side_effect = IncompleteRead(partial, 32)
                 http.return_value.getresponse.return_value = response
                 path = Path(d) / "attempts.jsonl"
                 for live in (True, True, False):
@@ -484,4 +488,26 @@ class Wire(unittest.TestCase):
                     self.assertEqual(r.rows[0]["raw"].encode(), data)
                     self.assertEqual(r.rows[0]["reason"], "incomplete")
                     self.assertEqual(r.totals["rule"]["tokens"], 17)
+                http.assert_called_once()
+
+    def test_keep_prefix_on_timeout_or_reset(self):
+        from unittest.mock import Mock
+
+        for error, reason in (
+            (TimeoutError(), "timeout"),
+            (ConnectionResetError(), "incomplete"),
+        ):
+            with (
+                self.subTest(error=error),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "HTTPConnection") as http,
+            ):
+                response = Mock(status=200, length=4, chunked=False)
+                response.read1.side_effect = [b"ab", error]
+                http.return_value.getresponse.return_value = response
+                for live in (True, True, False):
+                    log = h.Record(Path(d) / "log", live)
+                    self.assertEqual(log.ask("x", "rule"), "")
+                    self.assertEqual(log.rows[0]["reason"], reason)
+                    self.assertEqual(log.rows[0]["raw"], "ab")
                 http.assert_called_once()
