@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Tampa 716 and Albany 636 profiles. Pooled loss in C-equivalent 2.12186 vs V4 2.14475. Improvement .02289 [.01071,.03686] fails .03 gate. Site gains .00668/.03910. Beats price blind .05135, best constant .03365 and reassigned .06613. Purchase drop .94553/.79245, regret .02054/.02051. Forecast overestimation .28104/.10506. At low price Tampa bought all and Albany lost .00921 to buying all. Hindsight threshold gain ceiling over V4 .04342 pooled.",
+  "alternative": "The estimate already recovers much of the available ranking value. Wrong calibration, noisy benefits or weak information in the fifth reading can account for the small increment. A transfer error in scale does not guarantee that a recipient can infer a useful correction from a small local sample.",
+  "update": "Reject unadjusted use of the transferred absolute cutoff. Price-sensitive stopping beats price-blind decisions, but using the actual fifth observation gains only .023 C-equivalent vs the four-anchor estimate, below the .03 margin. The estimate overstates average benefit differently across sites (.281 and .105 C).",
+  "next": "Can a recipient use a short period of local verification to improve later unaided stopping decisions more than using a correction learned for another site, a shared correction, or leaving the transferred estimates alone?",
+  "counterfactual": "With adequate gains over all rivals we would test whether the recipient should anticipate follow-up costs while choosing the first level, rather than seeking calibration data.",
+  "cost": "1964 historical and 695 dev profiles. Each held scenario buys 5 temperatures per profile plus only the chosen additional readings, Tampa 716/143/39, Albany 613/264/109 by price. All 1352 profiles reused at three prices. Three target and two unused levels per profile. Costs are score penalties.",
+  "limits": "Uncalibrated point estimates evaluated on two stations with simple hypothetical prices. Complete-case filtering, realized loss noise and dependence. Albany March 2025 has zero complete profiles; sampling frame preserved with n=0. Initial replay interrupted on missing month before results were recorded, added regression test and retained 24 months without imputation. No retrospective threshold adoption or LLM claim.",
+  "credit": "NOAA NCEI IGRA Durre et al. #404 fixed capacity motivated the absolute stopping question. Codex counterfactual price design; matched threshold ceiling prompted by preflight review.",
+  "evidence": "evidence/reading_price.json"
+}
