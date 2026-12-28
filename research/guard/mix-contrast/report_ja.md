@@ -29,7 +29,7 @@
 
 [Liu・Mo・Lee（2025）「A global dataset of SCM-blended concrete and its properties」第2版](https://doi.org/10.17632/npwgdyy4np.2) を [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づき抽出、並べ替え、重複を処理した。 [公開アーカイブ](https://data.mendeley.com/public-api/zip/npwgdyy4np/download/2) 内の `SCM-based concrete.xlsx` を使用。シリカフュームが0で、セメント、水、強度が正の配合に限定した。7成分を小数第1位に丸め、従来の[強度](https://doi.org/10.24432/C5PK67)・[スランプ](https://doi.org/10.24432/C5FG7D)資料の配合と全成分の差が各10 kg/m³以内なら除いた。複数の文献に現れる同じ配合は除き、同一文献内の反復は平均した。参照元の列は結合セルを展開した。元資料の強度の換算や論文間での研究グループの重複は独立に検証していない。
 
-6配合以上ある34報のうち、最初の採用行が458行目までの8報で開発し、残る26報で評価した。候補125配合中、実際の判断には各報2件の計52件を使う。残り73件は無作為抽出の期待値を計算する場合に参照し、別の135配合を採点した。固定法は現地の強度を必要としない。式の元の学習記録は `shake_holdout.choices` と `shake_lab.split` による。
+6配合以上ある34報のうち、最初の採用行が458行目までの8報で開発し、残る26報で評価した。候補125配合中、実際の判断には各報2件の計52件を使う。絶対差で選ぶ対照は提案法と異なる23件を必要とするため、両方法を合わせて異なる75件を参照した。強度自体で比較する対照は提案法と同じ2件を使う。残る50件は無作為抽出の期待値を全通りから計算するときだけ参照した。採点には別の135配合を使った。固定法は現地の強度を必要としない。式の元の学習記録は `shake_holdout.choices` と `shake_lab.split` による。
 
 元資料からは `uv run --with openpyxl==3.1.5 python mix_contrast.py "SCM-based concrete.xlsx" | diff - evidence/scm_panels.json` で入力を照合できる。
 

@@ -5,8 +5,10 @@
   "update": "Reject the pair design. Its +.01417 MPa advantage over absolute gaps misses .05 in all omissions, although uniform gain .07829 clears .02 and both fixed hypotheses lose on average. Retire this selector. Even perfect local selection leaves most contrast error unexplained.",
   "next": "Does the archive omit a transferable interaction that explains the within-study residuals shared by both candidate ensembles? Test whether learning a new explanation on development references changes predictions outside them.",
   "counterfactual": "With both floors met we would test transport of the selector without local verification. With the selector rejected, investigate shared candidate shortcomings before spending on more local labels.",
-  "cost": "52 queried formulation strengths for each two-label policy, 135 held strengths for scoring, 73 additional pool labels for offline enumeration only. No local labels for fixed or simple ratio arms. All 3 original training histories reused without new prompts.",
+  "cost": "Each selector uses 52 pool labels (two per publication). The absolute-gap control needs 23 outside the proposed pair set, so the two touch 75 distinct formulations. Raw SSE reuses the proposal. Only the other 50 of 125 pool labels are exclusive to offline enumeration. Score 135 separate held formulations. Zero target fitting labels for fixed arms and ratio. No new model calls.",
   "limits": "Development selected 3 differing histories, 8 references and contrast target. Some publications may share groups, external observations are heterogeneous. Paired differences remove a common additive offset, not all confounding. Neither physical mechanism nor language-model retention inferred.",
   "credit": "Liu, Mo and Lee, Mendeley Data v2, DOI 10.17632/npwgdyy4np.2, CC BY 4.0. Yeh UCI concrete data. Codex compared archived Gemma 4 responses with and without earlier Codex questions after #413.",
-  "evidence": "evidence/mix_contrast.json"
+  "evidence": "evidence/mix_contrast.json",
+  "control_union": 75,
+  "enumeration_only": 50
 }
