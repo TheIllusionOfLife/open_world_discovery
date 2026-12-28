@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "On 36 new paired menus, peer solves 3, solo 1, misleading 0. Peer gains 2 and 3 miss both margins, improves over solo in 2/4 blocks only. Oracle instruction and field-only each solve 10 and hit 31/72. No generated note names any candidate field verbatim. All 396 requests completed.",
+  "alternative": "Correct instruction itself yields <18 complete pairs. Generic notes saying one field changes cannot uniquely indicate which probe to select. Aggregate equality of oracle and field-only does not imply identical actions.",
+  "update": "Reject a usable benefit on unseen probes. No active-field name preserved by the free notes and low performance even with the name supplied. Acquisition vs use remain unresolved. Do not infer no learning from few pairs.",
+  "next": "Stop free-text probe selection. Test whether a fixed executor can act on a recipient-chosen variable after training, with no manual memo repair.",
+  "counterfactual": "If aided transfer had passed we would test richer relations. With the oracle below 18, separate storing the crucial field from applying it, retaining solo and misleading controls.",
+  "cost": "36 self-authored notes plus 360 actions. 396 successful requests on 366 distinct inputs. Solo/peer/misleading 84 each vs privileged controls 72 each. Inputs 11844/12078/12024/6984/6480. Outputs 694/703/694/288/288.",
+  "limits": "Four shared synthetic menu blocks. One field name might suffice. Oracle and word-only interventions are diagnostic. Finite schema discrimination, no causal discovery or personal teaching claim.",
+  "credit": "Codex designed changed-variable matching after #424 rather than literal cue transfer. Gemma wrote all main notes. Separate from earlier rank-based relay tasks.",
+  "evidence": "evidence/probe_principle.json"
+}
