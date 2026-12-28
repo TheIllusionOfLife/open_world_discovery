@@ -188,14 +188,31 @@ def run():
     }
     mean = {k: fmean(v) for k, v in gains.items()}
     wins = {k: sum(x > 0 for x in v) for k, v in gains.items()}
-    passed = (
-        all(mean[k] >= t and wins[k] >= 3 for k, t in zip(KEYS, (0.05, 0.03, 0.03)))
-        and mean["hindsight"] > 0
-    )
+    missed = []
+    for k, t in zip(KEYS, (0.05, 0.03, 0.03)):
+        if mean[k] < t:
+            missed.append(k + "_margin")
+        if wins[k] < 3:
+            missed.append(k + "_sites")
+    if mean["hindsight"] <= 0:
+        missed.append("hindsight_margin")
+    accuracy = [v["accuracy"] for v in sites.values()]
     return dict(
         summary=dict(
-            n=sum(r["n"] for r in sites.values()), gains=mean, wins=wins, passed=passed
+            n=sum(r["n"] for r in sites.values()),
+            gains=mean,
+            wins=wins,
+            passed=not missed,
+            missed=missed,
+            accuracy={k: fmean(a[k] for a in accuracy) for k in accuracy[0]},
+            posthoc_site_choice_ceiling=fmean(
+                max(a["search"], a["fixed"]) - a["hindsight"] for a in accuracy
+            ),
         ),
+        by_site={
+            site: {"best": v["best"], "accuracy": v["accuracy"]}
+            for site, v in sites.items()
+        },
         rule=[
             book.root,
             book.greedy,
