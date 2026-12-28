@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Post-removal MAE 2.53290 degrees C vs lookup 2.47340, slope 2.71346, fixed 2.94353, broken teaching 2.92961 and reassigned 2.82883. Retained minus lookup .06521 / .05378 (pooled .05949 with block interval [-.01412,.13259]); all above .05 loss allowance. Actions at 200 hPa 420/537 and 455/689. Disagreements 79/103 with lookup, of which the note won 30/39 and lost 49/64. Matched ceilings .47448/.57312.",
+  "alternative": "The lookup itself gains at both sites and can adapt to nonlinear changes. The rule preserves useful within-month variation without preserving every locally useful distinction. Missing profiles and weather variation can drive the small difference. No detection of statistical inferiority is claimed.",
+  "update": "In an isolated process the five integers learned from aligned source data cut MAE by .397 C vs learning on mispaired records and .181 vs a local heuristic. Both sites exceeded the allowed .05 C degradation vs full lookup. Reject replacing the archive with this rule on these data. Useful supervised transfer survives removal of examples.",
+  "next": "When the retained rule and live case lookup disagree, is that a useful signal for which profiles deserve a scarce second pressure reading, beyond allocating the same extra readings by uncertainty or direct historical value?",
+  "counterfactual": "If the five integers alone had matched lookup at both sites, we would discard the archive and test detection of unreliable notes without consulting it.",
+  "cost": "1964 historical profiles, 695 reused for development. 1226 profiles x five temperatures per policy. Three scored and three spare or unused levels. Five integers for deployment vs 1964 archive rows, 64 shuffled-training controls share the same observations. Held procedure uses no site histories.",
+  "limits": "Two sites, 24 calendar months, 194 and 42 scheduled days unavailable or incomplete. Descriptive gate only. Supervised fit to gains rather than imitation of the teacher's behavior. Test-time observation budget matched, computational costs differ. No LLM or field deployment claim.",
+  "credit": "Durre et al. IGRA v2 NOAA NCEI. #402 established conditional querying. Codex designed the small supervised rule, withdrawal test and outcome-shuffle control following #381.",
+  "evidence": "evidence/pressure_note.json"
+}
