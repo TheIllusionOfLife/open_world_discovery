@@ -53,7 +53,23 @@ def audit(book, rows):
     samples = [part[i] for part in groups(rows) for i in indices(len(part))]
     pairs = [pair(book, h) for _, h in samples]
     net = sum(b - a for a, b in pairs)
-    return dict(net=net, bit=accept(net), days=[d for d, _ in samples], outcomes=pairs)
+    info = dict(agree=0, both_wrong=0, help=0, harm=0)
+    for (_, h), (before, after) in zip(samples, pairs, strict=True):
+        i = book.encode(100, h[100])
+        values = [book.decoder[100, r, i, book.encode(r, h[r])] for r in (70, 50)]
+        if values[0] == values[1]:
+            info["agree"] += 1
+        elif before == after:
+            info["both_wrong"] += 1
+        else:
+            info["help" if after else "harm"] += 1
+    return dict(
+        net=net,
+        information=info,
+        bit=accept(net),
+        days=[d for d, _ in samples],
+        outcomes=pairs,
+    )
 
 
 def score(book, rows):
@@ -124,6 +140,10 @@ def run():
             bits=bits,
             past=past,
             pooled=pooled,
+            pilot_information={
+                k: sum(x["information"][k] for x in studies)
+                for k in studies[0]["information"]
+            },
             pilot=[x["net"] for x in studies],
             follow_gain=list(map(float, diffs)),
             correct_sign=[b == (d > 0) for b, d in zip(bits, diffs)],
