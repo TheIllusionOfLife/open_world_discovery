@@ -290,3 +290,60 @@ class LayoutBaselines(unittest.TestCase):
             )
         self.assertEqual(base["code"][0]["hits"], 230)
         self.assertEqual(base["position"][0]["hits"], 225)
+
+
+class Transport(unittest.TestCase):
+    def test_retry_only_proven_empty_500(self):
+        from unittest.mock import Mock
+
+        for status, body, retry in [
+            (500, b"", True),
+            (500, b"failed", False),
+            (503, b"", False),
+            (200, b"oops", False),
+            (200, b'{"message":{"content":3}}', False),
+        ]:
+            with (
+                self.subTest(status=status, body=body),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "HTTPConnection") as http,
+                patch.object(h.time, "sleep"),
+            ):
+                f = Path(d) / "raw"
+                first = Mock(status=status)
+                first.read.return_value = body
+                ok = Mock(status=200)
+                ok.read.return_value = (
+                    b'{"message":{"content":"00"},"done_reason":"stop"}'
+                )
+                http.return_value.getresponse.side_effect = [first, ok]
+                answer = "00" if retry else ""
+                for live in (True, True, False):
+                    log = h.Record(f, live)
+                    self.assertEqual(log.ask("p", "rule"), answer)
+                    self.assertEqual(log.totals["rule"]["attempts"], 1 + retry)
+                    self.assertEqual(log.totals["rule"]["http_500"], int(status == 500))
+                self.assertEqual(http.call_count, 1 + retry)
+                first.read.assert_called_once()
+                if status != 200:
+                    self.assertEqual(log.rows[0]["http_status"], status)
+                    self.assertEqual(log.rows[0]["raw"], body.decode())
+
+    def test_transport_failure_is_terminal(self):
+        for error in (
+            ConnectionResetError(),
+            RuntimeError("local inference failed: 500"),
+            TimeoutError(),
+        ):
+            with (
+                self.subTest(error=error),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "api", side_effect=error) as api,
+                patch.object(h.time, "sleep"),
+            ):
+                f = Path(d) / "raw"
+                for live in (True, True, False):
+                    log = h.Record(f, live)
+                    self.assertEqual(log.ask("p", "rule"), "")
+                    self.assertEqual(log.totals["rule"]["attempts"], 1)
+                api.assert_called_once()
