@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "327 new panels 2012/13. Loss M 82.897 vs grouped 84.704, greedy singleton G 82.586, exhaustive E 82.608, structured solo H 84.709, random nomination 83.388, prerevision 83.149. Gains vs G -0.312 [-1.581,0.898] and E -0.289 [-1.560,0.922]. Annual vs G -0.754 then +0.161. Different sets 148/169 and 129/158. H gain +1.812, uniform +0.491. Hindsight positive-part vs G 3.247. Main gate failed, no secondary revision endorsement.",
+  "alternative": "Mixed action beats restricted solo. Recombination alone may explain utility over grouped choices. Year dependence and wide intervals preclude equivalence or attribution of the difference solely to freedom.",
+  "update": "Stop the peer nomination method. #389 decided whether a new measurement informs a switch, this test changes the action space and asks whether a peer contributes beyond solo recombination. Seek information unavailable to that search.",
+  "next": "Can a peer share which input differences matter for a specific prediction target, improving independent selection over equally free solo search on new sites?",
+  "counterfactual": "Passing against both unconstrained searches and substitution controls would prioritize external replication of the archived nomination.",
+  "cost": "327 x 15 operational labels, 7848 target and 1962 counterfactual labels, 1080 development. E enumerates 84 sets. No live model calls or physical experiments.",
+  "limits": "Same plant different earlier years, retrospective. Original revision comparison +0.252 cannot rescue rejection. No claim about independent LLM ability or all advising methods.",
+  "credit": "UCI 551 CC BY 4.0, Gemma recommendations before and after Codex counterexamples, #298 alternative, Codex recombination design.",
+  "evidence": "evidence/peer_value.json"
+}

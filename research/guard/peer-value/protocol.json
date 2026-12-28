@@ -1,0 +1,31 @@
+{
+  "alternatives": "Reanalyzing #389 would reuse outcomes. Another single probe tweaks a rejected method. Instead remove the batch constraint entire and substitute a random advisor.",
+  "basis": "Does the archived peer actually contribute to the mixed allocation, or can the recipient's own greedy coverage search do as well without any advice?",
+  "budget": "All arms acquire three distinct candidate labels on 12 common known records, 24 hidden targets. Six unused labels for counterfactuals per panel, no new inference. M needs one archived rule, E more computation.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_peer_value"
+  ],
+  "control": "M exactly local_check.plan fixed mixed action (ignore check) from A coverage and Gemma revised B. Compare grouped A, G sequential singleton selection from all nine minimizing sum of nearest target distances after each add, E exhaustive 84 triples minimizing same cost, ties first lexicographic. In M separately replace B by uniform batch (exact mean) and Gemma original before counterexample (forge_freeze record index 1 initial). No labels after base before all decisions fixed. Also H, recipient-only structured mix: nominate the batch containing G's first choice in place of B, otherwise identical. Uniform replacement gives each of three batches weight 1/3, even A. Choose first maximum tie. Freeze forge_freeze 27897632.",
+  "discrimination": "Development M 79.747 vs grouped 84.257, G 79.684, E 79.545, original 80.705. M and G sets differ on 22/24 panels. Unlike #389 this tests whether there is any need to hear from a peer when the recipient has equal freedom, a new rival to interpreting the fixed allocation. H dev loss 82.433. Development available positive M gains (hindsight mean of positive part) 3.419 vs G, 3.280 E, 3.464 H, 3.482 uniform. Only necessary relative to tested competitors.",
+  "key": "peer_value",
+  "kind": "hypothesis",
+  "metric": "Panel loss same post/pre 3NN MAE times 100. Paired comparator loss minus M pooled across panels and by year. Descriptive paired percentile intervals for each gain over 5000 within-year panel resamples seed 38104. Show different batch counts, positive and negative gain totals, hindsight gains when selecting between M and each comparator.",
+  "prediction": "Retain M as a peer contribution only if gains vs G, E, H and uniform replacement each >=0.25 pooled and positive each year, with at least 20 changed sets vs G per year. Compare A descriptively. Separately attribute to counterexample revision only on meeting main conditions and original comparison at same margins.",
+  "question": "Is the archived recommendation necessary for the mixed batch to beat a recipient free to choose individual measurements?",
+  "reject": "Miss any primary gate rejects adopting peer as necessary here. A failure is not evidence of equivalence. Report if opportunity limited.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "peer_value.py"
+  ],
+  "rival": "Apparent mixture benefit over grouped A arises from relaxing the batch restriction. A single agent can achieve equal or better results by recombining all nine candidate measurements.",
+  "split": "UCI 551 identical fields and grouping as local_check. 24 known dev panels 2011. Independent records not scored by #389: 2012 (169 full) and 2013 (158), consecutive groups of 45 shuffled Random(f'local-check/{year}/{i}'), discard 23,42 trailing. Reverse-time internal challenge, no forecast. Never access 2014/15 to tune. 7628 and 7152 input records yielding 169 and 158 complete panels respectively.",
+  "stop": "If G or E beats M stop the recommendation and identify what evidence a peer could uniquely supply before another adoption test. If M wins against fully free solo alternatives require external replication. #362 remains suspended.",
+  "unit": "Nonoverlapping 45-hour-record panel within year, one turbine. Retrospective test of archived advice attribution. Serial dependence."
+}
