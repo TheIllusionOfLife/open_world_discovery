@@ -34,3 +34,15 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "mix_contrast.json").read_text().strip())
+
+    def test_labels_across_controls(self):
+        meta = m.json.loads(
+            (m.ROOT.parent / "research/guard/mix-contrast/analysis.json").read_text()
+        )
+        rows = m.run()["publications"].values()
+        union = sum(len(set(row["q"]) | set(row["g"])) for row in rows)
+        self.assertEqual(meta["control_union"], union)
+        self.assertEqual(
+            meta["enumeration_only"], sum(row["pool"] for row in rows) - union
+        )
+        self.assertEqual((union, meta["enumeration_only"]), (75, 50))
