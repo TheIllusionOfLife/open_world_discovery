@@ -100,6 +100,23 @@ def prompt(g, z, note):
     )
 
 
+def check_display(text):
+    """Check sufficiency of a logged privileged prompt, without history or target."""
+    note, header, baseline, *rows, _ = text.splitlines()
+    field = (
+        note.removeprefix("Your own note: ")
+        .removeprefix("Select the probe changing ")
+        .removesuffix(" from base.")
+    )
+    labels = header.split()
+    if field not in labels[1:]:
+        return ""
+    column = labels.index(field)
+    value = baseline.split()[column]
+    names = [r.split()[0] for r in rows if r.split()[column] != value]
+    return names[0] if len(names) == 1 else ""
+
+
 def retain(text):
     return "" if re.search(r"\b(fox|ant|bee)\b", text, re.I) else clean(text)
 
