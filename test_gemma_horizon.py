@@ -620,3 +620,24 @@ class FinishedResponses(unittest.TestCase):
                     if not valid:
                         self.assertEqual(log.rows[0]["raw"].encode(), data)
                 http.assert_called_once()
+
+
+class MissingPairs(unittest.TestCase):
+    def test_missing_rule_branch_never_suggests_a_lure_repair(self):
+        data = []
+        for p in h.select():
+            lure = next(h.evaluate(p, t) for t in plans() if t[0] == p["roles"][1])
+            data.append(dict(solo=[lure, lure], rule=[lure, lure]))
+        self.assertEqual(h.summary(data)["reduction"], 0)
+        data[0]["rule"][0] = h.evaluate(h.select()[0], (0, None, 1))
+        outcome = h.summary(data)
+        self.assertEqual(
+            outcome,
+            dict(signature=None, development=False, valid_pairs=23, paired_pp=0),
+        )
+        for r in data:
+            r["rule"] = [{"valid": False}] * 2
+        self.assertEqual(
+            h.summary(data),
+            dict(signature=None, development=False, valid_pairs=0, paired_pp=None),
+        )
