@@ -181,7 +181,7 @@ def run(ask):
         totals[a] = dict(
             hits=hits,
             pairs=sum(r[a]["pairs"] for r in rows),
-            accuracy=0.5 + 0.5 * hits / 72,
+            accuracy=0.5 * (72 - misses[a]) / 72 + 0.5 * hits / 72,
             bad_notes=lost,
             bad_actions=misses[a],
             sole_active=mentioned,
