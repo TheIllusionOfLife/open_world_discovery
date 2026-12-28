@@ -12,7 +12,8 @@ import time
 from after_worlds import bench, plans, score
 from assay_advice import partition
 from decision_lab import codes
-from muse_session import api, request, MODELS
+from http.client import HTTPConnection, HTTPException
+from muse_session import request, MODELS
 import re
 from stage3 import Board, ORDERS
 
@@ -255,6 +256,30 @@ def summary(data):
     )
 
 
+class StatusError(RuntimeError):
+    def __init__(self, status, payload):
+        super().__init__(f"HTTP {status}")
+        self.status, self.payload = status, payload
+
+
+def api(port, path, body=None, limit=30):
+    conn = HTTPConnection("127.0.0.1", port, timeout=limit)
+    try:
+        conn.request(
+            "GET" if body is None else "POST",
+            "/api/" + path,
+            json.dumps(body) if body is not None else None,
+            {"Content-Type": "application/json"},
+        )
+        response = conn.getresponse()
+        data = response.read()
+        if response.status != 200:
+            raise StatusError(response.status, data)
+        return json.loads(data)
+    finally:
+        conn.close()
+
+
 def check_model():
     tag, digest, _ = MODELS["gemma"]
     if api(PORT, "version")["version"] != VERSION or not any(
@@ -307,12 +332,29 @@ class Record:
                 tokens=z.get("eval_count"),
                 inputs=z.get("prompt_eval_count"),
             )
+            if not all(isinstance(info[k], str) for k in ("raw", "reason")) or any(
+                info[k] is not None and type(info[k]) is not int
+                for k in ("tokens", "inputs")
+            ):
+                raise ValueError("malformed completion")
+        except StatusError as exc:
+            info = dict(
+                raw=exc.payload.decode("utf-8", errors="surrogateescape"),
+                http_status=exc.status,
+                reason=f"http_{exc.status}",
+            )
         except TimeoutError:
             info = dict(raw="", reason="timeout")
-        except RuntimeError as exc:
-            if str(exc) != "local inference failed: 500":
-                raise
-            info = dict(raw="", reason="http_500")
+        except (
+            HTTPException,
+            OSError,
+            RuntimeError,
+            ValueError,
+            KeyError,
+            TypeError,
+            AttributeError,
+        ) as exc:
+            info = dict(raw="", reason="failed", error=type(exc).__name__)
         row = dict(request=req, elapsed=round(time.monotonic() - start, 4), **info)
         with self.path.open("a") as f:
             print(json.dumps(row), file=f)
@@ -349,9 +391,11 @@ class Record:
             for k in ("tokens", "inputs"):
                 total[k] += r.get(k) or 0
             total["seconds"] += r["elapsed"]
-            if r["reason"] != "http_500" or r["raw"] or r["elapsed"] >= 900:
+            if r.get("http_status") != 500:
                 break
             total["http_500"] += 1
+            if r["raw"] or r["elapsed"] >= 900:
+                break
         raw = r["raw"].strip()
         if raw.startswith('"') and raw.endswith('"'):
             raw = raw[1:-1]
