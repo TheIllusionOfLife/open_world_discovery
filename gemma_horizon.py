@@ -312,12 +312,38 @@ class CheckedResponse(HTTPResponse):
             super().begin()
         finally:
             self.fp = reader.fp
-        self.verified_empty = bool(
-            reader.complete
-            and not self.headers.defects
-            and self.headers.get_all("Content-Length") == ["0"]
-            and "Transfer-Encoding" not in self.headers
+        lengths = self.headers.get_all("Content-Length", [])
+        transfers = self.headers.get_all("Transfer-Encoding", [])
+        sized = (
+            len(lengths) == 1
+            and re.fullmatch("[0-9]+", lengths[0]) is not None
+            and self.length is not None
+            and not transfers
         )
+        chunked = not lengths and self.chunked and len(transfers) == 1
+        self.framed = bool(
+            reader.complete and not self.headers.defects and (sized or chunked)
+        )
+        self.verified_empty = self.framed and lengths == ["0"]
+
+    def _get_chunk_left(self):
+        # Strict subset used by local Ollama. read1 calls this before every
+        # payload read. CPython otherwise ignores a missing trailer terminator.
+        if self.chunk_left:
+            return self.chunk_left
+        if self.chunk_left == 0 and self.fp.read(2) != b"\r\n":
+            raise IncompleteRead(b"")
+        line = self.fp.readline(4096)
+        if not re.fullmatch(rb"[a-fA-F0-9]{1,16}\r\n", line):
+            raise IncompleteRead(b"")
+        self.chunk_left = int(line, 16)
+        if self.chunk_left:
+            return self.chunk_left
+        if self.fp.readline(4096) != b"\r\n":
+            raise IncompleteRead(b"")
+        self.chunk_left = None
+        self._close_conn()
+        return None
 
 
 def api(port, path, body=None, limit=30):
@@ -361,10 +387,14 @@ def transfer(port, path, body, limit):
                 response.status, bytes(received), incomplete=True
             ) from exc
         data = bytes(received)
-        if response.length or (
-            response.status == 500
-            and not data
-            and getattr(response, "verified_empty", False) is not True
+        if (
+            getattr(response, "framed", True) is False
+            or response.length
+            or (
+                response.status == 500
+                and not data
+                and getattr(response, "verified_empty", False) is not True
+            )
         ):
             raise StatusError(response.status, data, incomplete=True)
         if response.status != 200:
