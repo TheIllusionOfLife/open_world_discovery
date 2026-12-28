@@ -301,6 +301,17 @@ class Transport(unittest.TestCase):
             (500, b"failed", False),
             (503, b"", False),
             (200, b"oops", False),
+            (200, bytes([255, 0]), False),
+            (
+                200,
+                b'{"message":{"content":"01"},"eval_count":4,"prompt_eval_count":92}',
+                False,
+            ),
+            (
+                200,
+                b'{"message":{"content":"00"},"done":false,"done_reason":"stop"}',
+                False,
+            ),
             (200, b'{"message":{"content":3}}', False),
         ]:
             with (
@@ -325,9 +336,16 @@ class Transport(unittest.TestCase):
                     self.assertEqual(log.totals["rule"]["http_500"], int(status == 500))
                 self.assertEqual(http.call_count, 1 + retry)
                 first.read.assert_called_once()
-                if status != 200:
-                    self.assertEqual(log.rows[0]["http_status"], status)
-                    self.assertEqual(log.rows[0]["raw"], body.decode())
+                self.assertEqual(log.rows[0]["http_status"], status)
+                self.assertEqual(
+                    log.rows[0]["raw"].encode("utf-8", "surrogateescape"), body
+                )
+                if status == 200:
+                    self.assertEqual(log.rows[0]["reason"], "malformed")
+                    self.assertEqual(log.totals["rule"]["other"], 1)
+                if b"prompt_eval_count" in body:
+                    self.assertEqual(log.totals["rule"]["tokens"], 4)
+                    self.assertEqual(log.totals["rule"]["inputs"], 92)
 
     def test_transport_failure_is_terminal(self):
         for error in (
