@@ -398,3 +398,57 @@ class Interruptions(unittest.TestCase):
                 stale.ask("test", "solo")
             self.assertEqual(h.Record(path, True).ask("test", "solo"), "00")
             send.assert_called_once()
+
+
+class PartialEvidence(unittest.TestCase):
+    def test_truncated_body_is_never_retried(self):
+        from http.client import IncompleteRead
+        from unittest.mock import Mock
+
+        for status, partial in [
+            (200, b'{"eval_count":17}'),
+            (500, b""),
+            (500, b"\xff"),
+        ]:
+            with (
+                self.subTest(status=status, partial=partial),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "HTTPConnection") as http,
+                patch.object(h.time, "sleep"),
+            ):
+                response = Mock(status=status)
+                response.read.side_effect = IncompleteRead(partial, 32)
+                http.return_value.getresponse.return_value = response
+                path = Path(d) / "attempts.jsonl"
+                for live in (True, True, False):
+                    log = h.Record(path, live)
+                    self.assertEqual(log.ask("p", "solo"), "")
+                    r = log.rows[0]
+                    self.assertEqual(
+                        r["raw"].encode("utf-8", "surrogateescape"), partial
+                    )
+                    self.assertEqual(r["reason"], "incomplete")
+                    self.assertEqual(r["http_status"], status)
+                    self.assertEqual(
+                        log.totals["solo"]["tokens"], 17 if status == 200 else 0
+                    )
+                http.assert_called_once()
+
+    def test_unterminated_live_prefix_is_refused_before_dispatch(self):
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(
+                h,
+                "api",
+                return_value={"message": {"content": "00"}, "done_reason": "stop"},
+            ) as send,
+        ):
+            f = Path(d) / "log"
+            h.Record(f, True).ask("p", "solo")
+            raw = f.read_bytes().rstrip(b"\n")
+            f.write_bytes(raw)
+            with self.assertRaisesRegex(ValueError, "unterminated"):
+                h.Record(f, True)
+            self.assertEqual(h.Record(f, False).ask("p", "solo"), "00")
+            self.assertEqual(f.read_bytes(), raw)
+            send.assert_called_once()
