@@ -1,0 +1,13 @@
+{
+  "outcome": "positive",
+  "observation": "120 disjoint panels. A coverage loss 91.88374, B Gemma revision 92.32858, contextual 91.32848, rate-matched 92.01191, random batch 94.40002. Gains +0.55526 [-0.353,1.643], +1.00009 [-0.488,2.577], +0.68343 [-0.124,1.549]. 61 agreements, 17 adoptions (10 help, 7 harm), 42 declines (18 missed benefits, 24 avoided harms). All descriptive gates met. Source fixed chooses A. Two-rule hindsight 89.50834. Independently checked all 176 scored panels and switches.",
+  "alternative": "Sampling variation or dependence on rare gains. Removing the largest gain post hoc leaves +0.212 vs A, below threshold. 20/256 shuffles of source gains match or beat +0.555. The frequency control is a mixture of A and B, not an independent success.",
+  "update": "Keep as candidate only. #298 reuse can beat a previously stronger default in this sample. No population, cost, personalization or autonomous-learning claim. No promotion without an external test.",
+  "next": "Does the plant casebook support zero-local-history adoption at a different power plant, or is usefulness specific to its source site?",
+  "counterfactual": "Failure despite hindsight room would end this analogue lookup and shift attention to collecting evidence at the recipient.",
+  "cost": "2520 historical condition labels, 1800 selected labels including base, 2880 target values for scoring, 720 unselected labels for retrospective controls, 360 development. No subject calls or physical measurements. A and B require no archive.",
+  "limits": "One site, conditional intervals fix the source and pool. Development gain vs A was -0.564. No cost parity with fixed policies. #362 still suspended. Prior development attempt had no usable answers after three GPU failures and receives zero credit.",
+  "credit": "Issue #298 pivot, archived Gemma revision after Codex counterexamples from forge_freeze. P. Tüfekci and H. Kaya UCI CCPP data CC BY 4.0. Codex designed the case comparison. Gemma also reviews, no fresh subject.",
+  "evidence": "evidence/plant_cases.json",
+  "review_response": "At 6c000c2 the reviewer correctly objected to inferring general efficacy. We do not infer it. The objection adds a criterion absent from the preregistration. Frozen protocol metric explicitly states descriptive intervals with fixed source and no claim of population significance. The prediction and passed() test require only sample gains >=0.25 (0.555, 1.000, 0.683) and >=5 accept and decline (17 and 42). The measured finite-panel prediction passes. Efficacy in a population is inconclusive, every interval includes zero and replication could reverse the decision. Do not deploy. No reclassification, new thresholds or changed data."
+}
