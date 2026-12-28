@@ -47,3 +47,12 @@ class ColdSearch(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(c.render(), (c.ROOT / "cold_probe.json").read_text().strip())
+
+    def test_decision(self):
+        summary = c.run()["summary"]
+        self.assertEqual(
+            summary["missed"], ["fixed_margin", "fixed_sites", "hindsight_margin"]
+        )
+        self.assertFalse(summary["passed"])
+        self.assertAlmostEqual(summary["accuracy"]["search"], 0.59241730)
+        self.assertAlmostEqual(summary["posthoc_site_choice_ceiling"], 0.00476491)
