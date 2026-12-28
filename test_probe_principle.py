@@ -119,3 +119,19 @@ class Study(unittest.TestCase):
             self.assertEqual(len(success[a] - success["peer"]), 10)
             self.assertEqual(len(success["peer"] - success[a]), 3)
             self.assertEqual(36 - len(success["peer"] | success[a]), 23)
+
+    def test_no_credit_for_invalid_decisions(self):
+        replies = iter([""] + [None] * 71)
+
+        def ask(arm, text, menu):
+            if menu is None:
+                return "note"
+            if arm == "oracle" and next(replies) == "":
+                return ""
+            return m.check_display(text) if arm == "oracle" else menu[0]
+
+        result = m.run(ask)["summary"]
+        self.assertEqual(result["oracle"]["hits"], 71)
+        self.assertEqual(result["bad_actions"], 1)
+        self.assertEqual(result["oracle"]["accuracy"], 71 / 72)
+        self.assertEqual(m.run(lambda *_: "")["summary"]["peer"]["accuracy"], 0)
