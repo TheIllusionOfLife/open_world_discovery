@@ -1,0 +1,13 @@
+{
+  "alternative": "Correctly pairing a local record has value even holding its training sample fixed. Donor and client populations differ. Identity availability, measurement cost and storage per site favor local use here. We do not separate scheduling from prediction gains.",
+  "cost": "Each arm 14208 initial plus 7752 operational readings. Across arms the union of evening decisions used 2635-2717 distinct client-days per order, each policy 1536. 74592 targets, 4680 unused evenings per policy. Eight sensitivity permutations.",
+  "counterfactual": "An external win would justify testing amortization across multiple fleets.",
+  "credit": "UCI 321 Artur Trindade CC BY 4.0. Codex equal cost and assignment contrasts motivated by #398 and the #298 reuse question.",
+  "evidence": "evidence/profile_cost.json",
+  "limits": "Two weekdays, familiar meters but disjoint dates, nonrandom donor population. Cost in labeled readings only. Existing outside experience might cost little to share. No Stage 3 or human learning result.",
+  "next": "Without a full prior local record, can the recipient choose diagnostic measurements to identify a useful donor procedure from a library, beating a generic average and equally measured solo judgement?",
+  "observation": "Equal upfront cost. External MAE .27710, own .21838, local pool .25708, same-density local .25865, cyclic mismatch .34299. Teacher vs own gains -.06290/-.05454, pooled -.05872 across all starts [-.06016,-.05684]. Teacher also loses to pool and matched. Own beats teacher in 2827 of 4144 paired client-starts (155 ties), and beats pool +.03869, matched +.04026 and swap +.12461. 48.11 mean symmetric difference vs teacher. Outside gate fails; preregistered reverse pairing criterion passes.",
+  "outcome": "negative",
+  "update": "When producing a prior costs the same 14,208 readings, acquiring an external average leads to MAE .27710 vs .21838 using recipients' own earlier readings. Reassigning the local records to wrong clients raises error to .34299. Correct pairing adds value here. This result leaves free access to already existing experience untested.",
+  "audit_note": "Clarified the empirical result distinct from the forward-looking next field. Original observation, decision, evidence and protocol from a8fba8361d7e5d2d3840e15643283efbca0c452e retained and rechecked. Revalidation is not a new study."
+}

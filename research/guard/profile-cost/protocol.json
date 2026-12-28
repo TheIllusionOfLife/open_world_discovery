@@ -1,0 +1,31 @@
+{
+  "alternatives": "Varying revisit quotas is exhausted. Identical active rules with measured upstream resource costs isolate the procurement decision. Free archives answer a different practical question.",
+  "basis": "With an equal total observation budget, does importing a profile measured at other sites beat spending those same initial measurements to learn profiles locally?",
+  "budget": "All strategies have Kx4x24 per day type = 14208 historical readings combined, 259+64 operational readings each of 24 dates. 195 spare for counterfactual evaluation per date, 12 odd hours per client scored. Offline extra records for all alternatives. No unmeasured prior or free history at deployment.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_profile_cost"
+  ],
+  "control": "Teacher = mean across 4K donor profiles. Own = each client's own January mean. Pool = average of those same raw 4K client-days for everyone. Matched = pooled means of first K shuffled receivers all four days, mirroring donor density. Swap = cyclically assign own vector from previous shuffled client. Mean per hour rounded 8 digits. Handoff profile only. Same independent #397 active visit rule on Monday wd0 and Thursday wd3, seed 0..7, no January decision history. Each remembers last up to 4 purchased pairs only. Use client-specific profile in both scheduling and prediction.",
+  "discrimination": "After #398 the common 14208-reading prior remains untested relative to spending those labels locally. Dev mean teacher .36621/.36886 vs own .22629/.22641, pool .32147/.30791, matched .31405/.31633 and swap .43831/.39735; teacher won 8.625/8.25 of 37 vs own. Mean symmetric diff vs own 6.79/7.90 per day. High risk for teacher, strong opposite explanation. No held outcome fitting. On dev own beats each of the four controls on all eight starts by at least .0752 in each weekday. 40 profile days per weekday dev vs 296 held per arm. Unused evening labels do not enter policy, only a retrospective alternative using that label.",
+  "key": "profile_cost",
+  "kind": "hypothesis",
+  "metric": "Log MAE over 12 odd targets per day then days, clients, day types, starts. Comparator minus teacher by day type and pooled, per-order gains and ranges. Per-client win rates, mean symmetric difference of purchased site sets. For attribution also report own vs pooled, matched and swap. Compare client differences rounded 12 decimals for tie accounting, report union of evenings selected across arms per order as a retrospective cost diagnostic.",
+  "prediction": "Support sourcing externally only if gains >=.005 pooled, both weekdays positive and >=6/8 pooled starts positive vs own, pool and matched. If teacher loses to own by those same margins and own also beats pool, matched and swap at those margins attribute a local pairing advantage. Otherwise leave mechanism open.",
+  "question": "At equal total observation cost, should the receiver acquire other sites' experience instead of measuring its own clients to initialize a procedure for choosing field checks and reconstructing unknown readings?",
+  "reject": "Any primary miss rejects paying for this external profile in preference to the local alternatives. No conclusion about free preexisting archives, storage or travel. Never infer an allocation-only effect from a whole policy comparison.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "profile_cost.py"
+  ],
+  "rival": "A direct record of the local client's response may be worth more than a more frequently measured donor. A gain might instead reflect the fleet sampled or the choice to pool.",
+  "split": "UCI 321 new Mondays and Thursdays, first four weeks from Jan 6 2014 for measuring curricula, 12 from July 7 for deployment. Same 37 dev ID residue 2 and 259 held 3..9 as #397. Familiar clients but previously unused dates. Source first K sorted from residues 0,1. K=74 held, 10 dev. Per weekday shuffle sorted recipient IDs Random(f'equal/{wd}'). Per training day j take next K IDs walking cyclically from j*K. Full 24 readings at :15. Log transform as #394. Each recipient gets one or two such days.",
+  "stop": "An identified local pairing advantage ends this generic profile procurement approach for familiar sites. External advantage would warrant examining cost amortization.",
+  "unit": "Paired client trajectories within a coupled fleet. Report two correlated day types and eight paired starts for order sensitivity. No independent replicates from starts."
+}
