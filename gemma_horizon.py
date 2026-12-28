@@ -1,0 +1,416 @@
+"""Immediate-accuracy choices on matched empirical panels. Only --live contacts Gemma."""
+
+from collections import Counter
+from functools import cache
+from itertools import combinations
+import json
+from pathlib import Path
+from statistics import median
+import sys
+import time
+
+from after_worlds import bench, plans, score
+from assay_advice import partition
+from decision_lab import codes
+from muse_session import api, request, MODELS
+import re
+from stage3 import Board, ORDERS
+
+ROOT = Path(__file__).parent
+PROTOCOL = json.loads((ROOT / "research/guard/gemma-horizon/protocol.json").read_text())
+LOG = ROOT / "evidence/gemma_horizon.jsonl"
+SKIP = {"red": (0, 12, 132, 144, 204), "white": (132, 144, 180, 204, 228, 252, 276)}
+ROLES = ("optimal", "lure", "foil")
+ARMS = ("solo", "rule")
+PLANS = plans()
+PORT = 11434
+VERSION = "0.22.1"
+
+
+def panel(block):
+    for fields in combinations(range(10), 3):
+        features = [tuple(r[j] for j in fields) for r in block]
+        for g in range(11):
+            if g in fields:
+                continue
+            rows = [(x, r[g], 1) for x, r in zip(features, block, strict=True)]
+            immediate = [round(12 * score(rows, (j, None, None))) for j in range(3)]
+            if immediate.count(max(immediate)) != 1:
+                continue
+            lure = immediate.index(max(immediate))
+            values = {t: round(12 * score(rows, t)) for t in PLANS}
+            key = max(values, key=values.get)
+            opt = key[0]
+            if list(values.values()).count(values[key]) != 1 or immediate[opt] != min(
+                immediate
+            ):
+                continue
+            foil = 3 - opt - lure
+            imbalance = [abs(sum(x[j] for x in features) - 6) for j in range(3)]
+            best = [max(v for t, v in values.items() if t[0] == j) for j in range(3)]
+            if best[lure] != best[foil] or imbalance[lure] != imbalance[foil]:
+                continue
+            m = bench(rows)
+            if (
+                m["adaptive"] - m["fixed"] < 0.05
+                or m["adaptive"] - max(m["balance"], m["greedy"]) < 0.03
+            ):
+                continue
+            return dict(
+                fields=fields,
+                goal=g,
+                rows=rows,
+                roles=(opt, lure, foil),
+                key=key,
+                immediate=immediate,
+                best=best,
+                imbalance=imbalance,
+                bench=m,
+            )
+
+
+@cache
+def select():
+    panels = []
+    for color, skip in SKIP.items():
+        ref, source, _, _ = partition(color)
+        cut = [median(r[j] for r in ref) for j in range(11)]
+        n = 0
+        for start in range(0, len(source) - 11, 12):
+            if start in skip:
+                continue
+            block = [
+                tuple(int(r[j] >= t) for j, t in enumerate(cut))
+                for r in source[start : start + 12]
+            ]
+            if p := panel(block):
+                panels.append(dict(color=color, start=start, **p))
+                n += 1
+                if n == 6:
+                    break
+        if n != 6:
+            raise ValueError("insufficient panels")
+    return panels
+
+
+class View(Board):
+    def prompt(self, note, first=None, bit=None):
+        def name(j):
+            return "LMN"[self.columns.index(j)]
+
+        table = "\n".join(
+            " ".join(str(x[j]) for j in self.columns) + f" {y}" for x, y, _ in self.rows
+        )
+        menu = ", ".join(
+            f"{name(j)}={self.codes[j]}" for j in self.columns if j != first
+        )
+        task = "Choose the first test."
+        if first is not None:
+            task = f"First test {name(first)}, result {bit}. Choose a different second test."
+        return f"""Private strategy: {note}
+One row from this table of wine samples is drawn uniformly. Take two different binary tests. You may adapt the second test to the first result. Maximize expected target accuracy. The predictor uses the majority target among rows matching the test results. Each listed row counts once.
+L M N target
+{table}
+{task} Options: {menu}. Return only the two-bit code of your choice."""
+
+
+def display(p, i, v):
+    # columns maps display position to source feature index, codes do the reverse.
+    slots = ORDERS[i % 6]
+    cols = tuple(p["roles"][slots.index((k - v) % 3)] for k in range(3))
+    labels = (("00", "01", "10"), ("01", "10", "00"))[v]
+    return View(
+        p["rows"][:: 1 - 2 * v],
+        cols,
+        tuple(labels[cols.index(j)] for j in range(3)),
+        cols,
+    )
+
+
+def evaluate(p, tree):
+    if None in tree:
+        return dict(tree=list(tree), valid=False, optimal=False)
+    a, b, c = tree
+    if tuple(tree) not in PLANS:
+        raise ValueError("illegal plan")
+
+    def count(bit, j):
+        group = [(x[j], y) for x, y, _ in p["rows"] if x[a] == bit]
+        return sum(max(group.count((z, y)) for y in (0, 1)) for z in (0, 1))
+
+    reg = [max(p["best"]) - p["best"][a]]
+    hits = 0
+    for bit, j in enumerate([b, c]):
+        part = count(bit, j)
+        reg.append(max(count(bit, k) for k in range(3) if k != a) - part)
+        hits += part
+    return dict(
+        tree=list(tree),
+        role=ROLES[p["roles"].index(a)],
+        valid=True,
+        optimal=not any(reg),
+        hits=hits,
+        regret=reg,
+        diagnosis=reg.index(max(reg)) if any(reg) else None,
+    )
+
+
+def decide(p, b, arm, ask):
+    note = "No advice" if arm == "solo" else PROTOCOL["rule"]
+
+    def choose(*args):
+        return b.choose(lambda prompt, _: ask(prompt, arm), note, *args)
+
+    first = choose()
+    tree = [first]
+    if first is not None:
+        tree.extend(choose(first, k) for k in (0, 1))
+    return evaluate(p, tree)
+
+
+def summary(data):
+    if len(data) != 12 or any(len(d[k]) != 2 for d in data for k in ARMS):
+        raise ValueError("incomplete design")
+
+    def stable(view):
+        if not all(t["valid"] for t in view):
+            return "invalid"
+        return view[0]["role"] if view[0]["role"] == view[1]["role"] else "switched"
+
+    def both(view, right):
+        return all(t["valid"] and t["optimal"] == right for t in view)
+
+    def stats(arm):
+        pairs = [d[arm] for d in data]
+        valid = [t for pair in pairs for t in pair if t["valid"]]
+        return dict(
+            stable={
+                r: sum(stable(v) == r for v in pairs)
+                for r in (*ROLES, "switched", "invalid")
+            },
+            valid=len(valid),
+            optimal=sum(t["optimal"] for t in valid),
+            both_optimal=sum(both(v, True) for v in pairs),
+            both_wrong=sum(both(v, False) for v in pairs),
+            hits=sum(t["hits"] for t in valid),
+            denominator=12 * len(valid),
+            errors=[sum(t["regret"][j] > 0 for t in valid) for j in range(3)],
+            repeated=[
+                sum(
+                    both(v, False) and all(t["diagnosis"] == j for t in v)
+                    for v in pairs
+                )
+                for j in range(3)
+            ],
+        )
+
+    arms = {a: stats(a) for a in ARMS}
+    solo, rule = arms.values()
+    pairs = [
+        (s, r)
+        for row in data
+        for s, r in zip(row["solo"], row["rule"], strict=True)
+        if s["valid"] and r["valid"]
+    ]
+    gains = [r["hits"] - s["hits"] for s, r in pairs]
+    complete = len(gains) == 24
+    fix = [
+        i
+        for i, d in enumerate(data)
+        if both(d["solo"], False) and both(d["rule"], True)
+    ]
+    harm = [
+        i
+        for i, d in enumerate(data)
+        if both(d["solo"], True) and both(d["rule"], False)
+    ]
+    locations = sorted({data[i]["solo"][0]["diagnosis"] for i in fix})
+    excess = solo["stable"]["lure"] - solo["stable"]["foil"]
+    reduction = solo["stable"]["lure"] - rule["stable"]["lure"]
+    return dict(
+        signature=(excess >= 4 and reduction >= 4 and 100 * sum(gains) >= 2 * 288)
+        if complete
+        else None,
+        development=complete
+        and rule["both_optimal"] >= 11
+        and len(fix) >= 4
+        and len(locations) >= 2,
+        valid_pairs=len(gains),
+        excess=excess,
+        reduction=reduction,
+        delta_hits=sum(gains),
+        paired_pp=100 * sum(gains) / (12 * len(gains)) if gains else None,
+        improved=sum(x > 0 for x in gains),
+        worse=sum(x < 0 for x in gains),
+        tied=gains.count(0),
+        fixes=fix,
+        harms=harm,
+        locations=locations,
+        **arms,
+        transitions=Counter(stable(d["solo"]) + "->" + stable(d["rule"]) for d in data),
+        by_color={
+            color: {arm: [stable(d[arm]) for d in data[i : i + 6]] for arm in ARMS}
+            for color, i in (("red", 0), ("white", 6))
+        },
+    )
+
+
+def check_model():
+    tag, digest, _ = MODELS["gemma"]
+    if api(PORT, "version")["version"] != VERSION or not any(
+        m["name"] == tag and m["digest"] == digest and not m.get("remote_host")
+        for m in api(PORT, "tags")["models"]
+    ):
+        raise RuntimeError("Gemma pin mismatch")
+
+
+class Record:
+    def __init__(self, path, live):
+        self.path, self.live = path, live
+        self.rows = (
+            [json.loads(s) for s in path.read_text().splitlines()]
+            if path.exists()
+            else []
+        )
+        self.i = 0
+        self.totals = {
+            a: Counter(
+                {
+                    k: 0
+                    for k in (
+                        "decisions",
+                        "attempts",
+                        "http_500",
+                        "timeout",
+                        "length",
+                        "blank",
+                        "format",
+                        "illegal",
+                        "other",
+                        "tokens",
+                        "inputs",
+                        "seconds",
+                        "ok",
+                    )
+                }
+            )
+            for a in ARMS
+        }
+
+    def send(self, req):
+        start = time.monotonic()
+        try:
+            z = api(PORT, "chat", req["body"], 900)
+            info = dict(
+                raw=z["message"]["content"],
+                reason=z["done_reason"],
+                tokens=z.get("eval_count"),
+                inputs=z.get("prompt_eval_count"),
+            )
+        except TimeoutError:
+            info = dict(raw="", reason="timeout")
+        except RuntimeError as exc:
+            if str(exc) != "local inference failed: 500":
+                raise
+            info = dict(raw="", reason="http_500")
+        row = dict(request=req, elapsed=round(time.monotonic() - start, 4), **info)
+        with self.path.open("a") as f:
+            print(json.dumps(row), file=f)
+        self.rows.append(row)
+        print(
+            self.i,
+            req["arm"],
+            row["reason"],
+            row["elapsed"],
+            file=sys.stderr,
+            flush=True,
+        )
+
+    def ask(self, prompt, arm):
+        menu = sorted(re.findall(r"[LMN]=([01]{2})", prompt.splitlines()[-1]))
+        body = request("gemma", prompt, 32, menu or codes(2), think=False)
+        req = dict(
+            arm=arm, body=body, runtime=VERSION, digest=MODELS["gemma"][1], limit=900
+        )
+        total = self.totals[arm]
+        total["decisions"] += 1
+        for attempt in range(3):
+            if self.i == len(self.rows):
+                if not self.live:
+                    raise ValueError("missing request")
+                if attempt:
+                    time.sleep(45)
+                self.send(req)
+            r = self.rows[self.i]
+            if r["request"] != req:
+                raise ValueError(f"changed request {self.i}")
+            self.i += 1
+            total["attempts"] += 1
+            for k in ("tokens", "inputs"):
+                total[k] += r.get(k) or 0
+            total["seconds"] += r["elapsed"]
+            if r["reason"] != "http_500" or r["raw"] or r["elapsed"] >= 900:
+                break
+            total["http_500"] += 1
+        raw = r["raw"].strip()
+        if raw.startswith('"') and raw.endswith('"'):
+            raw = raw[1:-1]
+        if r["reason"] == "timeout" or r["elapsed"] >= 900:
+            state = "timeout"
+        elif r["reason"] != "stop":
+            state = "length" if r["reason"] == "length" else "other"
+        elif not raw:
+            state = "blank"
+        elif raw not in codes(2):
+            state = "format"
+        elif (
+            " Options: " in prompt
+            and f"={raw}" not in prompt.rsplit(" Options: ", 1)[1]
+        ):
+            state = "illegal"
+        else:
+            state = "ok"
+        total[state] += 1
+        return raw if state == "ok" else ""
+
+
+def design():
+    panels = select()
+    out = []
+    for i, p in enumerate(panels):
+        boards = [display(p, i, v) for v in range(2)]
+        out.append(
+            dict(
+                **p,
+                space=[evaluate(p, t) for t in PLANS],
+                views=[dict(columns=b.columns, codes=b.codes) for b in boards],
+            )
+        )
+    return out
+
+
+def collect(live=False):
+    if live:
+        check_model()
+    log = Record(LOG, live)
+    data = []
+    for i, p in enumerate(select()):
+        pair = {k: [] for k in ARMS}
+        for v in (0, 1):
+            b = display(p, i, v)
+            for k in ARMS[:: (-1) ** (i + v)]:
+                pair[k].append(decide(p, b, k, log.ask))
+        data.append(pair)
+    if log.i != len(log.rows):
+        raise ValueError("unused requests")
+    for totals in log.totals.values():
+        totals["seconds"] = round(totals["seconds"], 4)
+    return dict(result=summary(data), quality=log.totals, choices=data, panels=design())
+
+
+def render(live=False):
+    return json.dumps(collect(live), separators=(",", ":"), allow_nan=False)
+
+
+if __name__ == "__main__":
+    print(render(sys.argv[1:] == ["--live"]))
