@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Transport fails both sites. Gains over coverage, formula, matched rate respectively: PV a (124) -0.625 [-1.557,0.221], +0.957, +0.013; PV b (89) +0.164 [-0.415,0.774], +0.490, +0.233. 27 accept and 40 decline on a (9 helpful accepts), 10 and 37 on b (6 helpful). Coverage gain after omitting each source ranges [-0.796,-0.451] and [-0.329,+0.164]. Constrained two-policy oracle gains over coverage 1.685 and 2.535, room exceeded threshold. Shuffled archive >= observed 166/256 and 62/256.",
+  "alternative": "A weak unconditional formula, sampling variation or mismatched predictors across technologies. Both systems share weather. Sites, descriptors and generating process changed together. No single cause is identified.",
+  "update": "Reject deploying #387 unchanged before local advice outcomes. This external decision differs from whether similar records work within one plant. Stop thermal retrieval. Consider testing the applicability of advice using a real measurement within the original budget.",
+  "next": "Can a recipient spend one of a fixed measurement budget on a local check of a peer recommendation and still outperform direct adoption and spending every measurement on solo prediction?",
+  "counterfactual": "Passing both sites would justify testing amortization of this fixed archive across new installations.",
+  "cost": "213 panels: 3195 operational labels including known 12, 5112 evaluation targets and 1278 extra retrospective alternatives. Historical 2520 once, 720 development labels. No new inference or physical measurements. Sunk rule generation excluded equally.",
+  "limits": "Retrospective same-hour prediction, no forecasting, two solar systems in one climate region. Descriptive intervals condition on source. Not a model learning result. No personal advice or Stage 3 evaluation.",
+  "credit": "Issue #298, prior #387. Gemma archived rule after Codex counterexamples. Linca et al (2026) PV data CC BY 4.0 and UCI CCPP. Codex design. Gemma reviewer shares formula family.",
+  "evidence": "evidence/solar_transfer.json"
+}
