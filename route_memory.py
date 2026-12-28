@@ -90,7 +90,15 @@ def clean(s):
 
 
 def parse(note, g):
-    entries = re.findall(r"\b([a-z]+)\s*->\s*([a-z]+)\b", note.lower())
+    # Read the entire right hand side, including competing names in lists.
+    entries = []
+    for line in note.lower().splitlines():
+        keys = list(re.finditer(r"\b([a-z]+)\s*->", line))
+        for i, key in enumerate(keys):
+            end = keys[i + 1].start() if i + 1 < len(keys) else len(line)
+            entries.append(
+                (key[1], line[key.end() : end].strip().rstrip(",;.").strip())
+            )
 
     def read(cue):
         vals = {r for k, r in entries if k == cue}
