@@ -208,8 +208,6 @@ def summary(data):
             ],
         )
 
-    arms = {a: stats(a) for a in ARMS}
-    solo, rule = arms.values()
     pairs = [
         (s, r)
         for row in data
@@ -217,7 +215,15 @@ def summary(data):
         if s["valid"] and r["valid"]
     ]
     gains = [r["hits"] - s["hits"] for s, r in pairs]
-    complete = len(gains) == 24
+    if len(gains) != 24:
+        return dict(
+            signature=None,
+            development=False,
+            valid_pairs=len(gains),
+            paired_pp=100 * sum(gains) / (12 * len(gains)) if gains else None,
+        )
+    arms = {a: stats(a) for a in ARMS}
+    solo, rule = arms.values()
     fix = [
         i
         for i, d in enumerate(data)
@@ -232,11 +238,8 @@ def summary(data):
     excess = solo["stable"]["lure"] - solo["stable"]["foil"]
     reduction = solo["stable"]["lure"] - rule["stable"]["lure"]
     return dict(
-        signature=(excess >= 4 and reduction >= 4 and 100 * sum(gains) >= 2 * 288)
-        if complete
-        else None,
-        development=complete
-        and rule["both_optimal"] >= 11
+        signature=(excess >= 4 and reduction >= 4 and 100 * sum(gains) >= 2 * 288),
+        development=rule["both_optimal"] >= 11
         and len(fix) >= 4
         and len(locations) >= 2,
         valid_pairs=len(gains),
