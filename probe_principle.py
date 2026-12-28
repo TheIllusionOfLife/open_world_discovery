@@ -117,6 +117,31 @@ def check_display(text):
     return names[0] if len(names) == 1 else ""
 
 
+def read_literal(text):
+    """Offline only. Can an exact field-name reader recover an executable choice?"""
+    note, header, *rest = text.rsplit("\n", 6)
+    note = note.removeprefix("Your own note: ")
+    words = set(re.findall(r"\w+", note.casefold()))
+    fields = words.intersection(header.split()[1:])
+    if len(fields) != 1:
+        return ""
+    return check_display("\n".join(["Your own note: " + fields.pop(), header, *rest]))
+
+
+def cross_check(groups, notes):
+    out = {}
+    for a in ARMS:
+        abstain = pairs = 0
+        for g, n in zip(groups, notes, strict=True):
+            answers = [
+                read_literal(prompt(g, z, n[a])) for pair in g["test"] for z in pair
+            ]
+            abstain += answers.count("")
+            pairs += score(g, answers)["pairs"]
+        out[a] = dict(abstain=abstain, pairs=pairs)
+    return out
+
+
 def retain(text):
     return "" if re.search(r"\b(fox|ant|bee)\b", text, re.I) else clean(text)
 
@@ -204,6 +229,7 @@ def run(ask):
             blocks=by_block,
             wlt=wlt,
         ),
+        literal_check=cross_check(groups, notes),
         histories=groups,
         notes=notes,
         actions=decisions,
