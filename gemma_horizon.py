@@ -4,6 +4,8 @@ from collections import Counter
 from functools import cache
 from itertools import combinations
 import json
+import signal
+from http.client import HTTPResponse
 import os
 from pathlib import Path
 from statistics import median
@@ -282,8 +284,62 @@ def usage(payload):
     }
 
 
+class HeaderReader:
+    def __init__(self, fp):
+        self.fp = fp
+        self.complete = False
+
+    def readline(self, *args):
+        line = self.fp.readline(*args)
+        self.complete = line == b"\r\n"
+        return line
+
+    def close(self):
+        self.fp.close()
+
+
+class CheckedResponse(HTTPResponse):
+    """Only an unambiguous, complete zero length response can permit a retry."""
+
+    verified_empty = False
+
+    def begin(self):
+        if self.headers is not None:
+            return
+        reader = HeaderReader(self.fp)
+        self.fp = reader
+        try:
+            super().begin()
+        finally:
+            self.fp = reader.fp
+        self.verified_empty = bool(
+            reader.complete
+            and not self.headers.defects
+            and self.headers.get_all("Content-Length") == ["0"]
+            and "Transfer-Encoding" not in self.headers
+        )
+
+
 def api(port, path, body=None, limit=30):
+    # Live collection runs in a dedicated main-thread POSIX CLI. A per-read
+    # timeout alone cannot terminate a stream of individually fast fragments.
+    def expire(*_):
+        raise TimeoutError("request deadline")
+
+    if signal.getitimer(signal.ITIMER_REAL) != (0.0, 0.0):
+        raise RuntimeError("real-time timer already active")
+    previous = signal.signal(signal.SIGALRM, expire)
+    try:
+        signal.setitimer(signal.ITIMER_REAL, limit)
+        return transfer(port, path, body, limit)
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        signal.signal(signal.SIGALRM, previous)
+
+
+def transfer(port, path, body, limit):
     conn = HTTPConnection("127.0.0.1", port, timeout=limit)
+    conn.response_class = CheckedResponse
     try:
         conn.request(
             "GET" if body is None else "POST",
@@ -305,7 +361,11 @@ def api(port, path, body=None, limit=30):
                 response.status, bytes(received), incomplete=True
             ) from exc
         data = bytes(received)
-        if response.length:
+        if response.length or (
+            response.status == 500
+            and not data
+            and getattr(response, "verified_empty", False) is not True
+        ):
             raise StatusError(response.status, data, incomplete=True)
         if response.status != 200:
             raise StatusError(response.status, data)
