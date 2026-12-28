@@ -132,7 +132,7 @@ class HorizonTest(unittest.TestCase):
                     h,
                     "api",
                     side_effect=[
-                        RuntimeError("local inference failed: 500"),
+                        h.StatusError(500, b""),
                         res,
                         dict(res, done_reason="length"),
                     ],
