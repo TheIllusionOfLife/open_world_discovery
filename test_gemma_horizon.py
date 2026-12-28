@@ -511,3 +511,60 @@ class Wire(unittest.TestCase):
                     self.assertEqual(log.rows[0]["reason"], reason)
                     self.assertEqual(log.rows[0]["raw"], "ab")
                 http.assert_called_once()
+
+
+class PolicyBoundaries(unittest.TestCase):
+    def test_truncated_or_ambiguous_500_cannot_authorize_another_call(self):
+        from http.client import HTTPResponse
+        from unittest.mock import Mock
+        from io import BytesIO
+
+        for headers in (
+            b"Content-Len",
+            b"Content-Length: 0\r\n",
+            b"Content-Length: 0\r\nContent-Length: 1\r\n\r\n",
+            b"Content-Length: 0\r\nBad Line\r\n\r\n",
+            b"\r\n",
+        ):
+            with (
+                self.subTest(headers=headers),
+                tempfile.TemporaryDirectory() as d,
+                patch.object(h, "HTTPConnection") as http,
+                patch.object(h.time, "sleep"),
+            ):
+                sock = Mock()
+                sock.makefile.return_value = BytesIO(
+                    b"HTTP/1.1 500 Failed\r\n" + headers
+                )
+                cls = getattr(h, "CheckedResponse", HTTPResponse)
+                res = cls(sock)
+                res.begin()
+                http.return_value.getresponse.return_value = res
+                for live in (True, True, False):
+                    log = h.Record(Path(d) / "raw", live)
+                    self.assertEqual(log.ask("test", "solo"), "")
+                    self.assertEqual(len(log.rows), 1)
+                    self.assertEqual(log.rows[0]["reason"], "incomplete")
+                http.assert_called_once()
+
+    def test_deadline_applies_to_all_fragments(self):
+        from unittest.mock import Mock
+        from time import sleep, monotonic
+
+        with patch.object(h, "HTTPConnection") as http:
+            response = Mock(status=200, chunked=False, length=None)
+            parts = iter([b"start"] + [b"x"] * 10 + [b""])
+
+            def slow(n):
+                sleep(0.045)
+                return next(parts)
+
+            response.read1.side_effect = slow
+            http.return_value.getresponse.return_value = response
+            start = monotonic()
+            with self.assertRaises(h.StatusError) as caught:
+                h.api(h.PORT, "chat", {}, 0.15)
+            self.assertIsInstance(caught.exception.__cause__, TimeoutError)
+            self.assertTrue(caught.exception.payload.startswith(b"start"))
+            self.assertLess(len(caught.exception.payload), 15)
+            self.assertLess(monotonic() - start, 0.4)
