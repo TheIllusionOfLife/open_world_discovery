@@ -1,0 +1,31 @@
+{
+  "alternatives": "Changing the batch capacity alone would be a sensitivity check of #404. Here days arrive separately, the price intervenes on the stop decision and the purchase count is endogenous. Considered monetary costs, but no cost records, so test specified losses only.",
+  "basis": "Without access to the rest of a batch, can a recipient decide on each profile whether to stop or buy the second level at a stated price, using the absolute value of the transferred estimate rather than only its ranking?",
+  "budget": "At each profile read four anchors and the #402 lookup choice as in #404. Announce price .25, .75 or 1.25 C-equivalent for the other candidate. No limit on number purchased and no batch information or later outcomes. Same 1964 source rows for all informed policies. Offline evaluation requires both candidates and three sealed targets; scenarios use the same measurements. Price is a scoring penalty, not monetary or balloon cost.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_reading_price"
+  ],
+  "control": "Round predicted gains to 10 decimals, buy only on strict excess. V5 = #404 using five measurements; V4 without the fifth value in matching. Price-blind uses V5 threshold .75 for all cases, the mean price. Always and never, and retrospective best of these two chosen for each station-price using its observed mean. Also reassign purchase decisions within site/price/year-month/initial action using exact expected loss. Hindsight thresholds: for each site-price sort V5 descending, evaluate none then every tied block prefix including all, comparing against default cutoff. Per-day oracle knows actual marginal gain. Only evaluation uses realized savings, monthly groups and ex post thresholds. V4 has all five measurements in local interpolation exactly as V5. At each price buy decisions depend only on a single profile's scores.",
+  "discrimination": "Salem, 695 profiles: V5 gross predicted .76437 vs realized .81907. Buys 667,262,107. Net gains vs never .55824,.23643,.08092, respectively. V4 .56576,.15068,.00256; price blind .42492,.23643,.04794; best constants .56907,.06907,0; reassigned .54759,.04611,-.05501; best thresholds .56932,.24983,.08683. Price-specific defeat at low price but aggregate criteria feasible. New warm and temperate sites could shift scales; exploratory margins fixed before evaluation.",
+  "key": "reading_price",
+  "kind": "hypothesis",
+  "metric": "Loss in degree C equivalents = mean absolute error of local interpolation at 400,250,150 hPa plus price if buying. Marginal benefit is the #404 saving, unbounded below. Also report purchase counts, raw MAE, bought where the realized saving was below price, missed beneficial decisions, mean signed error of predicted savings and ex-post threshold regret by site and price. A decision study, not probability calibration. Disclose matched-control strata eligible for changes vs unanimous and singleton. For each candidate tied prefix recompute matched baseline by summing group mean net advantage for those purchased; report maximum possible gain over the prefix's own matched baseline. Report tuned ceiling also vs the other three controls with unchanging actions. Best absolute threshold and best matched improvement may be different thresholds.",
+  "prediction": "Pooled V5 loss improvements >=.03 over V4, price-blind, best site-price constant and matched rate. All four positive at both sites. Also reduce buying by >=25pp from lowest to highest price at both sites and average regret vs best tuned V5 threshold <=.03 per site. Thresholds on equal-price means, no per-price gain requirement. Price-specific losses must be shown.",
+  "question": "Can an unaided recipient use an inherited estimate as an absolute stopping threshold, buying an extra measurement only when its predicted benefit exceeds an announced price, without observing other deployment days?",
+  "reject": "Any miss rejects use of these absolute thresholds unchanged. Distinguish inadequate ranking from scale mismatch by comparison with tuned threshold diagnostic. Report when best achievable threshold cannot meet margin against a rival and any price at which all/none is better. No retrospective retuning for adoption.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "reading_price.py"
+  ],
+  "rival": "A useful rank can be badly scaled at new sites. Gains might come from a default purchase rate, from ignoring prices and thresholding once, or from the initial four observations alone.",
+  "split": "#402 Oakland source, Salem development. Never used Tampa USM00072210 and Albany USM00072518 evaluation 12 UTC 2024-2025. Same standard levels and complete case eligibility as #402. All prices crossed within each profile, independent of outcome.",
+  "stop": "If absolute thresholds fail stop deploying them unchanged; if beneficial investigate how to decide purchases when the recipient can change its first choice to preserve the option of a valuable follow-up.",
+  "unit": "One complete profile with three paired counterfactual prices, same first five temperatures. Average prices equally per day then days within station, two station means equally. Descriptive joint-month resampling with sounding_choice.intervals, 5000 draws and seed 38119. Never treat price cases as independent."
+}
