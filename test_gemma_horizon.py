@@ -1,0 +1,278 @@
+import json
+from collections import Counter
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import gemma_horizon as h
+from after_worlds import plans, score
+from assay_advice import partition
+
+
+class HorizonTest(unittest.TestCase):
+    def test_panels(self):
+        panels = h.select()
+        self.assertEqual(
+            [p["start"] for p in panels],
+            [24, 36, 48, 60, 72, 84, 0, 12, 24, 36, 48, 60],
+        )
+        raw = []
+        for p in panels:
+            i = p["start"]
+            raw.extend(r[:10] for r in partition(p["color"])[1][i : i + 12])
+            rows = p["rows"]
+            opt, lure, foil = p["roles"]
+            first = [score(rows, (j, None, None)) for j in range(3)]
+            self.assertGreater(first[lure], max(first[opt], first[foil]))
+            self.assertEqual(first[opt], min(first))
+            imbalance = [abs(sum(x[j] for x, _, _ in rows) - 6) for j in range(3)]
+            self.assertEqual(imbalance[lure], imbalance[foil])
+            values = [
+                max(round(12 * score(rows, t)) for t in plans() if t[0] == j)
+                for j in range(3)
+            ]
+            self.assertEqual(values[lure], values[foil])
+            self.assertEqual(values[opt] - values[lure], 1)
+            for t in plans():
+                out = h.evaluate(p, t)
+                self.assertEqual(out["hits"], round(12 * score(rows, t)))
+                self.assertEqual(sum(out["regret"]), values[opt] - out["hits"])
+                self.assertEqual(out["regret"][0], values[opt] - values[t[0]])
+                self.assertEqual(out["optimal"], tuple(p["key"]) == tuple(t))
+        self.assertEqual(len(set(raw)), 144)
+
+    def test_display_and_controls(self):
+        panels = h.select()
+        for i, p in enumerate(panels):
+            a, b = (h.display(p, i, v) for v in (0, 1))
+            self.assertNotEqual(a.columns, b.columns)
+            for j in range(3):
+                self.assertNotEqual(a.columns.index(j), b.columns.index(j))
+                self.assertNotEqual(a.codes[j], b.codes[j])
+            for v, board in enumerate((a, b)):
+                s = board.prompt("No advice")
+                self.assertNotIn("lure", s)
+                self.assertNotIn("mistakes", s)
+                self.assertEqual(len(s.splitlines()), 16)
+                for line, (x, y, _) in zip(
+                    s.splitlines()[3:-1], p["rows"][:: 1 - 2 * v], strict=True
+                ):
+                    self.assertEqual(
+                        list(map(int, line.split())),
+                        [x[j] for j in board.columns] + [y],
+                    )
+                for j in range(3):
+                    self.assertIn(
+                        f"{'LMN'[board.columns.index(j)]}={board.codes[j]}", s
+                    )
+                    self.assertEqual(
+                        board.choose(lambda *_: board.codes[j], "No advice"), j
+                    )
+                    self.assertIsNone(
+                        board.choose(lambda *_: board.codes[j], "No advice", j, 1)
+                    )
+        for start in (0, 6):
+            for v in (0, 1):
+                for role in range(3):
+                    counts = Counter(
+                        h.display(p, i, v).codes[p["roles"][role]]
+                        for i, p in enumerate(panels[start : start + 6], start)
+                    )
+                    self.assertEqual(counts, {"00": 2, "01": 2, "10": 2})
+
+    def test_distinct_decisions(self):
+        panels = h.select()
+
+        def trials(p):
+            best = tuple(p["key"])
+            a = p["roles"][1]
+            lure = max(
+                (t for t in plans() if t[0] == a), key=lambda t: score(p["rows"], t)
+            )
+            return {
+                "solo": [h.evaluate(p, lure)] * 2,
+                "rule": [h.evaluate(p, best)] * 2,
+            }
+
+        data = [trials(p) for p in panels]
+        self.assertTrue(h.summary(data)["signature"])
+        self.assertFalse(h.summary(data)["development"])
+        a, b, c = panels[0]["key"]
+        data[0]["solo"] = [h.evaluate(panels[0], (a, c, c))] * 2
+        self.assertTrue(h.summary(data)["development"])
+        data[1]["solo"][0] = h.evaluate(panels[1], (None,))
+        s = h.summary(data)
+        self.assertFalse(s["development"])
+        self.assertIsNone(s["signature"])
+        self.assertEqual(s["valid_pairs"], 23)
+        with self.assertRaises(ValueError):
+            h.summary(data[:-1])
+
+    def test_both_branches_after_wrong_start(self):
+        p = h.select()[0]
+        b = h.display(p, 0, 0)
+        a = p["roles"][1]
+        raw = iter([b.codes[a], "11", b.codes[p["roles"][0]]])
+        t = h.decide(p, b, "solo", lambda *_: next(raw))
+        self.assertFalse(t["valid"])
+        self.assertEqual(t["tree"], [a, None, p["roles"][0]])
+
+    def test_retry_and_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "raw"
+            res = {
+                "message": {"content": '"01"'},
+                "done_reason": "stop",
+                "eval_count": 3,
+                "prompt_eval_count": 12,
+            }
+            with (
+                patch.object(
+                    h,
+                    "api",
+                    side_effect=[
+                        RuntimeError("local inference failed: 500"),
+                        res,
+                        dict(res, done_reason="length"),
+                    ],
+                ),
+                patch.object(h.time, "sleep"),
+            ):
+                log = h.Record(path, True)
+                self.assertEqual(log.ask("p", "solo"), "01")
+                self.assertEqual(log.ask("q", "rule"), "")
+            self.assertEqual(len(path.read_text().splitlines()), 3)
+            replay = h.Record(path, False)
+            self.assertEqual(replay.ask("p", "solo"), "01")
+            with self.assertRaises(ValueError):
+                replay.ask("q*", "rule")
+            self.assertEqual(
+                json.loads(path.read_text().splitlines()[1])["request"]["body"][
+                    "options"
+                ]["num_predict"],
+                32,
+            )
+
+
+class OutputAccounting(unittest.TestCase):
+    def test_excluded_code_is_not_valid_even_with_two_bits(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "log"
+            ok = {"message": {"content": "00"}, "done_reason": "stop"}
+            b = h.display(h.select()[0], 0, 0)
+            with patch.object(h, "api", return_value=ok):
+                log = h.Record(path, True)
+                self.assertEqual(log.ask(b.prompt("No advice"), "solo"), "00")
+                self.assertEqual(
+                    log.ask(b.prompt("No advice", b.codes.index("00"), 0), "solo"), ""
+                )
+            self.assertEqual(log.totals["solo"]["illegal"], 1)
+            self.assertEqual(log.totals["solo"]["ok"], 1)
+            self.assertEqual(log.totals["solo"]["decisions"], 2)
+
+    def test_thresholds_attainable_and_reversal_is_semantic(self):
+        data = []
+        for i, p in enumerate(h.select()):
+            s = h.evaluate(p, p["key"])
+            # All loss locations are attainable, including both branches on the optimal start.
+            space = [h.evaluate(p, t) for t in plans()]
+            self.assertEqual({r["diagnosis"] for r in space}, {0, 1, 2, None})
+            lure = next(
+                r for r in space if r["role"] == "lure" and r["regret"] == [1, 0, 0]
+            )
+            solo = (
+                lure
+                if i < 4
+                else next(r for r in space if r["diagnosis"] == 1)
+                if i == 4
+                else s
+            )
+            data.append(dict(solo=[solo, solo], rule=[s, s]))
+        result = h.summary(data)
+        self.assertTrue(result["development"])
+        self.assertTrue(result["signature"])
+        self.assertEqual(result["locations"], [0, 1])
+        self.assertEqual(result["excess"], 4)
+        self.assertEqual(result["reduction"], 4)
+        data[3]["solo"][1] = data[3]["rule"][1]
+        self.assertFalse(h.summary(data)["signature"])
+
+
+class RecordedChoices(unittest.TestCase):
+    def test_replay(self):
+        actual = h.render() + "\n"
+        self.assertEqual(actual, h.LOG.with_suffix(".json").read_text())
+
+    def test_visible_rows_reconstruct_choices(self):
+        # A black-box check from prompts and final codes. No hidden roles or solver inputs.
+        from itertools import product
+        import re
+
+        result = json.loads(h.LOG.with_suffix(".json").read_text())
+        logs = iter(map(json.loads, h.LOG.read_text().splitlines()))
+
+        def read(arm):
+            for _ in range(3):
+                r = next(logs)
+                if r["reason"] != "http_500" or r["raw"] or r["elapsed"] >= 900:
+                    break
+            req = r["request"]
+            text = req["body"]["messages"][0]["content"]
+            self.assertEqual(req["arm"], arm)
+            self.assertEqual("No advice" in text, arm == "solo")
+            x = text.splitlines()
+            options = dict(re.findall(r"([LMN])=([01]{2})", x[-1]))
+            self.assertEqual(req["body"]["format"]["enum"], sorted(options.values()))
+            self.assertEqual(req["runtime"], "0.22.1")
+            self.assertFalse(req["body"]["think"])
+            code = r["raw"].strip().removeprefix('"').removesuffix('"')
+            name = next((j for j, v in options.items() if v == code), None)
+            valid = r["reason"] == "stop" and r["elapsed"] < 900 and name is not None
+            return x[3:-1], x[-1], "LMN".index(name) if valid else None
+
+        for i, pair in enumerate(result["choices"]):
+            for v in (0, 1):
+                for arm in ("solo", "rule")[:: (-1) ** (i + v)]:
+                    rows, task, first = read(arm)
+                    self.assertTrue(task.startswith("Choose the first test."))
+                    tree = [first]
+                    if first is not None:
+                        for bit in (0, 1):
+                            table, task, j = read(arm)
+                            self.assertEqual(rows, table)
+                            self.assertIn(
+                                f"First test {'LMN'[first]}, result {bit}.", task
+                            )
+                            tree.append(j)
+                    found = pair[arm][v]
+                    self.assertEqual(None not in tree, found["valid"])
+                    if not found["valid"]:
+                        continue
+                    sample = [list(map(int, row.split())) for row in rows]
+
+                    def hits(a, b, c):
+                        bins = {}
+                        for r in sample:
+                            key = r[a], r[(b, c)[r[a]]]
+                            bins.setdefault(key, Counter())[r[-1]] += 1
+                        return sum(max(box.values()) for box in bins.values())
+
+                    values = {
+                        t: hits(*t)
+                        for t in product(range(3), repeat=3)
+                        if t[0] not in t[1:]
+                    }
+                    greedy = max(range(3), key=lambda j: hits(j, j, j))
+                    best = max(values, key=values.get)
+                    role = (
+                        "optimal"
+                        if first == best[0]
+                        else "lure"
+                        if first == greedy
+                        else "foil"
+                    )
+                    self.assertEqual(found["hits"], values[tuple(tree)])
+                    self.assertEqual(found["optimal"], best == tuple(tree))
+                    self.assertEqual(found["role"], role)
+        self.assertIsNone(next(logs, None))
