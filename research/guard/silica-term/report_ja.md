@@ -13,6 +13,8 @@
 
 [Liu・Mo・Lee（2025）「A global dataset of SCM-blended concrete and its properties」第2版](https://doi.org/10.17632/npwgdyy4np.2) を [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) に基づき抽出、並べ替え、重複を処理した。 元のブックは [配布元](https://data.mendeley.com/datasets/npwgdyy4np/2) の SCM-based concrete.xlsx。openpyxl 3.1.5 で `silica_term.extract(path)` を実行すると元の行番号と重複測定を含む [抽出データ](../../../evidence/silica_refs.json) を再構築できる。既存34報を除外し、参照先で分けた61報のうち先頭36報を使用した。論文間の著者や実験の重複までは保証できない。材料の因果効果やモデル自身の学習は検証していない。
 
+査読でも A の符号反転が指摘された。結論は棄却に固定し、同じ評価標本で係数や基準を調整し直さない。
+
 ## 再現
 
 ```sh
