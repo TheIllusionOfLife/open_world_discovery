@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Rule 31/72 returns of 01 vs solo 21, net 10. Physical switches when swapping 01 with 00 are 15/36 vs 13, net two. Miss all floors 48,12,6. Repeating 24 inputs caused zero changes. Moving 10 vs 00 (01 fixed) gave 27/36 vs 30 switches. Optimal first choices 20 vs 23.",
+  "alternative": "Common encoding sensitivity dominates any selective advice effect. Rule trials agreed more often on modal measurement (38 vs 30 of 72). Neither repeated answers nor high modal counts establish meaningful choices.",
+  "update": "Reject amplification toward 01 by this advice. Measurements do depend on arbitrary code assignments in both conditions, even more when moving 10. Hold tables and coding controls fixed before attributing gains to reasoning.",
+  "next": "Stop attributing instability to an advice-specific 01 preference. Does removing the arbitrary code translation itself recover sensitivity to the scientific evidence?",
+  "counterfactual": "Joint success would have motivated changing the advice. The observed sensitivity in both arms suggests examining how decisions are elicited instead.",
+  "cost": "168 valid requests without retries. 84 per arm including 12 repeats each. Solo vs rule input 17472/22344, generated 420/420. First decisions only. Best continuation scored offline.",
+  "limits": "Small development crossover, selected distractors and code of interest, rule changes prompt length. No inference about internal planning, durable learning or actual second choices.",
+  "credit": "Cortez et al UCI 10.24432/C56S3T CC BY 4.0. Codex posed the crossover after the 20/24 code tally in #416. No independent credit for noise checks.",
+  "evidence": "evidence/code_rotation.json"
+}
