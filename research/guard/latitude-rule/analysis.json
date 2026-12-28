@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Eight unseen sites near the boundary and 2429 complete days. Equal-site accuracy latitude .47718, pilot .46925, 70 .45087, 200 .44691, best second level per site .48920. Latitude minus pilot +.00793 with worst 0, gains .02632 and .03028 vs constants, shortfall .01202, assignment rank 2/70. All six criteria met. One disagreement at 72634, 86 wins and 65 losses.",
+  "alternative": "Pilot and latitude agree on 7/8 sites. A single site supplies all 21 additional correct predictions. Removing 72776 with only 120 days reverses the gain vs constant 70 to -.00088. Exposure to different seasons may matter more than geography alone.",
+  "update": "In this panel replace the 48-reading pilot by the latitude rule. It saves 384 measurements, exceeds both constants by 2.63 and 3.03 points and loses nothing to the pilot. The gain over the pilot comes from one disagreement. Evidence for general geographic specialization is fragile.",
+  "next": "Does transferring a season-specific schedule improve measurement design above a static latitude split and a common calendar when seasons are equally represented? The 120-day site makes static comparisons sensitive to coverage.",
+  "counterfactual": "If latitude had failed while the pilot succeeded at disagreeing sites, investigate the case for local sensing. Agreement and favorable utility instead support studying calendar information without more pilot costs.",
+  "cost": "4858 operational binned readings per arm. The pilot used 384 more and produced 21 fewer correct responses, -.05469 per extra reading in raw totals. Metadata and archived training not charged.",
+  "limits": "Narrow band of eight sites with common years and unequal coverage. Seven ties prevent strong claims of superiority. The all-pairs hindsight ceiling exceeds the best 100-root accuracy by only .00616 in this sample. No inference about general noninferiority, learning in an LLM or climate mechanisms.",
+  "credit": "Durre et al. NOAA IGRA v2. Codex tested a metadata rival created by #408's perfect geographic partition. Advisory suggested checking pilot phase sensitivity on development data.",
+  "evidence": "evidence/latitude_rule.json"
+}
