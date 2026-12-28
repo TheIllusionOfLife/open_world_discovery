@@ -73,3 +73,36 @@ class InvalidResponse(unittest.TestCase):
         actual = m.run(lambda *_: next(answers))
         self.assertEqual(actual, dict(summary=dict(passed=None, missing=1)))
         self.assertIsNone(next(answers, None))
+
+
+class SuppressedResults(unittest.TestCase):
+    def test_other_panel_tasks_also_suppress_partial_choices(self):
+        import code_rotation
+        import inline_choice
+        import conditional_vote
+
+        for study, n in [
+            (code_rotation, 168),
+            (inline_choice, 96),
+            (conditional_vote, 144),
+        ]:
+            with self.subTest(study=study):
+                replies = iter([""] + ["00"] * (n - 1))
+                summary = dict(passed=None, missing=1)
+                if study == code_rotation:
+                    summary["valid"] = n - 1
+                self.assertEqual(
+                    study.run(lambda *_: next(replies)), dict(summary=summary)
+                )
+                self.assertIsNone(next(replies, None))
+
+    def test_render_does_not_add_usage_to_excluded_runs(self):
+        import code_rotation
+        import json
+
+        for runner in (m.replay, code_rotation.replay):
+            with self.subTest(runner=runner):
+                result = {"summary": {"passed": None, "missing": 1}}
+                self.assertEqual(
+                    json.loads(runner("not_collected", lambda ask: result)), result
+                )
