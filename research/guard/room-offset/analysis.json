@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "240 held room-days. Representative corrected MAE .9621 C, 3.7239 RH. Gain vs uniform .0966 [.0789,.1160] and .2755 [.0706,.5121], both rooms positive, 222/184 wins. Raw gains +1.246/+2.328 with 1/39 harms. Calibration gate passed but versus local -.7533/-.4078 and flat -.7156/-.2036, negative both rooms. Blend gains +.1548/+.1408 with room 9 RH -.2379. Full adoption rejected.",
+  "alternative": "Day-level variation may be small, slopes may overreact, or the 8-day fit may drift. The calibration advantage may simply reflect selecting balanced inputs without needing transferred information.",
+  "update": "Stop reusing transferred slopes with level-only repair. Sampling helps the calibration subproblem yet even a flat local response wins. This raises an applicability question about whether the source predicts too much variation to trust at the recipient.",
+  "next": "Can a recipient deliberately measure a pair with a large predicted contrast to falsify an exaggerated response and selectively withhold transfer while retaining genuinely useful cases?",
+  "counterfactual": "Full adoption gains in both rooms would instead motivate cross-building transport of representative offset calibration.",
+  "cost": "384 paired source rows, 16 development room-days. 240 tasks of 3 paired labels, 9360 paired targets and 1440 spare readings. Uniform expectation offline only. No live model.",
+  "limits": "One dwelling, 15 blocks, seasonal dependence. Inputs known in advance. Same calendar as earlier sign experiments. No general slope diagnosis or model learning claim.",
+  "credit": "Luis Candanedo UCI 374 CC BY 4.0. Codex design following #392. #298 misapplication pivot.",
+  "evidence": "evidence/room_offset.json"
+}
