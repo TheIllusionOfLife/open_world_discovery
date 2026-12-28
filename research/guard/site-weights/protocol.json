@@ -1,0 +1,31 @@
+{
+  "alternatives": "Allowing weighted prediction obscures selection. Tuning nomination formula after free search loss would chase noise. Temperature-based lesson tuning already stopped.",
+  "basis": "Can a peer share which input differences matter for a specific prediction target, improving independent selection over equally free solo search on new sites?",
+  "budget": "Three distinct new labels per task out of nine, 12 initial local labels, 24 evaluation labels. 6 counterfactuals. External teacher cost 4461 paired rows shared once. No new teacher at test. Six counterfactual labels are the remaining members of the nine candidates per arm, hidden from that arm. Same observed target inputs in advance.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_site_weights"
+  ],
+  "control": "Freeze 6 weights per output = equal teacher station-month average of 0.05 + squared Pearson correlation to each input, constant gives 0.05. Greedily reduce sum of nearest distances over 24 target inputs, weighted Euclidean scaled by first 21 input ranges (zero divisor -> 1), lowest id ties. Round distances, weights, gains to 10 decimals. Compare equal weights, local only same estimator n=12, average of both taught vectors, swapped goal vector. Same fixed unweighted three nearest prediction, target-specific actions only.",
+  "discrimination": "Only communicated information is a per-goal historical relationship, missing in geometry. Both sides freely combine candidates. On two dev sites 43 panels per output differ vs swap 36 and equal 16/32. Gains vs swap +0.905/-0.851 and equal -0.327/-0.869. Hindsight mean positive parts >=1.59 vs all, so room despite risk. New target labels and decision distinct from classifying signs by sensing another instrument. Dev above uses equal panels. With equal months vs swap/mean/equal/local O3 +1.152/+0.732/-0.412/-1.062 (8/5/5/6 winning months) CO -0.696/+0.116/-0.729/+0.665 (5/6/7/7 of 12). Strict joint panel wins 5/43 each. Simultaneous success uncertain. High risk test of a common claim, no tuning.",
+  "key": "site_weights",
+  "kind": "hypothesis",
+  "metric": "As peer_value loss post/pre 3NN MAE x100, comparator minus taught. Equal outputs then panels then months, also each output. Show action disagreement and oracle positive gains, paired descriptive 95% intervals resample months 5000 seed 38105. Zero pre loss or empty test month invalidates. No user confirmation or Stage 3 inference. Disagreement fraction across unweighted panels. Descriptive oracle is positive part averaged over panels within month then months.",
+  "prediction": "Retain teaching only if >=0.25 vs every comparator pooled and >0 separately per output vs each, and taught sets differ from swapped on >=25% per output.",
+  "question": "Can receiving only target-specific distance weights learned at other sites improve acquisition on unseen stations relative to equally free solo search?",
+  "reject": "Any miss rejects adopting this external weight vector at selection. Opposite target effects refute common usefulness here. Uncertainty may remain.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "site_weights.py"
+  ],
+  "rival": "12 local labels or geometry already suffice. A gain may come from generic good weights or a changed predictor, with no relevance to the requested output.",
+  "split": "UCI 501 alternate hours 1,7,14,19 never used in air_lessons or beijing_pairs. Complete TEMP DEWP WSPM PM10 NO2 SO2 O3 CO. Alphabetical sites 1-4 teacher month indices 0..11 since 2013-03 (4461 rows in station months >=45). 5-6 dev same months. 7-12 test months 12..35, no other months. Each recipient site-month sort by day/hour shuffle Random(f'relevance/{site}/{m}'), first two full blocks of 45 if available. First 12 labeled, next 9 candidates, last 24 targets. Two tasks O3 and CO, omit both as features.",
+  "stop": "On failure stop weight-based handoff for choosing examples. Success warrants testing reliability across environments before adoption.",
+  "unit": "Beijing calendar month with sites, 45-row panels and both outputs clustered. Equal panels per available month then equal months. Internal retrospective transfer."
+}
