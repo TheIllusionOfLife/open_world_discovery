@@ -13,7 +13,7 @@ import time
 from after_worlds import bench, plans, score
 from assay_advice import partition
 from decision_lab import codes
-from http.client import HTTPConnection, HTTPException
+from http.client import HTTPConnection, HTTPException, IncompleteRead
 from muse_session import request, MODELS
 import re
 from stage3 import Board, ORDERS
@@ -258,7 +258,8 @@ def summary(data):
 
 
 class StatusError(RuntimeError):
-    def __init__(self, status, payload):
+    def __init__(self, status, payload, *, incomplete=False):
+        self.incomplete = incomplete
         super().__init__(f"HTTP {status}")
         self.status, self.payload = status, payload
 
@@ -291,7 +292,10 @@ def api(port, path, body=None, limit=30):
             {"Content-Type": "application/json"},
         )
         response = conn.getresponse()
-        data = response.read()
+        try:
+            data = response.read()
+        except IncompleteRead as exc:
+            raise StatusError(response.status, exc.partial, incomplete=True) from exc
         if response.status != 200:
             raise StatusError(response.status, data)
         try:
@@ -334,6 +338,8 @@ class Record:
         if live and self.marker.exists():
             raise RuntimeError("unresolved inference attempt")
         self.prefix = path.read_bytes() if path.exists() else b""
+        if live and self.prefix and not self.prefix.endswith(b"\n"):
+            raise ValueError("unterminated JSONL entry")
         self.rows = [json.loads(s) for s in self.prefix.splitlines()]
         self.i = 0
         self.totals = {
@@ -387,7 +393,11 @@ class Record:
             info = dict(
                 raw=exc.payload.decode("utf-8", errors="surrogateescape"),
                 http_status=exc.status,
-                reason="malformed" if exc.status == 200 else f"http_{exc.status}",
+                reason="incomplete"
+                if exc.incomplete
+                else "malformed"
+                if exc.status == 200
+                else f"http_{exc.status}",
                 **usage(exc.payload),
             )
         except TimeoutError:
@@ -446,7 +456,7 @@ class Record:
             if r.get("http_status") != 500:
                 break
             total["http_500"] += 1
-            if r["raw"] or r["elapsed"] >= 900:
+            if r["reason"] != "http_500" or r["raw"] or r["elapsed"] >= 900:
                 break
         raw = r["raw"].strip()
         if raw.startswith('"') and raw.endswith('"'):
