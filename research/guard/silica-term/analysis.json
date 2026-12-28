@@ -2,12 +2,12 @@
   "outcome": "negative",
   "observation": "Twenty unseen references. Both formulas clear all mean floors, with raw gains 2.449/2.391 MPa and cement gains 0.167/0.207. Each beats cement in 9 of 20. Removing 10.1007/s41062-021-00714-7 makes cement gains -0.00652/+0.01186. The joint rule requires positive deletion gains in both.",
   "alternative": "Simple cement substitution removes most of the loss. Neither SF specificity nor material causation follows from an observational gain. Rescaling alone loses.",
-  "update": "Reject stable superiority of this learned correction. Retain accounting for missing binder mass as a useful predictive candidate. One failure suffices under the conjunctive rule.",
-  "next": "Can a model receiving other publications' error contrasts choose a better simple representation of missing binder on independent references after examples are withdrawn?",
-  "counterfactual": "Had all deletion gains been positive, investigate proposal of the numerical adjustment. The observed sign reversal favors testing evidence-guided selection among simpler alternatives.",
+  "update": "Reject learned correction. Adopt no learned coefficient. End the entire coefficient and binder comparator study.",
+  "next": "Close this regression question. Independently ask whether a recipient model learns to identify a relevant variable in unseen tasks after receiving informative versus misassigned peer demonstrations. Compare agent decisions with examples removed, no coefficient comparison.",
+  "counterfactual": "Had removal of any reference preserved both signs we would retain the coefficient. Instead retire it regardless of future model experiments.",
   "cost": "One coefficient shared across frozen A and B trained on 16 references (117 recipes). Same budget for scale. Mass grouping needs no fitting. 154 evaluation recipes in 20 references, no test observations for fitting.",
   "limits": "New SF-varying population, cannot explain errors on SF-free #414. Shared training and unknown reference dependencies. No evidence of language-model learning or physical effects.",
-  "credit": "A tested falsification of coefficient superiority, zero support for deployment.",
+  "credit": "One resolved negative result. All formula controls and influence diagnostics are included here.",
   "evidence": "evidence/silica_term.json",
-  "review_response": "Agreed. The hypothesis failed exactly as stated by the reviewer. summary.passed=false and negative decision enforce the frozen stop. We withdraw the coefficient and explicitly favor the free comparator for any follow-up. Review whether the rejection itself is reproducible, not whether the treatment won. No retuning, extra split or positive credit."
+  "review_response": "Agreed. The hypothesis failed exactly as stated by the reviewer. summary.passed=false and negative decision enforce the frozen stop. We withdraw the coefficient and explicitly favor the free comparator for any follow-up. Review whether the rejection itself is reproducible, not whether the treatment won. No retuning, extra split or positive credit. The weak next step has been replaced. Stop all comparisons of the coefficient and its alternatives. A future recipient experiment must isolate information content in agent decisions with counterbalanced messages on separate cases. It cannot rescue this regression."
 }
