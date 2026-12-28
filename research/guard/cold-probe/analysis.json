@@ -8,5 +8,6 @@
   "cost": "1964 complete source profiles, 695 dev, 2623 deployment cases with two equal-cost binned readings each. 5246 operational readings per arm. Seven raw levels used for retrospective scoring and four more for complete-case screening. Reassignment and best-in-hindsight are unavailable to the decision maker.",
   "limits": "Four selected stations, two correlated years. Other hours previously used. Earlier discarded block 2024-25 at 00 UTC halted on incomplete coverage, is excluded, and receives no credit. Development task selection, complete-case bias and dependence limit transfer. No claims about LLM acquisition, individualized teaching or a physical tropopause.",
   "credit": "Durre et al., NOAA NCEI IGRA v2. Codex designed this algorithmic test following #298, #381, #402 and #406. Advisory review suggested paired reversals and attainable reassignment gains.",
-  "evidence": "evidence/cold_probe.json"
+  "evidence": "evidence/cold_probe.json",
+  "review_response": "The hindsight failure falsifies the strong claim of advantage over every site-fixed pair on these data. It is a deliberately privileged reference for that claim, not an estimate of a deployable competitor. Even if its advantage comes entirely from in-sample selection, the claim of practical transfer fails independently against the deployable source fixed rule (+.03179 < .05 and only 2/4 wins). Neither difference diagnoses the cause. Site heterogeneity motivates a new question but is not evidence for decoder failure."
 }
