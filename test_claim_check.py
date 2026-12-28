@@ -65,3 +65,11 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "claim_check.json").read_text().strip())
+
+
+class InvalidResponse(unittest.TestCase):
+    def test_one_invalid_only_reports_missing(self):
+        answers = iter([True] * 95 + [None] + [False] * 96)
+        actual = m.run(lambda *_: next(answers))
+        self.assertEqual(actual, dict(summary=dict(passed=None, missing=1)))
+        self.assertIsNone(next(answers, None))
