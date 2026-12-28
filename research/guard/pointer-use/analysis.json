@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Using #422 self-written notes only and new counts, peer filtered solves 10/36 vs shared-pointer full 4, joint 4, filtered solo 6, filtered wrong 5. All five prespecified floors met. Lookup ceilings peer/solo/wrong 16/10/6. Filtered peer wins vs full by history 5/1/6 and vs solo 5/1/6. No missing calls.",
+  "alternative": "Gains could depend on vocabulary and simpler prompts. Peer/solo/wrong filtered scores by vocabulary are 6/2/0 then 4/4/5. All peer gains over solo arise in the first vocabulary. Individual correct choices peer filtered 26/72 vs 16 solo and 11 wrong.",
+  "update": "Accept the narrow filtered execution hypothesis on these stored histories. Two-stage filtering unlocks some usable information despite low absolute performance. The advantage of receiving correct peer traces is fragile across vocabulary. No general learning claim.",
+  "next": "The frozen floors passed. Test acquisition on genuinely new histories with new vocabularies and independently assigned mappings before attempting broader transfer.",
+  "counterfactual": "Failing versus full would retire isolation. Failing versus solo or wrong would give no case for testing teaching under the retained execution method.",
+  "cost": "756 valid requests across 450 unique prompts. Lookup shared 108 plus 216 per policy. Staged all-note cost 324 calls vs 216 joint. Inputs and outputs respectively 17100/1296 filtered with lookup, 21420/1296 full with lookup, 22176/1296 joint. All reuse 36 original note calls.",
+  "limits": "Exploratory simulation with reused histories, repeated prompt content and changed count scale. Peer notes can encode a finite lookup. Neither generalization to new histories nor personalized Stage 3 is established.",
+  "credit": "Codex isolated a learner-chosen record after #422 using its archived Gemma notes. The model makes both choices. No teacher or ground truth enters inference after practice.",
+  "evidence": "evidence/pointer_use.json"
+}
