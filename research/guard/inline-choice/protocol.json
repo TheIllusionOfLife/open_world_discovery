@@ -1,0 +1,31 @@
+{
+  "alternatives": "Code counterbalancing alone diagnoses dependence but does not require the measurement to change when the outcome relation reverses. Directly giving decision losses could bypass scientific computation. Compare a local binding cue under both table changes and identical protected layouts.",
+  "basis": "Stop attributing instability to an advice-specific 01 preference. Does removing the arbitrary code translation itself recover sensitivity to the scientific evidence?",
+  "budget": "gemma_horizon.Record with same pinned Gemma 26B nonthinking, budget 32, 0.22.1, legal enum, seed, timeout and empty-500 policy. Exactly 96 decisions for first choices. Same rule as #416 throughout. No reuse of model context or second calls. Offline enumerate all trees.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_inline_choice"
+  ],
+  "control": "h.View first prompt for end-only lookup. Inline arm prints L[code] M[code] N[code] instead of L M N above the same data. Same final menu, enum, task and general rule. Layout one codes 00,01,10 by displayed column, layout two cyclic 01,10,00. No row rotation. Loop panels i then layouts v then original/altered t. End-only first iff i+v+t even. A constant semantic index, position, or code has zero complete across-target reversals. Report blind cyclic position shift by one, and uniform independent theoretical expectation.",
+  "discrimination": "Only the header gains a copy of the output labels. Increased all-pair correctness would distinguish evidence use from code consistency. This changes prompt length and tests a concrete decision aid, not a latent representation or retained learning.",
+  "key": "inline_choice",
+  "kind": "hypothesis",
+  "metric": "For each arm count both members correct per layout and all four first actions optimal per panel. Primary gain in complete reversals over 24 paired layouts. Also net number of optimal first actions of 48, change even when wrong, W/L/T at panel level, separate empirical and synthetic choices, score with oracle second. Even an always-right half plus always-wrong half has zero complete reversals.",
+  "prediction": "Inline should solve both halves in >=8/24 layouts, improve this count by >=4 over end-only, gain >=4 of 48 optimal first choices, and solve both layouts of >=3/12 panels. Perfect vs fixed gives 24 vs 0 complete reversals and 48 vs 16 correct actions. All floors attainable. Independent random gives 24/9 expected complete reversals.",
+  "question": "If the allowed response code is printed directly above its measurement column, does Gemma correctly reverse the measurement when only two outcome bits exchange? Test evidence sensitivity after removing the need to look up an arbitrary code.",
+  "reject": "Reject selective recovery if any floor fails. Invalid on any trial means inconclusive with missing counts only. No conditioning on success or alternate mappings.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "inline_choice.py"
+  ],
+  "rival": "Simpler lookup might raise apparent consistency without tracking changed evidence. Constant position and fixed-code policies cannot solve both halves. Blind switching flips choices without finding both optima.",
+  "split": "code_rotation.available white from 228, disjoint starts from #416/#417 and inherited exclusion. On each eligible panel take first lexicographic pair i<j of opposite targets for which exchanging them gives a different unique best first and best-worst start gap one of 12 (optimize second branches). First 12 successes. Design-only verified starts 240 264 288 300 324 336 348 360 396 408 420 432. No confirmation data. First order the original best, altered best and remaining column according to the six lexicographic role-to-position permutations repeated twice.",
+  "stop": "If recovery fails, retire presentation-only remedies and ask if the learner can evaluate evidence for a specified experiment before asking it to plan. Keep the main personal advice trial closed.",
+  "unit": "12 distinct white-wine panels. Paired original and deliberately altered table and two encodings per panel. No independent samples from repeated views. Synthetic counterfactual only, never treat altered targets as observed."
+}
