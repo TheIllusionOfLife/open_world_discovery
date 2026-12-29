@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Instruction 24/24, expanded description 23/24, terse 14/24. Both directions correct in 12,11,2 pairs respectively. Expected 63.333%, 62.500%, 55.417%. Mirrored instruction 43.333%.",
+  "alternative": "Description alone virtually saturated the task. Its 1620 reduction units leave at most 60, below 180 required. Expansion clarifies what to select. This experiment cannot isolate grammatical force, compare representations without correct notes, or demonstrate unaided learning.",
+  "update": "Reject the extra 2.5 pp for imperative over explanation: even the perfect instruction gains just 0.833 pp. Retain the secondary observation that both expanded renderings outperform a bare note by over 7 pp in this pipeline. No evidence that commands are necessary.",
+  "next": "Does the same explicit rendering make a superseded convention harder to reject when new private observations show that the correct direction has reversed?",
+  "counterfactual": "Had both failed we would investigate sorting. Strong use of expanded private notes now creates a measurable possibility of harmful persistence; evaluate it before treating the success as useful after change.",
+  "cost": "72 valid Gemma4:26b trials, 4032 inputs and 294 outputs. One measured choice each. Mirrored reuse is retrospective.",
+  "limits": "Correct #442 notes only, 12 laboratory codes. Specific wording and lengths confounded. Confirmatory advantage fails despite useful reuse. No adaptive teaching claim.",
+  "credit": "Codex after #443. Initial action without anchoring, no teacher present, same recorded notes with three renderings.",
+  "evidence": "evidence/note_force.json"
+}

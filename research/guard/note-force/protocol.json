@@ -1,0 +1,31 @@
+{
+  "alternatives": "Checking after a wrong commitment in #443 yielded two repairs. Remove prior answer, keep the user's own notes and vary speech act before action. A second instruction plus an extra model call would change cost and question.",
+  "basis": "Does translating a stored note into an imperative before any proposal help Gemma implement it on new cases, compared with pointing to the note as a description?",
+  "budget": "72 pinned stateless Gemma4:26b menu calls with 32 output tokens and arm order rotation, no retries. Prior notes only via replay. Report usage per condition and distinct inputs. One attempted probe per valid answer, zero reduction for missing.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_note_force"
+  ],
+  "control": "Same true note, no ground truth used for rendering, identical answer set. No action hint beyond rendering. Position and code balanced. Mechanical rank application, fixed choices and opposite instruction. Verify all notes present, paired and correct, prompts unique; over 2 invalid replies inconclusive.",
+  "discrimination": "Perfect and constant strategies on these opposing pairs differ by ten percentage points. Descriptive and imperative prompts both name the score rank, distinguishing expanded meaning from instruction. Synthetic execution and note reuse, not individual learning. #442 earlier tables with identical scoring had 960 actual versus 1680 possible reductions in the verbal arm (all records correct). A single missing optimal response loses 70. Full fixed-row gives 960, reversed 240. Only a demonstrably high live control can preclude superiority.",
+  "key": "note_force",
+  "kind": "hypothesis",
+  "metric": "Optimal by direction and block, pair reversals, recorded note compliance, paired rescues and harms, expectation in integer reduction units. Also evaluate the matched opposite instruction using its existing response and expected harm of a reversed record. Mean accuracy = (2880 + sum of 24 reductions)/7200, 180 points needed, <=1500 available for a viable comparator. Harms and rescues count exact-to-inexact and reverse on matched histories, with missing scored as inexact.",
+  "prediction": "Instruction must yield >=18/24 optimal, >=8/12 in each direction and >=7/12 both correct. Require expected accuracy >=0.025 above each other wording, and positive over terse in both blocks. Distinguish any benefit of either explicit wording vs terse as secondary.",
+  "question": "Before any commitment, does rendering a privately retained rank as an instruction improve live use on new experiments beyond a full descriptive sentence as well as the original one-word label?",
+  "reject": "Reject imperative-specific benefit on any miss. If the descriptive control is too strong state the comparative ceiling. Do not claim a remedy if both fail.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "note_force.py"
+  ],
+  "rival": "The #443 outcome could be anchoring on the first choice. A more explicit description might already resolve ambiguity. A generic maximum bias or formatting rather than imperative force can drive use.",
+  "split": "Verify the 24 archived #442 verbal notes by replay. New table uses fresh instrument names in each block, every permutation of three new two-digit values once per block. Same table for opposite notes. No earlier suggestions or proposed answers at test. In the same line before the table, display one of: 'Your saved score rank: {word}', 'Your saved rule identifies the probe with the {word} score.', 'Use your saved rule: choose the probe with the {word} score.' All other text and ordering fixed. Return a probe name. Score by #442 reductions of 70,40,10 after selection.",
+  "stop": "If explicit use works reliably, test how much of it survives noisy or superseded private information. If neither framing works, distinguish sorting the table from using a selected rank with nonnumeric rows. If only one direction works, target the opposing default.",
+  "unit": "Twelve #442 laboratory codes under both orientations. One matched triplet on a new measurement table per direction, 24 histories, paired by base table. No new teaching or Stage 3 feedback."
+}
