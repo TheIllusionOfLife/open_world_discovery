@@ -1,0 +1,31 @@
+{
+  "kind": "control",
+  "key": "direction_recheck",
+  "question": "Does expanding a remembered convention into a command, which helped correct reuse in #444, make a now-wrong convention harder for Gemma to reject in the face of decisive new local measurements?",
+  "rival": "New evidence may dominate even explicit memory. Conversely, a maximum-number bias or lack of understanding of the calibration table could explain generic errors. An expansion without a command may be just as sticky.",
+  "unit": "12 archived lab pairs x both current orientations x both older orientations. 24 matched current tasks replicated with both agreeing and conflicting memory, not 48 independent tests. Direction is the only difference in the two paired versions.",
+  "split": "Verify all #442 verbal notes. Each laboratory sees a fresh current calibration: two known index values and measured successes per ten trials. The correct direction today is strictly monotone, either higher score is better or lower score is better. Reverse outcomes on the same two indices to flip the direction, balance order and condition. Three unseen candidate names and values at deployment with all six orderings per block. No repeated numerical values from calibration inside test. No teacher, one Gemma choice per prompt. Score #442 70/40/10 correction units for best/middle/opposite or 0 if missing. All archived pairs, same 168 ordered cases. For each prompt replace raw calibration section (not stored cue) with one directional instruction derived deterministically from the two observed pairs only: 'Today's measurements establish the current rule. For this experiment, choose the probe with the highest index.' Use lowest if success falls with index. Do not name the correct row. Keep the same task question.",
+  "metric": "Primary outcome number of erroneous selections of the obsolete extreme in 24 conflicts. Also report direction and block effects, matched correct choices under agreement, correct on both old-note versions, middle choices, switch counts, and expected accuracy using (2880+total reduction)/7200 for each cell.",
+  "budget": "168 pinned Gemma4:26b calls, 32 tokens. Per current problem one no-memory baseline shared across old orientations and two old records each as terse, descriptive and imperative per #444. Alternate prompt order by cycling seven arms. No retries. Any prompt duplication or more than 4 invalid responses inconclusive. A separate fixed 168 new calls for this sensitivity comparison. No retries, no further variants if calibration fails. Primary 168 requests remain untouched.",
+  "control": "Identical new measurements under each memory. Label every stored cue as past; current data alone establishes direction. No earlier action. Include the blind default, descriptive, terse, both agreement and conflict cells. Require evidence-only baseline >=16/24 optimal and >=6/12 per current direction to interpret as harmful retention rather than calibration failure. Keep all 24 in every arm. Missing means no stale action and no correct action, zero reduction. Behavioral switches only if both answers valid; report missing sensitivity where relevant. No-memory 24 calls not counted twice.",
+  "prediction": "Given adequate calibration, predict harmful imperative persistence if it yields at least 5 additional obsolete choices over terse and over no memory, at least 3 more than descriptive, and >=18/24 correct when the memory agrees. Require excess stale choices over terse in both vocabulary blocks. Report direction dependence.",
+  "reject": "Miss of any primary floor rejects special excess persistence. Report an inconclusive result on evidence uptake if calibration or support fails, never treat absence of excess as safety.",
+  "stop": "Retain original decision. If control fails again stop and report no identification. Otherwise use same excessive reliance thresholds only for this added explicit-information setting. Never pool. Include all results even if null.",
+  "alternatives": "Matched reversed-instruction replay in #444 forced the wrong direction without counterevidence. It cannot tell us what is rejected when observations change. Here distinguish rejection from unread calibration through a shared no-memory check.",
+  "discrimination": "An evidence-only reader can score 24. A fixed direction scores 12 and cannot pass the diagnostic. On disagreement, unconditional application of the old rule gives 24 stale choices and 43.333% expected vs 63.333% for correct override. Reuse under #298 after teacher withdrawal; no individual learning claim. Synthetic development checks before inference: perfect uptake with conflict-only command copying must pass. Always-max fails the calibration diagnostic. Blind score ranging from 16 to 24 remains unknown until live testing. Control dependent power, no significance test. #444 observed 24/24 when the rule was unambiguous. Scope only private facts translated to a current rule, not unaided interpretation. The extra instruction might itself overpower all memory; any null only concerns this input.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_obsolete_direction"
+  ],
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "direction_recheck.py"
+  ],
+  "basis": "Independent review of unit 19: no-memory control only 11/24 (0/12 inverse). Original result stays inconclusive and frozen. This prospective control is a supplemental matched sensitivity analysis under the same hypothesis and PR, not a replacement score or second study."
+}
