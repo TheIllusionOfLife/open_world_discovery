@@ -40,3 +40,12 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "tie_archive.json").read_text().strip())
+
+    def test_diagnostic(self):
+        rows = [
+            dict(target=target, tie=1, h=h, pay=dict(local=0, peer=1, history=h))
+            for target, h in [(5, 1), (5, 1), (6, 0), (6, 0)]
+        ]
+        x = m.diagnostic([dict(cases=rows)])
+        self.assertEqual(x["within"], 0)
+        self.assertEqual(x["static"], 0)
