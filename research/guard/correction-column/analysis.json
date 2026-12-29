@@ -1,13 +1,13 @@
 {
   "outcome": "negative",
   "observation": "All 72 valid. Correct column 12/24 optimal and 80.708%, formula 12/24 and 80.694%, moved 8/24 and 79.931%. Moving the maximum in every display changed just 6/24 actions; only 3/24 tracked the maximum under both presentations.",
-  "alternative": "Two decisions: primary column benefit failed, and separately the optional alert did not fire (10 < 12 follows and 0.764 < 1 pp loss). The latter cannot rule out smaller harm. No significance or equivalence test.",
-  "update": "Reject reliable use of correct values in this program: 12 optimal below 18, 3 conflicts below 8, gains 0.014 and 0.778 pp below 1.5. It is a failure against the agreed criteria. Do not rely on a peer score column alone.",
+  "alternative": "A correctly computed column alone cannot solve the observed decision errors. It eliminated no net errors. Blindly reading its maximum would solve every correct-column problem, yet only 3 choices tracked both maxima under relocation. This discrepancy supports checking how actions are selected.",
+  "update": "Negative finding. Reject the sufficiency of an external correction column for this Gemma selection task. Net optimal actions gained over formula: zero. Conflicts 3 of 12. The planned decision is to stop using the column alone. This is a behavioral result.",
   "next": "Investigate the unresolved score-to-action mapping failure at fixed arithmetic access. Does the selector know which operation to apply but fail to name the right row?",
-  "counterfactual": "A reliable gain would motivate preserving the calculation method. With accurate entries failing, keep the arithmetic fixed and change who binds scores to row names.",
+  "counterfactual": "Strong score uptake would motivate studying whether that procedure remains usable after withdrawal. The negative result instead selects the action-mapping branch of the stopping rule.",
   "cost": "72 valid pinned Gemma4:26b choices, 16680 input and 288 output tokens. Three external products per display in both column arms, one check per decision.",
-  "limits": "Prompted performance in four profiles. Repetitions across labels do not add subjects. Behavior does not identify internal cause or prove a lasting skill.",
+  "limits": "Study of explicit prompt reuse only. Four repeated numerical profiles with two vocabularies, not a causal study of internal representations. Separate warning criterion also not triggered (10/24 follows and loss 0.764 pp).",
   "credit": "Codex after #439. New score availability intervention in the #298 reuse branch.",
   "evidence": "evidence/correction_column.json",
-  "review_response": "The planned right vs moved intervention directly diagnoses column-to-action mapping. Shifting the maximum changed the indicated row in all 24 displays, yet only 6 actions switched, and only 3 followed the maximum in both versions. With values computed and shown correctly, 12 of 24 still missed the maximum. That rules out a lack of computed values as a sufficient explanation. It does not identify the internal computation. Pursue the action mapping as the frozen stop branch specifies."
+  "review_response": "The primary question concerns observed choice, not an internal cause. The 18/24 criterion is a rejection threshold. Falling below it is a conclusive negative decision for this tested interface. Added observed falsification of the sufficiency of precomputation, while limiting the inference about hidden causes. No shift of hypothesis, evidence, score or threshold."
 }
