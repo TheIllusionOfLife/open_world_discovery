@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Training selected peer on PM2.5 ties and local on NO2. Across 11 later periods on disjoint hours compact scores 71.170% vs rolling 71.165%, vs local 70.916% and peer 70.945%. 94 disputed cases, 29.655 expected ties, 10.431 changes from dynamic on ties. 24 unicast policy bits vs 94.",
+  "alternative": "Fresh recommendations remain in both arms. Withdrawal of the ranking update might not matter if nominations alone already do enough. Calendar and sites overlap previous data. Dynamic and compact each win four periods.",
+  "update": "Retained two-bit convention passes the narrow accuracy and policy-message floors after stopping updates. Benefit over fixed tie rules across both targets. No superiority over rolling claimed, no evidence yet after all external nominations cease.",
+  "next": "Test whether the recipient still needs fresh external nominations after retaining the convention. Compare current, stale and absent nominees under unchanged local verification, measuring what each contributes on new conditions.",
+  "counterfactual": "Losing to a fixed fallback would have ended support for a stable convention. Here retaining a small code works; the more costly recurring nomination remains a potential explanation.",
+  "cost": "Fit 86 cases. Evaluation 264, 376 audit labels/752 candidate bits and 28788 future decisions. Rolling history 946099 row references, policy payloads 24 vs 94 bits plus 528 common nominations bits. No model calls.",
+  "limits": "Clock holdout with shared years and stations, development influenced by #430. Transfer of an aggregate decision convention by algorithm. No full withdrawal or independent personal learning.",
+  "credit": "Codex designed forward clock shift and explicit code accounting following #430 post hoc mix reversal. Pinned UCI 501, same licensed source with new endpoint selection.",
+  "evidence": "evidence/two_bit_prior.json"
+}
