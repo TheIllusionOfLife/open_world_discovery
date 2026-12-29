@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "180 valid Gemma choices. Baseline measured 12/12 and 10/12, above floors. Always 72/72 optimal; gate 70, presence 68, never 55. Gate differs from always on two measured reversals: two losses, zero wins. Exact gains against always -90, never 810 and presence 90 per 21600.",
+  "alternative": "All 24 measured reversals give identical actions for gate and presence. The two losses were specifically versus always, while agreement accounts for +90 vs presence. The always ceiling is a real limitation: unlike #445, an old instruction caused no measurable damage on this grid.",
+  "update": "Negative finding: abandon the proposed selective retrieval test on these data. No gain in either reversal block. Most of the advantage over forgetting (720 of 810 units) is from using available memory during a measurement gap, which does not require testing for conflict.",
+  "next": "Stop at the target. Independent validation would have to separate wording changes from new tables to explain why the earlier observed risk disappeared.",
+  "counterfactual": "Selective recall was motivated by #445. Had it prevented costly reversals in both blocks with a benefit beyond simpler rules, independent validation would follow. Instead we found a concrete failure to reproduce that harm on new data and stop the series.",
+  "cost": "180 distinct live Gemma4:26b cells, 17034 input and 752 output tokens. Each policy uses one stored response for each of 72 simulated decisions and one probe per case. Gate discloses 48, presence 24. Missing-data drift is a sensitivity analysis.",
+  "limits": "Selection rule has interpreted private measurements and initially correct notes. Twelve tables; no learning without a note. Stable missing state is an assumption, not a measured drift rate. No recommendation to trust conflicting commands.",
+  "credit": "Codex after #445. Same personal notes, fresh numerical and naming grid. The rule for the current evidence is computed outside the model.",
+  "evidence": "evidence/selective_recall.json",
+  "review_response": "I agree the hypothesis is falsified as stated. This is a completed negative finding. Always-recall achieved the empirical ceiling, whereas selecting when to recall lost two measurements. The total gain vs never is a property of having any usable memory for missing readings, not proof of added value for the selective test. Separate comparisons and integer checks in the report retain the rejection."
+}
