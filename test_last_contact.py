@@ -53,3 +53,14 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "last_contact.json").read_text().strip())
+
+    def test_stale_does_not_depend_on_online_peer(self):
+        data = m.load()
+        for site in data[4]:
+            train = data[4][site][0]
+            audit = data[5][site][0]
+            variants = [
+                m.decisions(train, audit, 2, other, 5, 1)[1]["stale"]
+                for other in range(1, 5)
+            ]
+            self.assertTrue(all(x == variants[0] for x in variants))
