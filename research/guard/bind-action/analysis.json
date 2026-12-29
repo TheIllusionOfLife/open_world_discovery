@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "Both interfaces were tested on each convention with 48 valid replies. Prevented (saved): named 12, operation 6. Remaining (left): named 10, operation 11. Pooled 22 vs 17. Two rescues and seven harms. Later named-rank 62.083%, operation 57.5%.",
+  "alternative": "The named arm exceeds 19, leaving only two possible extra hits and 1.25 pp room against its retained rank. That ceiling prevents the full advantage, but the operation arm independently fails the absolute accuracy goals. It chose lowest 17 times.",
+  "update": "Negative finding. Discard the operation menu in this pipeline. It hurts reuse on balance by 4.583 pp and independently fails the per-convention accuracy requirement on prevented errors. Reuse effects differ: -10 pp for prevented and +0.833 pp for remaining. No individual learning claim.",
+  "next": "Can a recipient infer the ordering convention from concrete examples rather than verbal definitions and preserve it under ambiguous score names after the peer leaves?",
+  "counterfactual": "If operation had worked in both directions, we would test if the peer supplied necessary information. The observed directional error calls for replacing the semantic cue with a demonstration and testing reversed conventions.",
+  "cost": "48 valid Gemma4:26b requests, 4752 input and 230 output tokens. One choice per request. Six unseen executions per retained decision, no model at deployment.",
+  "limits": "Live comparator ceiling. Descriptive symmetry variants only. Score ranges reveal a possible shortcut. Reuse by program, no proof of personal retention or binding alone.",
+  "credit": "Codex after #440. Clean score-only tables and owner-independent action execution.",
+  "evidence": "evidence/bind_action.json",
+  "review_response": "All 48 decisions were observed, with no missing values, two balanced conventions, and a verified negative outcome. Saved and left are the two score conventions, not response arms. Name and op are paired under both. Within saved: 12 vs 6, within left: 10 vs 11. This refutes the absolute and comparative criteria. The live ceiling is explicitly disclosed and cannot explain an operation count of six for saved."
+}
