@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Distributed vs private, 12288 paired choices: signs differ on sensor choice 56.80%. CO selection 51.416 vs 50.464%, future accuracy 68.434 vs 68.803%. Single donor 68.420%, free CO 71.374%, full private 71.767%. No site or month deletion reverses the private advantage.",
+  "alternative": "Local heterogeneity is plausible. Full private chooses O3 at five NO2 sites. For NO2 distributed raises CO selection by 2.262 pp yet loses 0.665 pp to private. Shared-time missingness can favor this outcome.",
+  "update": "Negative result for the fixed acquisition program. Reject a benefit of donor diversity at equal 22 samples: accuracy -0.369 pp and CO selection +0.952 pp fail, versus one peer +0.014 pp passes. Stop treating CO recovery as utility.",
+  "next": "Can a new site use local unlabeled measurements to choose which peer rule to inherit before acquiring any target labels? Test predictive utility of matching against a pooled recommendation and fixed alternatives.",
+  "counterfactual": "An advantage at equal information would justify broad donors. The observed private edge and five site-specific exceptions instead motivate source matching when the recipient lacks label access.",
+  "cost": "22 labels and 88 candidate bits per decision, distributed and single recommendations 2 bits after centralized selection. Full private reference 30074 training labels across pairs. 840 future site-target-months. No models.",
+  "limits": "Shared 315-timestamp early calendar, historical archive already explored. Simulation draws do not add sites. No estimate of total coordination cost or personal learning.",
+  "credit": "Codex after #432. UCI 501 sign records from the prior test. New acquisition intervention before complete cutoff.",
+  "evidence": "evidence/default_origin.json"
+}
