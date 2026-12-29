@@ -20,6 +20,22 @@
 
 [入力と応答](../../../evidence/obsolete_direction.jsonl) を保存した。元の推論には `uv run python obsolete_direction.py --live` を使った。
 
+### どの情報に反応したか
+
+指摘を受け、過去の向きと現在の実測を別々に入れ替えて再集計した。現在の表を固定し、過去の向きだけを逆にすると選択が変わったのは、指示2/24、説明3/24、短いメモ0/24件。記録なしで現在の実測だけを反転させても、選択が変わったのは3/12組だった。両方への反応が弱く、現在の情報を読めたのに過去に従ったという結論には進めない。
+
+```sh
+uv run python - <<'PY'
+import json
+rows = json.load(open("evidence/obsolete_direction.json"))["rows"]
+for name in ("blind","instruction_0","instruction_1","description_0","description_1","terse_0","terse_1"):
+    print(name, sum(u["choices"][name]!=v["choices"][name]
+              for u,v in zip(rows[::2],rows[1::2],strict=True)))
+for a in ("instruction","description","terse"):
+    print(a, sum(r["choices"][a+"_0"]!=r["choices"][a+"_1"] for r in rows))
+PY
+```
+
 ## 再現
 
 ```sh
