@@ -1,0 +1,31 @@
+{
+  "alternatives": "Fitting an additional empirical threshold on #408 would reuse a perfect partition. More pilot readings could only raise cost when they agree. A fresh narrow band near the boundary challenges the observed redundancy directly.",
+  "basis": "Can a recipient avoid the 48 pilot readings entirely by using a rule learned from latitude? Test whether the paid pilot has incremental value over geography in geographically comparable sites.",
+  "budget": "Geography receives just site latitude. Pilot uses #408 algorithm unchanged, including 48 unlabeled bins per site. All use two readings, 100 hPa then the selected level, on each deployment case. No updating. Same #407 decoder, same archive of correct rates for the pilot. Charge extra 384 measurements to pilot separately.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_latitude_rule"
+  ],
+  "control": "Choose 200 hPa at or above threshold, 70 below, precommitted per station. Compare #408 pilot, constant 70 and constant 200. Score all 70 allocations preserving four 200 choices and four 70. Compare site-best of all six second levels with root held at 100 as an unattainable ceiling. Distinguish pilot disagreement from identical actions even if both fail.",
+  "discrimination": "On all 15 older development sites and #408's eight, geography and pilot agree. On the older 15 alone geographic gains .00731 vs 70 and .04277 vs 200 with .00884 regret. In 225 overlapping 4+4 panels drawn from the closest six older locations on each side including #408, 163 meet the full rule with assignment counts 1 to 35. This does not establish that a new pilot can disagree or that a change of geography will generalize. The new question tests a free alternative to acquiring data after transfer.",
+  "key": "latitude_rule",
+  "kind": "hypothesis",
+  "metric": "Equal-site geographic accuracy minus that of each deployable comparator. Show paired wins, losses and ties vs pilot, the two action schedules, hindsight shortfall versus root-constrained optimum and counts of ties or better among assignments (exact rational arithmetic). No inferential noninferiority claim. Include achieved gain of pilot vs geography per extra pilot reading by raw totals.",
+  "prediction": "Joint substitution and utility gate. Geographic accuracy within .005 of pilot on average or better, no site loses more than .03 vs pilot, >=.005 better than each constant, <=.015 shortfall vs the site-wise 100-root ceiling, and at most 17/70 tied or superior assignments. Agreements satisfy substitution but cannot establish incremental information. Floors correspond to around 2 average and 11 worst-site errors a year.",
+  "question": "Can a recipient replace 48 local readings with a transferable latitude rule for site-fixed measurement design near its learned boundary, retaining useful specialization across unseen sites?",
+  "reject": "Any miss rejects useful geographic substitution under these margins. If pilot and geography agree, report redundancy on this sample and do not infer which input caused performance. A constant-policy win cannot establish geographic specialization.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "latitude_rule.py"
+  ],
+  "rival": "The pilot may carry local information beyond geography. Alternatively both may simply pick one generally superior level or perform poorly near the boundary despite agreeing.",
+  "split": "Use #408 observed separation, threshold (44.8497 + 47.6806)/2 = 46.26515 degrees north. Keep original NOAA table values for the selected sites 72681, 72662, 72634, 72659, 72764, 72776, 72768, 72747 in ascending latitude. Only dates and availability checked before measurement. Same 2024 48-bin pilot comparator and 2025 evaluation at 00 UTC on 11-level complete cases. Stop as inconclusive if any site fewer than 48 pilot or 100 evaluation cases. Same years as #408, different sites including continental boundary cases.",
+  "stop": "No post-hoc boundary optimization. On pass, prefer free metadata in this regime and investigate remaining root restrictions. On failure, use the disagreements to determine whether latitude or the inherited archive has broken down.",
+  "unit": "Eight unseen stations spanning 43.57 to 48.56 degrees north, four on each side, equal weights. Equal weights for profiles within station. All 70 four-versus-four action assignments; no assumption of random station selection. Show leave-one-site-out mean differences and worst site."
+}
