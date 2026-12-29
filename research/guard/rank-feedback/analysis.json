@@ -8,5 +8,6 @@
   "cost": "72 valid Gemma4:26b replies, 6264 input and 288 output tokens, 72 final measurements. Private consistency computed without ground truth using #442's 24 recorded verbal cases.",
   "limits": "Previously observed histories with correct notes only. This measures post-contact revision, not how often correct notes occur. Binary check and visible note may imply an answer; no personal learning or unassisted inference claim.",
   "credit": "Codex after #442 failure of live use, under #298 with Stage 3 held.",
-  "evidence": "evidence/rank_feedback.json"
+  "evidence": "evidence/rank_feedback.json",
+  "review_response": "Fixed missing revision switch diagnostics with a regression reproducing the original bug. A missing revision still scores zero correction, but has no observed action to compare. No measured revisions were missing. Replay is byte-identical; the result is unchanged."
 }
