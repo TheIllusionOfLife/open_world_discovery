@@ -7,6 +7,7 @@
   "counterfactual": "Agreement without predictive advantage would motivate transport across time. If both improved, extra date costs would matter. Neither gain reached its floor, but frequent ties leave a distinct unresolved decision.",
   "cost": "444 target, 888 candidate bits on disputed cases in either arm. Full retrospective screening 10984 target, 21968 candidate bits, 38382 deployment predictions. No model calls.",
   "limits": "Same Beijing archive as #383, retrospective complete-day mask, descriptive temporal blocks. Effects concern grouped votes, not a unique cause of clustering or autonomous learning.",
-  "credit": "Codex matched slot inclusion using a circular schedule after #428. No prior sensor selection work tested the dependence of four votes with all inclusion probabilities held identical.",
-  "evidence": "evidence/spread_days.json"
+  "credit": "The prior result tested which single time slot to book, varying inclusion probabilities across times in one residential day. Only the prospective next question mentioned dispersion. Here for the first time we test a nonlinear grouping effect with equal inclusion at each time on Beijing station data. Four consultations across dates versus one date.",
+  "evidence": "evidence/spread_days.json",
+  "review_response": "Checked the two frozen protocols and actual scores. #428 question was prospective peak-hour booking, not dispersion. Its actions all pick ONE contiguous 6-bit time slot in the same day of room measurements. Its last_decision.next was an untested question prompted by the 165 versus 94.43 result. #429 first manipulates cross-date grouping and peer/local decisions under identical marginals. No split, intervention or observation reused from #428. Neither claim implies the other."
 }
