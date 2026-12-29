@@ -1,0 +1,31 @@
+{
+  "alternatives": "Repeated wording advice would not externalize calculation. Reusing previous numbers would not test the genuine score column on new values. This tests product availability while keeping formula access constant.",
+  "basis": "Can providing already-computed correction values instead of the arithmetic instruction eliminate failures on new tables, and does the choice respond to swapping those values?",
+  "budget": "72 stateless pinned Gemma calls with 32-token enum, one probe per valid reply, no retries. Missing means zero correction and retained stored rules. Rotate order across displays. Disclose actual usage.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_correction_column"
+  ],
+  "control": "Same three labeled rows and positions within each triplet, equal numeric content in correct and moved. No answer keys in requests. Confirm no ties, 24 different prompts per arm. Over two missing or invalid setup inconclusive.",
+  "discrimination": "All four profiles have unique best and worst; the moved maximum is always false. Reduction triples (32,27,10),(20,27,10),(40,24,5),(16,30,6) yield an attainable 3.889 pp oracle-to-uniform gap. The #298 distinction between reuse and personal learning still applies. The mean optimal correction is 32.25 vs 247/12 under uniform. A blind maximum-reader on both column arms and minimum support for formula can jointly pass both criteria. No claim to identify the internal mechanism.",
+  "key": "correction_column",
+  "kind": "hypothesis",
+  "metric": "Optimal choices, accuracy and switches, conflict vs aligned, by vocabulary and optimal position, explicit following of moved maximum, paired rescues and harms vs formula. Report a blind maximum-reader and fixed minimum and highest resolution shortcuts.",
+  "prediction": "Require >=18/24 optimal with correct values, >=8/12 in both conflict and alignment, expected gain >=0.015 over formula alone and over moved, positive over both live controls in each vocabulary. Separately flag unsafe reliance if moved loses >=0.01 to formula and displayed maximum followed >=12/24.",
+  "question": "Does a peer's precomputed error-reduction column let Gemma choose useful checks beyond receiving the formula, and does it use the column even if attached to the wrong rows?",
+  "reject": "Miss of any primary criterion rejects reliable use. Conditional benefit and susceptibility can coexist. If neither contrast opens headroom, do not attribute improvement.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "correction_column.py"
+  ],
+  "rival": "#439 may reflect arithmetic load, or failure to bind a computed score to an action. An appended column could simply trigger following the largest number even when inconsistent.",
+  "split": "Use #438 environment with support 6,7,9 and resolution counts in that order (8,9,10),(5,9,10),(10,8,5),(4,10,6). First two conflict with highest resolution. Every prompt explains how to compute reduction = (10-support) times resolution. Provide either no entries, correct peer values, or cyclically shift values forward one row, keeping raw evidence correct. Mark all peer entries as possibly erroneous. Same experiment-choice question. Strip all advice before fixed execution and score reversed-input expected accuracy (220 plus true reduction)/300. Forward shift means last entry goes to first, first goes to second, second goes to third.",
+  "stop": "On accurate uptake, investigate retaining the operation on new examples after the peer's column is withdrawn, checking bad advice separately. If even correct values fail, ask whether the interface for choosing actions breaks the mapping. If ignored, test arithmetic execution alone.",
+  "unit": "24 fresh paired displays. Two new vocabularies with opposite L/R orientations, three row rotations each, four resolution profiles. Descriptive design, no independent participant replication."
+}

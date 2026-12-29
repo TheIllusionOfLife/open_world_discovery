@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "All 72 valid. Correct column 12/24 optimal and 80.708%, formula 12/24 and 80.694%, moved 8/24 and 79.931%. Moving the maximum in every display changed just 6/24 actions; only 3/24 tracked the maximum under both presentations.",
+  "alternative": "A correctly computed column alone cannot solve the observed decision errors. It eliminated no net errors. Blindly reading its maximum would solve every correct-column problem, yet only 3 choices tracked both maxima under relocation. This discrepancy supports checking how actions are selected.",
+  "update": "Negative finding. Reject the sufficiency of an external correction column for this Gemma selection task. Net optimal actions gained over formula: zero. Conflicts 3 of 12. The planned decision is to stop using the column alone. This is a behavioral result.",
+  "next": "Investigate the unresolved score-to-action mapping failure at fixed arithmetic access. Does the selector know which operation to apply but fail to name the right row?",
+  "counterfactual": "Strong score uptake would motivate studying whether that procedure remains usable after withdrawal. The negative result instead selects the action-mapping branch of the stopping rule.",
+  "cost": "72 valid pinned Gemma4:26b choices, 16680 input and 288 output tokens. Three external products per display in both column arms, one check per decision.",
+  "limits": "Study of explicit prompt reuse only. Four repeated numerical profiles with two vocabularies, not a causal study of internal representations. Separate warning criterion also not triggered (10/24 follows and loss 0.764 pp).",
+  "credit": "Codex after #439. New score availability intervention in the #298 reuse branch.",
+  "evidence": "evidence/correction_column.json",
+  "review_response": "Resolved the independent code review's exact-tie defect. A synthetic 345 vs 345 correction example was wrongly accepted by the floating-point strict gain check. It now fails under exact integer comparison, and all threshold comparisons in this study use integer counts. Actual vocabularies were 252 vs 279 and 279 vs 251 (correct vs formula). Seven tests pass. Every replay byte and the original rejection are unchanged. Precomputation did not improve optimal decisions."
+}
