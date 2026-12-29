@@ -40,13 +40,21 @@ def nominate(rows, k):
 def case(site, k, local_rows, peer_rows, days, test):
     a = nominate(local_rows, k)
     b = nominate(peer_rows, k)
-    signs = [[(r[b] == r[k]) - (r[a] == r[k]) for r in day] for day in days]
-    full = int(sum(map(sum, signs)) > 0)
-    results = {
-        name: schedule(signs, name == "spread") for name in ("spread", "cluster")
-    }
-    if results["spread"]["info"] != results["cluster"]["info"]:
-        raise ValueError("different exposure")
+    if a == b:
+        # A single nomination implies structural zero margins, not observed ties.
+        full = 0
+        results = {
+            name: dict(wins=0, ties=len(days), info=0, margins=[0] * len(days))
+            for name in ("spread", "cluster")
+        }
+    else:
+        signs = [[(r[b] == r[k]) - (r[a] == r[k]) for r in day] for day in days]
+        full = int(sum(map(sum, signs)) > 0)
+        results = {
+            name: schedule(signs, name == "spread") for name in ("spread", "cluster")
+        }
+        if results["spread"]["info"] != results["cluster"]["info"]:
+            raise ValueError("different exposure")
     local, peer = [sum(x[j] == x[k] for x in test) for j in (a, b)]
     choices = {s: q["wins"] / len(days) for s, q in results.items()} | dict(
         local=0, peer=1, full=full, best=int(peer > local)
