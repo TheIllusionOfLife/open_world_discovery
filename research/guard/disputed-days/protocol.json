@@ -1,0 +1,31 @@
+{
+  "alternatives": "Simply adding verification days changes the budget. Sampling on correctness would leak the outcome. Before labels the donor can see only which forecasts differ. Contrast that selection with the same 12 labels on random days.",
+  "basis": "Stop relying on this uniformly sampled error history. To distinguish sparse information from nonpersistent effects, can selecting verification cases by prediction disagreement before revealing outcomes improve the later acceptance decision at equal label count relative to uniform verification?",
+  "budget": "Start with archived complete #407 profiles. For each 2025 day read three bins (100,70,50), compute two frozen forecasts (100+70 and 100+50). For proxy only allow the raw temperatures of the same three. Charge full three readings to both training arms. Select exactly 12 days per site for full seven-level truth (four additional values per label). Two bins per later decision. Separately state archive eligibility and offline replay costs. Enumerating outcomes offline does not allow training access to unselected labels.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_disputed_days"
+  ],
+  "control": "Uniform random 12 without replacement vs uniform 12 among forecast disagreements. If fewer than 12, take all disagreements and fill uniformly among agreements, which contribute zero to correctness differences. Adopt the summer change to 50 instead of 70 if more selected truths favor it than oppose it, ties decline. Compare both defaults and a free-label baseline maximizing total 2025 wins using the coldest of measured 100,70,50 in that order as proxy label. All 2025 real outcomes are a hindsight training diagnostic only. Preserve shared decoder.",
+  "discrimination": "Only 26 of #411's 216 routine verifications changed correctness. Exploratory budgets 3,6,9,12,18,36. Twelve gives +.01325 vs uniform on six earlier 12 UTC sites and +.00557 on nine 00 UTC locations, smallest tested clearing .005 both. Proxy is nearly tied or superior in development, a serious challenge for recommendation. Different sites and 00 UTC launch times. This tests an algorithmic teaching intervention after withdrawal, not LLM learning. Preflight follow-up on the two existing samples: informative exposure ratios 4.193 and 3.113 and exact gains .013251 and .005572 clear both primary criteria. Omission ranges .00387-.01590 and .00447-.00627. Five of six and six of nine have positive expected gain, rest tie. Retrospective maximum gain against proxy is .00602 at six but zero at nine, so adoption may be impossible. Do not change the thresholds. Adoption is separate from primary effect at equal label cost.",
+  "key": "disputed_days",
+  "kind": "hypothesis",
+  "metric": "Integrate accept probabilities exactly via multivariate hypergeometric counts of wins, losses and ties. Expected deployment accuracy and site gains over uniform, always, never and proxy. Report disagreement frequency, expected informative labels, best decision with later truth, and mean improvement lost if the teacher cannot identify disagreement. Practical gains and expected exposure conditional on these profiles, no inference over station draws.",
+  "prediction": "Primary hypothesis: disclosure selection by disagreement beats uniform by >=.005 expected accuracy and reveals at least twice as many expected helpful-or-harmful examples across ten sites. Require both. Separately recommend paying for labels only if primary passes and beats proxy and both defaults by >=.005 each. The latter are adoption checks, not extra experiments.",
+  "question": "At equal label cost, can a teacher improve a recipient's later unaided accept/refuse decision by selecting practice cases with conflicting forecasts before answers are revealed?",
+  "reject": "Reject the selective teaching effect if either primary bound fails. Use no more labels or alternate budgets on these held cases. More informative training alone is insufficient.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "disputed_days.py"
+  ],
+  "rival": "More correctable examples may be redundant or even misleading after seasonal drift. The labels could be unnecessary because the three screening readings already approximate which forecasts are right.",
+  "split": "#411 and old 00 UTC #408/409 sites for development. New 00 UTC summers June-August 2025 training and 2026 deployment for 91285,72201,72357,72597,72493,72694,72403,72528,72210,72518. All ten other southern archive stations without overlap with discarded #407 period. At least 16 complete cases in each month checked by dates only. Some shared days at different hours with previous studies. Frozen #407 decoder and #410 proposal. No contact after receiving verified practice.",
+  "stop": "On positive efficacy assess whether benefits survive the cheaper rival before advising purchase. On negative efficacy separate low deployment benefit from failure of the prior summer labels to predict later gains. No further optimization of this sampler.",
+  "unit": "Ten equally weighted stations. Eligible days equally weighted within station, one stochastic training decision per station. Exact expectation over training samples, not repeated draws as new observations. Report omit-one-site sensitivity."
+}

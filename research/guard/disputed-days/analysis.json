@@ -1,0 +1,16 @@
+{
+  "outcome": "positive",
+  "observation": "In 10 stations, 826 training days and 807 later cases, disagreement teaching raises expected informative examples from 14.59 to 51.66 out of 120 (3.54 times) and later accuracy from .70775 to .71632 (+.00857). Both primary gates pass. Gains over always and never .00611 and .03405. The label-free proxy scores .71663. Payment gate fails (-.00031 vs proxy).",
+  "alternative": "Six sites improve, two tie, two lose. Omission gains range .00562 to .01042. At 72518 the three-level proxy favors rejection by one while verified outcomes favor acceptance by one. At 91285 no training forecast differs. The 3-level proxy is competitive on average even though it can reverse decisions.",
+  "update": "Purchase rejected: versus the no-label proxy the selected cases lose .031 percentage points, missing the required +.5. Do not incur 480 additional readings. Within an already funded budget only, disagreement selection beats random sampling by .857 points and increases expected informative examples 3.54-fold. This is the sole primary contrast. There is no general adoption recommendation.",
+  "next": "Can a recipient identify when the cheap proxy would change the wrong decision and spend limited verification effort selectively, instead of buying labels everywhere?",
+  "counterfactual": "If exposure rose without accuracy, stop pursuing example selection and test persistence. If the proxy had lost by the specified margin, evaluate cost recovery. Its near tie makes targeting costly verification the issue.",
+  "cost": "Both arms use 2478 screening readings plus 480 for labels. Proxy saves 480. Offline training integration uses 632 beyond screening (4 x 158), including the values needed for any one draw on disputed days. Deployment decisions see 1614 values (2 x 807). Offline scoring and counterfactual evaluation use all 5649 values (7 x 807), 4035 above one policy. These are overlapping views of the same 7096 archived soundings, with 1787 summer profiles including 154 incomplete.",
+  "limits": "Earlier development selected 12 labels. Shared weather and previously studied locations at other dates/hours. Exact expectations over sampling remove Monte Carlo error only. This is algorithmic teaching, not an LLM learning comparison.",
+  "credit": "NOAA IGRA v2. Codex used #411's disagreement breakdown and #381's withdrawal criterion. Advisory emphasized the proxy ceiling and the two separate decisions.",
+  "evidence": "evidence/disputed_days.json",
+  "outcome_scope": "fixed-label selection versus uniform",
+  "adoption": "do not pay",
+  "review_response": "The protocol has a single fixed-label efficacy claim and a separate decision on spending. The outcome field codes only that primary hypothesis. The purchase decision fails. Both are now explicitly typed and checked against summary.passed and summary.pay, preserving the original negative practical decision, protocol, evidence and counterfactual.",
+  "offline_above_deployment": 4035
+}

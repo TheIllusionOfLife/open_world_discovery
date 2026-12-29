@@ -12,8 +12,8 @@ SHA = "266e8c222b70dccc1dbb44076eea407c5732683e894e20d58e2ac9f3bec1871b"
 FULL = (1 << len(P)) - 1
 
 
-def archive(folder, station):
-    # Mirror the 12 UTC year and standard-level filters in sounding_choice.profiles.
+def archive(folder, station, hour=12):
+    # Mirror the specified UTC hour, year and standard-level filters in sounding_choice.profiles.
     name = f"USM000{station}-data.txt"
     with ZipFile(folder / (name + ".zip")) as z, z.open(name) as f:
         while b := f.readline():
@@ -23,7 +23,7 @@ def archive(folder, station):
             if year > 2026:
                 break
             count = int(b[32:36])
-            if year < 2025 or int(b[24:26]) != 12:
+            if year < 2025 or int(b[24:26]) != hour:
                 for _ in range(count):
                     f.readline()
                 continue
