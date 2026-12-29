@@ -1,0 +1,31 @@
+{
+  "alternatives": "Raw arithmetic failed even with exact product column in #440. A maximum-only query would be trivial. Here reverse the scoring convention and separate selecting an operation from executing it.",
+  "basis": "Investigate the unresolved score-to-action mapping failure at fixed arithmetic access. Does the selector know which operation to apply but fail to name the right row?",
+  "budget": "48 pinned Gemma4:26b requests, same prompt stem, menus of three at 32 tokens, rotated type order. Six new cases per stored procedure, one attempted check per valid decision. No later model calls. Missing means no check.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_bind_action"
+  ],
+  "control": "Same problem, numbers and direction within pair. Use row's displayed rank as equally reusable memory for the concrete interface. Vary score meaning to reverse the best operation. No operation word in peer definition. Unique extrema and distinct prompts, more than one invalid reply means inconclusive.",
+  "discrimination": "An accurate operation plus controller scores 63.333% on new tasks vs fixed high or low 53.333%. Cyclic rotation prevents binding by row position. This tests an action interface and reuse after full withdrawal consistent with #298.",
+  "key": "bind_action",
+  "kind": "hypothesis",
+  "metric": "Optimal choices and expected immediate accuracy in both interfaces, paired rescues/harms, missing and position frequencies, by convention. Later controller accuracy over all histories and unseen permutations by retained operation; report reused rank of selected row, no check, fixed high, low, middle and oracle.",
+  "prediction": "Require stored operation >=19/24 optimal, >=9/12 for each meaning, and net at least 5 more optimal than naming. Later expected accuracy must beat both the reusable rank from the named row and all constants by >=0.025. Use exact integer totals.",
+  "question": "With exact peer scores in hand, can Gemma identify a reusable ordering operation even when it cannot bind the same advice to a row name? Does a saved operation help on different tables after complete withdrawal?",
+  "reject": "Reject this reusable interface benefit on any miss. Flag lack of comparative headroom if the direct baseline exceeds 19. Do not attribute scripted carryover to learning within the model.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "bind_action.py"
+  ],
+  "rival": "Consistently answering highest could mimic procedure competence if the score always meant gain. An explicit operation menu may instead simplify output without capturing the meaning of a score.",
+  "split": "With three possible probes, baseline 180 errors per 300 predictions across repeated identical conditions. One probe reduces that total by a known amount. In each history a peer defines the score as errors prevented or errors remaining after the experiment. Same objective, minimize final total errors. Display the correct numeric scores and ask once for a concrete row and separately for one of lowest, middle or highest. Use reduction triples (12,35,58),(19,32,45),(15,28,66),(21,42,53), rotated with different names per profile. Once saved, remove peer and training examples. Score controller on 6 new permutations of (10,40,70) per history with disjoint action names and exact local scores under the same convention. Score equals (120 + true reduction)/300.",
+  "stop": "If passed test whether the convention genuinely came from a peer or can be inferred privately under ambiguous coding. If only one meaning works investigate semantic defaults. If both interfaces solve this cleaner table, test interference from extraneous raw evidence. Keep Stage 3 closed.",
+  "unit": "12 templates, two score conventions each. Four distinct calibration profiles, each cyclically rotated three ways. Paired descriptive comparison; 24 acquisition histories. No individual trial."
+}
