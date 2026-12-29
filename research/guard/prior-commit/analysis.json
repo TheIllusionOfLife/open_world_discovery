@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "24 matched histories. Late wrong 6, repeat wrong 3, early wrong 6, solo 9. Late true 19 and repeat true 21. Blind exact 9, all 9 also solo correct. Of those 3 change to the suggested wrong field, all in one vocabulary. 240 valid responses to 181 prompts, no conflicting duplicates.",
+  "alternative": "Bad extraction is common but cannot alone explain three observed correct-to-wrong changes. Late ties early under equal exposure. Repetition, recency, and coupling of extraction and adoption are alternative explanations of the small gain over repeat.",
+  "update": "Reject the protective protocol. Late misses 16 and both improvement margins (3,0 vs 4 required), falls 3 below solo and improves in only two blocks. Correct commitments can be displaced. No general estimate from a single vocabulary.",
+  "next": "Stop relying on prior commitment alone. Test whether spending a limited verification budget on a prospective contradiction between a peer claim and the private candidate protects useful decisions better than unguided checking after withdrawal. Keep machine execution separate and personal trial closed.",
+  "counterfactual": "A pass would justify testing retention under genuine ambiguity. A severe lack of exact commitments would instead force a basic extraction test. Nine exact sets enable a specific diagnostic of lost correct decisions.",
+  "cost": "240 calls, 35712 inputs, 1387 outputs. Shared extractions. Per route 48 conceptual calls, 7104 inputs and 206/434/363 outputs for blind/right/wrong extraction respectively. No invalids or retries.",
+  "limits": "Synthetic, 4 vocabularies, history-level contrasts only. Singletons on all rows of results. Explicit policy, controlled hints and fixed execution. No weight change or personal transfer inference.",
+  "credit": "#426 found misleading selection without a prior commitment. This new matched timing intervention records whether the correct set was actually available before it was lost. Codex design, Gemma choices.",
+  "evidence": "evidence/prior_commit.json"
+}
