@@ -2,11 +2,12 @@
   "outcome": "negative",
   "observation": "Valid 72 unique choices. Model 35 optimal, both winning rows covered on 6/12 templates, no perfect template. Expected accuracy 80.50%, minimum support and maximum resolution each 82.22%. Product and best resolution among two weakest 83.83%.",
   "alternative": "All 13 deviations from maximum resolution changed a correct choice to an error. That association does not identify the heuristic used internally. Combined shortcuts can match the oracle here.",
-  "update": "Reject spontaneous adaptation in this pipeline. Gemma fell 1.722 pp below both leading one-feature rules, with 35/72 optimal against 54 required. Maximum resolution remains an important rival.",
-  "next": "Does explaining how to combine experimental resolution and expected error teach better allocation than a single cue or a matched generic reminder?",
+  "update": "Negative result. Reject flexible allocation by this selector (35/72). On all 24 problems requiring an override Gemma kept maximum resolution. On 13 of 48 requiring no override it changed the answer and lost. This specific failure calls for testing the missing combination rule.",
+  "next": "Can a peer's explicit rule for combining error and resolution correct failures precisely when the high-resolution option must be overridden, without spoiling cases where it is best?",
   "counterfactual": "Had live choices consistently beaten single cues we would examine unaided reuse. Their dominance motivates testing explicit procedural advice.",
   "cost": "72 Gemma4:26b requests, 12888 input and 288 output tokens, 72 checks. No evaluation queries.",
   "limits": "Two vocabularies and repeated structures; exact synthetic expected values. Not testing trained personal change or internal arithmetic.",
   "credit": "Codex after #437 support shortcut. Combined rank shortcuts suggested in prospective feasibility review.",
-  "evidence": "evidence/probe_yield.json"
+  "evidence": "evidence/probe_yield.json",
+  "review_response": "Localized the failure using the original evidence. Where maximum resolution points to the least, middle or most supported rule, Gemma follows it in 15/24, 20/24 and 24/24 respectively. The last 24 are exactly the cases requiring an override and none are rescued. This identifies a behavioral failure to override the attractive cue, without inferring internal calculations. The follow-up targets these conflict cases under the explicit-rule branch of the stopping rule."
 }

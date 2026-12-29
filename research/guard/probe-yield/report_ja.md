@@ -22,6 +22,20 @@
 
 [入力と応答](../../../evidence/probe_yield.jsonl) を保存した。元の推論には `uv run python probe_yield.py --live` を使った。
 
+### 見直しが必要な場面での挙動
+
+最高成功率の実験が、支持の少ない順に1・2・3番目の行にあった場合を分けた。Gemmaが最高成功率を採ったのは順に15/24、20/24、24/24件だった。3番目の場合だけは別の行へ変更する必要があるのに、24件全てで最高成功率を選んだ。したがって、変更が必要なときに変更しないことが具体的な失敗だった。この事後分析は新たな検証件数に加えていない。
+
+```sh
+uv run python - <<'PY'
+import json
+v = [r["actions"] for r in json.load(open("evidence/probe_yield.json"))["rows"]]
+for i in range(3):
+    rows = [a for a in v if a["rate2"] == a[f"support{i}"]]
+    print(i, len(rows), sum(a["model"] == a["rate2"] for a in rows))
+PY
+```
+
 ## 再現
 
 ```sh
