@@ -61,6 +61,24 @@ for co in (True, False):
 PY
 ```
 
+### 判定の検算
+
+結果ファイルの gain は各欄の方法を保存法から引いた値。stale 欄のゼロは自己比較であり、更新法との差は refresh 欄を使う。集計前の行からも以下で検算できる。
+
+```sh
+uv run python - <<'PY'
+import json
+from statistics import mean
+b = json.load(open("evidence/last_contact.json"))["blocks"]
+def diff(name):
+    return mean(mean(r["score"]["stale"] - r["score"][name]
+                     for r in period["rows"]) for period in b)
+assert [diff("refresh") >= -0.002, diff("local") >= 0.001,
+        diff("runner") >= 0.001, diff("co") >= 0.001,
+        diff("direct") > 0, diff("raw") > 0] == [True]*3 + [False]*3
+PY
+```
+
 ## 再現
 
 ```sh
