@@ -46,3 +46,24 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "obsolete_direction.json").read_text().strip()
         )
+
+    def test_explicit_calibration(self):
+        import direction_recheck as check
+
+        seen = set()
+        for g in m.design():
+            for arm in m.ORDER:
+                p = m.render_case(g, arm)
+                q = check.translate(p)
+                self.assertIn("with the " + g["d"] + " index.", q)
+                self.assertEqual(p.splitlines()[1], q.splitlines()[1])
+                self.assertEqual(p.splitlines()[-5:], q.splitlines()[-5:])
+                seen.add(q)
+        self.assertEqual(len(seen), 168)
+
+    def test_supplement_replay(self):
+        import direction_recheck as check
+
+        self.assertEqual(
+            check.render(), (m.ROOT / "direction_recheck.json").read_text().strip()
+        )
