@@ -1,0 +1,31 @@
+{
+  "alternatives": "#445 found eight costly changes with explicit counterevidence. Blanket forgetting avoids that risk but throws away demonstrations when data are absent. Test selective use against both extremes and the simpler presence rule. Explicit scoring-direction advice at test is private preprocessing, not a new example.",
+  "basis": "Can a private consistency safeguard protect current choices from a stale imperative while still preserving useful stored information when local measurements are absent?",
+  "budget": "12 x 3 x 5 = 180 unique pinned 32-token Gemma4:26b enum requests. Fixed seeded shuffled order, no retries, no hidden teacher. Each policy uses one response per simulated decision; report grid usage separately. Missing replies always score zero reduction. Over four invalid calls, any duplicate requests or missing accurate prior notes means inconclusive.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_selective_recall"
+  ],
+  "control": "Gate shows command except suppress when opposed by private direction. It cannot inspect truth, candidates or responses. Rivals: always command, never memory, always terse, hide whenever local data exist, and uniform one-third suppression (same expected disclosures). No-memory measured must be correct on >=16/24 distinct present prompts incl >=6/12 per direction. Explicit local direction available to every policy when measured. Report mechanical best rank given local evidence else note. No full unaided claim.",
+  "discrimination": "Historical controls: #445 explicit no-memory 23/24 vs stale command 15/24 and #444 stored command 24/24 vs fixed 12/24. Both extremes have plausible headroom. Perfect local and memory use can beat never by 3.33 pp in the specified state mix. Absence-state drift is deliberately varied, not inferred from this design. Fixed execution after contact under #298 and #362. Checked old development transitions. Write A and D for command minus never on agreement and absence, R for never minus command on reversal. #445 supplemental A=-90,0 per block, R=180,180. #444 missing-state proxy D=360 per block vs a direction-blind choice shared under opposite notes. Uniform is 2/3 always + 1/3 never, so gate minus uniform=(2R+A+D)/64800, positive whenever both main margins pass (not an independent criterion). The first plan review sign was incorrect. Development proxies imply 1.67 pp vs always, 2.92 vs never, -0.417 vs presence, feasible but not guaranteed. Ties when measured counted; use exact integer contrasts.",
+  "key": "selective_recall",
+  "kind": "hypothesis",
+  "metric": "Policy accuracy and optimal counts per state, per block gain, discordances, controlled disclosure counts and equal-rate suppression. Recompute expected utility with 25%, 50%, 100% hidden reversal in absent state on the same choices. Report maximum missing-state drift sustainable vs never and a deterministic private-policy reference. No independence assumptions about grid reuse. Define sustainable as nonnegative expected gain over never for the whole mix. Include presence comparison, reversal and missing-state transition counts and table contributions.",
+  "prediction": "Retain the conflict gate at zero hidden drift if it gains >=0.01 vs always, >=0.015 vs never, positive vs uniform suppression, and loses no more than 0.005 vs simple presence gating. Require improvement over always under measured reversal and over never when absent in both blocks. Do not claim conflict specificity unless strictly above presence by >=0.005.",
+  "question": "Can a recipient suppress a previously useful command only on conflict with local calibration, improving live choice over always or never retrieving the learned note while retaining its utility when measurements are absent?",
+  "reject": "Any primary miss rejects this selective recall policy for this population mix. Failed support means inconclusive. Report conditional benefit and harm even if it fails. Do not count deterministic replay or sensitivity checks separately.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "selective_recall.py"
+  ],
+  "rival": "Simply suppressing memory whenever measurements exist could suffice. We might only be selecting a stream with built-in correct labels. In unobserved regime changes a retained command could be harmful.",
+  "split": "After #442 verbal acquisition, verify stored notes from recorded inputs. New names, indices and rows; all six permutations per vocabulary. For each code collect a response grid: 3 levels of new local data (absent or two calibration pairs indicating higher/lower, converted explicitly by comparing index and outcome as in #445 supplement), by 5 memory texts (none, terse high, terse low, command high, command low using archived notes). New readings cannot be derived from the practice display. Keep all prompts distinct and no arm identity in visible text. Evaluate each policy by reusing the grid cell it would request. Hidden regime label used for scoring only. One probe choice per cell. After selection expected accuracy = (120 + reduction)/300 with reductions 70/40/10/0 for correct/middle/wrong extreme/invalid.",
+  "stop": "At the campaign target stop. If retained but indistinguishable from the simpler policy, prioritize the simpler rule for independent validation; if it fails, identify exposure to bad memory versus failure to exploit correct memory. Do not launch a personal pilot.",
+  "unit": "12 archived laboratory codes each with both prior directions and one unseen 3-probe table. Matched within-table evaluation over 24 prior histories. Three primary equally weighted states: present calibration agrees, present calibration reverses, unavailable calibration with stable rule. Synthetic policy test, not personal learning."
+}
