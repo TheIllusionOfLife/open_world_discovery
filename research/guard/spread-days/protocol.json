@@ -1,0 +1,31 @@
+{
+  "alternatives": "Booking only the richest slot as #428 changes both frequency of informative measurements and their dependence. Increasing labels changes cost. #383 taught example subsets and an adaptive policy, not whether within-day correlation prevents verifying an actual external recommendation at fixed marginals.",
+  "basis": "Test whether concentrating labels in a single correlated cluster causes the loss by comparing dispersed and contiguous placements at equal cost and controlled clock exposure. Separate vote fidelity from next-day usefulness.",
+  "budget": "Same first-month archive for both strategies. Four target and eight nominee bits per disputed decision, zero for identical nominees. Extra full retrospective audit cost 4n target and 8n candidate bits, reused for integration. Same number of checks but four calendar dates vs one. Future one nominee bit per valid target window. No model calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_spread_days"
+  ],
+  "control": "For n eligible dates, average exactly over all starts i. In the four clock slots j take day (i+floor(j*n/4)) mod n versus day i in all slots. Include one per slot either way. Donor only on strictly more hits, ties local. Full-month vote uses same complete dates. Compare local and donor alone, full vote, and best nominee in hindsight. Report vote ties, adoption, full vote vs later better, and equal marginals.",
+  "discrimination": "Each window is included exactly once across n starts in each arm. Any decision difference must come from joint grouping under nonlinear voting, not higher average exposure to contradictory signals. Different domain from #428, no causal comparison across datasets. Development yielded six disputed decisions and effects of both signs with nonzero changes in later accuracy.",
+  "key": "spread_days",
+  "kind": "hypothesis",
+  "metric": "Exact mean probabilities over starts. Primary change in agreement with full decision on disputes, and mean difference in next-month prediction fraction over all cases. Report round wins/losses/ties, leave-one-round-out range, by target, full-vote prediction comparison, expected differences, same-nominee dilution, and whether disagreement exposure stays identical.",
+  "prediction": "Spreading increases pooled full-vote agreement by >=.03 and mean deployment accuracy by >=.001. Both required. Operational recommendation additionally needs higher accuracy than each unconditional choice.",
+  "question": "At identical marginal inclusion probabilities, does spreading a recipient's four checks across distinct dates rather than clustering in one day better recover a full audit of another site's recommendation and improve predictions after withdrawal?",
+  "reject": "Reject joint benefit if either floor missed. Distinguish gain in sampling fidelity from drift. No disputes or no eligible round means inconclusive. Do not treat full-month vote as a future oracle.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "spread_days.py"
+  ],
+  "rival": "#428 enriched contradictions but the winner may drift after calibration. Dispersion might reproduce the monthly decision with fewer correlated errors yet not improve later accuracy. Contiguity could instead capture meaningful events, and both could default to local reuse.",
+  "split": "UCI archive air_lessons.DATA verified by air_lessons.load, March-May 2013 development only, then chronological triplets. Month 1 choose highest hit count of columns 1..4 (SO2 rise, O3 fall, DEWP rise, CO rise) predicting target rise (5 PM2.5 and 6 NO2), lowest index tie. Local uses this station, peer uses pooled other stations (all complete windows). Month 2 audit only dates with all four complete windows in original order, without inspecting bits for inclusion. Require >=8 such dates, >=1 valid window for local, peers and month 3. Report exclusions. No eligible site in any round means inconclusive. Month 3 all valid windows score retained nominee. Retrospective missing-mask availability assumed.",
+  "stop": "If fidelity improves but prediction does not, test directly whether the apparent validation winner persists across similar conditions. If fidelity fails, test whether the local-default tie decision systematically sacrifices peer wins using historical cross-site estimates rather than more samples. If both pass, test variable date costs. No personalized trial.",
+  "unit": "15 disjoint three-month rounds at the same 12 Beijing sites. Aggregate over both targets and eligible sites per round, then equal rounds. No independent site or day assumption. Audit fidelity among differing nominations pooled, retain all eligible cases for prediction."
+}
