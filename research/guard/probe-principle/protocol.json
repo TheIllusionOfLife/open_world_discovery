@@ -1,0 +1,31 @@
+{
+  "alternatives": "Earlier finite-name memory permits literal copying. Here no probe name survives practice. Unlike earlier highest-value or fixed routing tasks, success requires matching changed input coordinates to a stable experimental principle; mere rank extremes lack the mechanism.",
+  "basis": "Retire sparse marking. Test if a recipient trained with complete traces can generalize an operation to unseen record names rather than repeat a finite key.",
+  "budget": "route_memory.Session as in #422, no retries. Per history solo, peer and misleading each write one 128-token private note with no digits or example names, retain first 240 characters using route_memory.clean, also blank if any practice probe name as a whole word. Each note yields six independent 32-token selections in new contexts. Oracle and active-field-only diagnostic skip generation. 36 notes and 360 actions. Generate notes first, rotating solo,peer,misleading by i mod 3. Then actions in history, pair, version order, rotate solo,peer,misleading,oracle,field left by i+j+version mod 5. New tables supplied without measured results.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_probe_principle"
+  ],
+  "control": "Solo sees solved H1 tables. Peer adds only the effective probe name in every training menu, misleading adds the probe changing the next cyclic factor. Equal outcomes and note prompt. Only the model's own note remains, no teacher. Matched direct oracle note explicitly says to select the probe changing the active field. Record note mentions of the active field alone as surface diagnostic, no recoding of action results. Field-only diagnostic uses just the true factor word. A memory-free deterministic rule on displayed tables has exactly 24 hits, and cannot solve more than 12 pairs because the same menus require each of the three answers once over the hidden active fields.",
+  "discrimination": "Swapping the perturbation while preserving displayed names and baseline demands evidence-responsive decisions. Correct vs misleading marks test alignment. Oracle is a ceiling diagnostic, not an additional finding. This is a synthetic one-probe task, not discovery of an unrestricted natural law. Single factor retention and richer procedural acquisition are not identifiable from main scores alone.",
+  "key": "probe_principle",
+  "kind": "hypothesis",
+  "metric": "Both members correct per pair, out of 36. Individual choices of active factor out of 72, expected discrimination accuracy .5+.5*hits/72. Paired history W/L/T and gains by block. A fixed position solves zero pairs and 24/72 individual. Report oracle-note diagnostic separately. Any invalid decision counts as failure (no diagnostic credit), invalid notes blank. >5% of 36 notes or of 360 actions invalid means inconclusive.",
+  "prediction": "Peer >=18/36 complete reversals and >=5 more than solo and misleading, with improvement over solo in at least 3 of 4 blocks. Perfect variable-matching gets 36 vs fixed zero. Uniform independent selection expects four pairs. Thresholds descriptive.",
+  "question": "Do fully marked peer demonstrations help Gemma retain a variable-matching procedure and choose a diagnostic experimental perturbation when all probe names and settings are new, after examples and teacher are removed?",
+  "reject": "Reject acquisition benefit on any failure. Distinguish application failure when even the correct oracle note yields <18. Report failures even if the surface notes look adequate.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "probe_principle.py"
+  ],
+  "rival": "Successful examples can be solved privately, so redundant teacher marks may add nothing. Static choice preferences and failure to apply even a correct rule can prevent transfer. A peer mark may distract from measured responses.",
+  "split": "Block names (heat,load,speed), (tone,span,gain), (depth,width,height), (delay,angle,force). History i=0..11 uses block i//3 and hidden active field i mod 3. A menu shows baseline and three single-factor changes to a common starting vector. H0 gives no response; H1 gives response on exactly the active factor. On each future batch H0,H1 are equally likely. Effective choice yields perfect discrimination, other gives .5. Three practice menus known H1, all responses visible. Within each block use identical settings and probe assignments across all three active fields to block positional leakage. Random('principle/menu/'+str(block)) samples 36 distinct two-digit integers from 10..99. Take 3 baseline and 3 replacement values per menu in order, three practice then three test. Practice probes fox,ant,bee. Test triples (elm,oak,ash),(pond,lake,bay),(sun,moon,star). Per phase (practice,test) shuffle [0,1,2] once then rotate that assignment of field to probe left by j=0,1,2 for menu j. Counterfactual rotates all three vectors right one slot. Never reveal history, version or menu number. No training settings or probe labels occur at evaluation. All activation positions and swaps balanced across fields.",
+  "stop": "If peer advantage holds, test a distinct relation beyond one-factor changes. If even oracle notes fail, test whether execution by a fixed interpreter of a recipient-authored rule can realize value without manual repair. Do not open the personal trial.",
+  "unit": "12 matched synthetic histories, four distinct triples of factor names crossed with each of three active indices. Each has six new decisions in three paired counterfactual menus. History is the unit, not individual calls. The three activations share tables within a block, so also report block direction without IID inference."
+}

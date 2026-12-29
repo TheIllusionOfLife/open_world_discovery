@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "12 histories, 36 matched test pairs. Peer 3 pairs vs solo 1 vs misleading 0. Gains 2,3. Blocks improving 2. No missing responses. Separate diagnostic: each of the two explicit prompts gives Gemma 10 pairs and deterministic column comparison 36 pairs.",
+  "alternative": "Learning alone cannot be judged. Failure to use information remains a viable rival. A supplied sentence is a particular prompt, not a mathematical ceiling. With blinded matched inputs and actual peer notes an unrestricted lookup reader could distinguish at most 30 pairs. The threshold of 18 is between the memoryless bound 12 and this upper bound 30.",
+  "update": "Negative on observed assisted decisions: the specified mark intervention fails the required gain after withdrawal. Inconclusive about internal learning. End this intervention.",
+  "next": "Close this free-text route. Avoid personal trials. Separate recipient decisions from downstream execution in any subsequent study.",
+  "counterfactual": "Had peer cleared the preregistered floors with adequate controls we would pursue more complex relations. Instead the low correct-instruction score additionally rules out assuming reliable application.",
+  "cost": "36 self-authored notes plus 360 actions. 396 successful requests on 366 distinct inputs. Solo/peer/misleading 84 each vs privileged controls 72 each. Inputs 11844/12078/12024/6984/6480. Outputs 694/703/694/288/288.",
+  "limits": "The intervention fails to deliver its promised practical gain. This is not a test of latent knowledge without execution, nor proof that learning is absent. Shared synthetic menus and model, descriptive thresholds.",
+  "credit": "Codex designed changed-variable matching after #424 rather than literal cue transfer. Gemma wrote all main notes. Separate from earlier rank-based relay tasks.",
+  "evidence": "evidence/probe_principle.json",
+  "review_response": "The learning objection is valid for a latent-mechanism claim, so that question remains explicitly unresolved. The empirical utility prediction requires at least 18 successful reversals, gains of five against both controls, and positive direction in three blocks. It failed each condition. The independent literal reader confirms complete solvability with the privileged text. All 396 calls are valid. No thresholds changed. Invalid-decision regression corrected."
+}
