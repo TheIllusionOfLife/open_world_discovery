@@ -141,9 +141,36 @@ def summarize(blocks):
     )
 
 
+def diagnostic(blocks):
+    """Post hoc. Same tie mass by target and period, plus a fitted static shortcut."""
+    if any(not b["cases"] for b in blocks):
+        return None
+    within = []
+    static = []
+    for b in blocks:
+        cuts = {
+            k: rates([x for x in b["cases"] if x["target"] == k])[1] for k in (5, 6)
+        }
+
+        def compare(x):
+            p = x["pay"]
+            return (
+                p["history"] - p["local"] - cuts[x["target"]] * (p["peer"] - p["local"])
+            )
+
+        within.append(mean(map(compare, b["cases"])))
+        static.append(
+            mean(
+                x["pay"]["history"] - x["pay"]["peer" if x["target"] == 5 else "local"]
+                for x in b["cases"]
+            )
+        )
+    return dict(within=mean(within), static=mean(static), rounds=within)
+
+
 def run():
     blocks = study(range(13, 44, 3))
-    return dict(summary=summarize(blocks), blocks=blocks)
+    return dict(summary=summarize(blocks), blocks=blocks, posthoc=diagnostic(blocks))
 
 
 def render():
