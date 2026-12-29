@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Formula only 12/24 optimal, correct column also 12/24, shifted 8/24. Correct 80.708%, formula 80.694%, shifted 79.931%. Under correct products Gemma gets only 3/12 conflicts but 9/12 aligned. All prompts unique and valid.",
+  "alternative": "Even when products are correct, the correct experiment may not be selected. The answer could be sensitive to action and row identity. Moved maximum followed 10/24; this misses the warning threshold but does not establish robustness.",
+  "update": "Reject providing products alone as a fix in this prompted pipeline. Accurate scores gained just 0.014 pp over the formula, losing two conflicts and rescuing two alignments. Arithmetic workload cannot be the only barrier here.",
+  "next": "Can a recipient choose and retain a general mapping from a computed score to a diagnostic action, instead of binding a row name anew for each display? Test on new problems after removing all peer entries.",
+  "counterfactual": "A reliable gain would motivate preserving the calculation method. With accurate entries failing, keep the arithmetic fixed and change who binds scores to row names.",
+  "cost": "72 valid pinned Gemma4:26b choices, 16680 input and 288 output tokens. Three external products per display in both column arms, one check per decision.",
+  "limits": "Prompted performance in four profiles. Repetitions across labels do not add subjects. Behavior does not identify internal cause or prove a lasting skill.",
+  "credit": "Codex after #439. New score availability intervention in the #298 reuse branch.",
+  "evidence": "evidence/correction_column.json"
+}
