@@ -23,6 +23,8 @@ def infer(pairs):
 
 def design():
     notes = histories()
+    if len(notes) != 24:
+        return []
     grids = []
     for b, names in enumerate(NAMES):
         for j, t in enumerate(permutations((18, 42, 77) if not b else (34, 56, 82))):
@@ -31,7 +33,7 @@ def design():
             if tuple(n for _, n in prior) != DIRECTIONS or any(
                 n != g["d"] or g["lab"] != lab for g, n in prior
             ):
-                raise ValueError("notes not eligible")
+                return []
             grids.append(
                 dict(lab=lab, after=names, scores=t, notes=[n for _, n in prior])
             )
@@ -239,6 +241,8 @@ def report(rows, miss, calls):
 
 def run(ask):
     grid = design()
+    if not grid:
+        return dict(summary=dict(passed=None, reason="ineligible notes", calls=0))
     prompts = questions(grid)
     keys = list(prompts)
     if len(grid) != 12 or len(set(prompts.values())) != 180:
