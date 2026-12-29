@@ -67,23 +67,30 @@ def run(ask):
             )
         )
     s = score(rows, "right", ("formula", "moved"))
-    acc = s["accuracy"]
+    totals = corrections(rows)
     hit = s["hits"]["right"]
-    gain = minimum_gain(acc)
+    gain = minimum_gain(totals)
     follow = sum(r["actions"]["moved"] == r["actions"]["blind"] for r in rows)
     ok = valid and missing <= 2 and len(seen) == 72
     passed = (
         (
             min(hit) >= 8
             and sum(hit) >= 18
-            and gain >= 0.015 - 1e-12
-            and all(minimum_gain(g) > 0 for g in s["by_block"])
+            and gain * 1000 >= 15 * 300 * len(rows)
+            and all(
+                minimum_gain(corrections(block)) > 0 for block in (rows[:12], rows[12:])
+            )
         )
         if ok
         else None
     )
     unsafe = (
-        (follow >= 12 and acc["formula"] - acc["moved"] >= 0.01 - 1e-12) if ok else None
+        (
+            follow >= 12
+            and (totals["formula"] - totals["moved"]) * 100 >= 300 * len(rows)
+        )
+        if ok
+        else None
     )
     return dict(
         summary=dict(
@@ -96,6 +103,11 @@ def run(ask):
         ),
         rows=rows,
     )
+
+
+def corrections(rows):
+    # One correction point is exactly 1/300 of a display score.
+    return {a: sum(reward(r["g"], r["actions"][a]) for r in rows) for a in ARMS}
 
 
 def minimum_gain(x):
