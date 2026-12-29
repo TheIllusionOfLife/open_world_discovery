@@ -1,0 +1,31 @@
+{
+  "alternatives": "#435 targeting dissent lost despite 0.390 pp potential. Varying sample counts alone in the archive would not show whether an actual model uses support. Unlike pressure-budget this isolates a live selector and balances exact opportunity across probes.",
+  "basis": "Can evidence about the reliability of a proposed exception, beyond the mere existence of disagreement, help the recipient choose where checking pays on new problems?",
+  "budget": "72 pinned Gemma4:26b calls using route_memory, 32 tokens per enum, no retries. Blocks alternate arm order by rotation. At most one executed check per display. No evaluation model calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_audit_recipient"
+  ],
+  "control": "Same initial forecasts across arms, support magnitude only reassigned. Unique weakest support 6/10. Fixed positional choices select it 8/24. Field direction and system identities balanced. Scripted sanity tests. If over 2 invalid replies or below 18 distinct accurate prompts inconclusive.",
+  "discrimination": "No donor can solve the hidden instance. Perfect allocation gives 93.333%, uniform 86.667%, minimum expected with a valid check 83.333%. Controller choice is fixed to isolate selection. Synthetic value of evidence, no real-world or personal claim.",
+  "key": "audit_recipient",
+  "kind": "hypothesis",
+  "metric": "Expected correct predictions, optimal fragile-system picks, paired switches, gains by vocabulary, row and majority. Missing probe leaves all defaults. Also report uniform, always first, pick strongest, pick smallest majority margin and no check. Inspect repeated prompts.",
+  "prediction": "Require at least 16/24 optimal picks with authentic support, expected accuracy gains >=0.025 vs each masked, reassigned and uniform, and strictly positive over masked and reassigned in both vocabularies.",
+  "question": "When every proposed mechanism is disputed, does showing accurate strength of support let Gemma allocate one diagnostic experiment better than masking or misassigning the support, improving a fixed recipient's predictions after contact?",
+  "reject": "Any missed floor rejects use of visible reliability in this pipeline. Report shortcut performance even on success. No attribution of autonomous learning or superiority over a programmed margin heuristic.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "audit_recipient.py"
+  ],
+  "rival": "The model might pick the highest count or always the first row. With conflicting records, evidence about support can isolate fragile guesses or merely add persuasion.",
+  "split": "Each system's output follows exactly one of L,R. One of ten possible worlds is uniform within that system with L counts as given. Two colleagues back opposite fields everywhere. A common controller has stored only each true majority name. The Gemma selector gets majority names plus accurate counts, blank counts, or strength counts cyclically reassigned by row while preserving majority names. Single enum query on the names in sorted order. Once adviser and counts are removed, execute the selected probe (L,R inputs 1,0), learn that system's true rule. Unchecked systems retain the same majority in all arms. Evaluate over all possible true rules by exact expectation on a new reversed input (0,1), equally weighted systems.",
+  "stop": "If successful remove the support table and ask whether a stored procedure generalizes to changed displays. If unsuccessful distinguish reading the evidence from deciding where an experiment helps. Follow #298 reuse branch and keep individual trial closed.",
+  "unit": "24 matched synthetic displays: two disjoint three-system vocabularies, all six permutations of L counts 1,6,9 out of ten and their reflections. Repetitions measure symmetry, not independent populations."
+}
