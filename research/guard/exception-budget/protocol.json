@@ -1,0 +1,31 @@
+{
+  "alternatives": "#434 found four beneficial and three harmful dissents. Spending on all sites confounds location with label count. Comparing with free copying would not identify allocation value.",
+  "basis": "Can selectively verifying a synchronized donor's exceptions with a small number of local labels preserve useful deviations from the pooled rule while rejecting costly ones?",
+  "budget": "105 labels, 15 in each of 7 local sites. Paired retrospective computation across all sites uses all available verification disagreements to integrate randomness, disclose total and predictor screens. Two initial rule bits per site. No models.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_exception_budget"
+  ],
+  "control": "Same seven-site cap as uniform subset and reverse (all five non-dissent plus two random dissent). On any selected site, including non-dissent, both possible proxies evaluated. No verification pooled and direct copy, all-site 180 labels, hindsight subset. At least 15 complete disagreements in every site, 7 dissent sites and future scores in every site, else inconclusive.",
+  "discrimination": "This intervenes on which recipients get validation rather than which mentor to copy. Each has 248 to 362 eligible checks in development. CO and O3 refer to changes over the same measurement interval as NO2, not advance forecasting. No individual trial.",
+  "key": "exception_budget",
+  "kind": "hypothesis",
+  "metric": "Expected future accuracy exact hypergeometric averaging of 15-label decisions. Delta vs each rival, site effects, delete-one-site paired sensitivity without retargeting. Fraction of 792 subsets tying or beating targeted allocation, correction and harm against direct copy. Hindsight best seven-site spend with same noisy audit.",
+  "prediction": "Evidence for targeting requires expected gain >=0.001 versus uniform subset, strictly above reverse, copy and pooled as well as upper rank fraction <=0.20. Descriptive. Report headroom under fixed noisy audit.",
+  "question": "Is a synchronized peer's dissent useful for allocating scarce private verification even though copying it failed? Does spending the same label budget at dissenting recipients beat uninformed recipient choice and both unaudited policies?",
+  "reject": "Any missed floor rejects this allocation strategy. A failed opportunity bound limits attribution to location choice separately from verification quality.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "exception_budget.py"
+  ],
+  "rival": "Dissent can highlight risky local conditions but also omit the best opportunities. Testing any seven sites or keeping the pooled rule may suffice.",
+  "split": "Recompute frozen peer_sync.choose on months 0..12. Seven dissenting sites. After communication ends use months 13..18 as local verification archive, knowing availability but not labels. At a selected site take 15 uniformly sampled complete CO/O3 disagreements without replacement, keep the majority correct proxy. Otherwise pooled. Score chosen sensor on complete 4h triples in months 19..47. No feedback. Equal site weights, equal months within each.",
+  "stop": "If successful try a recipient who has to infer which observations to check. If noisy validation itself prevents improvements, test whether the labels represent the deployment conditions. Otherwise seek alternative signals of where checking pays.",
+  "unit": "12 fixed recipient sites in the prior peer_sync archive, site mean of monthly NO2 proxy accuracy after withdrawal. Reuse of previously aggregated outcomes is exploratory."
+}
