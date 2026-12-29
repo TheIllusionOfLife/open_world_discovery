@@ -26,6 +26,23 @@ Gemma4:26bへの72件は全て有効。各条件24回、入力は正しい積・
 
 主判定と警戒条件は別々に設定した。主判定は正しい表での12件が18件に届かず、上積みも+0.014と+0.778ポイントで、両方とも+1.5未満だったため棄却。警戒条件はずれた表を使った場合だけの補助判定で、非該当だった。等価性や統計的有意性の検定は行っていない。
 
+### 行と行動の対応を再確認した
+
+積をずらすと表示最大の行は全24件で移動する。それでも実際の選択が変わったのは6件だった。両方の表で表示最大に追随したのは3件だけ。正しい積を提示した12件の誤りを「計算結果が手に入らなかった」だけでは説明できない。正しい値をどう行動に結びつけるかが未解決である。
+
+```sh
+uv run python - <<'PY'
+import json
+from collections import Counter
+rows = json.load(open("evidence/correction_column.json"))["rows"]
+for arm in ("formula","right","moved"):
+    print(arm,Counter(tuple(r["actions"][arm]==r["actions"][b]
+        for b in ("oracle","blind")) for r in rows))
+print(Counter((a["right"]==a["oracle"],a["moved"]==a["blind"])
+    for r in rows if (a:=r["actions"])["right"]!=a["moved"]))
+PY
+```
+
 ## 再現
 
 ```sh
