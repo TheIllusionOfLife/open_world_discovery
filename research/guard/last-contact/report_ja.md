@@ -42,6 +42,25 @@ cmp runs/contact-rebuild.csv evidence/contact_air.csv
 
 保存した12局×8項目の96個を数えると83個がCO、13個がO3だった。確認も行うCO対照と最終選択が異なる割合は4.72%、確認せずCOだけを使う対照とは35.76%。CO対照は事前に指定しており、比較可能な別の行動を取った。推薦の多くを単純な方法で代用できるという競合説明が残る。
 
+### 更新法に勝った理由を分ける（レビュー後の追加分析）
+
+11期間を等しく重みづけしたまま、初期推薦がCOかどうかで全体差を分けた。COの908件では正答率72.902%で、CO確認法と同じ判断をする。この層だけで更新法に対する差のうち+0.401ポイント、自局首位との差のうち+1.730ポイントを占める。残る142件では正答率68.976%。更新法に対して全体に+0.069ポイント寄与するが、この層だけで比較しても、COを同じ手順で確認する方法に0.116ポイント負けた。確認なしのCOとの差も各層で−0.467、−0.169ポイント。したがって、更新を止めた後の強さの大半はCOを選び続けることで説明できる。これは同じ試行の内訳で、追加の独立試験ではない。
+
+```sh
+uv run python - <<'PY'
+import json
+blocks = json.load(open("evidence/last_contact.json"))["blocks"]
+for co in (True, False):
+    rows = [(r["score"], 1/len(blocks)/len(b["rows"])) for b in blocks
+            for r in b["rows"] if (r["old"] == 4) == co]
+    mass = sum(w for x,w in rows)
+    print(co, len(rows), mass, sum(x["stale"]*w for x,w in rows)/mass)
+    for arm in ("refresh", "co", "direct", "local"):
+        d = sum((x["stale"]-x[arm])*w for x,w in rows)
+        print(arm, d, d/mass)
+PY
+```
+
 ## 再現
 
 ```sh
