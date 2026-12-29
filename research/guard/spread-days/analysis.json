@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "Of 360 site-target cases 352 eligible, 111 disputes. With 165.09 expected informative checks either way, agreement with full audit 60.175% spread vs 59.907% clustered. Next-month gain 0.0152 points, 9 round wins 6 losses. Peer alone 70.988%, spread 70.745%.",
+  "alternative": "Spreading changed ties (35.13% to 31.66%) more than accuracy. Time drift also matters: the full winner did worse the next month in 36 disputes, better in 72, tied in 3.",
+  "update": "At fixed exposure changing the grouping fails both floors: +0.268 vs required 3 points of vote agreement, +0.015 vs required 0.1 prediction points. No operational recommendation for four dates.",
+  "next": "Stop calendar dispersion. Test whether earlier outcomes in other sites predict which nominee to keep specifically on tied local audits, against both fixed defaults without buying more checks.",
+  "counterfactual": "Agreement without predictive advantage would motivate transport across time. If both improved, extra date costs would matter. Neither gain reached its floor, but frequent ties leave a distinct unresolved decision.",
+  "cost": "444 target, 888 candidate bits on disputed cases in either arm. Full retrospective screening 10984 target, 21968 candidate bits, 38382 deployment predictions. No model calls.",
+  "limits": "Same Beijing archive as #383, retrospective complete-day mask, descriptive temporal blocks. Effects concern grouped votes, not a unique cause of clustering or autonomous learning.",
+  "credit": "The prior result tested which single time slot to book, varying inclusion probabilities across times in one residential day. Only the prospective next question mentioned dispersion. Here for the first time we test a nonlinear grouping effect with equal inclusion at each time on Beijing station data. Four consultations across dates versus one date.",
+  "evidence": "evidence/spread_days.json",
+  "review_response": "Checked the two frozen protocols and actual scores. #428 question was prospective peak-hour booking, not dispersion. Its actions all pick ONE contiguous 6-bit time slot in the same day of room measurements. Its last_decision.next was an untested question prompted by the 165 versus 94.43 result. #429 first manipulates cross-date grouping and peer/local decisions under identical marginals. No split, intervention or observation reused from #428. Neither claim implies the other."
+}
