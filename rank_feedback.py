@@ -47,6 +47,10 @@ def question(r, flag):
     )
 
 
+def switched(first, second):
+    return bool(first and second and first != second)
+
+
 def stats(rows, a):
     v = [r["values"][a] for r in rows]
     return dict(
@@ -61,8 +65,10 @@ def stats(rows, a):
         ),
         middle=v.count(40),
         pairs=sum(x == y == 70 for x, y in zip(v[::2], v[1::2], strict=True)),
-        changed=sum(r["choices"][a] != r["first"] for r in rows),
-        versus_check=sum(r["choices"][a] != r["choices"]["check"] for r in rows),
+        changed=sum(switched(r["choices"][a], r["first"]) for r in rows),
+        versus_check=sum(
+            switched(r["choices"][a], r["choices"]["check"]) for r in rows
+        ),
         blocks=[sum(v[:12]), sum(v[12:])],
     )
 
