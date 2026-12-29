@@ -1,0 +1,32 @@
+{
+  "alternatives": "More labels on actions failed to rescue the paired first-choice task. Giving action ranks would bypass judgment. Here internal tallying is contrasted to externally summarized evidence for the same prediction, with directionality broken in a third control.",
+  "basis": "Stop this display intervention. Determine whether the learner can evaluate evidence for a specified experiment without choosing a two-stage plan.",
+  "budget": "144 independent first responses from h.Record pinned Gemma4 26B 0.22.1 settings as #416. Two legal codes, 32 tokens, no second test. Teacher is a deterministic tally over the same 12 labels, no new measurements. No personal advice, retention, or held data. Any invalid inconclusive, report missing counts. No answer retries, same transport as #416.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_conditional_vote"
+  ],
+  "control": "Raw 12 binary measurement + target L/M rows versus a peer report of counts per measurement, and equal format report with 0 and 1 count rows misassigned. Each task sees exactly one source. View 0 original row order and L=00 M=01. View 1 reverse row order and L=01 M=00. Count rows in bit order then reverse for view 1. Same prediction request. For each panel then layout then bit rotate raw,counts,swapped left by (panel+layout+bit) mod 3. Score all on original labels.",
+  "design": "Checked from source without model calls. All 12 panels qualify, reference cut points come from a disjoint subset. Actual majority ceiling 188/288=65.28%, fixed code 144 due to mapping reversal, always L 142 and always M 146. Thus perfect grouped vs fixed code in both controls gains 44 over both, exceeding integer floors 15 and 29. Perfect grouped solves 12, fixed code zero. The risk of raw ceiling or low gains remains.",
+  "discrimination": "Correct reversals in both mappings require responses to depend on the observation. Equal-format corrupted summaries test whether the correct association matters. Nonidentical prompt lengths and fixed deterministic assistance preclude claims about retention.",
+  "key": "conditional_vote",
+  "kind": "hypothesis",
+  "metric": "Count panels with both bit-conditioned majorities correct in both layouts. Compute predictive utility by adding matching empirical class counts for the two predicted classes across the two result strata, denominator 288. Paired panel W/L/T, half results and errors under reversed count mapping. Fixed mapping solves six, constant class zero. Report exact raw, grouped, corrupted choices, ceilings and class frequency baselines.",
+  "prediction": "Grouped frequencies achieve all four decisions on >=9/12 panels, >=3 more than raw and >=5 percentage point utility advantage vs raw and >=10 vs misassigned. Achievable if grouped perfect and controls constant-class since measured ceiling exceeds 50% by more than 10 points. Report each failure and descriptive changes.",
+  "question": "Can a recipient use a peer's contingency table to reverse target predictions correctly when a specified measurement changes, even when the result-to-class direction and output-code assignment are counterbalanced?",
+  "reject": "Reject the joint recovery if any floor fails. Distinguish failure under good counts from absence of room over raw, and report whether reversed inputs elicit predicted inversions. No retuning.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "conditional_vote.py"
+  ],
+  "rival": "If even explicit frequencies are unusable, the bottleneck precedes multi-step planning. Constant class, global majority, fixed code, fixed result-to-class mapping, and reliance on row order may mimic isolated hits.",
+  "split": "assay_advice.partition white, first subset medians for 11 fields, second subset consecutive 12 from offsets 444 to 576 inclusive step 12 (unused in #416-418). First lexicographic ordered pair of distinct field indices in 0..10 with four nonzero cells, strict opposite conditional majorities. Recode the target per panel so the majority for result zero is L on even panels and M on odd, keep the relabeling for all conditions. No model output during feasibility. Abort on missing pair.",
+  "stop": "If counts help, ask whether the representation can be produced before withdrawing the peer. If counts remain unusable, stop attributing failure only to multi-step decisions. Keep full personal trial closed.",
+  "unit": "12 non-overlapping empirical white wine panels. Both measurement bits and two layouts are within panel. Measure exact accuracy against the finite empirical distribution, not future prevalence."
+}
