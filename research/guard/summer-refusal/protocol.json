@@ -1,0 +1,31 @@
+{
+  "alternatives": "Another season split cannot identify whether personal history matters. A site calibration offset from #406 targeted a different task and had negligible effect. Exchanging the decision after feedback holds both the underlying schedule and the total number of acceptances fixed.",
+  "basis": "Where a regional calendar hurts, can a recipient use its own past errors to decide when to decline changes more effectively than a recipient of another site's error history?",
+  "budget": "For each eligible 2025 site-month take sorted days at floor((2j+1)n/24), j=0..11. Score both proposed and default forecasts from the identical frozen #407 decoder. Keep one bit per recipient: accept if proposal has strictly more correct than default on 36 verification days. No audit outcomes or notes available at deployment beyond that bit. Two binned measurements per 2026 profile, no new feedback. Count the extra seven-level pilot cost and screen cost.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_summer_refusal"
+  ],
+  "control": "Use the actual bit, all five other bits separately averaged as wrong, pooled sign of all six signed totals, always follow, never follow. Enumerate every reallocation including ties. Report paired reversals, static gains by site and ceiling from best of follow and decline retrospectively at each site. Include 2024 00 UTC same-site 12 days/month prior decision as secondary context on availability of earlier records, no credit for this control.",
+  "discrimination": "In #410 the summer change has nearly zero mean vs static with both wins and losses. Earlier 00 UTC development examined 6,12,18 days per month. Twelve is the smallest tested budget passing all gates for the nine-site set and retained six. For the six, 3 acceptances, gains .01972 vs decline, .02305 vs follow, .02566 vs wrong, rank .05. That comparison uses earlier years at the same sites. Deployment in summer 2026 and 12 UTC decisions are unopened.",
+  "key": "summer_refusal",
+  "kind": "hypothesis",
+  "metric": "Accuracy gains over wrong, pooled, always, never. Assignment rank fraction tied or better using exact rational comparisons. Additional correct raw days per pilot reading versus both always and never. Report per-site benefit, leave one out, change in sign from pilot to deployment, and threshold attainability given observed decisions. Gate concerns efficacy before costs.",
+  "prediction": "At least .010 improvement against each of wrong, pooled, always and never and assignment fraction <=.20. Approximately one additional correct decision per fully observed summer. All required for efficacy. Do not recommend deployment without separate cost and historical information assessment.",
+  "question": "Can a recipient use one short personal history of observed errors to accept or refuse another site's summer measurement advice after contact ends, outperforming equally costly advice selected for other recipients?",
+  "reject": "Any miss rejects reliable benefit of recipient-specific acceptance for these summers. A constant bit or matched performance due solely to recommendation frequency fails. No adjustments after outcomes.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "summer_refusal.py"
+  ],
+  "rival": "Summer recommendations may transfer uniformly, or their apparent local value may reflect weather that does not persist. Then pooling feedback, ignoring it or exchanging histories may do as well.",
+  "split": "#410 southern calendar recommends switching from 70 to 50 in summer beside 100 hPa. All nine southern donor sites of #408/409 screened by date only at 12 UTC, six with >=12 eligible complete profiles every summer month of 2025 and 2026: 72206,72249,72317,72456,72649,72634. Excluded 72681,72662,72659 for missing months. 2025 real error history, 2026 frozen later outcomes. No overlap with #410 evaluation. These locations helped create the schedule at 00 UTC 2024. 2024-25 00 UTC used as exploratory development, not independent replication of local histories.",
+  "stop": "No tuning of this error-history threshold. A pass prompts examination of whether the cost can be recovered. A failure should prompt choosing a distinct cause of transfer failure based on sign stability and the ceiling.",
+  "unit": "Six stations equally weighted, June July August equally weighted per station, each eligible day weighted equally in month. Treat the six decisions as dependent. Exact all 720 permutations of audit decisions. Report omissions keeping comparator assignments intact."
+}
