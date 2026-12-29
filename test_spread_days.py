@@ -47,3 +47,17 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "spread_days.json").read_text().strip())
+
+    def test_unpaid(self):
+        from unittest.mock import patch
+
+        class Forbidden:
+            def __getitem__(self, k):
+                raise AssertionError("unpaid observation")
+
+        rows = [(0, 1, 0, 0, 0, 1, 1)] * 4
+        with patch.object(m, "schedule", side_effect=AssertionError("unpaid schedule")):
+            x = m.case("site", 5, rows, rows, [[Forbidden()] * 4] * 9, rows)
+        self.assertFalse(x["diff"])
+        self.assertEqual(x["scores"]["spread"], 1)
+        self.assertEqual(x["cluster"]["info"], 0)
