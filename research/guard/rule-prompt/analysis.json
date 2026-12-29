@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Explicit product instruction solved 2/12 conflicts and 5/12 aligned, matching solo counts. Generic 2 and 7. Expected 82.250%, 81.556% solo and 81.792% generic. Minimum 84.000%, maximum rate 83.333%.",
+  "alternative": "Solo matched maximum resolution only 13/24 here, so #438's exact pattern need not persist. Explicit selected the middle position 18 times, never first. Providing the formula does not ensure the row operation is executed.",
+  "update": "Negative result for prompt-only guidance. The rule rescues just two overrides against the maximum-rate baseline but spoils seven aligned choices. Reject giving only an explicit product instruction as a solution for this controller.",
+  "next": "Can providing already-computed correction values instead of the arithmetic instruction eliminate failures on new tables, and does the choice respond to swapping those values?",
+  "counterfactual": "Reliable procedural rescue would justify testing unaided retention. Failure even with the rule leaves action binding or computation as competing explanations.",
+  "cost": "72/72 valid Gemma4:26b, 14400 inputs, 288 outputs, 72 check attempts.",
+  "limits": "Four numerical profiles in two vocabularies. Prompt reuse only, no claim of enduring skill. Scores are expectations.",
+  "credit": "Codex after #438 with new tables, explicit and generic advice versus solo under #298.",
+  "evidence": "evidence/rule_prompt.json"
+}
