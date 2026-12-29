@@ -64,3 +64,22 @@ class Study(unittest.TestCase):
                 for other in range(1, 5)
             ]
             self.assertTrue(all(x == variants[0] for x in variants))
+
+    def test_decision_evidence(self):
+        stats = {
+            "stale": {"accuracy": 0.5},
+            "refresh": {"accuracy": 0.501},
+            "co": {"accuracy": 0.6},
+            "runner": {"accuracy": 0.36},
+            "direct": {"accuracy": 0.48},
+            "local": {"accuracy": 0.47},
+            "raw": {"accuracy": 0.5},
+        }
+        result = m.comparisons(stats)
+        self.assertTrue(result["refresh"]["met"])
+        self.assertEqual(result["co"]["higher_accuracy"], "co")
+        self.assertFalse(result["co"]["met"])
+        self.assertFalse(result["raw"]["met"])
+        self.assertEqual(result["raw"]["higher_accuracy"], "tie")
+        self.assertTrue(result["runner"]["met"])
+        self.assertEqual(result["runner"]["higher_accuracy"], "stale")
