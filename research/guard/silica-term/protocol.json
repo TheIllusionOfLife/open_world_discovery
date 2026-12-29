@@ -1,0 +1,31 @@
+{
+  "alternatives": "Contrast-based choice in #414 could miss shared error. Here a known unrepresented input varies in new papers. Published materials are observational so no causal claim or claim of durable individual learning.",
+  "basis": "Stop the two-query contrast selector under its prespecified failure rule. In a separate future test, assess whether a shared omitted effect limits both candidates. No new explanation or score is counted here.",
+  "budget": "Frozen A continue, B personal via mix_contrast.forecasts (three differing histories per archive, original UCI training), ignore SF for baseline. Train exactly one common scalar b on 117 dev labels by minimizing mean within-reference centered residual MSE averaged equally over both arms and references, feature SF/water. Add b*SF/water MPa to baseline, round correction at 1e-6 MPa. Zero target labels at prediction, offline 154. No new LLM calls or expression search.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_silica_term"
+  ],
+  "control": "Unmodified, add SF mass to cement before baseline prediction, and identical one-slope centered fit on each baseline prediction itself as the feature with shared coefficient. Use same dev/test for both arms. Distinguish cheap mass recovery from independently useful coefficient.",
+  "discrimination": "Large raw gains alone may come from restoring missing binder mass. Matched slopes test generic shrinkage, cement substitution tests a free physical grouping. Holding both formulas fixed separates adjustment transfer from selection.",
+  "key": "silica_term",
+  "kind": "hypothesis",
+  "metric": "Mean reference RMSE advantage over each comparator separately in both A and B. Practical floor 0.25 MPa vs unmodified, 0.10 vs each tougher competitor. Report all reference losses. Positive sign vs each comparator must survive removing any one test reference.",
+  "prediction": "Expect all floors and sign stability to pass. In dev, b about 31.31 MPa, A/B 7.80/7.52 vs 11.83/11.82 raw, 8.31/8.27 cement, 9.40/9.36 rescaled. Practical floors below these development gaps. This new mix population tests omission, not an explanation for SF-free #414.",
+  "question": "Can a single silica-fume / water residual coefficient learned from other publications improve both archived Gemma-derived predictors on previously unused references, beyond generic recalibration and counting the missing mass as cement?",
+  "reject": "Reject joint transfer if any floor fails or leave-one-out sign fails for either archive. Report narrower patterns even if negative. Do not select among arms or retune.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "silica_term.py"
+  ],
+  "rival": "The omitted mass is interchangeable with cement for prediction, or any one shared slope can repair global overprediction. Mixture design and unmeasured curing can also confound a trend.",
+  "split": "Liu Mo Lee SCM v2, DOI 10.17632/npwgdyy4np.2, workbook hash as in mix_contrast. Same positive strength/cement/water, nonnegative inputs and reference normalization. Append silica fume SF rounded to 0.1 to mix key. Reject distance <=10 in max norm from old shake and slump keys with SF=0, omit keys shared across eligible references and average exact rounded repeats within. Exclude all 34 references of #414. Keep >=3 recipes with >=2 SF values. Sort 61 references by SHA256 of sf-only/ plus reference. First 16 for development and fitting (117 unique recipes), next 20 for scoring (154), remainder sealed. Abort on count drift. No held scoring before freeze.",
+  "stop": "If simpler mass grouping is competitive, withhold claims of SF-specific learning and investigate whether received evidence can discriminate simple alternatives. If successful, ask whether the adjustment itself can be proposed from development observations.",
+  "unit": "One normalized publication, equal weight. Compute RMSE of errors in all within-publication pair differences in 28-day cylinder MPa. Report paired win/tie/loss and leave-one-publication-out minimum gains. No independent pair claims."
+}

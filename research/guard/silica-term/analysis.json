@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "Twenty unseen references. Both formulas clear all mean floors, with raw gains 2.449/2.391 MPa and cement gains 0.167/0.207. Each beats cement in 9 of 20. Removing 10.1007/s41062-021-00714-7 makes cement gains -0.00652/+0.01186. The joint rule requires positive deletion gains in both.",
+  "alternative": "Simple cement substitution removes most of the loss. Neither SF specificity nor material causation follows from an observational gain. Rescaling alone loses.",
+  "update": "Even the largest rival, the cement control, loses on average, but the single-reference reversal in A rules out stable transfer under the joint test. Reject and retire this correction. Neither rescaling nor further fitting on the same labels is warranted.",
+  "next": "Stop. Retire the fitted SF correction and close the shared coefficient question. Neither retuning nor another comparison on these labels.",
+  "counterfactual": "If every removal preserved both advantages the joint rule would favor retaining the adjustment. A reverses on removing one reference, so do not use it.",
+  "cost": "One coefficient shared across frozen A and B trained on 16 references (117 recipes). Same budget for scale. Mass grouping needs no fitting. 154 evaluation recipes in 20 references, no test observations for fitting.",
+  "limits": "New SF-varying population, cannot explain errors on SF-free #414. Shared training and unknown reference dependencies. No evidence of language-model learning or physical effects.",
+  "credit": "Liu Mo Lee, Mendeley V2 DOI 10.17632/npwgdyy4np.2 CC BY 4.0. UCI Yeh training. Archived Gemma 4 responses with/without Codex questions. Codex proposed the residual transfer test after #414.",
+  "evidence": "evidence/silica_term.json",
+  "review_response": "Removed the follow-up experiment from the decision. Based on measured single-reference dependence we execute the preregistered stop. The full negative result, controls and stopping decision resolve this single falsifiable question."
+}
