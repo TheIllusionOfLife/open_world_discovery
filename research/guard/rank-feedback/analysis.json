@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "Truthful bit repaired 2/12 errors and spoiled none. Four switches including two to middle. 2 complete pairs. Neutral and swapped repaired none and each moved one to middle. Expected 55.833% vs 53.750% for both and 53.333% original.",
+  "alternative": "Truth improves in both blocks but gains just 2.083 pp vs retry. A reminder could be anchored on the first answer. Four switches for twelve mismatch notices show both inaction and misdirected actions. Mechanical use of notes attains 63.333%.",
+  "update": "Reject reliable private mismatch feedback: 2 of 8 required repairs and 2 of 7 required pairs. The stored signal can be executed mechanically. Merely pointing out disagreement does little in this task.",
+  "next": "Does translating a stored note into an imperative before any proposal help Gemma implement it on new cases, compared with pointing to the note as a description?",
+  "counterfactual": "Had truthful alerts repaired most mistakes we would test persistence without them. Neither neutral nor truthful sufficed, motivating a first-choice instruction test that removes the original answer anchor.",
+  "cost": "72 valid Gemma4:26b replies, 6264 input and 288 output tokens, 72 final measurements. Private consistency computed without ground truth using #442's 24 recorded verbal cases.",
+  "limits": "Previously observed histories with correct notes only. This measures post-contact revision, not how often correct notes occur. Binary check and visible note may imply an answer; no personal learning or unassisted inference claim.",
+  "credit": "Codex after #442 failure of live use, under #298 with Stage 3 held.",
+  "evidence": "evidence/rank_feedback.json",
+  "review_response": "Fixed missing revision switch diagnostics with a regression reproducing the original bug. A missing revision still scores zero correction, but has no observed action to compare. No measured revisions were missing. Replay is byte-identical; the result is unchanged."
+}

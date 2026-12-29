@@ -1,0 +1,31 @@
+{
+  "alternatives": "#442 highest on all 72 decisions despite 24/24 correct verbal notes. Automatically applying the note already works but does not change Gemma's choice. Test a weaker action-free private check before replacing the selector.",
+  "basis": "Can an external verifier detect a mismatch between a stored convention and a proposed choice, then help the model correct the choice without revealing the right row?",
+  "budget": "72 stateless pinned Gemma4:26b enum calls 32 tokens with order rotated by history; no retries. One final measurement per valid decision. Initial 24 choices are recorded inputs, not additional measurements. Additional verifier uses rank equality only.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_rank_feedback"
+  ],
+  "control": "Truth and swapped use same bit counts, neutral also reconsiders. No teacher, numeric answer, truth label or ideal rule in verifier. Verify 12 correct and 12 mistakes, notes valid, flags opposite per pair. Over two missing revisions or failed replay inconclusive.",
+  "discrimination": "Ideal correction improves from 53.333% to 63.333%. Mechanical switch to middle on every mismatch only yields 58.33% and zero repairs. Reuse of recorded choices for new causal comparison, not personalized training or independent replicates.",
+  "key": "rank_feedback",
+  "kind": "hypothesis",
+  "metric": "Optimal choices, paired repairs of initial failures and harms to previous hits, switches vs each arm, complete correct pairs, expected accuracy from integer reductions. Follow rates for misleading flags and mechanical adherence reference. Report distinct inputs, blocks and change to middle.",
+  "prediction": "Require >=8/12 repairs, <=2/12 spoiled, >=7/12 fully correct pairs with truthful flags, and >=0.025 expected gain vs neutral and swapped and versus no revision. Positive vs neutral in both blocks.",
+  "question": "Does a private binary consistency check on the recipient's proposed action repair failures to use its own recorded convention, beyond simply asking again after the teacher has left?",
+  "reject": "Any performance miss rejects reliable verifier benefit. If neutral exceeds 60.833%, report inadequate comparative headroom. A gain on revised actions would remain assisted execution.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "rank_feedback.py"
+  ],
+  "rival": "An extra turn or change of wording may suffice. A mismatch flag can cause indiscriminate switching and does not say which of two other rows to choose. Following a faulty flag might harm already correct choices.",
+  "split": "Exact replay of #442. For each verbal trajectory reconstruct private note, disjoint second table and proposed probe. Compute one local bit comparing rank of that proposal with the note, never consulting the hidden direction. Gemma gets a fresh revision question in each condition: truthful matches/does not match, neutral not checked, and opposite-pair flag. Never name an alternative in feedback. Keep first choice visible. Choose final probe once. Then discard prompt and score #442 fixed deployment reductions 70/40/10. Invalid revision earns zero.",
+  "stop": "If effective, test persistence once the verifier is gone. If neutral suffices test whether making the instruction explicit explains rescue. If neither succeeds, distinguish selecting another row from complying with an unambiguous stored rule.",
+  "unit": "All 24 previously recorded #442 verbal trajectories (12 mirrored base tables). Use the whole arm including the 12 original correct and 12 incorrect. This is intervention on known errors with correct notes, not a fresh prevalence estimate."
+}
