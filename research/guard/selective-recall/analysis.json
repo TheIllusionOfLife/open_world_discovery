@@ -9,5 +9,5 @@
   "limits": "Selection rule has interpreted private measurements and initially correct notes. Twelve tables; no learning without a note. Stable missing state is an assumption, not a measured drift rate. No recommendation to trust conflicting commands.",
   "credit": "Codex after #445. Same personal notes, fresh numerical and naming grid. The rule for the current evidence is computed outside the model.",
   "evidence": "evidence/selective_recall.json",
-  "review_response": "Retract the term noninferiority, which can suggest a statistical test. No such inference. Applied the fixed comparisons directly. -90 < 216 vs always fails. 810 >= 324 vs never passes. 90 >= -108 vs presence meets the loss limit but 90 < 108 fails the additional specificity condition. Zero and -90 fail strict reversal improvement. Both missing-state blocks pass at +360. The tested policy is rejected."
+  "review_response": "Addressed the code review's prior eligibility finding with failing tests first. Wrong or absent notes now cause an inconclusive result before a model call. Invalid archive integrity is still a hard error. All 24 actual notes are eligible. Every replay byte and the negative decision are unchanged."
 }
