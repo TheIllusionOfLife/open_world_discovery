@@ -1,0 +1,15 @@
+{
+  "outcome": "inconclusive",
+  "observation": "Primary raw data: prior-free 11/24, no identification. Separately frozen explicit-calibration recheck: prior-free 23/24 (11 high and 12 low). Under conflicting memory terse 23, description 20, instruction 15 correct. Stale choices 0,2,4. Four command-induced turns toward the old extreme and four to middle from correct baseline. Agreement instruction 21/24.",
+  "alternative": "Raw observations leave a strong high-score preference. With a deterministic private interpretation of those same observations, conflicting commands reduced expected accuracy 5 pp vs terse but did not clear all obsolete-choice count thresholds. Supplement does not change the raw arm or identify a general psychological mechanism.",
+  "update": "Decision: do not issue old commands unconditionally. In the 24 reversal cases changing terse to command rescued zero correct actions in either setting. With adequate calibration there were eight harms and no rescues. The measured excess of direct stale choices falls short of its quantitative prediction. Raw arm alone does not identify attribution.",
+  "next": "Can a private consistency safeguard protect current choices from a stale imperative while still preserving useful stored information when local measurements are absent?",
+  "counterfactual": "If calibration failed again we would stop any persistence interpretation. The explicit control passed and revealed eight losses, motivating a safeguard rather than unconditional recall or permanent deletion.",
+  "cost": "168 original plus 168 additional calls frozen as separate control in commit 6e76613. 336 valid Gemma4:26b replies, 36864 input and 1344 output tokens, one probe each.",
+  "limits": "Keep initial inconclusive result separate from post-review supplement on repeated task identities. The supplement tests private interpretation provided explicitly and cannot stand in for reading raw data. No personal learning inference.",
+  "credit": "Codex after #444, actual reversible local observations with past notes. The calibration condition and stop were frozen before querying.",
+  "evidence": "evidence/obsolete_direction.json",
+  "review_response": "The original label is required by its rejection rule because the no-memory baseline failed (11 < 16). It would be wrong to relabel that study as a negative. The separately frozen follow-up resolves that control (23 >= 16, both directions >= 6) and has a definitive negative decision for the quantitative excess prediction. These are count criteria, not significance thresholds. On the common intervention question we reject routine use of stale commands: not a single extra correct response vs bare memory and eight additional errors under explicit counterevidence.",
+  "supplement": "evidence/direction_recheck.json",
+  "supplement_outcome": "negative"
+}
