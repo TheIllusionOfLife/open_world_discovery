@@ -53,3 +53,15 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "book_hour.json").read_text().strip())
+
+    def test_unpaid_no_reads(self):
+        class Forbidden:
+            def __getitem__(self, key):
+                raise AssertionError("unpaid observation")
+
+        shared = {name: 0 for name in m.r.ALL}
+        for x in m.panel([shared] * 6 + [Forbidden(), shared]):
+            self.assertFalse(x["paid"])
+            self.assertEqual(x["votes"], [0] * 23)
+            self.assertEqual(x["disputes"], [0] * 23)
+            self.assertEqual(x["scores"]["book"], 138 * 23)
