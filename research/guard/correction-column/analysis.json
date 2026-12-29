@@ -9,5 +9,5 @@
   "limits": "Study of explicit prompt reuse only. Four repeated numerical profiles with two vocabularies, not a causal study of internal representations. Separate warning criterion also not triggered (10/24 follows and loss 0.764 pp).",
   "credit": "Codex after #439. New score availability intervention in the #298 reuse branch.",
   "evidence": "evidence/correction_column.json",
-  "review_response": "The primary question concerns observed choice, not an internal cause. The 18/24 criterion is a rejection threshold. Falling below it is a conclusive negative decision for this tested interface. Added observed falsification of the sufficiency of precomputation, while limiting the inference about hidden causes. No shift of hypothesis, evidence, score or threshold."
+  "review_response": "Resolved the independent code review's exact-tie defect. A synthetic 345 vs 345 correction example was wrongly accepted by the floating-point strict gain check. It now fails under exact integer comparison, and all threshold comparisons in this study use integer counts. Actual vocabularies were 252 vs 279 and 279 vs 251 (correct vs formula). Seven tests pass. Every replay byte and the original rejection are unchanged. Precomputation did not improve optimal decisions."
 }
