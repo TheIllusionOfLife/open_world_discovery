@@ -1,7 +1,7 @@
 {
   "outcome": "negative",
-  "observation": "1,050 eligible cases over 11 quarters. Nominees changed on 34.55%, paired final choices on 15.04%. Frozen 72.371% vs refreshed 71.901%, local leader 70.523%, audited CO 72.387%, raw CO 72.798%, raw frozen 72.688%.",
-  "alternative": "Initial nominees select CO 86.48% of weighted cases. Updates are unnecessary on these records, but the stored prior with verification cannot beat just using CO or retaining the original suggestion. Audit costs differ.",
+  "observation": "Frozen 72.371% vs refresh 71.901%, audited CO 72.387%, raw CO 72.798%, raw frozen 72.688%. Nomination disagreement 34.55% and selected-sensor disagreement 15.04% with refresh exceed validity floors. Of 96 stored nominations, 83 are CO and 13 ozone.",
+  "alternative": "The fixed CO rival was explicitly proposed as an explanation before evaluation. It scored better, with different actual actions in 35.76% (raw) and 4.72% (with audit). A simple prior fits these measurements, with no evidence that clock-specific stored proposals add value.",
   "update": "Reject the joint prediction because audited CO and both direct shortcuts beat the frozen protocol. Retention relative to refresh passes separately (+0.004695 exceeds -0.002). No claim about the causal necessity of first contact.",
   "next": "Stop claiming benefit from clock-specific labels. Ask whether a recipient could identify a strong default from its own early records just as well as from one community lesson, without hindsight and at equal observation opportunity.",
   "counterfactual": "Had frozen advice passed against all alternatives we would have tested transfer to new sites. Had fresh updates been essential we would have tested when to request another. The specific failure here was losing to an unlearned constant, which calls for measuring the cost of finding it locally.",
@@ -9,5 +9,5 @@
   "limits": "Shared years and sources with different clocks. Same local cap, unequal realized checks. No guarantee that CO is known without prior data. No autonomous model inference.",
   "credit": "Codex after #431. First cutoff of all subsequent messages; earlier ranking withdrawal retained new nominees. New endpoint archive from UCI 501.",
   "evidence": "evidence/last_contact.json",
-  "review_response": "The intervention is withdrawing every subsequent nominee. Refresh comparison passed, but we preregistered a conjunction to reject an apparent benefit explained by a shortcut. The three failed contrasts are exactly that falsification. No inference that contact can never help: whether a private recipient would know CO was outside the test. This is why learning the default is the direct next comparison."
+  "review_response": "CO was an intended rival written into the frozen prediction before extraction, with both raw and audited controls. The alternative actually changed final choices: 4.72% versus audited CO and 35.76% versus raw CO. Of 96 frozen entries 83 are CO and 13 ozone. The data reject incremental value of this learned table, not the applicability of either baseline. No claim of equivalence to CO."
 }
