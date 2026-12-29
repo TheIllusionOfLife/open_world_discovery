@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "All 14 earlier misses repaired, all 10 earlier hits retained. On new displays lookup picks the best experiment 22/24 vs 4/24 for direct valuation. Expected accuracy 89.722% vs 85.417%. Gains +4.167 and +4.444 pp by vocabulary.",
+  "alternative": "The smallest count remains sufficient. This could be task wording or an easier numeric operation. Selection of historical misses alone would be biased. New pairs show a similar dissociation without a literal 6/10 option.",
+  "update": "In this controlled problem the fixed procedure improves by 4.306 pp on new displays when Gemma identifies the weakest support instead of valuing the experiment directly. Adopt lookup only for equally decisive probes. This does not demonstrate autonomous learning.",
+  "next": "When experiments differ in how often they resolve uncertainty, can the selector abandon minimum support to pick the experiment with the highest expected correction?",
+  "counterfactual": "If both failed, investigate record comprehension. If direct valuation also worked, challenge ceiling. Here the useful shortcut must face an intervention that breaks its link to experimental value.",
+  "cost": "72 new Gemma4:26b requests with 12216 input and 288 output tokens. All 72 valid, plus 24 previously recorded choices. Each valid decision selects one probe.",
+  "limits": "Symmetric displays, two fresh name sets. No inference about internal reasoning. The downstream expected accuracy is calculated with scripted rules and no adviser.",
+  "credit": "Codex after #436. Original requests verified via audit_recipient replay. New question and paired experiment choice on unseen counts and names.",
+  "evidence": "evidence/support_lookup.json"
+}
