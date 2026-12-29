@@ -2,11 +2,12 @@
   "outcome": "negative",
   "observation": "Naming 22/24, operation 17/24 (6/12 prevented, 11/12 remaining). Operation rescues 2 decisions and spoils 7. Immediate expected 54.292% vs naming 57.708%. New permutations with retained operation 57.500%, named rank 62.083%.",
   "alternative": "The named arm exceeds 19, leaving only two possible extra hits and 1.25 pp room against its retained rank. That ceiling prevents the full advantage, but the operation arm independently fails the absolute accuracy goals. It chose lowest 17 times.",
-  "update": "Reject the proposed operation interface in this pipeline. Direction is opposite: named rank wins by 4.583 pp at reuse. In the prevented convention the operation label is correct only 6/12 even though naming succeeds 12/12. Investigate a lowest-score default.",
+  "update": "Reject storing a directly named operation over binding a row: -4.583 pp on reuse overall, -10 pp for prevented but +0.833 pp for remaining errors. Under the first convention the selector correctly picks only 6/12 operations. Directional asymmetry warrants testing a lowest-score default.",
   "next": "Can a recipient infer the ordering convention from concrete examples rather than verbal definitions and preserve it under ambiguous score names after the peer leaves?",
   "counterfactual": "If operation had worked in both directions, we would test if the peer supplied necessary information. The observed directional error calls for replacing the semantic cue with a demonstration and testing reversed conventions.",
   "cost": "48 valid Gemma4:26b requests, 4752 input and 230 output tokens. One choice per request. Six unseen executions per retained decision, no model at deployment.",
   "limits": "Live comparator ceiling. Descriptive symmetry variants only. Score ranges reveal a possible shortcut. Reuse by program, no proof of personal retention or binding alone.",
   "credit": "Codex after #440. Clean score-only tables and owner-independent action execution.",
-  "evidence": "evidence/bind_action.json"
+  "evidence": "evidence/bind_action.json",
+  "review_response": "Independent review identified that only hits had been broken down by convention. Added both sets of accuracies, missingness, all positions, rescues and harms by convention and tested reconciliation with prior totals. Pooled result unchanged, but the direction reverses between meanings. This sharpens the behavioral default finding."
 }
