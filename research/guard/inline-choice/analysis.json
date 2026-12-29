@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "End-only lookup 0/24 complete reversals, inline 1/24. Correct first actions 16/48 vs 15. No panel solved in both layouts. Inline changes three actions, two fail at least one half. Blind cyclic shift starting at column L solves four. All 96 responses valid.",
+  "alternative": "Inline prompts can increase switching without increasing first-action utility. Independent random expectation 2.67 reversals. End-only never changes its measurement. Length differs by 12 tokens per request.",
+  "update": "Reject local code binding as sufficient for evidence sensitivity. One more reversal but one fewer correct choice. On real tables 8 to 6, counterfactual 8 to 9. No broad recovery.",
+  "next": "Stop this display intervention. Determine whether the learner can evaluate evidence for a specified experiment without choosing a two-stage plan.",
+  "counterfactual": "Meeting the floors would motivate testing unfamiliar representations. Poor switching suggests isolating the simpler evidence-evaluation bottleneck.",
+  "cost": "48 calls per condition. 12768 vs 13344 inputs, 240 outputs each. 96 valid, zero retries. Second choices only optimized offline.",
+  "limits": "Development-only first actions. Synthetic target exchanges isolate changing evidence on edited tables. Cannot generalize to all formats or retention.",
+  "credit": "UCI Wine Quality, Cortez et al 10.24432/C56S3T CC BY 4.0. Codex designed the evidence reversal after #417 using the reversal objective of #381.",
+  "evidence": "evidence/inline_choice.json"
+}
