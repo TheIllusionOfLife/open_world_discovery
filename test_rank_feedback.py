@@ -52,3 +52,23 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "rank_feedback.json").read_text().strip()
         )
+
+    def test_absence_is_not_a_switch(self):
+        items = {a: iter(m.inputs()) for a in m.ARMS}
+        first = True
+
+        def ask(a, p, menu):
+            nonlocal first
+            r = next(items[a])
+            if first and a == "check":
+                first = False
+                return ""
+            return r["first"]
+
+        s = m.run(ask)["summary"]
+        self.assertEqual(s["missing"], 1)
+        self.assertEqual(s["stats"]["check"]["total"], 890)
+        self.assertEqual(s["stats"]["check"]["missing"], 1)
+        self.assertEqual(s["stats"]["check"]["changed"], 0)
+        self.assertEqual(s["stats"]["neutral"]["versus_check"], 0)
+        self.assertEqual(s["stats"]["swapped"]["versus_check"], 0)
