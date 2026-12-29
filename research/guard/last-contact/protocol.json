@@ -1,0 +1,31 @@
+{
+  "alternatives": "#431 continued to get new recommendations even in its compact arm. The prior full-day development records made the CO shortcut nearly indistinguishable from fresh. By slot, 82/288 changes in a four-month versus later development contrast show an opportunity for updates. This is the first cessation of all advice under the clock-specific regime.",
+  "basis": "Test whether the recipient still needs fresh external nominations after retaining the convention. Compare current, stale and absent nominees under unchanged local verification, measuring what each contributes on new conditions.",
+  "budget": "No model. Old sends two tie bits and 16 nomination bits per recipient at cutoff; refreshed uses same tie bits and 16 bits each round. At most 4 labels and 8 candidate bits per dispute, none when identical. Retrospective all-start scoring uses all valid validation dates per dispute. Report usage by arm. Same cap not identical realized spend.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_last_contact"
+  ],
+  "control": "Compare stale and refreshed alternative vs local leader, same learned tie bits. No-contact solo leader without audit, solo runner-up as alternative with local ties, CO as alternative with same tie policy, direct CO and stale alone. No samples if identical, no peer inputs after cutoff in stale arm. Check manipulation: old and current alternatives differ on at least 10% and can change final choice on >=3% of cases in expectation. Report changes, rescues and losses. Include runner-up with matched learned tie as secondary. Compute all changed choices and gains paired on identical date starts. Manipulation measured with same equal round weights as accuracy.",
+  "discrimination": "A program can use a stored nomination after all peer access ends without learning a general law. The permanent cutoff, fixed-CO, unassisted audit and refresh rivals directly test incremental value on later outcomes. No future truth chooses a nomination. Same city and months as before, new hours, exploratory. Old-hour development (first 4 months for frozen nomination then 3 assessment triples within first 13 months) has 80,82,88 eligible cases. Conditional on known tie bits, final disagreements with refreshed are .0358,.1623,.1521 while each other control differs on at least .097 per round. These are opportunity checks, not independent gains.",
+  "key": "last_contact",
+  "kind": "hypothesis",
+  "metric": "Mean period accuracy. Paired gains vs each control, WLT, delete-one range, target and slot differences, transmission and audit costs, fraction of old nominations CO. No independent sample or universal claims.",
+  "prediction": "Require stale minus refreshed >=-.002 and gains >=.001 over solo leader, audited runner and audited CO, plus positive over raw CO and raw stale. These descriptive requirements distinguish costly learning from simple access to another candidate.",
+  "question": "Can the recipient end all contact after a single initial clock-specific community lesson, then decide locally which measurement to use on later quarters as well as with refreshed proposals, and better than equally available private or fixed alternatives?",
+  "reject": "Weak manipulation or empty evaluation round means inconclusive on removing updates. Otherwise reject joint retention on any miss. Separate losing to updates from failing to beat a constant.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "last_contact.py"
+  ],
+  "rival": "CO may substitute for community knowledge. Frequent updates may track conditions that an old recommendation cannot. Four local checks may make any second candidate equally useful. This is an algorithmic contact-cessation test, not personal learning.",
+  "split": "Extract new 3-hour windows using air_lessons.extract on pinned UCI 501, starts 2,8,12,20 local; endpoints pairwise disjoint from #430 and #431. Learn the two tie bits on old clocks via two_bit_prior.learn. In the new series use month indices 0..12 to learn one highest accuracy label per station (pooled other 11 sites), target (5 or 6) and clock slot, candidates 1..4, first wins ties. Freeze all bits and nominations before i=13..43 stride 3. At month i take local leader and runner-up, and (for benchmark only) recompute from current other sites. For each slot use only complete windows for that slot. Require >=8 local days per month in the triple and nonempty peer pools. In i+1 estimate the candidate pair by checking four dates i0+floor(j*n/4) modulo n, j=0..3, exact average over n starts. Retain higher hit count, tie as specified. Month i+2 score all local available slot windows on retained sensor.",
+  "stop": "If stale competes with fresh but cannot beat fixed CO, stop attributing the benefit to inherited clock labels and ask what, if anything, from early contact is necessary. If it loses to fresh, isolate whether a local signal can trigger contact only where needed. If robust challenge across recipients without shared years. No personal trial.",
+  "unit": "11 same-calendar three-month rounds in the Beijing archive; equal weights over eligible station-target-clock cases then rounds. Clocks, sites and years are correlated. Limit to these new endpoint combinations."
+}

@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "Two proposal sources produced 34.55% different nominations and 15.04% different final decisions. After contact ended, the learned protocol achieved 72.371%. The no-learning CO reference scored 72.798%, the controlled substitution 72.387%, raw frozen 72.688%, fresh 71.901%, runner 70.613%, solo 70.523%. All comparisons use the same eleven future rounds.",
+  "alternative": "In 908/1050 cases the proposal was already CO. In the other 142 cases substituting CO improves accuracy by 0.1157 pp with identical verification. A simple default explains the earlier apparent retention.",
+  "update": "Negative finding for fixed execution. The joint prediction for this algorithm is falsified. Constant CO is more accurate on this archive, saving 2300 checks and winning on both targets and all leave-one-period deletions. Drop the table in this program. Personal learning was not tested.",
+  "next": "The first stopping condition applies. Ask what from early contact is necessary: can early private data supply the effective default without being told it by peers?",
+  "counterfactual": "If learned nominations were uniquely helpful after withdrawal, the next decision would have been to test their portability across sites. The negative finding instead ends that line of work here.",
+  "cost": "18 vs 178 transmitted bits per recipient. Frozen 2300 target audit labels vs updated 1972, 28694 future predictions. 1050 eligible of 1056. Algorithmic only.",
+  "limits": "Only predictive utility for a fixed recipient algorithm, with shared calendar and sites, unequal actual audit counts, and a fixed control given CO without paying for discovery. No conclusion about an individual's learning or social learning in general.",
+  "credit": "Codex after #431. First cutoff of all subsequent messages; earlier ranking withdrawal retained new nominees. New endpoint archive from UCI 501.",
+  "evidence": "evidence/last_contact.json",
+  "review_response": "No new finding or sample selection. The original protocol unit already specified the Beijing archive, and all 1050 eligible cases were retained before and after audit. We agree that not beating direct and raw is precisely the required reason for rejection. This falsification applies only to the tested program. No measurement, criterion, or choice changed."
+}
