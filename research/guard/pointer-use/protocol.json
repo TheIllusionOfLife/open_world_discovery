@@ -1,0 +1,31 @@
+{
+  "alternatives": "A supplied correct identifier removes recall and can conceal bad memory. A one-call joint comparison alone does not match call cost. The locked learner-supplied pointer separates selection from use.",
+  "basis": "Stop this joint response policy. Test whether separating memory retrieval from numerical comparison improves independent decisions after teaching ends, with full cost controls.",
+  "budget": "Gemma via route_memory.Session. 108 distinct scheduled retrieval calls (one per note and cue, no counts); share matching lookup for both staged arms and both twins. 216 calls per comparison policy (selected row, full table, joint), 756 requests total. Same 32-token limit, no retries or interaction. Per note deployment 9 calls for either staged arm vs 6 joint. Count the original one memo call as sunk per note. Report actual input/output totals. Run all lookups before scoring. Loop history then #422 note order rotated by i mod 3 then cue then twin. Rotate policy order by sum of history, original note index, cue and twin modulo 3.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_pointer_use"
+  ],
+  "control": "First ask for a name using own note, cue and available names only. Second call presents that name and counts for only that record vs all records, identical L/R menu. The address is locked and never corrected by evaluator. Joint uses exact route_memory.query with its six-way menu on new batches. Maximum from perfect comparator with actual lookup counted separately. All arms see only own note as memory.",
+  "discrimination": "Using the same predicted name in both staged arms isolates the value of hiding irrelevant rows given that choice, though prompt lengths differ. Retaining all histories allows testing transfer after withdrawal without conditioning on good notes. Simulated mechanism only.",
+  "key": "pointer_use",
+  "kind": "hypothesis",
+  "metric": "Primary peer correct address plus larger sensor on both members out of 36. Compare filtered to (1) same address full-table, (2) original joint policy, (3) filtered solo and (4) filtered wrong. Report ceiling set by actual address, address-only counts, individual hits, history W/L/T and paired changes. Invalid lookup fails both branches (use first canonical name as dummy to preserve budget). Any invalid is failure, >5% invalid across 756 calls inconclusive. No case removal.",
+  "prediction": "Peer filtered >=10 pairs, >=3 pairs over full, >=4 over joint and >=4 over each filtered solo and wrong. Modest floor reflects 12/36 decodable correct associations in prior peer notes. A perfect comparator on the literal unambiguous maps could yield 12/2/4. All differences attainable in principle. No claim of economic advantage for staged over joint.",
+  "question": "Can the learner put its own teaching memory to work on new measurements by retrieving a record name first, then exposing only that row to a numerical decision? Compare with equal-call full-table execution and direct joint choice, and require a benefit from actual teaching.",
+  "reject": "Reject joint success on any miss. If actual retrieval ceiling is below 10 report the acquisition bottleneck. No fresh split conditional on lookup quality.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "pointer_use.py"
+  ],
+  "rival": "Bad notes or extraction can cap the policy. Isolating an address alone may explain gains. A staged procedure might help equally without peer teaching or add cost without benefit.",
+  "split": "Read exact route_memory.json SHA256 9f48f19188c7068f8fc482dd733f9bcf242563154c99b8f94c9797695f2bd84b. Use only notes as memory, recover mappings/vocabulary for evaluation. For history i Random('pointer/'+str(i)), sample 9 distinct large counts from range(551,890), paired with 1000 minus that count. Three rows in canonical name order per cue j. Draw correct first side via randrange(2), both other rows favor L iff i+j even, then shuffle rows. Swap only correct row for twin. No old numeric test cases or answers passed. All three notes per history retained.",
+  "stop": "If all floors pass, test reliable acquisition on independent new histories. If the ceiling is weak, investigate how teaching can prevent losing or corrupting the mapping before execution. If full ties, stop attributing gains to row isolation.",
+  "unit": "12 matched #422 histories and three frozen note types. Unit of evidence is a history. 36 fresh counterfactual pairs per type and policy, paired by cue and history. No additional training."
+}
