@@ -44,3 +44,24 @@ class Study(unittest.TestCase):
 
     def test_replay(self):
         self.assertEqual(m.render(), (m.ROOT / "bind_action.json").read_text().strip())
+
+    def test_convention_breakdown(self):
+        import json
+        from collections import Counter
+
+        s = json.loads(m.render())["summary"]
+        a, b = [s["by_mode"][k] for k in ("saved", "left")]
+        for x, expected in [(a, (0.50805556, 0.585)), (b, (0.57777778, 0.56916667))]:
+            for arm, v in zip(("op", "name"), expected, strict=True):
+                self.assertAlmostEqual(x["immediate"][arm], v)
+                self.assertEqual(sum(x["position"][arm].values()), 12)
+        for k in ("missing", "rescues", "harms"):
+            self.assertEqual(a[k] + b[k], s[k])
+        for arm in ("op", "name"):
+            self.assertEqual(
+                Counter(a["position"][arm]) + Counter(b["position"][arm]),
+                s["position"][arm],
+            )
+            self.assertEqual([a["hits"][arm], b["hits"][arm]], s["hits"][arm])
+            for k in ("immediate", "future"):
+                self.assertAlmostEqual((a[k][arm] + b[k][arm]) / 2, s[k][arm])
