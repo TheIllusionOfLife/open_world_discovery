@@ -1,0 +1,31 @@
+{
+  "alternatives": "Providing perfect fields directly would bypass extraction as in #425. #426 varied identifiability with one call and an invariant suggestion, so it could not identify correct pre-advice commitments destroyed later. Comparing another single prompt would leave that mechanism open.",
+  "basis": "Keep unchecked uptake stopped. A future discriminating question is whether committing to the set of consistent fields before seeing the suggestion reduces wrong retention versus equal-call advice-first exposure on fresh histories. Correct commitment followed by copying would refute extraction failure alone. No personal trial.",
+  "budget": "Gemma 4 26B route_memory.Session as #426, fresh single 32-token enum queries, no retries. Per history first elicit all compatible fields with no advice, right suggestion A, wrong B. Sorted strings of all 7 nonempty subsets joined by + in display order. Use saved set verbatim, no repair. Then 7 field choices, sorted name enums: solo with no advice, late_true and late_wrong after blind extraction, repeat_true and repeat_wrong after suggested extraction with identical suggestion again, early_true and early_wrong after suggested extraction with no new hint. Second call always has same table, recorded set, final task and either hint or neutral. For each stage rotate listed calls left by history index modulo stage length. Finish each history before next. Shared initial results: 240 actual calls, two conceptual calls per route. Apply evidence_override.apply on two held displays after withdrawing everything but the final field.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_prior_commit"
+  ],
+  "control": "All cases decisively refute B. Repeat has same final hint as late. Early sees the same hint count as late. Hold table, final enum and cost cap fixed. True suggestion guards against indiscriminate rejection. Test always-copy, always-evidence and vulnerable-extraction reference implementations, counterbalanced assignments, failed commitments and duplicated inputs on development.",
+  "discrimination": "A matched exact set before a later error excludes absent extraction for that case. No claim about latent reasoning. Timing and the separate early-only control distinguish a protective protocol from repetition alone, not a pure causal mediator. #298 harmful reuse after failed gates only.",
+  "key": "prior_commit",
+  "kind": "hypothesis",
+  "metric": "Correct if both new probes distinguish response from no response, equivalent to correct record. Per-route successes, paired wins/losses/ties, losses and gains vs solo, by-vocabulary gains, exact candidate sets at first stage and false-hint following after exact blind set (also solo-correct subset). Invalid output remains in denominator and fails any route depending on it. Supply missing marker at second stage, do not retry. More than one invalid in any 24-call arm or conflicting valid outputs for identical prompts makes primary result inconclusive.",
+  "prediction": "Late wrong >=16/24 and >=4 more than repeat wrong and early wrong separately, no more than two below solo. Late true >=18/24 and no more than two below repeat true. At least 3/4 blocks show strictly more late wrong successes than repeat wrong. All required for a useful shield, descriptive floors. Scripted reader taking exact sets before hints but deferring if hinted while extracting can pass.",
+  "question": "Does recording the set of fields compatible with measurements before seeing a peer shield a Gemma recipient from retaining a refuted field when it later receives advice? Test the timing of evidence commitment, with the same final decision format and downstream interpreter.",
+  "reject": "Reject protection on any missed floor with adequate coverage. Do not diagnose deference after accurate extraction unless at least six blind sets exactly correct. Report within-case correct-to-wrong shifts versus solo at matched accurate sets even on a null.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "prior_commit.py"
+  ],
+  "rival": "Contamination during initial extraction versus deference even after an accurate independent commitment. A single early suggestion may be less harmful than a late one by recency alone. Repeated exposure versus once is a confound of the common-final contrast. Use an equal-exposure early-only control and no-advice anchor.",
+  "split": "Fields (slope,wind,drag), (path,noise,light), (wave,step,power), (gap,motion,scale). g=evidence_override.block(60+i,fields) for i 0..3. Use its future menus/answers. Replace training table with all eight binary rows in lexical order, shuffled via Random('commit/'+str(6*i+j)) per zero-based pair index j, response column equals A on every row. A alone fits. Same display across arms, rival is never A. No future inputs while training. Never reveal A, B or condition labels as metadata.",
+  "stop": "No personal trial. If protective, test whether independent records still help under ambiguous advice. If not and blind sets are often correct, ask whether isolating the contradiction rather than the whole table prevents overwrites. If few sets correct, test an external consistency procedure with a real cost against ignoring advice.",
+  "unit": "Development only, 24 matched decisive histories. Four fresh vocabularies times all six ordered active A and proposed rival B pairs. Compare complete histories, not probes or calls. Within vocabulary tables share a design. No inference of independence or personal qualification."
+}
