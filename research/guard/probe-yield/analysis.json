@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Valid 72 unique choices. Model 35 optimal, both winning rows covered on 6/12 templates, no perfect template. Expected accuracy 80.50%, minimum support and maximum resolution each 82.22%. Product and best resolution among two weakest 83.83%.",
+  "alternative": "All 13 deviations from maximum resolution changed a correct choice to an error. That association does not identify the heuristic used internally. Combined shortcuts can match the oracle here.",
+  "update": "Reject spontaneous adaptation in this pipeline. Gemma fell 1.722 pp below both leading one-feature rules, with 35/72 optimal against 54 required. Maximum resolution remains an important rival.",
+  "next": "Does explaining how to combine experimental resolution and expected error teach better allocation than a single cue or a matched generic reminder?",
+  "counterfactual": "Had live choices consistently beaten single cues we would examine unaided reuse. Their dominance motivates testing explicit procedural advice.",
+  "cost": "72 Gemma4:26b requests, 12888 input and 288 output tokens, 72 checks. No evaluation queries.",
+  "limits": "Two vocabularies and repeated structures; exact synthetic expected values. Not testing trained personal change or internal arithmetic.",
+  "credit": "Codex after #437 support shortcut. Combined rank shortcuts suggested in prospective feasibility review.",
+  "evidence": "evidence/probe_yield.json"
+}
