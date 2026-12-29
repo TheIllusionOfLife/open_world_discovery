@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "All 192 valid. Coded vs direct supported claims accepted 25 vs 45/48, false claims accepted 9 vs 34/48. Correct verdicts fall 64 to 59/96. False acceptance increases in all 12 panels. Zero robust panels in either condition.",
+  "alternative": "Direct judgments can raise overall willingness to agree. They increase correct acceptance by 20 but false acceptance by 25. High correct acceptance alone masks harmful reliance.",
+  "update": "Reject selective verification. Direct passes 40 correct accepts but fails the eight false-accept limit with 34. No robust panel and no gain. Reject using this verifier for peer advice.",
+  "next": "Stop using direct agreement to validate a two-row report. Separate the need to locate the relevant record from comparing its two measurements.",
+  "counterfactual": "With high robust selective trust we would remove reports at transfer. Here first test whether a correct local comparison is possible without competing records.",
+  "cost": "96 calls each no retries. Inputs 7200 vs 6816, outputs 602 vs 401. 12 disjoint panels. Constant verdict scores 48/96.",
+  "limits": "Immediate finite-table decisions only. Mapping burden, answer words and length change together. No weight change, retention or real social trust inferred.",
+  "credit": "Cortez et al UCI Wine Quality 10.24432/C56S3T CC BY 4.0. Codex contrasted true and false peer conclusions after #419.",
+  "evidence": "evidence/claim_check.json"
+}

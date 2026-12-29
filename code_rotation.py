@@ -112,7 +112,7 @@ def run(ask):
         for x in pair.values()
     )
     if n:
-        return dict(summary=dict(missing=n, valid=168 - n, passed=None), **raw)
+        return dict(summary=dict(missing=n, valid=168 - n, passed=None))
     results = []
     for i, p in enumerate(panels()):
         group = {}
@@ -143,6 +143,8 @@ def replay(stem, study, live=False):
     report = study(log.ask)
     if log.i != len(log.rows):
         raise ValueError("extra responses")
+    if report["summary"]["passed"] is None:
+        return json.dumps(report, separators=(",", ":"))
     for totals in log.totals.values():
         totals["seconds"] = round(totals["seconds"], 4)
     return json.dumps(
