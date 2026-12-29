@@ -1,0 +1,31 @@
+{
+  "alternatives": "Another interface or supplied-record test would leave interaction in place. Here the recipient must acquire a hidden relation from evidence, then independently retrieve and compare the record after assistance is removed. Answer-only examples are individually informative, so the teacher does not uniquely supply the solution.",
+  "basis": "End reliance on supplied rows. Ask if a recipient can retrieve and compare the right evidence itself without a peer conclusion to endorse.",
+  "budget": "Gemma4 26B 0.22.1 h.Record one attempt, 900s timeout, seed 1214001 temperature zero think false ctx 4096. For each history and arm generate one free note (128 tokens, first 240 characters retained, no numeric examples requested). Only own text passes into fresh inference, no chat history, assistance, example or feedback. 6 decisions each via sorted six-string record/sensor enum (record_L etc) 32 tokens. 36 note and 216 decision calls. Non-stop, blank or digit-bearing note becomes empty and counts invalid. Invalid decisions always fail, keep all denominators. Missing or invalid in >5% of either request type makes result inconclusive.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_route_memory"
+  ],
+  "control": "Same solved examples in all conditions. Solo sees three outcomes with no row labels attached to solutions, peer adds correct supporting row ID to each solution, wrong adds next record cyclically. Table rows always labeled. Note instructions identical. For i rotate solo,peer,wrong left by i mod 3. Generate notes before evaluation by two passes over history/arm order. Do not show these arm names. Fresh queries include counts but no conclusion. No adaptation after seeing results.",
+  "discrimination": "Matched correct and systematically wrong traces vary correspondence while keeping volume. Counterfactual numerical reversals make rote sensor repetition fail. One instance per mapping within each vocabulary and fixed model limit generality. A key stored in a note is external memory, not weight learning. Two identical nonrequested winner directions break the majority shortcut. Changing only the target amount reverses both valid actions at the same address. The wrong trace is an invertible rotation, not an information-free control.",
+  "key": "route_memory",
+  "kind": "hypothesis",
+  "metric": "Primary correct address AND larger sensor in both members of each twin out of 36 pairs. Report single hits and address alone out of 72, changes, paired history W/L/T, both vocabulary blocks, note length, missingness. Correct address is necessary. Constant address plus perfect arithmetic can solve 12/36, fixed sensor none, perfect 36. Address always following false rotation scores zero. Ask for a note in cue->record notation. Secondary parse case-insensitive literal cue optional spaces -> optional spaces record. Credit only one unambiguous association per cue, missing entries wrong, publish notes and decoded counts. No subset selection. Score a perfect-address plus majority shortcut. No prompt includes a held-trial ID.",
+  "prediction": "Useful peer traces yield >=24/36 fully correct pairs and >=6 more than solo, >=9 more than wrong, with positive gain over solo in each vocabulary block. These are attainable if a peer note recovers routing while solo guesses constant and wrong copies rotation.",
+  "question": "After worked observations are withdrawn, do peer traces of which record mattered improve independent retrieval and numerical selection on unseen batches using only Gemma's own note?",
+  "reject": "Reject joint recovery on any missed floor with sufficient completion. Keep high solo performance distinct from failure to execute stored knowledge. No tuning or extension on evaluation data.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "route_memory.py"
+  ],
+  "rival": "Answer-only training can identify the hidden routing permutation. Teacher traces may prime static outputs or invite blind copying of a misrouted example. A correct address might not lead to the correct numerical choice.",
+  "split": "Vocabulary blocks use (amber,teal,ruby) -> (lake,hill,park) then (birch,maple,pine) -> (west,east,base). Lexicographic permutations of record indices 0,1,2 in each block. Use Random('route-memory/'+str(i)) per history for training then evaluation, sorted generation cue first. Train one solved example per cue, requested row uniquely favors the reported winner, other two favor opposite. Held twins use fresh counts 51..89 high and low 100-high, distinct high values across all train and test base records within history. Training high also drawn same way. Each held cue pair identical except requested row numbers exchanged. Both nonrequested rows favor the SAME sensor on each held base. Their winner is L iff (i+floor(i/2)+cue) even, fixed across twins. Therefore a majority-only sensor strategy with perfect address gets exactly 36/72 hits and zero pairs. Independently permute displayed row order per training or held base record. Training winner L iff (history+cue) even. Draw a private coin via randrange(2) for first held winner per cue. Never show order indices, no shared state across twins. Use sample(range(51,90),18) then in cue order generate training then held, taking highs in canonical record order, shuffling the three rows once per table. Design-only before any calls.",
+  "stop": "If robust, ask whether the retained procedure generalizes beyond a three-entry key. Otherwise use the split between note content and execution to decide if independent application is the bottleneck. Do not start the personalized trial.",
+  "unit": "12 matched synthetic histories, two distinct cue and record vocabularies each crossed with six bijections. 3 queries x 2 unseen versions per history test both route and switching the selected sensor. No independent-call claim. Descriptive nonpersonalized reuse, no #362 or #381 trial."
+}
