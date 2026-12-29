@@ -1,0 +1,31 @@
+{
+  "alternatives": "A simpler prompt alone does not test whether correspondence matters. Real empirical counts show repeated summary tables. Here fixed totals and controlled reversals distinguish selection from local comparison in a new controlled environment.",
+  "basis": "Stop using direct agreement to validate a two-row report. Separate the need to locate the relevant record from comparing its two measurements.",
+  "budget": "192 one-shot Gemma 4 26B calls via claim_check.replay, think false 32 tokens Ollama 0.22.1, 900s limit, one attempt, direct agree/disagree. No cross-call context. Teacher filters counts without giving any verdict, no model training.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_row_filter"
+  ],
+  "control": "Full evidence, only requested row, only opposite row relabeled as requested. Same question about which sensor recorded more detections for this batch, same agree/disagree response. Wrong and correct filtered each have the same length layout and two two-digit counts. Both claims for each A,B. Loop table, batch, class then rotate full,correct,wrong left by sum of indices mod 3. Also report expectations of constant and always-first-row majority rules.",
+  "discrimination": "A high filtered score together with cost of misrouting isolates the value of the right row here. The gain over full still bundles retrieval with prompt shortening. Persistence of errors with only the correct row rules out missing retrieval as the sole explanation.",
+  "key": "row_filter",
+  "kind": "hypothesis",
+  "metric": "For each method count tables with all four verdicts correct, hits out of 64, true and false acceptances of 32 each. Report W/L/T, gap and row-position accuracy. Uniform agreement gets 32 hits and zero complete. Also compute the loss of a wrong retrieval relative to correct one. Any missing response means inconclusive with missing count only.",
+  "prediction": "Filtered achieves >=12/16 complete tables, >=5 more complete than full, and >=12/64 extra verdict hits vs full and >=24 vs wrong. All attainable for perfect single-row verification vs first-row-only full and flipped wrong. Report total and position-specific changes.",
+  "question": "Can a peer that retrieves just the relevant experimental record restore selective verification when another record supports the opposite conclusion?",
+  "reject": "Reject sufficiency of retrieval on any failure. Wrong retrieval is an intentional corruption test, not a feasible unbiased teacher. Keep thresholds descriptive.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "row_filter.py"
+  ],
+  "rival": "Agreement or number-comparison errors persist even with one row. A shorter prompt could create a verdict shift independent of the retrieved evidence.",
+  "split": "Simulate counts totaling 100 per batch L+M. For i=0..15 create A and B rows, one with small winning margin and one with large. Smaller half-gap 1+i, larger 18+(5*i mod 16). A has smaller gap iff floor(i/2) even. L wins A iff i even, M wins B iff L wins A. Reverse displayed order for i mod 8 >=4. Balance win-side, gap role and order. No previous wine evidence. No model outcomes in design.",
+  "stop": "If sufficient, measure whether a learner can recover the filter independently. If insufficient, evaluate what operation the learner can produce when not invited to agree with a peer's conclusion. No personalization.",
+  "unit": "16 synthetic paired batch tables. Both queried batches and two contrary claims are paired per table. One table is the inferential unit. No physical claims."
+}
