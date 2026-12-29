@@ -77,6 +77,24 @@ def accept(h, n, delta):
     return sum(h) >= 19 and min(h) >= 9 and sum(h) - n >= 5 and delta >= 1080
 
 
+def breakdown(rows):
+    ops = rows[0]["ops"]
+    n = len(rows)
+    return dict(
+        hits={a: sum(r["ops"][a] == r["key"] for r in rows) for a in ops},
+        immediate={
+            a: (120 * n + sum(r["immediate"][a] for r in rows)) / (300 * n) for a in ops
+        },
+        future={
+            a: (720 * n + sum(r["future"][a] for r in rows)) / (1800 * n) for a in ops
+        },
+        position={a: Counter(r["position"][a] for r in rows) for a in ("name", "op")},
+        missing=sum(not r["ops"][a] for r in rows for a in ("name", "op")),
+        rescues=sum(r["ops"]["op"] == r["key"] != r["ops"]["name"] for r in rows),
+        harms=sum(r["ops"]["name"] == r["key"] != r["ops"]["op"] for r in rows),
+    )
+
+
 def run(ask):
     rows = []
     seen = set()
@@ -125,6 +143,10 @@ def run(ask):
     )
     s = dict(
         passed=passes,
+        by_mode={
+            mode: breakdown([r for r in rows if r["g"]["mode"] == mode])
+            for mode in ("saved", "left")
+        },
         hits=hits,
         missing=missing,
         distinct=len(seen),
