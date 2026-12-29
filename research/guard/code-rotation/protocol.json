@@ -1,0 +1,31 @@
+{
+  "alternatives": "Repeating prior joint rotations would confound letters, table order and code assignment. An oracle copy prompt tests parsing but cannot identify choice sensitivity to encoding during planning.",
+  "basis": "Stop testing lure correction. First-action frequencies are unchanged despite altered agreement. A future study must isolate sensitivity to arbitrary answer encoding before proposing a remedy. Keep personalized advice closed.",
+  "budget": "Gemma via gemma_horizon.Record unchanged. 0.22.1 26b nonthinking 32 tokens. 144 main plus 24 noise-control first-choice requests with the same bodies as #416 except code permutations at end of menu. No second-stage calls. Legal enum sorted. Each request is stateless. Same retry policy as #416. No selection or new cases based on model outputs. No new model tuning.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_code_rotation"
+  ],
+  "control": "Cross solo vs identical general planning rule of #416. Names, columns, option order, rows and JSON answer enum fixed within panel. All six lexicographic permutations by displayed column, solo first if i+permutation index even, otherwise rule first. Control fixed code vs fixed letter. Report 00 vs 10 swap leaving 01 fixed as a diagnostic. After all 144, repeat assignment index i mod 6 exactly once on each panel and arm in original order, count exact disagreements, do not mix into main outcomes. Any invalid among 168 triggers inconclusive. Report directed 01 tracking (returns 01 on both swapped mappings).",
+  "discrimination": "The fully balanced crossover varies only the code mapping in an otherwise identical prompt. Tracking 01 despite it moving between tests rules out a fixed physical decision. Difference across conditions measures the total effect of supplying this exact advice, including prompt length.",
+  "key": "code_rotation",
+  "kind": "hypothesis",
+  "metric": "For each panel/arm, share of first choices returning 01 among all six assignments, and switch rate of the physical measurement across the three pairs that swap 01 with 00 while leaving 10 fixed. Average across panels. Also report semantic modal frequency, oracle-continuation value, exact choice matrices, W/L/T and both colors. Under a fixed measurement, 2/6 code hits, 0 switches. Constant 01 yields 6/6 hits, 3/3 switches. A switch can cost at most 1/12, and constant 01 gives 1/3 optimal first choices.",
+  "prediction": "With the rule expect 01 >= 2/3, its increase over solo >= 1/6, and 01-to-00 physical switch rate at least 1/6 higher than solo. Equivalent to at least 48/72 returns, net 12 extra and 6 net switched pairs out of 36. Attainable e.g. rule always 01 vs fixed-letter solo. Direction motivated by #416 code counts 20 vs 13 out of 24. Thresholds are descriptive.",
+  "question": "Does procedure advice make the first measurement depend more on arbitrary response codes? On new two-step empirical panels, change only the displayed assignment of three legal codes. Does Gemma increasingly follow the test carrying 01, at cost to which experiment is selected?",
+  "reject": "Reject joint advice amplification on any missed floor. Report code dependence separately from incremental advice. Any invalid means inconclusive, report only valid and missing counts. No threshold changes. If identical-prompt changes reach or exceed the rule swap rate, do not attribute measured switches to encoding. Report repetition comparison separately.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "code_rotation.py"
+  ],
+  "rival": "A fixed measurement preference, table position or L/M/N would follow the same test despite code reassignment. Common code bias may be strong even without advice. A 01 preference alone need not imply an advice effect.",
+  "split": "Reuse gemma_horizon.panel and assay_advice.partition second subset only. Per color first six eligible starts 96,108,... (step 12) after excluding gemma_horizon.SKIP. Disjoint from #416. Median thresholds from first subset. Expected starts red 108 120 168 180 192 216, white 96 108 120 156 168 192. Use gemma_horizon.display first layout i=0..11 as in #416. Abort if counts or starts differ. No confirmation samples.",
+  "stop": "If amplified, treat advice display as an intervention on encoding before further teaching. If dependence is common instead, examine how to separate scientific reasoning from arbitrary action representation. No Stage 3 or personalization claim.",
+  "unit": "12 disjoint development panels, six red and six white. All permutations and prompts paired within panel. No independent call claims."
+}
