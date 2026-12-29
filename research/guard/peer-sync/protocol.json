@@ -1,0 +1,31 @@
+{
+  "alternatives": "The #433 equal-label comparison found local advantage. Here no local labels exist. Unlike earlier site-pair reweighting, this tests synchronized changes for selecting one adviser across a change in forecast interval. No geographical metadata.",
+  "basis": "Can a new site use local unlabeled measurements to choose which peer rule to inherit before acquiring any target labels? Test predictive utility of matching against a pooled recommendation and fixed alternatives.",
+  "budget": "Zero local labels in acquisition. All available unlabeled pilot pairs, all complete donor triples. Central computation over 11 external sites, final rule one bit. No personal inference.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_peer_sync"
+  ],
+  "control": "Compare nearest to uniform donor expectation, farthest, leave-self-out pooled training counts, constant CO, constant ozone, reallocated assignments. Never use recipient label nor availability of NO2 to choose match. Pair overlaps >=100, each donor has >=100 triples, each site evaluated and at least two sites choosing each rule or inconclusive on matching.",
+  "discrimination": "#433 NO2 full early data on the original stricter complete-case calendar selected ozone at 5 sites and CO at 7. The cold recipient cannot use its own earlier labels. Using raw pilot pairs independent of third-column missingness closes an availability shortcut. A different horizon is exploratory and has unknown room for gains.",
+  "key": "peer_sync",
+  "kind": "hypothesis",
+  "metric": "Paired accuracy gains, choices, site wins and delete-site range, headroom against hindsight per site, coverage. Negative control: exact reallocation of same number of ozone rules among sites (all subsets, upper rank with ties).",
+  "prediction": "To retain the matching method require gain >=0.002 above both uniform donor and pooled, strict improvement over both constants and farthest, and rank fraction <=0.20 among allocations. All are descriptive filters.",
+  "question": "Can a cold recipient with no NO2 labels choose a transferable donor rule by synchrony of its unlabeled CO and ozone changes, improving predictions when the interval changes after withdrawal?",
+  "reject": "Reject if any performance requirement fails with adequate support. Report attainable headroom explicitly if one rule dominates. No population test.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "peer_sync.py"
+  ],
+  "rival": "Cross-site synchrony could reflect common weather without sharing the sign proxy that best predicts NO2. Global training or the fixed CO shortcut may suffice.",
+  "split": "UCI 501, month 0..12 raw 3-hour changes from 2,8,12,20. Store CO rise, ozone fall and NO2 rise independently, ties 0. Each donor chooses the more accurate of first two bits to predict third on all its complete early triples, ties CO. Recipient compares first two bits only to each donor on common times with both predictors observed at both sites, ranking by fraction of equal corresponding bits (ties alphabetical). Copy top donor and end all contact. Test on month 13..47, new 4-hour changes starting 0,6,12,18, score only complete local triples. Skip empty months within site.",
+  "stop": "If matched succeeds test whether ranking needs synchronous observations. If it fails with specialization possible, diagnose whether a few private checks distinguish donor reliability. If one constant dominates, change task to a domain with genuine contextual reversals before attributing transfer.",
+  "unit": "One inherited action per held-out target site. Equal mean over 12 sites of each site's mean monthly accuracy in 35 later months. Correlated periods and sites, descriptive."
+}
