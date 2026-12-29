@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "16 blocks, 43/64 differing sensor choices. Informative comparisons 165 vs 2172/23 under uniform (+74.7%). Next-day accuracy 63.462% vs 63.226%, +0.236 points, under +0.5 required. Blocks 11 wins and 5 losses. Day-6 peak 64.244%.",
+  "alternative": "Disagreement clusters may favor the wrong rule. Next-day changes in which sensor wins are also possible. Even full day-7 voting yields only 63.157%. A richer sample need not improve deployment.",
+  "update": "Reject prospective scheduling benefit. It enriches actual contradictions but misses the required predictive gain, loses to the recent-day alternative and changes sign on one-block deletion. No adoption.",
+  "next": "Test whether concentrating labels in a single correlated cluster causes the loss by comparing dispersed and contiguous placements at equal cost and controlled clock exposure. Separate vote fidelity from next-day usefulness.",
+  "counterfactual": "Failure of enrichment would have redirected to paying for current sensor previews. Passing both gates would have motivated testing transfer on independent schedules.",
+  "cost": "43 paid cases times 6 labels and 12 candidate bits, 258 and 516. Fixed common six-day archive, 8832 deployment predictions. Retrospective full audits read 5934 labels and 11868 candidate bits. No inference calls.",
+  "limits": "Historical UCI records shared with #382. One building, overlapping differences, clock and winner drift. Algorithmic test of verification scheduling, not a model transfer trial.",
+  "credit": "Codex used room_order archived rise records for a new prospective audit. Unlike #412, no day-7 candidate readings available at booking. #427 motivated testing an actual check after mere commitment failed.",
+  "evidence": "evidence/book_hour.json",
+  "review_response": "Reopened after the analogous #429 finding. The first implementation evaluated identical-nominee margins even though zero is implied without labels. For 21 such cases the revised policy never indexes the audit day. A forbidden-read sentinel failed before the fix, seven tests now pass. Original analytical evidence and all contrasts reproduced byte for byte. Source decoding of the existing archive is distinct from policy accesses."
+}

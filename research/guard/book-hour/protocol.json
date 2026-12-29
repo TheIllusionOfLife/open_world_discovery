@@ -1,0 +1,31 @@
+{
+  "alternatives": "A teacher hand-picking disagreements after seeing new readings addresses #412 but removes prospective scheduling risk. #382 permuted the order of shared labelled examples and fitted a learner. This uses no learner update and observes a new time block chosen before measurements.",
+  "basis": "Stop relying on prior commitment alone. Test whether spending a limited verification budget on a prospective contradiction between a peer claim and the private candidate protects useful decisions better than unguided checking after withdrawal. Keep machine execution separate and personal trial closed.",
+  "budget": "No new model calls. All on common six-day development traces per goal (6*138 readings each for target and six channels) plus two nominee histories for scheduling included therein. Each differing nomination costs 6 target labels plus 12 candidate readings on day 7 and 138 chosen readings for deployment. No charge if same nominee on day 7. Uniform control integrated exactly. Account for retrospective screening, label-free choices and day-8 scoring separately. Cost is on computed rise bits, not wall time of deployment. A slot groups six starts 10 minutes apart, ending one hour after the last start. All inputs are within each day. Peaks use first maximum. Peak day-7 screen costs 276 candidate bits plus six labels per differing pair, full day 276 candidate and 138 target bits.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_book_hour"
+  ],
+  "control": "Exact mean of the same rule applied to a uniformly booked slot over all 23 choices. Also compare most recent day-6 peak, donor and private without audit, and diagnostic upper baselines: peak actual day-7 disagreement without seeing labels (extra screening), full day-7 vote and best of both for day 8. Report all before deciding whether to recommend.",
+  "discrimination": "Prebooking restricts what can be known when spending a validation budget. #427 found prior commitment can fail even after correct extraction. This tests paying for evidence before retaining one of two recommendations. The first eight development days contain differing nominees for two of four goals, real disagreement and unequal future payoffs. One development block cannot predict the sign over 16. Development only: both differing goals book pro-donor slots, 9 informative vs 114/23 uniform. Uniform picks donor 10/23 and 4/23, donor day-8 margins -9 and -8 hits so booked loses 269/23 hits across 552 predictions. Choosing favorable slots could instead gain 122/23 hits (>0.5 points), so the floors have room. Leave conditions unchanged.",
+  "key": "book_hour",
+  "kind": "hypothesis",
+  "metric": "Mean day-8 accuracy fraction over all blocks/goals. Count actual informative comparisons on day 7 where nominees differ. Report gain over uniform by block and goal, wins/losses/ties, selection differences, common evidence ceiling and leave-one-block range. All payoffs use the same day-8 traces, no selection by future performance.",
+  "prediction": "Prebooking must yield >=15% more actual day-7 disagreements than uniform in total, with nonzero uniform disagreement, and >=0.005 higher mean day-8 accuracy than uniform. Both required. Recommend adoption only if also strictly above private, donor, and yesterday-based booking.",
+  "question": "Can a recipient prebook a diagnostic hour from past disagreements before any new sensor values are visible, then use its observed outcomes to decide whether to keep an older recommendation instead of a private one, improving next-day predictions?",
+  "reject": "Reject prospective benefit if either threshold missed. Separate finding about predictability of disagreement from end-to-end gain. Even a pass cannot establish adoption without the stronger comparisons.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "book_hour.py"
+  ],
+  "rival": "The location in time of disagreement may not persist. Disagreement-rich hours may have biased winners, and unconditional reuse or recent experience could be better. Unlike #412 the audit must be booked without knowing whether the two predictions will actually disagree.",
+  "split": "room_order.load() in file order. Reserve first eight days for development, then 16 contiguous blocks. Predict the target room one-hour rise using one of six rise channels. Older donor chooses most accurate channel on days 1-5 pooled, private chooses on day 6. Ties first displayed. Only these two nominees and their historical per-hour disagreement totals survive. Day 7 has 23 consecutive 6-comparison slots, oldest bits first. Book slot of maximum disagreement count summed over days 1-6, earliest tie. Within it choose donor if strictly more hits, else private. No day 8 data until scoring all 138 comparisons on the frozen channel. Include same-nominee cases, skip their audit.",
+  "stop": "If scheduling fails to enrich comparisons, stop forecasting dissents by time alone and ask whether paying to see the candidate readings before committing to a target label is worthwhile. If enriched but not useful, test whether sampling one cluster overstates its direction versus spreading the same labels. If both pass challenge time transfer on new records. No personal trial.",
+  "unit": "16 disjoint eight-day blocks in one UCI house, each with all four held room_order.HELD goals. Descriptive, equal block and goal weights. Same public records as #382 used retrospectively for a new scheduling question, no claim of unseen archive replication."
+}
