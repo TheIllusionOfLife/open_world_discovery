@@ -122,6 +122,29 @@ def accept(delta, move, g):
     )
 
 
+def comparisons(stats):
+    out = {}
+    score = stats["stale"]["accuracy"]
+    for key in ("refresh", "local", "runner", "co", "direct", "raw"):
+        control = stats[key]["accuracy"]
+        margin = stats[key].get("gain", score - control)
+        floor = {"refresh": -0.002, "direct": 0, "raw": 0}.get(key, 0.001)
+        out[key] = dict(
+            stored_accuracy=score,
+            comparator_accuracy=control,
+            higher_accuracy=key
+            if score < control
+            else "stale"
+            if score > control
+            else "tie",
+            stored_minus_comparator=margin,
+            floor=floor,
+            strict=floor == 0,
+            met=margin > 0 if floor == 0 else margin >= floor,
+        )
+    return out
+
+
 def summarize(blocks):
     if not all(b["rows"] for b in blocks):
         return dict(passed=None)
@@ -155,6 +178,7 @@ def summarize(blocks):
     )
     return dict(
         passed=passed,
+        comparisons=comparisons(stats),
         count=len(rows),
         changed=changed,
         co=avg(lambda r: r["old"] == 4),
