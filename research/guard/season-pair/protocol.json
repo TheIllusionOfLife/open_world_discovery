@@ -1,0 +1,31 @@
+{
+  "alternatives": "Reweighting #409 alone is a sensitivity analysis. A different geographic threshold would optimize a failed subset. Here a donor transmits a time-varying intervention; rotation and band exchange distinguish two causal components of the decision.",
+  "basis": "Does transferring a season-specific schedule improve measurement design above a static latitude split and a common calendar when seasons are equally represented? The 120-day site makes static comparisons sensitive to coverage.",
+  "budget": "Two bins each day using the frozen #407 100 hPa root and archive decoder. No local pilot or contact. Recipient knows latitude and month. Four seasons DJF MAM JJA SON, #409 threshold. Select best of six levels by 2024 donor accuracy equally averaged over the three months and all sites in the respective band. Ties by original Q order. Archive only needed to learn tables.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_season_pair"
+  ],
+  "control": "Compare static #409 latitude, all-donor season schedule using identical training and no band, two-season rotation of correct band schedule (preserve frequency), and opposite band's schedule in correct season. Report each site's best constant and season-specific choices with 100 root selected in hindsight as diagnostics. Separate differences in schedules from paired outcome changes.",
+  "discrimination": "On 15 older recipient records after exploring month vs season, seasonal gains over static .0036, pooled .0056, rotated .0155 and opposite .0202. 194 of 1365 overlapping 11-site subsets pass, so this is fragile. Southern schedule 70,70,50,70. Northern 200,200,50,70. Pooled 70,200,50,70. New test has 9 south, 2 north. Rotation cannot change exposure weights.",
+  "key": "season_pair",
+  "kind": "hypothesis",
+  "metric": "Mean balanced accuracy differences of regional schedule minus each control. Report by site and season, all monthly counts and level scores, and ordinary per-day weighted means within site as a sensitivity. Include number of site-months with different actions, and maxima possible from disagreements.",
+  "prediction": "At least .005 over each deployable static or pooled comparator and .010 over each disruption. These are around two and four extra correct choices per fully covered year. Require all four.",
+  "question": "Can a calendar of second measurements learned separately by latitude band improve coldest-level identification after transfer when month exposure is balanced?",
+  "reject": "Any miss rejects adoption of this inherited regional calendar. If schedule beats disruption but not a usable comparator, report possible timing value without practical utility. No changes to bands, season boundaries or scoring.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "season_pair.py"
+  ],
+  "rival": "Site and season may be redundant. A simple static geographic choice or an all-site calendar may suffice. The donor schedule may reflect seasonal mix rather than timing.",
+  "split": "Learn from all 2024 00 UTC rows at #408 and #409's 16 sites. Earlier #402-406 records for development only. Test from December 2025 through November 2026 at 12 UTC at distinct locations from calendar donors, including older benchmark locations. Screened the 14 prior archive stations with no overlapping deployment data, required >=15 eligible days per month. Excluded 72597,72712,72645 for missing coverage, retained 91285,72201,72357,70261,72293,72797,72520,72493,72694,72403,72528. No outcomes inspected before freeze. Same complete eleven-level filtering as #407.",
+  "stop": "Retire this calendar on failure. If it succeeds, ask whether a recipient can detect when calendar guidance is locally unreliable. Limit claims to retained measurement procedures.",
+  "unit": "11 recipient sites, equal weights. Each of 12 months equal per site, eligible days equal within month. Report leave-one-site-out and season contrasts without treating monthly decisions as independent replicates."
+}
