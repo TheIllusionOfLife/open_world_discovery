@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Valid 72/72. Accurate 10/24 best probes, hidden 6, reassigned 3. Expected 87.50%, 85.83%, 84.58%. Uniform 86.67%, minimum support 93.33%. Hardware vocabulary tied all three at 85.83%.",
+  "alternative": "A positional shortcut is plausible: masked chose first 18 times, genuine chose middle 12. The controller already has the true majority orientation. Reporting strength can change requests without the model deriving the decision rule.",
+  "update": "The live Gemma selector fails the 16/24 criterion and gains only 0.83 pp over uniform. Reject reliable allocation from displaying a support table alone. Fixed execution after one choice, no model learning claim.",
+  "next": "Can Gemma accurately report which row has the weakest support even where its own experiment choice was wrong? Separate extraction from assigning value to the experiment.",
+  "counterfactual": "Consistent success would warrant removing the table. Failure suggests testing whether the model can read the critical record before considering instruction on experiment choice.",
+  "cost": "72 Gemma4:26b requests, 11880 input and 288 output tokens. 48 distinct prompts. One diagnostic per request, exact downstream expectation.",
+  "limits": "Controlled worlds, only two vocabularies, prompts overlap by design. Unique weakest support suffices as a shortcut. Controller and expectation are scripted. No transfer to real sensors established.",
+  "credit": "Codex after #435 allocation headroom. Uses route_memory request log and replay. Stage 3 held.",
+  "evidence": "evidence/audit_recipient.json"
+}
