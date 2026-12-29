@@ -1,0 +1,31 @@
+{
+  "alternatives": "#429 had local fallback fixed and studied temporal grouping, no historical trust estimation. More checks would change the budget. Learning when a tie should trigger deference tests a different selection decision.",
+  "basis": "Stop calendar dispersion. Test whether earlier outcomes in other sites predict which nominee to keep specifically on tied local audits, against both fixed defaults without buying more checks.",
+  "budget": "No model. Four labels and eight sensor bits per disputed audit, full month only for retrospective integration. Reuse six months of public rows from the other 11 stations. Report history volume per block/site and total, label use, full audit cost and future cases.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_tie_archive"
+  ],
+  "control": "Select peer on ties always or never. Integrate over all complete audit dates exactly. Matched-rate policy uses fraction of eligible disputed cases with a peer preference among those having nonzero tie probability in the same round (uniform permutation of those preferences), only for evaluation. Report upper bound letting each tie use later better rule, also both nominees without checks. Also show non-primary rate weighted by actual expected tied mass in each triplet. If no tie in a round both rate probabilities zero.",
+  "discrimination": "The controls separate calibration by choosing a particular source often from choosing it for the right disagreements. Development on first four shifted periods showed 22 peer preferences in 27 disputes. Oracle room averaged over .004 over local and .004 over peer with 24-case denominators, without tuning on evaluation. #298 harmful reuse fallback, algorithmic only. Development shifted rounds have 24,22,18,22 eligible cases. History wins on average over fixed-local by .00150, fixed-peer .00096, rate .00126. Pooled historical peer tie share about .849. Jointly feasible on development only, no evaluation results used.",
+  "key": "tie_archive",
+  "kind": "hypothesis",
+  "metric": "Fraction correct next month; report paired net gains vs local tie, peer tie and rate with round WLT, by target and leave-one-round range. Report disputed and tie-capable counts, expected tie mass and peer choices, fraction of expected ties favoring each, and relative room to improve on both defaults.",
+  "prediction": "History must beat each fixed tie rule by >=0.0005 mean accuracy, beat matched-rate strictly, and choose each side on >=10% of expected tied disputes pooled. Descriptive.",
+  "question": "Can a recipient learn from other sites' earlier measurement outcomes which rule to retain after an inconclusive local audit, improving unseen predictions beyond either fixed tie policy and matched-frequency deference?",
+  "reject": "If room to beat either default is below 0.0005 even with future tie oracle, or no ties, or an empty round, inconclusive for predictive superiority. Else reject on any miss, distinguishing collapsed recommendations from wrong-way predictions.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "tie_archive.py"
+  ],
+  "rival": "Historical pooled ranking may always point to the current peer, or be stale. A high rate of accepting peers could explain gains over local alone. Ties may contain no actionable separation.",
+  "split": "air_lessons data, zero-based months. First four triplets starting i=1,4,7,10 for design, then i=13..43 step 3 (11). Month i local/other and eligibility, next month complete days, third month valid scoring as spread_days. Local four-check audit uses only clustered uniform schedule. No checks for equal nominees. When tied, use only other sites' complete windows in six months i-6 through i-1, pooled hits on same target, store preferred nominee if strictly better, else local. No recipient archive or current nomination month in history. Unchanged strict vote elsewhere. Development uses only available history from max(0,i-6), evaluation always has six months. Exclude station for training only from historical pool, not scoring.",
+  "stop": "If defaults or rate win, stop pooling undifferentiated history. Ask whether selecting by the physical regime rather than the global ranking distinguishes when old advice is safe. If predictive advantage holds test cost of archive transmission. No personal trial.",
+  "unit": "11 shifted nonoverlapping Beijing three-month blocks, equal eligible station-target cases per block then equal blocks, no IID inference. Same archive as #429, new target months and conditional policy, retrospective."
+}
