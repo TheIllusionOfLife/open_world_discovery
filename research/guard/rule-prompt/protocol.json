@@ -1,0 +1,31 @@
+{
+  "alternatives": "Just repeating the previous table conflates the high resolution failure with specific names and lack of instruction. A worked answer would leak the row. A generic reminder separates procedural content from receiving advice.",
+  "basis": "Investigate the observed override failure under explicit procedural advice, as opposed to unassisted selection.",
+  "budget": "72 stateless pinned Gemma4:26b name selections, 32 tokens, no retries, one attempted check per valid answer. Report token usage and missing outcomes. No live evaluation calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_rule_prompt"
+  ],
+  "control": "Same menu and information, generic reminder of comparable length, no advice, minimum support, maximum resolution, highest resolution among two weakest and oracle. Require 24 unique prompts per arm and at most two missing overall.",
+  "discrimination": "The #438 selector picked the highest resolution on every conflict. New profiles have correction triples (24,18,10), (12,18,10), (40,12,9), (12,20,9). Best single cues miss at least 12 decisions and fall at least 1.16 pp below optimum. This tests the cost of overriding a default.",
+  "key": "rule_prompt",
+  "kind": "hypothesis",
+  "metric": "Optimal choices in conflict and alignment, gains and losses vs highest rate and each paired arm, expected later accuracy = (230 + selected error count times resolution)/300. Report vocabulary effects, switches and location of win. Missing check scores no correction.",
+  "prediction": "Explicit advice succeeds if at least 8/12 conflicts and 9/12 aligned solved, and expected accuracy at least 0.005 above each live rival and each single-cue (minimum, maximum resolution) policy. Report if lookup shortcuts remain competitive.",
+  "question": "Can a peer's explicit expected-correction procedure help Gemma override the highest-resolution probe on conflicts without spoiling aligned choices?",
+  "reject": "Reject reliable prompted rescue on any criterion miss; inadequate support inconclusive. Prompt benefit does not establish retention.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "rule_prompt.py"
+  ],
+  "rival": "A reminder to attend to the task, mere preference for the smallest support, or taking the highest resolution whenever it occurs could explain aggregate gains. Advice may spoil correct defaults.",
+  "split": "As #438 with unseen names and support 6,8,9/10. Rates in support order (6,9,10), (3,9,10), (10,6,9), (3,10,9) per ten. First two require overriding maximum toward different rows, last two require keeping it. Each gets unaided, generic peer reminder to compare cases carefully, and explicit peer advice to multiply ten minus support by resolution, choose largest. Rotate arm order. No answers in advice. Withdraw prompts after one choice; independent controller uses the chosen measurement if resolved and stored rules otherwise. Evaluate new opposing inputs by exact expectation.",
+  "stop": "On success, test whether a recipient-authored procedure survives withdrawal. If advised choices still fail, isolate calculation from choosing the largest computed correction. Follow #298 conditional reuse, personal trial stays closed.",
+  "unit": "Six matched display templates (three cyclic rotations for each of two vocabularies with opposite rule orientation), four rate profiles per template. All 24 in each arm. Paired descriptive changes only."
+}
