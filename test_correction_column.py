@@ -43,3 +43,25 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "correction_column.json").read_text().strip()
         )
+
+    def test_tied_block_does_not_pass(self):
+        totals = {
+            "right": [32, 20, 40, 16] * 2 + [32, 27, 40, 30],
+            "formula": [32, 27, 40, 16] * 3,
+        }
+        idx = {a: iter(enumerate(m.design())) for a in m.ARMS}
+
+        def picks(a, p, menu):
+            i, g = next(idx[a])
+            v = m.column(g, "right")
+            goal = (
+                totals[a][i]
+                if i < 12 and a in totals
+                else (max(v) if a == "right" else min(v))
+            )
+            return g[v.index(goal)][0]
+
+        self.assertEqual(sum(totals["right"]), sum(totals["formula"]))
+        s = m.run(picks)["summary"]
+        self.assertEqual(s["hits"]["right"], [10, 10])
+        self.assertFalse(s["passed"])
