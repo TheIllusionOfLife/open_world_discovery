@@ -33,8 +33,8 @@ class Study(unittest.TestCase):
 
     def test_control(self):
         g = m.design()[0]
-        self.assertEqual(m.points(g, m.target(g)), 70)
-        self.assertEqual(m.points(g, m.target(m.design()[1])), 10)
+        self.assertEqual(m.points(g, g["after"][m.target(g)]), 70)
+        self.assertEqual(m.points(g, g["after"][m.target(m.design()[1])]), 10)
         self.assertEqual(m.points(g, ""), 0)
         s = m.run(lambda arm, p, menu: menu[0])["summary"]
         self.assertFalse(s["passed"])
