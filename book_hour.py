@@ -32,14 +32,19 @@ def book(past, goal):
 
 def audit(past, day, goal):
     donor, own, slot, yesterday = book(past, goal)
-    # Enumerate all possible audit results for the exact randomized comparator.
-    disputes = slots(day[donor] ^ day[own])
-    votes = [
-        x - y
-        for x, y in zip(
-            slots(day[goal] ^ day[own]), slots(day[goal] ^ day[donor]), strict=True
-        )
-    ]
+    if donor == own:
+        # Identities imply ties by construction. No day-7 information needed.
+        disputes = [0] * 23
+        votes = [0] * 23
+    else:
+        # Enumerate all possible audit results for the exact randomized comparator.
+        disputes = slots(day[donor] ^ day[own])
+        votes = [
+            x - y
+            for x, y in zip(
+                slots(day[goal] ^ day[own]), slots(day[goal] ^ day[donor]), strict=True
+            )
+        ]
     take = dict(
         book=23 * int(votes[slot] > 0),
         recent=23 * int(votes[yesterday] > 0),
