@@ -34,6 +34,10 @@ uv run python -c 'import air_lessons as a; a.STARTS=(2,8,12,20); a.extract("runs
 cmp runs/contact-rebuild.csv evidence/contact_air.csv
 ```
 
+### 棄却した予測
+
+更新法への差は−0.2ポイント以上、自局首位と次点との比較でも各+0.1以上を満たした。一方でCO確認法への差−0.016は+0.1未満、CO固定との差−0.427と初期推薦をそのまま使う場合との差−0.317はどちらも0以下だった。したがって、通信を止められることと、最初に教わった測器の組に特別な利点があることの両立は確認できない。
+
 ## 再現
 
 ```sh

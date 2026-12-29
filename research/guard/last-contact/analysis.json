@@ -2,11 +2,12 @@
   "outcome": "negative",
   "observation": "1,050 eligible cases over 11 quarters. Nominees changed on 34.55%, paired final choices on 15.04%. Frozen 72.371% vs refreshed 71.901%, local leader 70.523%, audited CO 72.387%, raw CO 72.798%, raw frozen 72.688%.",
   "alternative": "Initial nominees select CO 86.48% of weighted cases. Updates are unnecessary on these records, but the stored prior with verification cannot beat just using CO or retaining the original suggestion. Audit costs differ.",
-  "update": "Reject joint utility after full contact cessation. Outperforming renewed advice by 0.469 points does not demonstrate benefit from having had contact. Both unaudited shortcuts outperform the private checks.",
+  "update": "Reject the joint prediction because audited CO and both direct shortcuts beat the frozen protocol. Retention relative to refresh passes separately (+0.004695 exceeds -0.002). No claim about the causal necessity of first contact.",
   "next": "Stop claiming benefit from clock-specific labels. Ask whether a recipient could identify a strong default from its own early records just as well as from one community lesson, without hindsight and at equal observation opportunity.",
-  "counterfactual": "A refreshed advantage would justify a contact trigger. Instead CO explains the level of performance, so the unresolved question is how much private evidence is required to identify the default before deployment.",
+  "counterfactual": "Had frozen advice passed against all alternatives we would have tested transfer to new sites. Had fresh updates been essential we would have tested when to request another. The specific failure here was losing to an unlearned constant, which calls for measuring the cost of finding it locally.",
   "cost": "18 vs 178 transmitted bits per recipient. Frozen 2300 target audit labels vs updated 1972, 28694 future predictions. 1050 eligible of 1056. Algorithmic only.",
   "limits": "Shared years and sources with different clocks. Same local cap, unequal realized checks. No guarantee that CO is known without prior data. No autonomous model inference.",
   "credit": "Codex after #431. First cutoff of all subsequent messages; earlier ranking withdrawal retained new nominees. New endpoint archive from UCI 501.",
-  "evidence": "evidence/last_contact.json"
+  "evidence": "evidence/last_contact.json",
+  "review_response": "The intervention is withdrawing every subsequent nominee. Refresh comparison passed, but we preregistered a conjunction to reject an apparent benefit explained by a shortcut. The three failed contrasts are exactly that falsification. No inference that contact can never help: whether a private recipient would know CO was outside the test. This is why learning the default is the direct next comparison."
 }
