@@ -48,3 +48,26 @@ class Study(unittest.TestCase):
         self.assertEqual(
             m.render(), (m.ROOT / "selective_recall.json").read_text().strip()
         )
+
+    def test_ineligible_notes_do_not_trigger_inference(self):
+        from unittest.mock import Mock, patch
+
+        data = m.histories()
+        ask = Mock()
+        bad = [(data[0][0], "lowest")] + data[1:]
+        empty = [(data[0][0], "")] + data[1:]
+        for history in (bad, empty, data[:-1], []):
+            with patch.object(m, "histories", return_value=history):
+                s = m.run(ask)["summary"]
+                self.assertIsNone(s["passed"])
+                self.assertEqual(s["calls"], 0)
+                ask.assert_not_called()
+
+    def test_archive_errors_remain_errors(self):
+        from unittest.mock import patch
+
+        with patch.object(
+            m, "histories", side_effect=ValueError("prior replay changed")
+        ):
+            with self.assertRaisesRegex(ValueError, "prior replay changed"):
+                m.run(m.script)
