@@ -1,0 +1,31 @@
+{
+  "alternatives": "Reusing #437 would leave minimum support sufficient. Adding demonstration text prematurely obscures spontaneous adjustment. This intervention crosses probe reliability and prior information in a synthetic choice.",
+  "basis": "When experiments differ in how often they resolve uncertainty, can the selector abandon minimum support to pick the experiment with the highest expected correction?",
+  "budget": "72 pinned Gemma4:26b name requests at 32 tokens, one choice each, no retries. Invalid means no check. One attempted measurement per valid choice, zero to scripted no-check reference.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_probe_yield"
+  ],
+  "control": "Same support table, rows and menu across paired rate assignments. Compare minimum support, maximum resolution, fixed support ranks and resolution ranks, first, uniform, none, product oracle. Verify CLI replay. Over two missing or duplicate prompts makes result inconclusive. Report two multi-feature rivals descriptively: higher rate among the two lowest support rows (oracle equivalent here), and minimum support unless middle has rate ten. They rule out any inference of explicit multiplication. Keep all 72 in all denominators.",
+  "discrimination": "Six possible (minimum,middle,highest support) error reduction triples give unique winners, half favor each of the first two. Product yields mean 31.5 per 300 above default, strongest single ranks 26.67, headroom 1.61 pp. Tests using support to check inherited guesses per #298. Stage 3 remains on hold. Objective limited to beating single-feature heuristics. Combined shortcuts can succeed here.",
+  "key": "probe_yield",
+  "kind": "hypothesis",
+  "metric": "Optimal actions, paired coverage of both best rows within each template (hits on >=1 condition with each optimal identity), expected accuracy vs algorithms, vocabulary and position deltas. Number of perfect templates and invalid requests.",
+  "prediction": "Require >=54/72 optimal, both winning rows covered on >=9/12 templates, expected gain >=0.005 above each fixed rank heuristic and positive above minimum support and max resolution within each vocabulary.",
+  "question": "Can the live recipient adapt which inherited rule it tests when a probe's chance of resolving that rule changes, beating both minimum support and highest resolution alone?",
+  "reject": "Any miss rejects reliable flexible allocation in this pipeline. Always report the oracle and shortcuts. Not a claim about personal transfer.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "probe_yield.py"
+  ],
+  "rival": "Gemma could repeat #437's supported shortcut or always pick the most reliable probe. Either misses optimal switches at identical support. Even good choices need not imply arithmetic reasoning.",
+  "split": "Stored L/R rules carry truthful support 6,7,9 per ten worlds. Use L counts (6,3,9) for the first vocabulary and their complements for the second. Explicit resolution rates 3,7,10 per ten trials assigned by all permutations within each template; one choice before removal. A successful check reveals the truth, otherwise no change, independent of which world. Score later L!=R prediction after contact with exact expectation (sum of supports times ten plus chosen error count times rate, divided by 300).",
+  "stop": "If beaten by a one-feature heuristic test whether providing an explicit combined rule helps. If passed, remove the rule context and examine independent reapplication. If answer missing, investigate format only.",
+  "unit": "12 independent display templates in the sense of distinct name/order assignments only. Each includes all six reliability permutations. Two new vocabularies, each with all six support permutations. Symmetry checks, not independent subjects."
+}
