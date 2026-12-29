@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Example notes correct 18/24, verbal 24/24, blind 11/24. Live probe choices always the maximum across 72 calls, including 19 lowest and 6 middle notes. Each arm 12/24 optimal and zero paired reversals. All later expectations 53.333%, including opposite replay.",
+  "alternative": "The note wording may be interpreted as a rank description rather than a command. Mechanical reuse of the same notes reaches 60% and 63.333% for demonstration and definition respectively. The information is often present but not acted on.",
+  "update": "Reject a post-contact action benefit of a single demonstration in this task. Even perfect verbal notes did not change any later choice. The actionable failure lies between stored information and execution.",
+  "next": "Can an external verifier detect a mismatch between a stored convention and a proposed choice, then help the model correct the choice without revealing the right row?",
+  "counterfactual": "If correct notes had led to correct actions, test harmful retention during reversal. If no information was recorded, revisit acquisition. The actual constant choice calls for a direct execution test.",
+  "cost": "144 valid Gemma4:26b, 9252 input and 593 output tokens. 60 distinct writing prompts and 28 distinct downstream prompts. 72 probes, no additional model calls for paired replay or fixed controls.",
+  "limits": "Twelve matched base histories, mirrored conventions. Expected forecast values synthetic. Own note persists at evaluation, not a test of implicit or personal learning.",
+  "credit": "Codex after #441. Opposing conventions and disjoint post-contact probe tables under the #298 reuse branch.",
+  "evidence": "evidence/example_direction.json"
+}
