@@ -1,0 +1,31 @@
+{
+  "alternatives": "Giving CO away again cannot distinguish origins. More examples to the peer only confounds quantity with breadth. Detailed clock tables lost in #432, so drop them.",
+  "basis": "The first stopping condition applies. Ask what from early contact is necessary: can early private data supply the effective default without being told it by peers?",
+  "budget": "512 paired draws, Python Random(42607), shuffled order 2 per donor, uniform shared random tie permutation per target. Each policy 22 target reads plus 88 candidate reads per target. Distributed sends the final two-bit nomination to the recipient, aggregation centralized. Single similarly, private zero. Full private all complete available early rows. Future scoring retrospective. No model.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_default_origin"
+  ],
+  "control": "Shared timestamps and tie ordering within a paired draw; equal costs exclude pooling extra labels. Shared missingness calendar known in advance to all arms. Validate at least 22 common times, all sites represented in early and test, distributed-private selections differ in at least 5% of 12288 paired decisions.",
+  "discrimination": "#432 showed 908 of 1050 initial proposals were CO, but paid no cost for the constant. The new intervention holds observation opportunity fixed and varies who collected the evidence. Scarcity is meaningful: early availability ranges from 0 to 90 fully shared timestamps per month. Algorithmic acquisition and use only. Diagnostic seed 77 on shorter prefix months 0..4 only (112 common times, 32 draws per pair): private CO mass .4544, tie-adjusted decision disagreement .6183. Plenty of selection opportunity. No utility inferred. Core floors unchanged. Only final messages counted, not donor coordination or information retrieval.",
+  "key": "default_origin",
+  "kind": "hypothesis",
+  "metric": "Distributed minus private future accuracy and probability of selecting CO, plus distributed minus single peer accuracy. Report single, CO given free, uniform, full private early-data reference, disagreement, leave-site and leave-month ranges and 8 batches of draws. Selection and loss separately by target.",
+  "prediction": "Distributed increases CO recovery by at least 0.02 and accuracy by at least 0.002 over private, and improves accuracy over single peer. These practical descriptive floors require both identifying the proposed default and improving forecasts.",
+  "question": "If CO is not given for free, do equally many examples from many peers teach a better single sensor choice for later private predictions than the recipient's own early observations?",
+  "reject": "Any failure falsifies the joint prediction. Insufficient support or decision changes yield inconclusive. Separate CO recovery from accuracy and do not infer equivalence from a miss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "default_origin.py"
+  ],
+  "rival": "CO may be easy to rediscover privately. A distributed lesson could average away station noise, or mismatch local conditions. A single peer controls substitution of source without diversification.",
+  "split": "Pinned contact_air.csv. Use only months 0..12 for selection. Sample 22 distinct common complete timestamps uniformly without replacement per draw. A recipient estimates the top sensor among columns 1..4 separately for target 5 and 6. In distributed arm use two observations per other site, balanced and randomly assigned to the identical times. No self. In single arm use the first randomly assigned peer throughout. In private use own record. Score on months 13..47 at all available local windows, skipping empty cells, with no further updates or messages. Reuse archive for a new mechanism, not independent confirmation. Maximize number of equal sign bits with target, tied winners first in random permutation. Independently draw per site-target-replicate, ordered replicate then sorted site then target. Use early availability only. Equal weight over available pairs within month.",
+  "stop": "If successful, ask how a recipient can select sources. If own data is competitive stop assuming an advantage from source diversity and examine the value of access to information unavailable privately. If CO recovery fails to predict utility, revisit what counts as a correct rule.",
+  "unit": "Twelve receiving sites and two target changes in the Beijing archive; average site-target pairs equally at each future month, then average months. Matched draws estimate policy expectations, not independent replications."
+}
