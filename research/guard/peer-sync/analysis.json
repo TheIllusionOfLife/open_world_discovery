@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Nearest proxy 71.603%, random donor 70.689%, farthest 70.772%, pooled and fixed CO 71.788%, fixed O3 69.366%. Same-count rank 56/792. All 12 sites have 35 months, minimum overlap 860.",
+  "alternative": "Seven ozone assignments include four local improvements but three declines. Site-specific oracle reaches 72.524%, so specialization is possible in hindsight. Synchronous weather alone may not predict the better rule after the horizon change.",
+  "update": "Reject synchrony alone for this fixed algorithm. The top donor improves on random by 0.913 pp but loses 0.186 pp to the pooled rule and CO. Same-count rank 0.071 does not compensate for those failures.",
+  "next": "Can selectively verifying a synchronized donor's exceptions with a small number of local labels preserve useful deviations from the pooled rule while rejecting costly ones?",
+  "counterfactual": "A win over both constants would motivate disrupting synchrony directly. A uniformly best constant would instead force a different domain. The heterogeneous oracle and observed losses support testing a local check.",
+  "cost": "Per recipient zero local pilot labels. Network 15854 predictor pairs, 15302 complete donor triples available across sites; exclude self each turn. Central processing, one output bit, 47369 forecasts.",
+  "limits": "Historical UCI data, limited sites, dependent donors and shared weather. Horizons and hours change together. Descriptive rank over assignments, not an inferential p-value. No personal inference.",
+  "credit": "Codex after #433, source synchronization for cold deployment. UCI 501 re-extracted with separate missingness and new interval.",
+  "evidence": "evidence/peer_sync.json"
+}
