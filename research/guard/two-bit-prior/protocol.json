@@ -1,0 +1,31 @@
+{
+  "alternatives": "#430's fitted static diagnostic picked target policy after observing outcomes on the same clocks. This fixes a code from past periods then actually withdraws ranking updates on disjoint clock endpoints. Comparing only to a naive raw archive inflates savings.",
+  "basis": "Test whether a compact target-only convention learned before deployment preserves utility in fresh periods better than transmitting station history, with explicit archive and message costs. No personal trial.",
+  "budget": "No model. Four audit labels and 8 candidate bits per disputed decision. Count full retrospective and future use. Count 2 broadcast policy bits once for the network vs an efficient online coordinator transmitting only one preference bit per differing case assuming nominations shared. Also show conservative 2 bits/recipient for unicast, raw six-month row counts and common nominations. Ignore transport headers, no monetary claim.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_two_bit_prior"
+  ],
+  "control": "Compare both constant tie defaults, swapped target bits, dynamic history tie learned as #430 but on new hours with same six earlier months excluding the recipient, plus tie oracle. Same nominations, audit and future rows in all arms. This withdraws archive advice updates only; nominees still come from local and peer demonstrations every quarter.",
+  "discrimination": "Early training means peer tie minus local .003671 on PM2.5 and -.002611 on NO2 yield different bits. Earlier development has 27 disputes/4 periods, so 11 similar rounds could clear 48 recommendations. Meeting compression and two fixed controls requires both real outcome transport across times and enough independent disagreements. Subsequent #430 aggregate direction did inform this proposal, so not blinded confirmation.",
+  "key": "two_bit_prior",
+  "kind": "hypothesis",
+  "metric": "Mean fraction correct, pair compact against dynamic and constants, WLT by period, target gains, delete-one-period range. Count expected tie exposure, informative disagreements, eligible dates, exclusions and policy disagreement weighted by ties.",
+  "prediction": "Compact loses <=.0005 to dynamic, beats both fixed defaults by >=.0002 each and beats swapped. Unicast decision bits at most half online preferences sent on disputed cases. All conditions required. A constant code fails.",
+  "question": "Can an observer retain a two-bit tie convention induced from early community outcomes and preserve prediction after all history updates cease, even at new measurement times, instead of receiving fresh historical rankings each quarter?",
+  "reject": "Reject the joint retention and compression claim on any miss. Empty period or zero opportunity for a tie in either target means inconclusive. Separate descriptive bandwidth from evidence of useful transfer.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "two_bit_prior.py"
+  ],
+  "rival": "A fixed fallback can match apparent transfer. A target-specific pattern fitted retrospectively in #430 may reverse under clock shift. A centralized archive can also send computed decisions rather than raw data, bounding any communication advantage.",
+  "split": "Fit once from tie_archive.study([1,4,7,10]) on old hours through month 12, equal mean across four periods of within-target mean future accuracy gap of peer tie vs local tie. Positive means peer on ties. Extract new windows from pinned UCI 501 via air_lessons.signs for 1,7,14,19 -> +3 hours (no endpoints shared with #430), all seven fields complete required. Same shifted triplets i=13..43 stride 3. As #430: local and peers chosen on i, clustered audit on each eligible complete date i+1, exact uniform expectation, retain chosen sensor for i+2 all valid windows. Same >=8 dates, nonempty train local and peer and future. Keep agreement cases without reads. No evaluation outcomes used to learn the two bits.",
+  "stop": "If compression loses to a default, stop inferring a stable convention across times and test an identifiable regime change mechanism. If signal survives but communication fails, test when contact pays. If all pass challenge with removed or stale nominations. Keep unchecked model advice closed.",
+  "unit": "Same Beijing sources, 11 equal shifted three-month periods, station/target cases equal within period. Not a geographic replication. Prior years and calendar overlap known #430 work. No personal trial."
+}
