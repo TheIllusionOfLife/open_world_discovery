@@ -1,7 +1,7 @@
 {
   "outcome": "negative",
   "observation": "180 valid Gemma choices. Baseline measured 12/12 and 10/12, above floors. Always 72/72 optimal; gate 70, presence 68, never 55. Gate differs from always on two measured reversals: two losses, zero wins. Exact gains against always -90, never 810 and presence 90 per 21600.",
-  "alternative": "Unlike #445 the old command does not interfere on the new inputs. Current and old prompts now both call the quantity an index. Names and values also differ. Ceiling prevents superiority over always. Hidden drift removes the gain over never beyond 56.25%.",
+  "alternative": "All 24 measured reversals give identical actions for gate and presence. The two losses were specifically versus always, while agreement accounts for +90 vs presence. The always ceiling is a real limitation: unlike #445, an old instruction caused no measurable damage on this grid.",
   "update": "The hypothesis is falsified on this new grid. Hiding conflicting memory fails both the required 216 units over always and the positive reversal effect in both blocks. Do not deploy this gate. No claim of conflict-specific benefit or statistical equivalence.",
   "next": "Stop at the target. Independent validation would have to separate wording changes from new tables to explain why the earlier observed risk disappeared.",
   "counterfactual": "A selective gain surviving both blocks would justify independent validation. A tie with simpler suppression would favor simplicity. Instead there is no gain over always, and evidence for the conflict test is absent.",
@@ -9,5 +9,5 @@
   "limits": "Selection rule has interpreted private measurements and initially correct notes. Twelve tables; no learning without a note. Stable missing state is an assumption, not a measured drift rate. No recommendation to trust conflicting commands.",
   "credit": "Codex after #445. Same personal notes, fresh numerical and naming grid. The rule for the current evidence is computed outside the model.",
   "evidence": "evidence/selective_recall.json",
-  "review_response": "Addressed the code review's prior eligibility finding with failing tests first. Wrong or absent notes now cause an inconclusive result before a model call. Invalid archive integrity is still a hard error. All 24 actual notes are eligible. Every replay byte and the negative decision are unchanged."
+  "review_response": "Failure against always is precisely why we reject the proposed policy. Never loses by 810/21600, including +360 in each absent block. Gate and presence take identical actions in all 24 reversal cases. Their only differences occur under agreement, where gate gains 90. There is no claim of overall policy success. Rechecked all 180 valid cells and 24 eligible source notes with exact replay after the eligibility fix."
 }
