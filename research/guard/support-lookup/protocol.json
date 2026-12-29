@@ -1,0 +1,31 @@
+{
+  "alternatives": "Additional repeats of #436 measure selection noise, not the cause. A new lookup-only score would miss functional utility. Change response objective with a contemporary comparator on unseen displays.",
+  "basis": "Can Gemma accurately report which row has the weakest support even where its own experiment choice was wrong? Separate extraction from assigning value to the experiment.",
+  "budget": "72 new pinned Gemma4:26b requests, menu 32 tokens, no retries. 24 historic choices. One potential experiment per decision; no choice means no check. No other inferences.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_support_lookup"
+  ],
+  "control": "Keep display, answer names and controller fixed within pair. Score all pairs unconditionally as well as old failures. True minimum is unique; on new pairs neither 6/10 nor the two tied alternatives are present. If any old log mismatches design or over two missing replies, no conclusion.",
+  "discrimination": "The new best check recovers 3 errors per 30, worst 1. A fixed position averages 2, leaving 3.33 pp potential. Distinguish retrieval of evidence from using it as a scientific choice under #298. Fixed controller throughout, no Stage 3 trial.",
+  "key": "support_lookup",
+  "kind": "hypothesis",
+  "metric": "Original misses recovered, original hits lost, optimal experiment counts, switches, paired expected accuracy, invalid answers, results per vocabulary and position. Report scripted minimum support, strongest, first row, uniform and no-test. Value is #436 value(g,choice), also valid for new counts.",
+  "prediction": "Require recovery of at least 10/14 old errors with at most two old hits lost, new lookup optimum >=18/24 and expected prediction gain >=0.015 over new valuation with strict advantage in both new vocabularies.",
+  "question": "Can Gemma point to the least supported rule even on displays where it failed to choose the best diagnostic, and does replacing experiment valuation with that lookup improve decisions on new displays?",
+  "reject": "Reject on any missed floor. An old-only advantage cannot establish portability. No internal reasoning attribution or personal learning.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "support_lookup.py"
+  ],
+  "rival": "The #436 failures might reflect inability to locate the record or a literal 6/10 shortcut. Only a dissociation on both old failures and new magnitudes would support directing an external controller by lookup.",
+  "split": "Reuse #436 genuine transaction choices and repeat the prompt changing only the final request to report the lowest support row. Retain all 14 originally suboptimal and all 10 correct. New designs use disjoint names, L counts 2,7,9 out of ten, all six permutations and both reflections per vocabulary. Ask both the original experiment-value question and the lookup question on these fresh inputs, alternating order. Execute exactly the selected diagnostic and retain true majorities for others. Score reversed input by exact expectation after removing all suggestions.",
+  "stop": "If portable, challenge the minimum shortcut where diagnostic reliability differs. If lookup also fails, investigate whether ambiguous field names obstruct reading. If both solve new tasks, test harder decisions rather than attributing a specific deficit.",
+  "unit": "24 linked displays from #436 and 24 new matched problems. Two new vocabulary blocks of 12 symmetry variants. Paired descriptive differences only."
+}
