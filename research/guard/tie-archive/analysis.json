@@ -1,12 +1,13 @@
 {
   "outcome": "positive",
-  "observation": "11 rounds, 264 cases, 88 disputes all tie-capable. 27.071 expected ties, 80.11% peer use. Mean accuracy 72.897%, +0.0884 points vs local tie, +0.0872 vs peer tie, +0.0662 vs matched count, +0.0622 vs matched expected uptake. Oracle room 0.431 points.",
+  "observation": "Frozen units are accuracy fractions. History minus local +0.000884 and minus peer +0.000872 both exceed 0.0005. History minus matched-rate +0.000662 > 0. Expected peer tie share 0.8011 within [0.1,0.9]. Oracle minus stronger default 0.004314 > 0.0005. Secondary weighted comparison +0.000622. 264 cases in 11 blocks.",
   "alternative": "The matched comparisons pool two targets. PM2.5 always selects peer on all 16 disputes. In a post hoc comparison matching expected usage within each target and period the gain reverses to -0.0236 points. A hindsight target-only shortcut wins by 0.1313 points.",
-  "update": "Both fixed margins, matched count and share floors pass. Narrow support for the pooled prediction. No evidence of selecting the right sites within target and no deployment recommendation.",
+  "update": "Pass on the declared pooled prediction only. Post hoc stratification suggests aggregate target mix can explain it. Do not deploy or infer site-specific learning from this result.",
   "next": "Test whether a compact target-only convention learned before deployment preserves utility in fresh periods better than transmitting station history, with explicit archive and message costs. No personal trial.",
   "counterfactual": "Failure against the defaults would stop pooled history. The pass combined with the within-target reversal motivates paying attention to what needs to be transmitted.",
   "cost": "965536 historical row references across recipients, shared across targets. 352 audit target bits and 704 candidates, 8960 retrospective labels, 29374 future windows. No model calls.",
   "limits": "Reused Beijing archive in shifted months. Temporal dependence, shortened development histories, complete-day filter. Post hoc shortcut not prospectively validated. Algorithmic transfer only.",
   "credit": "Codex after #429. First decision on tied audits using earlier third-party outcomes. #429 varied grouping with a constant local fallback.",
-  "evidence": "evidence/tie_archive.json"
+  "evidence": "evidence/tie_archive.json",
+  "review_response": "The robustness objection is supported for site-specific use. The frozen question tests a pooled finite comparison only. The prespecified rate-weighted contrast is +0.0006215. Only the stricter post hoc within-target match is negative. The minimum oracle room 0.004314 exceeds 0.0005. We keep all thresholds unchanged and decline deployment."
 }
