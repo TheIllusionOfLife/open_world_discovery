@@ -1,13 +1,13 @@
 {
   "outcome": "negative",
   "observation": "Formula only 12/24 optimal, correct column also 12/24, shifted 8/24. Correct 80.708%, formula 80.694%, shifted 79.931%. Under correct products Gemma gets only 3/12 conflicts but 9/12 aligned. All prompts unique and valid.",
-  "alternative": "Even when products are correct, the correct experiment may not be selected. The answer could be sensitive to action and row identity. Moved maximum followed 10/24; this misses the warning threshold but does not establish robustness.",
-  "update": "Reject providing products alone as a fix in this prompted pipeline. Accurate scores gained just 0.014 pp over the formula, losing two conflicts and rescuing two alignments. Arithmetic workload cannot be the only barrier here.",
+  "alternative": "Two decisions: primary column benefit failed, and separately the optional alert did not fire (10 < 12 follows and 0.764 < 1 pp loss). The latter cannot rule out smaller harm. No significance or equivalence test.",
+  "update": "Reject reliable use of correct values in this program: 12 optimal below 18, 3 conflicts below 8, gains 0.014 and 0.778 pp below 1.5. It is a failure against the agreed criteria. Do not rely on a peer score column alone.",
   "next": "Test the action interface directly: with correct scores held available, compare choosing each row by name against storing an operation once and letting the controller bind that operation to each new row.",
   "counterfactual": "A reliable gain would motivate preserving the calculation method. With accurate entries failing, keep the arithmetic fixed and change who binds scores to row names.",
   "cost": "72 valid pinned Gemma4:26b choices, 16680 input and 288 output tokens. Three external products per display in both column arms, one check per decision.",
   "limits": "Prompted performance in four profiles. Repetitions across labels do not add subjects. Behavior does not identify internal cause or prove a lasting skill.",
   "credit": "Codex after #439. New score availability intervention in the #298 reuse branch.",
   "evidence": "evidence/correction_column.json",
-  "review_response": "The follow-up concerns exactly the action interface, as specified by the stop rule. Accurate products are held fixed and available. Only their binding to an action is at issue. With all products supplied, the model selected the top row just three times for eight optimal cases there and the middle row fourteen times. Supply of arithmetic did not remove this asymmetry. No individual transfer claim."
+  "review_response": "There are two separate descriptive decisions. Primary passes only with 18 optimal, 8 in each stratum and +1.5 pp over each comparator with both blocks positive. Actual 12, 3/9, +0.014/+0.778 pp and one negative block disprove the primary. Secondary alert needs both 12 follows and a 1 pp loss: actual 10 and 0.764 pp trigger neither. No significance test or equivalence assertion."
 }
