@@ -1,0 +1,13 @@
+{
+  "outcome": "negative",
+  "observation": "2623 profiles, four equally weighted sites. Two readings each. Accuracy .59242 (lookahead), .56062 (source fixed), .48198 (greedy), .56136 (same actions reassigned by month), .59873 (best fixed in hindsight). Differences in percentage points +3.18, +11.04, +3.11, -0.63. Site wins 2,4,4,2.",
+  "alternative": "Changing which levels are frequent explains part of the gain. At station 72797 shuffling the second probe within month retains 14.34 of 15.86 points relative to fixed. The equivalent shuffled differences are negative elsewhere.",
+  "update": "Reject universal transfer of the two-probe rule. It beats greedy and reassignment, but misses the 5-point fixed margin, 3-site minimum and positive hindsight contrast. Even choosing between this rule and fixed with site-level hindsight leaves only 0.48 points above site-best fixed.",
+  "next": "Test whether differences in the first measurement distribution explain the advantage of different fixed pairs. Compare one pair chosen with a matched vs wrong-site pilot, holding decoding fixed and measuring the shortfall to hindsight. No reuse of the failed adaptive rule.",
+  "counterfactual": "If all gates passed, study how to teach adaptive routing from sparse examples. Given the failures, stop teaching it and investigate fixed-pair selection.",
+  "cost": "1964 complete source profiles, 695 dev, 2623 deployment cases with two equal-cost binned readings each. 5246 operational readings per arm. Seven raw levels used for retrospective scoring and four more for complete-case screening. Reassignment and best-in-hindsight are unavailable to the decision maker.",
+  "limits": "Correlated sites and months. Development selection, other launch times used earlier. Earlier incomplete 2024-25 00 UTC block discarded without credit. No inference about learning by language models.",
+  "credit": "Durre et al., NOAA NCEI IGRA v2. Codex designed this algorithmic test following #298, #381, #402 and #406. Advisory review suggested paired reversals and attainable reassignment gains.",
+  "evidence": "evidence/cold_probe.json",
+  "review_response": "The practical fixed comparison fails independently of the privileged hindsight comparison. See the paired wins, losses and site means. The retrospective ceiling is a post-review diagnostic only."
+}
