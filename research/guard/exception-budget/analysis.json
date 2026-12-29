@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "Targeted 71.9272%, random 71.8331%, reverse 71.7659%, copying 71.5651%, pooled 71.9848%, all 71.7247%. Rank 229/792. Best same-audit 72.2227%.",
+  "alternative": "The foregone gains are not solely due to the 15-label cap: another allocation reaches +0.390 pp vs random in hindsight. Four useful dissents are offset by three costly ones. Reverse is algebraically related to random.",
+  "update": "Reject dissent as the sole signal of where to spend checks in this program. Correction +0.492 pp and damage -0.130 pp net better than copying, yet only +0.094 pp over random and -0.058 pp vs pooled.",
+  "next": "Can evidence about the reliability of a proposed exception, beyond the mere existence of disagreement, help the recipient choose where checking pays on new problems?",
+  "counterfactual": "Had dissent directed spending well we would test who can operationalize the signal. Had even the best subset failed, revisit representativeness. With a feasible alternative we need a different allocation signal.",
+  "cost": "Seven sites x 15 labels, screen 4828 pairs. All 12 use 180. Enumeration uses 3400 verification labels, 8318 predictor pairs. Two acquired rule bits per site. No model.",
+  "limits": "Same 12 sites and known archive. All 792 subsets are bookkeeping. Fixed allocation deletion, contemporaneous change inference. No personal trial.",
+  "credit": "Codex after #434. peer_sync pilot and UCI 501, now with randomized limited verification after separation.",
+  "evidence": "evidence/exception_budget.json"
+}
