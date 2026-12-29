@@ -8,5 +8,6 @@
   "cost": "43 paid cases times 6 labels and 12 candidate bits, 258 and 516. Fixed common six-day archive, 8832 deployment predictions. Retrospective full audits read 5934 labels and 11868 candidate bits. No inference calls.",
   "limits": "Historical UCI records shared with #382. One building, overlapping differences, clock and winner drift. Algorithmic test of verification scheduling, not a model transfer trial.",
   "credit": "Codex used room_order archived rise records for a new prospective audit. Unlike #412, no day-7 candidate readings available at booking. #427 motivated testing an actual check after mere commitment failed.",
-  "evidence": "evidence/book_hour.json"
+  "evidence": "evidence/book_hour.json",
+  "review_response": "Reopened after the analogous #429 finding. The first implementation evaluated identical-nominee margins even though zero is implied without labels. For 21 such cases the revised policy never indexes the audit day. A forbidden-read sentinel failed before the fix, seven tests now pass. Original analytical evidence and all contrasts reproduced byte for byte. Source decoding of the existing archive is distinct from policy accesses."
 }
