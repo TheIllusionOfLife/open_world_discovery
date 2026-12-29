@@ -1,0 +1,31 @@
+{
+  "alternatives": "An acceptance wrapper on the retired search had a retrospective advantage ceiling .00476 over site-best fixed. Simple geography can proxy the first distribution but gives no direct intervention. A matched vs exchanged frequency distribution isolates the use of site-specific unlabeled data.",
+  "basis": "Test whether differences in the first measurement distribution explain the advantage of different fixed pairs. Compare one pair chosen with a matched vs wrong-site pilot, holding decoding fixed and measuring the shortfall to hindsight. No reuse of the failed adaptive rule.",
+  "budget": "Compute conditional correctness for each of six second levels given the 100 hPa bin in the four pooled donor records, with #407's frozen decoder. Match by maximizing the sum across bins of pilot count times conditional correctness (exact fractions). Ties by #407 Q order, excluding 100. Select the second level once for a whole station. Two binned readings per day in 2025 with no further feedback. Record cost of 48 pilot bins separately. No adaptive second measurement.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_site_pair"
+  ],
+  "control": "Default 100 then 70. Pooled chooses the best 100-root fixed pair on donors without reweighting. Wrong uses each of seven other site histograms once and averages their losses. Calculate every ordered pair on deployment only for hindsight; use the same frozen decoder throughout. Compare with uniform random assignment including self, all permutations and a no-information all-sites mode of selected levels for context. Reveal every site choice and outcome.",
+  "discrimination": "On 15 earlier deployment records used as development, using each first year for pilot and remaining years to score, matched improved .00731 vs default and pooled and .01543 vs wrong. 3 of 15 changed. Rank fraction .05275. Of 6435 overlapping subsets of 8, 3420 meet these gates. These depend on a few wins and some old sites overlap donors by location at a different hour. New-site reversal plausible. This is algorithmic transfer after withdrawal, not LLM learning.",
+  "key": "site_pair",
+  "kind": "hypothesis",
+  "metric": "Shortfall = site-specific hindsight best of 42 ordered pairs accuracy minus policy accuracy. Gains are comparator shortfall minus matched shortfall, equally averaged across sites. Include per-site pilot histogram, successes by level, decisions changed, paired win/loss/tie counts vs default, and fraction of all permutations achieving matched accuracy or better including ties. Exact rational comparisons, rank descriptive. Also report oracle gain possible with 100 hPa first.",
+  "prediction": "Matched shortfall improves on both default and pooled by at least .005 and wrong by .010 and assignment rank fraction <=.25. These descriptive floors correspond to about 2 and 4 additional correct decisions per 365 deployment days, before pilot costs. All required.",
+  "question": "Does an unlabeled pilot at the recipient identify a better single fixed pair by reweighting a donor archive, reducing the hindsight shortfall on later measurements?",
+  "reject": "Reject if any miss including ties outside the rank criterion or a single constant action. If mixed policy cannot beat default, report even if relative ranking is good. Do not infer mechanisms beyond this intervention.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "site_pair.py"
+  ],
+  "rival": "A generally useful pair suffices, or cross-site shifts occur within first-reading bins. In either case matching pilot frequencies may not outperform another site's pilot or the pooled choice.",
+  "split": "Oakland #407 decoder, the four #407 2022-23 stations as labeled donors. Earlier #402-406 recipient data for exploratory development only. New sites 72206, 72249, 72317, 72456, 72649, 72786, 70398, 70273 chosen to span latitudes. Use 2024 for 48 unlabeled 100 hPa pilot readings per site via local_offset.pilot on 11-level complete profiles. All complete 2025 profiles held. Only coverage checked before scoring. Inconclusive if fewer than 48 pilot or 100 evaluation days per site. No missing-day interpolation or site replacement.",
+  "stop": "No more tuning of this pilot. If useful, investigate whether cheaper information can replace its cost. Otherwise examine whether even local outcome information could reverse losses, based on the gap measured here.",
+  "unit": "Eight previously unused stations equally weighted, profiles equally weighted per site, 00 UTC. Pair selections fixed across all deployment dates. Enumerate all 40320 pilot permutations with ties. Also show leave-one-recipient-out gains retaining original comparator assignments."
+}

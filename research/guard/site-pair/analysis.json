@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "Across eight unseen sites (2523 profiles in 2025), site-fixed matched accuracy .53797. Mean gaps to best of 42 fixed pairs: matched .01690, default and pooled .05283, wrong .07615. Gains .03593 and .05924. Correct matching ties for first in 720/40320 permutations, one of 56 distinct allocations. Three sites changed, +52 correct in total. All eight matched the hindsight optimum conditional on measuring 100 first.",
+  "alternative": "The same assignment might be available from geography alone. The three sites choosing 200 are the northernmost of the eight. Most improvement vs default comes from 72786 with 138 days. Excluding that site leaves .00897 vs default and .04479 vs wrong. The matched comparison cannot establish unique value beyond geography.",
+  "update": "Retain the matched pilot as a candidate way to select a single fixed pair. It reduces regret by 3.59 points vs default and pooled, and 5.92 vs wrong pilot. All gates passed including rank .01786. The remaining 1.69 points of hindsight regret occur at two sites and require changing the first probe.",
+  "next": "Can a recipient avoid the 48 pilot readings entirely by using a rule learned from latitude? Test whether the paid pilot has incremental value over geography in geographically comparable sites.",
+  "counterfactual": "On failure, stop this pilot and use the measured 100-root ceilings to assess whether local outcomes could help. With all eight choices already optimal for that root, prioritize the cheaper competing explanation.",
+  "cost": "384 prior bins plus 5046 deployment bins vs 5046 alone. Pooled actual gain 52/384=.1354 added correct per pilot reading before charges, different weighting from the primary mean. Same two-bin decoder each day. Donor table 2623 complete profiles plus Oakland source.",
+  "limits": "Eight selected sites, dependent weather, eligibility defined by complete records. Costs of eligibility screening excluded. Descriptive permutation rank, five ties vs default. This evaluates algorithmic transfer without personal learning or language models.",
+  "credit": "Durre et al., NOAA IGRA v2. Codex tested distribution matching after #407. Advisory requested coverage and break-even accounting.",
+  "evidence": "evidence/site_pair.json"
+}
