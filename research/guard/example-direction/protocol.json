@@ -1,0 +1,31 @@
+{
+  "alternatives": "Repeating the precomputed score comparison would not identify whether a worked instance reduces a directional default. The personal feedback trial is closed. Use the same unpersonalized example for both recipients with opposite conventions and test live reuse per #298.",
+  "basis": "Can a recipient infer the ordering convention from concrete examples rather than verbal definitions and preserve it under ambiguous score names after the peer leaves?",
+  "budget": "144 pinned Gemma4:26b 32-token enumerated requests (24 x 3 x 2), balanced arm order. No retries. Invalid note becomes missing, invalid test reply earns no reduction. One probe per valid test. More than three invalid responses or fewer than 12 distinct demonstration prompts inconclusive.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_example_direction"
+  ],
+  "control": "Same acquisition and test workload for all. No raw recommendation or earlier problem at test. Same test table under opposing directions, plus scripted reuse of chosen note, fixed ranks, and wrong-convention replay using the paired opposite note on the identical test. Quantify number of unique inputs. Directional effects descriptive.",
+  "discrimination": "#441 found 6/12 vs 11/12 convention hits on verbal rank elicitation. Both definitions and demonstrations here fully reveal the direction, including in mirrored worlds. Fixed rank gets 12/24 and 53.33%, ideal 24/24 and 63.33%. The model needs actual retained information to resolve both.",
+  "key": "example_direction",
+  "kind": "hypothesis",
+  "metric": "Optimal test picks per direction, pairs switching to both opposing correct names, by block gain, accurate notes and mechanical use of those notes. Report recognition vs action failures and duplicate test requests. Test reductions from 180 errors per 300: best 70, middle 40, opposite 10, missing zero. Expected accuracy on later predictions.",
+  "prediction": "Require example >=18/24 correct later choices including >=8 per direction, at least 7/12 fully correct pairs, expected gain >=0.02 over verbal and >=0.05 over both blind and opposite replay, with positive example-minus-blind in each block. Compare exact integer totals.",
+  "question": "Does one correct worked example teach Gemma a reversible score convention better than a verbal definition, improving live experiment choices from its own short note after both the example and the adviser are removed?",
+  "reject": "Reject reliable comparative advantage on any miss. Do not treat a high verbal ceiling or correct notes as evidence of independent benefit by themselves.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "example_direction.py"
+  ],
+  "rival": "#441 showed a default to lowest. A correct example may help encode direction, but later action selection can still fail. A note may only act as an instruction; no claim of learning without memory.",
+  "split": "Use two disjoint sets of lab words, each with all six permutations of three practice numbers. One of two directions (highest or lowest best) is fixed within a history. Acquisition: give the full practice table and either one peer-named best row without explanation, a truthful verbal convention (more points indicate better or worse), or no peer cue. Request one private note: highest, middle, lowest. After removing teacher, practice table and explanation, show only its own retained token plus a new table of disjoint names, score ranges and a rotated ordering. Gemma directly names one probe. Across 12 base histories every training and test ordering occurs twice; no repetition of the same full ordering between training and test in a history. Test-specific scores are opaque indices, not true errors.",
+  "stop": "If demonstration wins, test whether a retained rule is safely rejected when local evidence contradicts it. If notes are accurate but actions fail, investigate using a verifier to bind the note. If it fails already at writing a note, test preserving the worked example for comparison rather than compressing to a direction. If tied at ceiling, test conflicting evidence.",
+  "unit": "12 index-matched histories under both high and low (24). Each has its own opaque laboratory code and 3-name practice table. Two blocks of six histories in both directions. Opposite directions share all names, scores and codes, so score scale and row order cannot reveal the hidden direction."
+}
