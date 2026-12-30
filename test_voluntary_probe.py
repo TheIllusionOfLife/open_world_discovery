@@ -161,3 +161,29 @@ class LabTests(unittest.TestCase):
         self.assertEqual(
             v.render(), (v.ROOT / "voluntary_probe.json").read_text().strip()
         )
+
+    def test_public_readings_suffice_and_masking_them_breaks_perfection(self):
+        from test_probe_layout import read_visible
+
+        def controller(arm, text, menu):
+            if menu is None:
+                return "No strategy saved."
+            return read_visible(text, menu)
+
+        def masked(arm, text, menu):
+            lines = (
+                line
+                for line in text.splitlines()
+                if not line.startswith("Paid reading at ")
+            )
+            return controller(arm, "\n".join(lines), menu)
+
+        intact = v.run(controller)["summary"]
+        hidden = v.run(masked)["summary"]
+        for a in v.ARMS:
+            x, y = intact["arms"][a], hidden["arms"][a]
+            self.assertEqual((x["reward"], x["perfect"], x["both"]), (9, 24, 24))
+            self.assertEqual((y["reward"], y["perfect"], y["both"]), (6.5, 0, 0))
+            self.assertEqual(
+                (y["invalid"], y["selective"], y["diagnostic"]), (0, 24, 24)
+            )
