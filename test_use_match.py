@@ -57,6 +57,14 @@ class Match(TestCase):
         with self.assertRaises(ValueError):
             m.choices(p + [peak(15)], d)
 
+    def test_donor_has_one_days_weight(self):
+        # Two private days favor hour 19 by 1.5 total; two donor days favor 17 by 2.
+        own = tuple(750000 if h == 19 else 0 for h in c.HOURS)
+        prior = c.total([peak(17)] * 2)
+        actions, draws = m.choices([own] * 4, [prior])
+        self.assertEqual(actions["loss"], 19)
+        self.assertEqual(draws, [19])
+
     def test_feasible_and_separate(self):
         teachers = {"ta": ("a", [peak(17)] * 2), "tb": ("b", [peak(19)] * 2)}
         students = {
@@ -76,7 +84,7 @@ class Match(TestCase):
         r = m.study(True)
         self.assertEqual(r["budget"]["learners"], 109)
         for a, v in dict(
-            match=0.035140, permutation=0.040524, random=0.045142, fullhigh=0.033271
+            match=0.034154, permutation=0.039313, random=0.042885, fullhigh=0.033271
         ).items():
             self.assertAlmostEqual(r["means"][a], v, places=6)
 
