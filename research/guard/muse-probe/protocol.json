@@ -1,0 +1,33 @@
+{
+  "alternatives": "Directly varying order next would not test generality to Muse as requested. Using only 32-token completions risks testing output limits. Supplying answers mechanically removes the voluntary judgment.",
+  "basis": "The user requested #448 with Muse Glimmer. Gemma chose the first action 58/72 with the worked example. Direct instructions yielded 0/24 perfect triples so aptitude was unassessed. #231 and #362 warn that token limits can suppress Muse's final answers. In an unrelated arithmetic menu Muse hit 32 tokens with no answer and finished at 43 with the longer setting. #381 previously saw excellent execution but little headroom on different tasks.",
+  "budget": "Pin existing local muse-glimmer-1.5:30b, digest 48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156 on isolated Ollama 0.40.25. Temperature 0, seed 1214001, same JSON string enumerations, 900 seconds per call. Unscored transportability control: run exactly the 12 #448 practice prompts at 32 tokens, context 4096, think=false. Report completion separately. Independently run the full study regardless of those responses with low thinking, 4096 generation tokens including reasoning, 8192 context, identical setting for all arms. 12 practice, 24 notes, 288 initial choices, up to 384 followups, at most 708 primary calls. Never retry received answers, including length, timeouts or invalid. Log transport failures with no model result separately, resume only missing requests with exact prefix checks. Invalid notes become blank (non-stop, empty, >240 characters), invalid actions and forecasts get zero correct, retain test costs. Report elapsed, tokens and reasons.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_muse_probe",
+    "test_voluntary_probe",
+    "test_probe_layout"
+  ],
+  "control": "Use voluntary_probe.run at #448 (914dc10), with Muse making every choice and writing its own notes. Single practice choice shared by matched solo and scripted peer reflection. Same verified readings, extra explanation only in peer. Use only the self-note at evaluation. Blank and explicit generic procedure arms. Cost 2, correct 10. Report 9 optimum, always useful 8, never 7.5, trust/invert 5, conditional predictions on joint useful probes and swaps with choices fixed. Report A frequency and diagnostic first vs elsewhere. Compare archived Gemma descriptively only.",
+  "discrimination": "A positive result would motivate independent replication with different tasks. Failure under competent procedure execution and headroom would weaken this worked-example intervention; ceiling or procedure failure instead changes the next design. No inference that model weights alone cause cross-system differences. Feasible witness per #448: peer optimal vs solo optimal without testing, blank trust, yields +1.5, 24 additional selective systems, more double hits and swap loss, no unnecessary buys. Preflight on the existing simulator verifies all seven gates jointly reachable and a tied ceiling rejects. This is a development-only replication, not confirmation.",
+  "key": "muse_probe",
+  "kind": "hypothesis",
+  "metric": "Exactly #448 comparison, including net reward per world, selective systems, correct forecasts, useful and redundant purchases, unnecessary purchases, perfect systems (selective and all four predictions correct), two correct ambiguous forecasts, paired history wins/ties/losses, stable/reversed hits and reward loss on swapping ambiguous forecasts. Report ceiling room. Exposure alignment and missingness checked separately. No adjusted thresholds. Report all twelve paired differences. Check prepared and retained notes for task leakage. The short setting is a compatibility comparison, not an isolated effect of cap. Joint purchases condition on an actual decision.",
+  "prediction": "For Muse at the predeclared long setting, apply all #448 thresholds: peer minus solo at least +48 total points in 96 worlds, positive in each family, peer above blank overall, at least 3 more selective systems and 1 more system with both ambiguous forecasts correct, greater swap penalty and at most 2 additional purchases when resolved. Selective requires the useful probe on ambiguous input and no purchase on either resolved input. All seven required.",
+  "question": "On #448's fixed unseen transfer tasks, does Muse Glimmer 1.5 30B retain a useful voluntary testing strategy from a peer's worked exception, improving selective testing and reward over independent reflection on identical data?",
+  "reject": "As in #448, require 12 valid practice responses, >=11 valid notes per trained arm and >=95% valid evaluation responses separately per arm (actual requests including followups). Otherwise inconclusive. With valid collection any failed margin rejects adoption here. Fewer than 22/24 perfect systems under instructions or insufficient solo headroom precludes inferring a learning deficit. Do not generalize to ability or population.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "muse_probe.py"
+  ],
+  "rival": "An instruction-capable model may already solve these tasks after solo practice, leaving no useful advantage. A worked example could simply promote indiscriminate tests. Generic instructions might help only while visible. Position guesses or truncation could mimic poor transfer.",
+  "split": "Keep #448 seed 448, all 12 practice systems and disjoint thermal and route tasks, shuffled arm schedule, codes, menus, note prompt and decision order. One shared decision per information set. No selection on outcomes. Previously used stimuli for Gemma, fresh Muse responses. No personalization or confirmation data.",
+  "stop": "Complete all four primary arms once with no score-based stopping, report missingness and ceiling. One study only, with #298, #362 and #381 personalization held. No variant hunting. Stop after comparison and review.",
+  "unit": "12 paired practice histories. Each has two new systems, one thermal and one route. Same three initial states per system, 24 systems per arm. Two possible worlds share one ambiguous choice, resolved worlds have one each. Score four worlds equally, not as independent learners."
+}
