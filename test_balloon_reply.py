@@ -1,0 +1,53 @@
+import unittest
+from pathlib import Path
+
+import balloon_reply as r
+
+
+class Protocol(unittest.TestCase):
+    def test_six_cell_witness(self):
+        train = [
+            ((a, 0, b, 0), (int(b > a), int(b <= a)))
+            for a in range(2)
+            for b in range(3)
+        ]
+        fit = r.fit(train)
+        self.assertAlmostEqual(fit["live"]["error"], 0)
+        self.assertAlmostEqual(fit["parallel"]["error"], 1 / 6)
+        self.assertEqual(
+            [r.select(fit["live"], x) for x, y in train], [int(y[0]) for x, y in train]
+        )
+        self.assertEqual(fit["parallel"]["upper"][0], fit["parallel"]["upper"][1])
+
+    def test_ties_replay_and_calendar(self):
+        tied = r.fit([((0, 0, 0, 0), (2, 2))] * 3)
+        self.assertEqual(tied["live"]["ties"], 28**3)
+        self.assertEqual(tied["parallel"]["ties"], 28**2)
+        self.assertEqual(r.select(tied["live"], (4, 4, 4, 4)), 0)
+        self.assertEqual(r.replay([1, 0, 0, 1], 0), [0, 1, 0, 0])
+        self.assertEqual(
+            r.shuffle_loss(["m", "m", "n"], [1, 0, 0], [(1, 5), (7, 5), (3, 50)]),
+            [3, 6, 3],
+        )
+
+    def test_decisions_do_not_use_scores(self):
+        train = [
+            ((a, 0, b, 0), (int(b > a), int(b <= a)))
+            for a in range(2)
+            for b in range(3)
+        ]
+        model = r.fit(train)
+        h = {p: i for i, p in enumerate(r.x.P)}
+        obs = r.x.anchors(h)
+        changed = h | {p: 200 for p in r.x.T + r.x.Q}
+        self.assertEqual(obs, r.x.anchors(changed))
+        self.assertEqual(
+            r.select(model["live"], obs), r.select(model["live"], r.x.anchors(changed))
+        )
+
+
+class Evidence(unittest.TestCase):
+    def test_replay(self):
+        self.assertEqual(
+            r.render(), Path("evidence/balloon_reply.json").read_text().strip()
+        )
