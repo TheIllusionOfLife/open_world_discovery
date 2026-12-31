@@ -141,6 +141,18 @@ def costs(rows):
     return result
 
 
+def possible_repairs(solo, procedure_boards):
+    """Post hoc upper bound only. Never qualifies an arm or changes missingness."""
+    possible = {}
+    for i, (alone, aided) in enumerate(zip(solo, procedure_boards, strict=True)):
+        if any(False in branch for branch in aided):
+            continue
+        branches = [r for r, branch in enumerate(alone) if True not in branch]
+        if branches:
+            possible[i] = branches
+    return possible
+
+
 def gate(step, xs, ask):
     screen = step == "screen"
     arms = ["solo", "procedure"] if screen else ["id", "procedure"]
@@ -194,6 +206,9 @@ def gate(step, xs, ask):
             and all(z["valid"] == z["n"] for z in summary.values())
         )
         summary.update(corrected=len(repaired), repaired=repaired)
+        summary["optimistic_bound"] = possible_repairs(
+            summary["solo"]["boards"], summary["procedure"]["boards"]
+        )
     else:
         passed = all(
             len(z["perfect"]) >= 9 and z["valid"] >= 0.9 * z["n"]
