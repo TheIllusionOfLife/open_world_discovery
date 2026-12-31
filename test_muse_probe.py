@@ -109,7 +109,9 @@ class MuseProbe(unittest.TestCase):
                 self.assertEqual(log.ask("practice", "one", v.CODES), "")
                 self.assertEqual(log.ask("practice", "two", v.CODES), "")
             self.assertEqual(send.call_count, 3)
-            self.assertEqual([r["reason"] for r in log.rows], ["incomplete", "http_500"])
+            self.assertEqual(
+                [r["reason"] for r in log.rows], ["incomplete", "http_500"]
+            )
 
     def test_short_controls_and_full_replay(self):
         def send(port, name, body=None, limit=30):

@@ -29,7 +29,7 @@ class Session(h.Record):
     def __init__(self, path, live):
         super().__init__(path, live)
         self.failures = path.with_suffix(".transport.jsonl")
-        self.refused = {}
+        self.missing = {}
         if self.failures.exists():
             for line in self.failures.read_text().splitlines():
                 fault = json.loads(line)
@@ -37,21 +37,27 @@ class Session(h.Record):
                 if (
                     not 0 <= index <= len(self.rows)
                     or (index < len(self.rows) and self.rows[index]["request"] != req)
-                    or self.refused.setdefault(index, req) != req
+                    or self.missing.setdefault(index, req) != req
                 ):
                     raise ValueError("transport log does not match Muse prefix")
 
     def _record_attempt(self, row):
-        # A refused TCP connection never submitted a prompt. Timeouts and
-        # disconnects after submission are ambiguous and must never be retried.
-        if row.get("error") == "ConnectionRefusedError":
+        # The shared transport only marks an empty 500 as http_500 after
+        # validating the framing. Ambiguous disconnects and timeouts are final.
+        refused = row.get("error") == "ConnectionRefusedError"
+        empty_500 = (
+            row.get("http_status") == 500
+            and row["reason"] == "http_500"
+            and not row["raw"]
+        )
+        if (refused or empty_500) and row["elapsed"] < row["request"]["limit"]:
             with self.failures.open("a") as f:
                 print(json.dumps(dict(index=self.i, **row)), file=f)
                 f.flush()
                 os.fsync(f.fileno())
-            self.refused[self.i] = row["request"]
+            self.missing[self.i] = row["request"]
             self.marker.unlink()
-            raise ConnectionError(f"Muse unavailable before request {self.i}")
+            raise ConnectionError(f"No Muse result for request {self.i}")
         super()._record_attempt(row)
 
     def ask(self, arm, prompt, menu):
@@ -62,8 +68,8 @@ class Session(h.Record):
         if not short:
             body["options"]["num_ctx"] = 8192
         req = dict(arm=arm, body=body, runtime=muse.VERSION, digest=DIGEST, limit=900)
-        if self.i in self.refused and self.refused[self.i] != req:
-            raise ValueError(f"unsubmitted Muse request drift at {self.i}")
+        if self.i in self.missing and self.missing[self.i] != req:
+            raise ValueError(f"missing Muse request drift at {self.i}")
         if self.i == len(self.rows):
             if not self.live:
                 raise ValueError("missing Muse response")
