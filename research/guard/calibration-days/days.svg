@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 538" width="1000" height="538" role="img" aria-labelledby="title desc">
+<title id="title">現地調査の日数とピークの見逃し幅</title>
+<desc id="desc">2日から8日までを拡大。自分の過去の平均で選ぶ方法が4日で初めて目標に到達し、5日と6日に目標を外れた。他棟の記録を加えた方法は8日で初めて到達した。</desc>
+<rect width="1000" height="538" fill="#fbfaf6"/>
+<g font-family="'Hiragino Sans','Yu Gothic','Noto Sans CJK JP',sans-serif" fill="#132a3e">
+<text x="42" y="47" font-size="26" text-anchor="start" font-weight="700" fill="#132a3e">ピークの見逃し幅は、現地調査を何日続けると小さくなるか</text>
+<text x="42" y="80" font-size="17" text-anchor="start" font-weight="400" fill="#405669">評価用の10地区を等しく集計。縦軸は対数値の差で、下に行くほど正確。</text>
+<rect x="111" y="365.45" width="774" height="66.55" fill="#e0eee3"/>
+<text x="93" y="415.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.034</text>
+<path d="M111,409.0 L885,409.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="93" y="371.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.036</text>
+<path d="M111,365.0 L885,365.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="93" y="327.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.038</text>
+<path d="M111,321.0 L885,321.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="93" y="283.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.040</text>
+<path d="M111,277.0 L885,277.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="93" y="239.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.042</text>
+<path d="M111,233.0 L885,233.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="93" y="195.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.044</text>
+<path d="M111,189.0 L885,189.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="93" y="151.0" font-size="16" text-anchor="end" font-weight="500" fill="#132a3e">0.046</text>
+<path d="M111,145.0 L885,145.0" fill="none" stroke="#cbd3d3" stroke-width="1" stroke-dasharray="none"/>
+<text x="111" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">2日</text>
+<text x="240" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">3日</text>
+<text x="369" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">4日</text>
+<text x="498" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">5日</text>
+<text x="627" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">6日</text>
+<text x="756" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">7日</text>
+<text x="885" y="462" font-size="18" text-anchor="middle" font-weight="600" fill="#132a3e">8日</text>
+<path d="M111,365.45 L885,365.45" fill="none" stroke="#425d4b" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="899" y="370.45" font-size="17" text-anchor="start" font-weight="700" fill="#345240">目標</text>
+<text x="899" y="392.45" font-size="15" text-anchor="start" font-weight="400" fill="#345240">0.03598</text>
+<path d="M94,112 L133,112" fill="none" stroke="#b24e21" stroke-width="3" stroke-dasharray="none"/>
+<text x="143" y="118" font-size="18" text-anchor="start" font-weight="600" fill="#b24e21">他棟と自分の見逃し幅</text>
+<polyline points="111,173.94 240,236.7 369,278.0 498,302.32 627,317.25 756,344.83 885,368.12" fill="none" stroke="#b24e21" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="111" cy="173.94" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="240" cy="236.7" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="369" cy="278.0" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="498" cy="302.32" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="627" cy="317.25" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="756" cy="344.83" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="885" cy="368.12" r="5" fill="#b24e21" stroke="white" stroke-width="1.5"/>
+<circle cx="885" cy="368.12" r="11" fill="none" stroke="#b24e21" stroke-width="2.5"/>
+<path d="M421,112 L460,112" fill="none" stroke="#524397" stroke-width="3" stroke-dasharray="6 4"/>
+<text x="470" y="118" font-size="18" text-anchor="start" font-weight="600" fill="#524397">自分の見逃し幅</text>
+<polyline points="111,318.99 240,308.17 369,346.56 498,359.61 627,364.01 756,384.02 885,409.45" fill="none" stroke="#524397" stroke-width="3" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="106.5" y="314.49" width="9" height="9" fill="#524397"/>
+<rect x="235.5" y="303.67" width="9" height="9" fill="#524397"/>
+<rect x="364.5" y="342.06" width="9" height="9" fill="#524397"/>
+<rect x="493.5" y="355.11" width="9" height="9" fill="#524397"/>
+<rect x="622.5" y="359.51" width="9" height="9" fill="#524397"/>
+<rect x="751.5" y="379.52" width="9" height="9" fill="#524397"/>
+<rect x="880.5" y="404.95" width="9" height="9" fill="#524397"/>
+<path d="M702,112 L741,112" fill="none" stroke="#007566" stroke-width="3" stroke-dasharray="none"/>
+<text x="751" y="118" font-size="18" text-anchor="start" font-weight="600" fill="#007566">自分の平均使用量</text>
+<polyline points="111,281.55 240,333.84 369,374.01 498,338.22 627,361.46 756,383.47 885,384.41" fill="none" stroke="#007566" stroke-width="3" stroke-linejoin="round" stroke-dasharray="none"/>
+<circle cx="111" cy="281.55" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<circle cx="240" cy="333.84" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<circle cx="369" cy="374.01" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<circle cx="369" cy="374.01" r="11" fill="none" stroke="#007566" stroke-width="2.5"/>
+<circle cx="498" cy="338.22" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<circle cx="627" cy="361.46" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<circle cx="756" cy="383.47" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<circle cx="885" cy="384.41" r="5" fill="#007566" stroke="white" stroke-width="1.5"/>
+<text x="42" y="506" font-size="17" text-anchor="start" font-weight="600" fill="#132a3e">丸で囲んだ初回の達成は自分の平均で4日、他棟の記録を加えると8日。0日と1日は表に掲載。</text>
+</g>
+</svg>
