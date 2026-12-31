@@ -519,6 +519,9 @@ class Record:
         ) as exc:
             info = dict(raw="", reason="failed", error=type(exc).__name__)
         row = dict(request=req, elapsed=round(time.monotonic() - start, 4), **info)
+        self._record_attempt(row)
+
+    def _record_attempt(self, row):
         line = (json.dumps(row) + "\n").encode()
         with self.path.open("ab") as f:
             f.write(line)
@@ -529,7 +532,7 @@ class Record:
         self.rows.append(row)
         print(
             self.i,
-            req["arm"],
+            row["request"]["arm"],
             row["reason"],
             row["elapsed"],
             file=sys.stderr,

@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+import os
 from pathlib import Path
 from random import Random
 from types import SimpleNamespace
@@ -25,6 +26,34 @@ def check_model():
 
 
 class Session(h.Record):
+    def __init__(self, path, live):
+        super().__init__(path, live)
+        self.failures = path.with_suffix(".transport.jsonl")
+        self.refused = {}
+        if self.failures.exists():
+            for line in self.failures.read_text().splitlines():
+                fault = json.loads(line)
+                index, req = fault["index"], fault["request"]
+                if (
+                    not 0 <= index <= len(self.rows)
+                    or (index < len(self.rows) and self.rows[index]["request"] != req)
+                    or self.refused.setdefault(index, req) != req
+                ):
+                    raise ValueError("transport log does not match Muse prefix")
+
+    def _record_attempt(self, row):
+        # A refused TCP connection never submitted a prompt. Timeouts and
+        # disconnects after submission are ambiguous and must never be retried.
+        if row.get("error") == "ConnectionRefusedError":
+            with self.failures.open("a") as f:
+                print(json.dumps(dict(index=self.i, **row)), file=f)
+                f.flush()
+                os.fsync(f.fileno())
+            self.refused[self.i] = row["request"]
+            self.marker.unlink()
+            raise ConnectionError(f"Muse unavailable before request {self.i}")
+        super()._record_attempt(row)
+
     def ask(self, arm, prompt, menu):
         short = arm == "short"
         body = muse.request(
@@ -33,6 +62,8 @@ class Session(h.Record):
         if not short:
             body["options"]["num_ctx"] = 8192
         req = dict(arm=arm, body=body, runtime=muse.VERSION, digest=DIGEST, limit=900)
+        if self.i in self.refused and self.refused[self.i] != req:
+            raise ValueError(f"unsubmitted Muse request drift at {self.i}")
         if self.i == len(self.rows):
             if not self.live:
                 raise ValueError("missing Muse response")
