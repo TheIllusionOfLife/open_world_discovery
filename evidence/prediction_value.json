@@ -27,6 +27,20 @@
       "valid": 48
     }
   },
+  "decision": {
+    "execution_calls": 0,
+    "execution_eligible": false,
+    "execution_result": null,
+    "reason": "no recurrent unaided errors",
+    "screen_calls": 96,
+    "screen_tests": {
+      "complete": true,
+      "coverage": false,
+      "gain": false,
+      "perfect": true,
+      "repaired": false
+    }
+  },
   "design": {
     "10": {
       "laws": 240,

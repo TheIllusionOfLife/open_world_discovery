@@ -231,6 +231,41 @@ def diagnostic(screen):
     )
 
 
+def decision(result):
+    """Reconcile each frozen condition with the calls actually issued."""
+    screen = result["screen"]
+    arms = screen["arms"]
+    tests = dict(
+        perfect=len(arms["procedure"]["perfect"]) >= 11,
+        repaired=len(screen["repairs"]) >= 4,
+        coverage={r for rs in screen["repairs"].values() for r in rs} == {0, 1},
+        complete=all(a["valid"] == a["n"] for a in arms.values()),
+        gain=arms["procedure"]["right"] > arms["solo"]["right"],
+    )
+    eligible = all(tests.values())
+    execution = result.get("execution")
+    if eligible != screen["pass"] or eligible != (execution is not None):
+        raise ValueError("execution inconsistent with the development decision")
+    if not tests["complete"]:
+        reason = "invalid development response"
+    elif not result["diagnostic"]["eligible"]:
+        reason = "no recurrent unaided errors"
+    elif not eligible:
+        reason = "development thresholds missed"
+    else:
+        reason = "development thresholds met"
+    return dict(
+        screen_tests=tests,
+        reason=reason,
+        screen_calls=sum(z["n"] for z in arms.values()),
+        execution_eligible=eligible,
+        execution_calls=0
+        if execution is None
+        else sum(z["n"] for z in execution["arms"].values()),
+        execution_result=None if execution is None else execution["outcome"],
+    )
+
+
 def study(ask):
     structure = {
         str(n): design([p for p in panels("design") if p.size == n]) for n in (8, 10)
@@ -244,6 +279,7 @@ def study(ask):
         if not result[stage]["pass"]:
             break
     result["diagnostic"] = diagnostic(result["screen"])
+    result["decision"] = decision(result)
     return result
 
 
