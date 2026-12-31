@@ -178,6 +178,35 @@ class Value(unittest.TestCase):
                 result["screen"]["arms"][arm]["right"],
             )
 
+    def test_execution_eligibility_and_actual_request_trace(self):
+        def ceiling(s, a, i, r, k, w):
+            return w.best ^ (a == "procedure" and (i, r, k) == (2, 1, 7))
+
+        d = self.run_choices(ceiling)["decision"]
+        self.assertEqual(
+            d["screen_tests"],
+            dict(
+                perfect=True, repaired=False, coverage=False, complete=True, gain=False
+            ),
+        )
+        self.assertEqual(d["screen_calls"], 96)
+        self.assertEqual(d["execution_calls"], 0)
+        self.assertFalse(d["execution_eligible"])
+        self.assertIsNone(d["execution_result"])
+        self.assertEqual(d["reason"], "no recurrent unaided errors")
+        for correct in (True, False):
+
+            def qualified(s, a, i, r, k, w):
+                return w.best ^ (a == "solo" or (s == "execution" and not correct))
+
+            d = self.run_choices(qualified)["decision"]
+            self.assertTrue(all(d["screen_tests"].values()))
+            self.assertEqual(d["execution_calls"], 320)
+            self.assertEqual(
+                d["execution_result"], "positive" if correct else "negative"
+            )
+            self.assertTrue(d["execution_eligible"])
+
     def test_offline_evidence_and_drift(self):
         self.assertEqual(
             v.render().strip(), v.LOG.with_suffix(".json").read_text().strip()
