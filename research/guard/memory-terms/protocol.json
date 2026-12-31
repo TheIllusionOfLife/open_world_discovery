@@ -1,0 +1,31 @@
+{
+  "alternatives": "Blanket deletion of old advice loses useful information. Repeating the #446 gate cannot isolate the reversal. Moving straight to voluntary tests risks attributing wording sensitivity to experimental judgment.",
+  "basis": "#445 supplement: when today's rule was externally interpreted, no record gave 23/24 correct but a conflicting imperative using score gave 15/24. #446 used index in both sentences and got 24/24 on conflicts, changing names and numbers too. #298 asks when old advice is misused. Separate table effects before testing voluntary verification.",
+  "budget": "216 new Gemma4:26b calls (48+48+120) plus 144 archived cells. Same pinned runtime and digest, temp 0, 32 tokens and sorted candidate enum as before. No retries on invalid outputs, blanks score wrong and flagged separately. Any invalid scored answer, duplicate or failed support makes interpretation inconclusive.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_memory_terms"
+  ],
+  "control": "Keep the explicit current index instruction identical, no raw-data interpretation claim. Compare no record, agreeing instruction and conflicting instruction. Include constant maximum and obey-old references. No-memory support >=16/24 and >=6/12 per direction in each set. Require unique stimuli, both historical replays and both correct prior notes. Corrupt logs fail hard.",
+  "discrimination": "Cross both saved terms within each table, holding every other byte of visible prompt and response menu fixed. Current wording is always index. Test the same comparison on prospectively specified new tables with both terms collected together, to avoid conflating historical run and term. Answers identify a one-word intervention only. The gap between 15 and 24 leaves room for four net rescues per 24. As a feasibility witness given the archived results, conflict gains of six on each old set (21 vs 15 and 24 vs 18), aligned gains of three and zero, plus six conflict rescues split equally on new vocabularies and zero aligned changes pass all thresholds. Report ceiling on gains under both agreement and conflict. Historical runs and words are confounded in time within each set; the fresh paired result is required.",
+  "key": "memory_terms",
+  "kind": "hypothesis",
+  "metric": "Within conflict count net correct gain G = hits(index)-hits(score) and the corresponding aligned gain A. Specific contrast S = G-A. Tabulate paired rescues/harms, stale extreme vs middle, per vocabulary and direction, and differences between historical tables at fixed wording. Quantify residual table gap, not a causal effect of names alone.",
+  "prediction": "For both historical sets pooled require G>=8/48 and S>=6/48 (numerators 8 and 6), G positive in each historical set. On the fresh set require G>=4/24 and S>=3/24 (numerators 4 and 3), G positive in each fresh vocabulary. These practical thresholds target roughly half the old gap; all must pass.",
+  "question": "Does replacing 'score' with 'index' in a stale instruction let Gemma follow today's explicit index rule across matched and new tables?",
+  "reject": "If the support checks pass but any effect criterion misses, reject a portable conflict-specific repair of this size. Do not infer equivalence. If thresholds pass, limit inference to this wording and decision interface.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "memory_terms.py"
+  ],
+  "rival": "The table, candidate tokens or their interaction with the prompt explain the discrepancy. An across-the-board boost on aligned and opposed instructions could reflect easier reading without specific protection against conflict.",
+  "split": "Reconstruct #445 direction_recheck and #446 selective_recall measured prompts and verify old logs. Each set retains 24 no-memory and 48 command responses and adds 48 missing crossovers. New set alone is prospective: names (loom, spindle, shuttle) at (17,46,81) and (barn, silo, shed) at (31,53,86), permutations in #446 order with same lab history pairs. Each table has high and low current rules, each crossed with none or high/low saved instruction using score/index. No answer labels or condition IDs shown. Fixed shuffle seed 447.",
+  "stop": "Stop wording optimization after this test. Under #298 choose a stable vocabulary for the voluntary check if supported, otherwise remove the imperative and use an empirical peer record. Do not open the personalized Stage 3 trial.",
+  "unit": "Matched table and both current directions with the same previously acquired #442 verbal notes. Three sets of 12 tables, each two vocabulary blocks of all six permutations. Paired finite grids, not independent people, histories or replications."
+}

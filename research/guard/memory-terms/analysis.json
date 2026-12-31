@@ -1,0 +1,12 @@
+{
+  "outcome":"positive",
+  "observation":"Correct with conflict, score to index: #445 15 to 22, #446 19 to 24. Historical G=12/48, S=10/48. Fresh 18 to 23 of 24 (6 rescues, 1 harm), aligned 23 to 24. Fresh G=5 and S=4, both above 4 and 3 respectively; block gains +3,+2. No-record 23,22,23. All 360 scored responses valid. Fresh maximum trials 12/12 at both wordings, minimum 6/12 to 11/12.",
+  "alternative":"Literal word repetition or a maximum preference can account for the pattern. Aligned score had room for only one additional fresh success, versus six under conflict. Of six fresh rescues, four replaced middle choices and only two reversed direct obedience to stale advice. At fixed wording the historical gap is still 4 or 2.",
+  "update":"The one-word repair passed the frozen finite-grid thresholds. Table composition alone cannot explain the within-table changes. It recovers the no-memory hit count on the fresh set, without demonstrating a general conflict mechanism. Hold vocabulary stable and stop tuning it. No spontaneous checks were available in this task.",
+  "next":"After contact ends and terminology is held stable, does a peer's example of an exception, carried only in Gemma's own note, improve selective use of a costly discriminating test and subsequent decisions on unfamiliar systems over matched solo practice?",
+  "counterfactual":"Failure on fresh tables would have ruled out this wording repair and favored replacing saved directives with raw empirical records before testing voluntary validation. Success permits a stable shared vocabulary while removing the explicit current-rule instruction.",
+  "cost":"216 new Gemma4:26b calls including 120 on new tables, 22380 input and 932 output tokens, 300.54 seconds summed request times. Reused 144 archived decisions. Zero invalid, no retries.",
+  "limits":"Each set uses 12 tables with two orientations and two vocabulary blocks, sharing #442 labs and note histories. New stimuli, not independent learners. Historical crossover is confounded with run date. Current rule explicitly translated and always called index. Never a test of raw calibration, personalized transfer or scientific discovery.",
+  "credit":"User-approved crossover after #445 and #446. Codex design and raw-log reconstruction, conditional on earlier #442 verbal notes and #298 reuse decision.",
+  "evidence":"evidence/memory_terms.json"
+}
