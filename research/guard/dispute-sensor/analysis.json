@@ -1,0 +1,12 @@
+{
+ "outcome":"negative",
+ "observation":"All 16 blocks scored. Other-room conflict 60.028%, overall 60.059%, shifted 60.002%, same-type 60.431%, local overall 60.974%. Against overall: -0.031 pp, 7 wins and 9 losses, only humidity and room 5 positive. Versus offset +0.027 pp. Neither reaches +0.5. All operational gates fail. The same-type rule wins all 16 blocks.",
+ "alternative":"Selection noise after conditioning, room mismatch, and a limited set of recommendations are possible. With 2240 of 2880 masks identical to overall and only 313 better settings vs 318 worse, even perfect retrospective switching between the two peer policies by setting yields at most +0.480 pp on these data. Neither an oracle nor an independent sample.",
+ "update":"Reject the proposal to pass on the best conflict resolver from a different room. A cheap sensor-type rule outperforms these peer recommendations here, and local training beats both. Do not spend further effort optimizing when to switch between these two masks on these records.",
+ "next":"Can the recipient learn a portable rule for choosing among readings from peer experience rather than reusing a particular winning sensor, and does it beat an inexpensive domain rule?",
+ "counterfactual":"If conditional masks met the mechanism and budget criteria, independent calibration in a different dwelling would be justified. If only portability beat the marginal and offset controls, study the local label price required to justify that mechanism.",
+ "cost":"No LLM calls. Per setting 3864 training bits and four retained bits for trained arms; 3924408 test measurements across 1589760 overlapping comparisons. Underlying training and test records shared across settings.",
+ "limits":"One reused dwelling, 16 temporally dependent blocks, ties averaged, nominal equal sensor costs, timestamp shift preserves autocorrelation. An offline programmed learner tests specific information transfer, not post-contact skill in Muse.",
+ "credit":"#45, #47 on knowledge form and application; room-order source records from #381. #454 motivates equal total cost. #456 closes the complete-table intervention.",
+ "evidence":"evidence/dispute_sensor.json"
+}
