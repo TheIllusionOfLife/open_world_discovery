@@ -1,0 +1,12 @@
+{
+ "outcome":"positive",
+ "observation":"Matching passed the primary comparison, practical use failed. Across 16 sites and 617 learners (593 covered), mean miss was .041395 vs random .042790 (+.001396, 9 wins 5 ties 2 losses), coverage .042539 (+.001144), and permutation .042428 (+.001033). Every drop-one permutation gain was positive (.000673 to .001220). The permutation gain is close to the .001 threshold. Eleven sites had different nonempty pools.",
+ "alternative":"Expected reuse and abstention were controlled, so directing the same donor mix to the corresponding learners mattered. Two-day private loss .040906, private high .041582, four-day private .040377 and .039378 and fixed .071358. Even cheap advice missed the .001 advantage against private alternatives. Site composition or correlated attributes may proxy for use.",
+ "update":"Use-specific assignment is more useful than an untargeted single donor but does not justify procurement. Reject adoption and close this single-donor comparison. Selection alone did not remove the cost of idiosyncratic advice.",
+ "next":"Does averaging same-use experience across multiple donors recover an advantage over private practice at equal measurement cost, beyond both a single matched teacher and averaging indiscriminately?",
+ "counterfactual":"If the permutation advantage vanished we would stop attributing gains to pairing and examine general donor quality. Beating private practice as well would justify measuring actual field lookup costs on a new cohort.",
+ "cost":"All 617 donor records charged, 29616 training reads including 14808 recipient reads, 1234 label fields and 617 directory queries. At one reading equivalent per lookup and field, 51 vs 48 reads per client. 12340 held queries of 74040 scoring readings. No LLM calls.",
+ "limits":"Existing buildings on unused April dates. Retrospective complete cases selected partly on future availability, common dates, site resampling descriptive. The development illustration originally added L+D. Pre-evaluation tests caught this. The frozen control 2L+D yielded development match .034154, random .042885 and permutation .039313 without changing the stated rule, thresholds or cohort. No learning claim for Muse.",
+ "credit":"#459, #45, #47. Miller et al., Building Data Genome 2, original raw meters and primaryspaceusage metadata, CC BY-SA 4.0.",
+ "evidence":"evidence/use_match.json"
+}
