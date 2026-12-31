@@ -283,16 +283,34 @@ def study(ask):
     return result
 
 
+def check_context(rows):
+    for row in rows:
+        observed = row.get("observed")
+        samples = row.get("samples")
+        after = row.get("after")
+        if (
+            not isinstance(observed, list)
+            or any(type(n) is not int or n <= 0 for n in observed)
+            or observed != sorted(set(observed))
+            or type(samples) is not int
+            or samples < len(observed)
+            or bool(samples) != bool(observed)
+            or "after" not in row
+            or (after is not None and (type(after) is not int or after <= 0))
+            or "context" not in row
+            or row["context"] != context(observed, after)
+        ):
+            raise ValueError("inconsistent context evidence")
+
+
 def render(path=LOG, live=False):
     log = Session(path, live)
+    previous = len(log.rows)
+    check_context(log.rows)
     result = study(log.ask)
     if log.i != len(log.rows) or log.i != (416 if result["screen"]["pass"] else 96):
         raise ValueError("unexpected number of calls")
-    for row in log.rows:
-        if row["context"] != context(row["observed"], row["after"]) or bool(
-            row["samples"]
-        ) != bool(row["observed"]):
-            raise ValueError("inconsistent context evidence")
+    check_context(log.rows[previous:])
     result["costs"] = b.costs(log.rows)
     result["during_only"] = sum(
         z["after"] is None and z["context"] == 8192 for z in log.rows
