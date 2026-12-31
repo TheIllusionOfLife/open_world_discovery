@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "220 transfer decisions over 10 paired red/white cohorts. Selective verification 60.18% vs blanket 57.86%, donor 58.58%, local six 56.63%, local twelve 60.20%, full-cost local 65.72%, pooled 62.72%. Selective minus blanket +2.32 pp [0.80,3.93], positive both ways, 8 wins, 1 tie, 1 loss. Local twelve and full-cost gates failed. Even hindsight per-target choice reaches only 65.39%.",
+  "alternative": "Noisy six-pair verification could explain many individual mistakes. The retrospective two-nominee bound below local 28 shows a menu limit independent of verification on this finite sample. A recipient unable to buy extra local pairs faces a different comparison.",
+  "update": "Keep the distinction between selective use and overall transfer value. Reject deployment against full-cost local training. Reconsider passing only a single conclusion when pooling measurements yields higher scores.",
+  "next": "Can successive learners preserve more useful knowledge by passing auditable evidence rather than a current winner at matched measurement and memory budgets?",
+  "counterfactual": "A full pass above blanket, donor and local controls would instead justify validating the cheap per-target gate on new sources before expanding the archive.",
+  "cost": "Per direction per cohort 16 peer plus 12 local pairs or 28 local pairs, 616 assay values. 20 held pairs by 11 targets. Zero LLM calls. Test proxy choices can share assay costs.",
+  "limits": "Previously used records, new retrospective split. Ten disjoint cohorts but only two color domains. Ranking with half-credit ties. No human interaction, LLM transfer or causal claims.",
+  "credit": "#47 and #65 motivate separating acceptance from execution. #453 found a one-bit policy. #370 provided the chemistry records and deduplication logic.",
+  "evidence": "evidence/wine_scope.json"
+}
