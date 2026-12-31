@@ -1,0 +1,31 @@
+{
+  "alternatives": "The prior two-bit weather strategy collapsed to a single cue; testing another dialogue template would not identify when to reject such cues. #47 and #65 confounded successful execution with acceptance. #370 predicted a single alcohol threshold within each color. Here a full per-objective refusal policy competes with the same evidence checked globally, evaluated after removing the source.",
+  "basis": "Can a recipient use a small verification sample to decide whether to adopt or refuse an inherited simple rule under a change of environment?",
+  "budget": "Offline, 28 fully assayed training pairs chargeable per transfer or matched-local direction per cohort; 11 measurements per specimen. Evaluate one proxy per target per test pair. Simulated costs, dependent targets, zero LLM calls. One frozen proxy and sign per chemistry objective, no retained examples or interaction at evaluation. Source and acquisition data used for controls never used as test. Enumeration 20 signed options per objective. 5000 whole-cohort bootstrap draws seed 4702. All 616 measurements charged each time, no amortization. Test cost is one pair of readings per objective in isolation. Also report number of distinct proxy columns when test measurements can be shared.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_wine_scope"
+  ],
+  "control": "For each of 11 chemistry columns predict which specimen ranks higher by measuring exactly one OTHER chemical and a learned sign. Exclude quality. Red donor to white and reverse. For each target fit best signed proxy on 16 source pairs; competitor uses six local pairs. Score both on the same six different verified local pairs. Adopt donor on strictly better test-independent verification credit by target or for all targets together, else keep local. Freeze for test. Also compare always donor, local six, local twelve using fit+validation together, local 28 using 16 additional local pairs (same full acquisition cost), and a direct pooled 28 fit using 16 donor plus 12 local pairs rather than passing decisions. All same tie break lowest column, positive direction first. Report hindsight best of local-six and donor for each target, wrong adoptions and refusals, losses and gains, disagreements, tie counts. No selection on test accuracy.",
+  "discrimination": "Two objectives with donor/local test scores of 0.8/0.5 and 0.5/0.8 and concordant verification give selective 0.8 versus blanket 0.65. A full-cost local learner could tie 0.8. Across ten such cohorts all thresholds are attainable. Inverting the validation pattern reverses the result. Actual cross-chemistry transfer is unknown. Preserve raw data separation.",
+  "key": "wine_scope",
+  "kind": "hypothesis",
+  "metric": "Credit 1 for correct rank, 0 wrong, 0.5 if target OR proxy tied. Mean across 20 held pairs, 11 targets, two directions and ten cohorts equally. Record chosen policies, per-cohort arm scores by direction, switches, verification ties, agreement and mistakes against hindsight, test tied rankings, per-target adoption, improvements versus all controls with win/tie/loss and paired descriptive 95% ranges. Report oracle headroom by direction. Report oracle gaps against each baseline and count eligible cohort wins. Distinguish identical nominees from tied verification scores. Pooled is a diagnostic only; no claim of beating pooling unless observed.",
+  "prediction": "Adopt per-target checking only with at least +1 percentage point mean paired test credit versus each of blanket checking, always copying, and 12-pair local-only; strictly positive in both color directions versus blanket; no deficit versus full-cost 28-pair local-only; and >=6/10 cohort wins versus blanket. Conjunction. Also report local-only and donor contributions independently.",
+  "question": "When a peer teaches a simple proxy assay from another wine type, does separately checking the scope of each recommendation improve independent prediction beyond checking the whole package or just training locally?",
+  "reject": "Reject expansion on any failed gate. If oracle choices between these two nominees cannot clear a margin, attribute that limit to the menu and not necessarily the verification method. No significance, safety, causal or LLM inference.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "wine_scope.py"
+  ],
+  "rival": "Few checks create noisy switches. A single transfer decision, unconditional copying or spending the donor budget locally may perform as well. The peer may just supply a larger calibration library.",
+  "split": "Use the project UCI records and hashed, deduplicated assay_advice.partition. Remove any cross-color matching first-ten chemical vector. Shuffle separately with Random(4701) on red then white, disjoint blocks of 128 rows each, pair adjacent. Per block 16 pairs for teaching to the other color, 6 local fit, 6 local verification, 16 additional local-only comparison, 20 evaluation. Exclude remaining tail. Historical archive with a new rank-prediction split, exploratory. Confirmed 1353/3949 distinct eligible red/white vectors after removing two shared vectors. Use 72 rows from each unused tail solely for a disjoint development witness (8,4,4,8,12). No tuning or changes following development. Evaluation uses the first 1280 each regardless.",
+  "stop": "One exploratory forward comparison on all frozen cohorts. No optimizing scale or phase on outcomes. Use which information remains useful after verification to decide the next separate question.",
+  "unit": "Ten nonoverlapping paired cohorts, both directions averaged within cohort. Each contains 64 disjoint specimen pairs per color. 11 targets and their reused test pairs are not independent trials."
+}
