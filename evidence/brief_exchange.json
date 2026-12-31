@@ -1,0 +1,432 @@
+{
+  "arms": {
+    "duplicate": {
+      "both": 0,
+      "choices": [
+        [
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X"
+        ],
+        [
+          "Y",
+          "Y"
+        ],
+        [
+          "X",
+          "X"
+        ],
+        [
+          "X",
+          "X"
+        ],
+        [
+          "Y",
+          "Y"
+        ],
+        [
+          "Y",
+          "Y"
+        ]
+      ],
+      "hits": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "missing": 0,
+      "same": 8,
+      "score": 8
+    },
+    "peer": {
+      "both": 8,
+      "choices": [
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ]
+      ],
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "missing": 0,
+      "same": 0,
+      "score": 16
+    },
+    "private": {
+      "both": 8,
+      "choices": [
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ]
+      ],
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "missing": 0,
+      "same": 0,
+      "score": 16
+    },
+    "refuted": {
+      "both": 8,
+      "choices": [
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ]
+      ],
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "missing": 0,
+      "same": 0,
+      "score": 16
+    },
+    "survivor": {
+      "both": 8,
+      "choices": [
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ],
+        [
+          "X",
+          "Y"
+        ],
+        [
+          "Y",
+          "X"
+        ]
+      ],
+      "hits": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "missing": 0,
+      "same": 0,
+      "score": 16
+    }
+  },
+  "contrasts": {
+    "peer-private": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "ties": 8,
+      "wins": 0
+    },
+    "refuted-duplicate": {
+      "changes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "delta": 0.5,
+      "interval": [
+        0.5,
+        0.5
+      ],
+      "losses": 0,
+      "ties": 0,
+      "wins": 8
+    },
+    "refuted-peer": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "ties": 8,
+      "wins": 0
+    },
+    "refuted-private": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "ties": 8,
+      "wins": 0
+    },
+    "refuted-survivor": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "delta": 0.0,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "ties": 8,
+      "wins": 0
+    }
+  },
+  "costs": {
+    "brief/duplicate": {
+      "input": 2384,
+      "max_input": 298,
+      "max_tokens": 1354,
+      "missing_usage": 0,
+      "n": 8,
+      "seconds": 701.946,
+      "status": {
+        "ok": 8
+      },
+      "tokens": 7487,
+      "valid": 8
+    },
+    "brief/peer": {
+      "input": 4688,
+      "max_input": 293,
+      "max_tokens": 233,
+      "missing_usage": 0,
+      "n": 16,
+      "seconds": 306.595,
+      "status": {
+        "ok": 16
+      },
+      "tokens": 3102,
+      "valid": 16
+    },
+    "brief/private": {
+      "input": 4672,
+      "max_input": 292,
+      "max_tokens": 224,
+      "missing_usage": 0,
+      "n": 16,
+      "seconds": 245.873,
+      "status": {
+        "ok": 16
+      },
+      "tokens": 3041,
+      "valid": 16
+    },
+    "brief/refuted": {
+      "input": 4864,
+      "max_input": 304,
+      "max_tokens": 287,
+      "missing_usage": 0,
+      "n": 16,
+      "seconds": 495.44,
+      "status": {
+        "ok": 16
+      },
+      "tokens": 4112,
+      "valid": 16
+    },
+    "brief/survivor": {
+      "input": 4864,
+      "max_input": 304,
+      "max_tokens": 372,
+      "missing_usage": 0,
+      "n": 16,
+      "seconds": 437.036,
+      "status": {
+        "ok": 16
+      },
+      "tokens": 4681,
+      "valid": 16
+    }
+  },
+  "during_only": 14,
+  "outcome": "positive",
+  "source_flag": false,
+  "tests": {
+    "accuracy": true,
+    "both": true,
+    "gain": true,
+    "tolerance": true
+  }
+}
