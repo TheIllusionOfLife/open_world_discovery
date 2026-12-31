@@ -91,6 +91,26 @@ class MuseProbe(unittest.TestCase):
                 )
             self.assertEqual(send.call_count, 1)
 
+    def test_only_a_verified_empty_server_failure_can_resume(self):
+        with patch.object(
+            m.h,
+            "api",
+            side_effect=[
+                m.h.StatusError(500, b""),
+                m.h.StatusError(500, b"", incomplete=True),
+                m.h.StatusError(500, b'{"message":{"content":"A"}}'),
+            ],
+        ) as send:
+            with self.assertRaises(ConnectionError):
+                m.Session(self.path, True).ask("practice", "one", v.CODES)
+            self.assertFalse(self.path.exists())
+            for live in (True, True, False):
+                log = m.Session(self.path, live)
+                self.assertEqual(log.ask("practice", "one", v.CODES), "")
+                self.assertEqual(log.ask("practice", "two", v.CODES), "")
+            self.assertEqual(send.call_count, 3)
+            self.assertEqual([r["reason"] for r in log.rows], ["incomplete", "http_500"])
+
     def test_short_controls_and_full_replay(self):
         def send(port, name, body=None, limit=30):
             self.assertEqual(port, 18548)
