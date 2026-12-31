@@ -65,6 +65,8 @@ def reason(row):
         return "timeout"
     if row["reason"] != "stop":
         return row["reason"]
+    if row.get("context") is None:
+        return "runtime"
     menu = row["request"]["body"].get("format", {}).get("enum")
     if not row["raw"].strip():
         return "empty"
@@ -104,7 +106,10 @@ class Session(h.Record):
         row = self.rows[self.i]
         if row["request"] != req:
             raise ValueError("request drift at " + key)
-        if row["reason"] in ("stop", "length") and row.get("context") != 8192:
+        if row["reason"] in ("stop", "length") and row.get("context") not in (
+            None,
+            8192,
+        ):
             raise ValueError("context mismatch at " + key)
         self.i += 1
         return parse(row["raw"], options) if reason(row) == "ok" else ""
