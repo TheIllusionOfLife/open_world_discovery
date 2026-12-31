@@ -1,0 +1,31 @@
+{
+  "alternatives": "#454 identified a two-nominee ceiling. #48, #58 and #75 suggest contrasting generational memory. A bigger raw library would change memory cost. A single teacher skips turnover. #450 motivates contrasting reuse of a preceding note in the next revision versus using it only as evidence; this numeric mechanism is not its LLM pilot.",
+  "basis": "Can successive learners preserve more useful knowledge by passing auditable evidence rather than a current winner at matched measurement and memory budgets?",
+  "budget": "One offline sequential policy comparison. Each generation sees 3 new two-hour cases, each 4 proxy variables plus power, 30 numeric fields. At most eight payload bits transferred per handoff, four handoffs, one retained rule per evaluation. Votes use 2,4,6,8 useful bits and can pad; last card and recursive gaps eight each. Stage and tie seed public. State full-count storage cost and no raw archive. No LLM inference. 5000 paired block resamples seed 4803.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_solar_archive"
+  ],
+  "control": "From the public solar_hours file used in #388, each date predicts which of 09:00 or 12:00 UTC has higher power, by higher irradiance, higher elevation, higher temperature or lower humidity. Ties for proxy and truth choose earlier. Independent fourth-format rivals. Each learner sees three new dates with all four hits computed from the same observations. For the next learner transmit four 2-bit gaps below the updated best (cap gap at three), recursively adding current hit counts to negative inherited gaps. Versus votes: retain exact history of up to four private winner IDs (two bits each), take plurality with newest private winner included. Reset uses own three days. Last card uses only preceding three-day vector of four exact hits (2 bits each) plus own hits. Full accumulation reference and fixed GHI. At each generation deploy one rule with no further contact, test truth never in messages. Use the same pseudorandom tie priority per site/block/generation across all arms (Random(4802), sorted blocks then site a then b, sample four IDs in priority order each step). Votes transmit private winners only. The fifth private ID is added to the four decoded private IDs before plurality. Common priority first in list wins every tied decision. Use a separate development tie seed 4801. Persistent payload is measured between generations; no access to prior test feedback.",
+  "discrimination": "Three days producing scores (2,1,1,0) for each of three early cohorts and (0,3,0,0) for two late cohorts give three votes for rule 0 yet accumulated evidence favors rule 1. More generally a sustained second place can beat several rotating winners in aggregate. The live arm may lag a last-card rule after genuine shifts; if last private winners are correct there is no final room versus reset. Test against all listed controls before advancing. Strong joint witness from the design review: (0,3,0,0), (0,2,0,3), (0,2,3,0), (3,2,0,0), (3,2,0,0) imply rule 1 for recursive and pooled, 0 for other arms. Six held days where only 1 succeeds per block clear all gates.",
+  "key": "solar_archive",
+  "kind": "hypothesis",
+  "metric": "Primary score = correct held days after generation five over 216 site-days. Show by site and generation all arms, paired whole-block win/tie/loss and descriptive 95% ranges for final differences versus each comparator, oracle best fixed rule per site/block selected retrospectively, available gains and attainable block wins, number of distinct private winner IDs and distinct transmitted decisions, clippings, agreement with pooled, contiguous repeated held mistakes and switches. Record private and transmitted sequences, tied cases and decoding. No claims about independent scientific lineages from proxy diversity. Report no-disagreement blocks, tie dependence and deployment cost for standalone and archive choices.",
+  "prediction": "Support a limited archive benefit only if final clipped evidence beats both votes and reset by >=2 percentage points, beats last-card by >=1 point, has a strictly positive gain over votes at both sites and wins >=9/18 paired blocks versus votes. All required. Operational preference additionally requires beating fixed irradiance by >=1 point and trailing full pooling by <=1 point. Report both decisions even on failure.",
+  "question": "With just eight transmitted bits per handoff, does recursively preserving comparative evidence across five cohorts predict the higher-output hour better than preserving their winning rules or the last evidence card alone?",
+  "reject": "Any core miss rejects expansion of the archive claim. A core pass that fails a deployment margin is mechanism only. No claims of LLM learning or external validity. If the number of winnable blocks is insufficient or exact pooling is poor, distinguish an opportunity limit from evidence loss.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "solar_archive.py"
+  ],
+  "rival": "Scoring multiple candidates may prevent premature imitation, or yesterday’s evidence may mislead under change. Even a win over nominations could simply recover a fixed irradiance shortcut. Retaining evidence of relative performance is not independent invention.",
+  "split": "Both sites have 387 common dates with both hours. Use first nine dates only to check three-generation mechanics, then next 378 chronologically in groups of 21. No swapping samples or tuning. Pin input hashes and preserve daylight filtering from solar_transfer. Existing data, new task. Interpret as exploratory within two nearby installations.",
+  "stop": "One pilot, no optimization. After this result reconcile all four independent claims, outline the next concrete decision and update a research plan with tests, resource costs, stopping criteria and open issues. No stage-three test.",
+  "unit": "18 non-overlapping chronological blocks of 21 common eligible dates. Each block has two sites sharing weather, averaged within block. Five successive generations of three dates per site followed by the same six held dates for all generations. Never count multiple rescoring, paired sites or generations as independent."
+}
