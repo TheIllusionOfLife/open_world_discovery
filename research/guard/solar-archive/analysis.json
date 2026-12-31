@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "18 paired date blocks, two installations. At generation five, recursive gaps 164/216, plurality 157, reset 155, last-card 160, exact accumulation 166, GHI 164. Recursive beat votes +3.24 pp [0.46,6.02], 7 wins, 10 ties, 1 loss. Site gains +1/108 and +6/108. Failed nine wins despite eleven available. The fixed GHI margin also failed.",
+  "alternative": "A favorable count is concentrated at site b. Clipped scores chose the pooled winner 35/36 times. An obvious single-feature rule ties their last performance without memory. These are rankings of four fixed hypotheses rather than independent discoveries.",
+  "update": "Reject expansion. Comparative records can preserve near-pooled choices and outperform plurality on average here, but benefits are not sufficiently widespread, and there is no advantage over always using irradiance.",
+  "next": "Next proposed question only: can a peer teach a reusable way to identify informative tests when both parties see the same evidence, and device labels and physical parameters change after contact?",
+  "counterfactual": "If core and deployment gates had passed, replicate the compressed archive on a second measurement domain before asking a language model to maintain it.",
+  "cost": "Five non-overlapping three-day batches per site-block, 30 values per batch, four handoffs capped at 8 bits each. Full reference uses four counters of 4 bits by the final handoff. No new LLM calls.",
+  "limits": "Two nearby stations, 18 possibly dependent blocks, retrospective previously used data. The common held dates are never feedback. No conclusion about human cumulative science or LLM recursive self-review.",
+  "credit": "#48, #58, #75, #450 and the nominee ceiling in #454 motivated the archived-evidence test. Solar data as in #388.",
+  "evidence": "evidence/solar_archive.json"
+}

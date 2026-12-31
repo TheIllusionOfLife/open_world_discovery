@@ -1,0 +1,8673 @@
+{
+  "adopt": false,
+  "blocks": [
+    {
+      "a": {
+        "disagreements": 13,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 167,
+              "recursive": 88,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 248,
+              "vote": 0
+            },
+            "priority": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "memory": {
+              "last": 234,
+              "recursive": 184,
+              "vote": 48
+            },
+            "priority": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "tied": [
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 171,
+              "recursive": 252,
+              "vote": 48
+            },
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 13,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              1,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 167,
+              "recursive": 88,
+              "vote": 0
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 248,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              3
+            ],
+            "memory": {
+              "last": 234,
+              "recursive": 184,
+              "vote": 48
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 171,
+              "recursive": 252,
+              "vote": 48
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 95,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 107,
+              "recursive": 244,
+              "vote": 4
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {}
+      },
+      "b": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 0
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 95,
+              "recursive": 240,
+              "vote": 20
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              2,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 107,
+              "recursive": 244,
+              "vote": 20
+            },
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              1,
+              3,
+              0
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 1
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 94,
+              "recursive": 241,
+              "vote": 21
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 21
+            },
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1,
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 0
+            },
+            "priority": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 94,
+              "recursive": 241,
+              "vote": 16
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 80
+            },
+            "priority": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "tied": [
+              "vote",
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 12,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 80,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 240,
+              "vote": 5
+            },
+            "priority": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 5
+            },
+            "priority": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 2
+        }
+      },
+      "b": {
+        "disagreements": 12,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 255,
+              "recursive": 80,
+              "vote": 4
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 240,
+              "vote": 20
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 84
+            },
+            "priority": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 2
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 166,
+              "recursive": 4,
+              "vote": 0
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 14,
+              "recursive": 160,
+              "vote": 4
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 89,
+              "recursive": 241,
+              "vote": 68
+            },
+            "priority": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1
+        }
+      },
+      "b": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 91,
+              "recursive": 164,
+              "vote": 0
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 14,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 20
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 14,
+              "recursive": 241,
+              "vote": 84
+            },
+            "priority": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 14,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 78,
+              "recursive": 177,
+              "vote": 1
+            },
+            "priority": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 95,
+              "recursive": 241,
+              "vote": 5
+            },
+            "priority": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 69
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1
+        }
+      },
+      "b": {
+        "disagreements": 14,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 78,
+              "recursive": 177,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 1
+            },
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": [
+              "vote",
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 95,
+              "recursive": 241,
+              "vote": 1
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 1
+            },
+            "priority": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 14,
+        "distinct_private": 3,
+        "held": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 74,
+              "recursive": 176,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 16
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 240,
+              "vote": 16
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 1,
+            "hits": [
+              1,
+              2,
+              0,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 3,
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 14,
+        "distinct_private": 2,
+        "held": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 74,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 240,
+              "vote": 68
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              1,
+              2,
+              0,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 3,
+          "temp_c": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 14,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 85,
+              "recursive": 0,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 158,
+              "recursive": 97,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 241,
+              "vote": 5
+            },
+            "priority": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 241,
+              "vote": 69
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 4
+        }
+      },
+      "b": {
+        "disagreements": 14,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 85,
+              "recursive": 0,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 158,
+              "recursive": 97,
+              "vote": 4
+            },
+            "priority": [
+              1,
+              2,
+              3,
+              0
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 241,
+              "vote": 20
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 154,
+              "recursive": 241,
+              "vote": 84
+            },
+            "priority": [
+              2,
+              1,
+              3,
+              0
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 4
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 12,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 176,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 155,
+              "recursive": 244,
+              "vote": 0
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 173,
+              "recursive": 241,
+              "vote": 16
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 2,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 246,
+              "recursive": 80,
+              "vote": 144
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 1,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              0,
+              0,
+              2,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "vote",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "ghi_wm2": 1,
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 12,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 176,
+              "vote": 0
+            },
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 155,
+              "recursive": 244,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 173,
+              "recursive": 241,
+              "vote": 16
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 246,
+              "recursive": 80,
+              "vote": 208
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 3
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              0,
+              1,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "ghi_wm2": 1,
+          "temp_c": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 14,
+        "distinct_private": 3,
+        "held": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              3,
+              2
+            ],
+            "memory": {
+              "last": 186,
+              "recursive": 69,
+              "vote": 2
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 78,
+              "recursive": 161,
+              "vote": 6
+            },
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              0,
+              2,
+              3
+            ],
+            "memory": {
+              "last": 227,
+              "recursive": 104,
+              "vote": 54
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "vote",
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 3,
+              "recursive": 3,
+              "reset": 3,
+              "vote": 3
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 153,
+              "recursive": 36,
+              "vote": 246
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1,
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 14,
+        "distinct_private": 3,
+        "held": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 111,
+              "recursive": 144,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 78,
+              "recursive": 241,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 2,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "memory": {
+              "last": 182,
+              "recursive": 144,
+              "vote": 37
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 1,
+              "recursive": 3,
+              "reset": 3,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "memory": {
+              "last": 228,
+              "recursive": 1,
+              "vote": 229
+            },
+            "priority": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              0,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "tied": []
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1,
+          "temp_c": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 14,
+        "distinct_private": 4,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 176,
+              "vote": 0
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 154,
+              "recursive": 176,
+              "vote": 4
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "memory": {
+              "last": 26,
+              "recursive": 240,
+              "vote": 4
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 2,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 246,
+              "recursive": 164,
+              "vote": 132
+            },
+            "priority": [
+              1,
+              2,
+              3,
+              0
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 2
+        }
+      },
+      "b": {
+        "disagreements": 14,
+        "distinct_private": 3,
+        "held": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 176,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 3
+            },
+            "clipped": 1,
+            "hits": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 154,
+              "recursive": 176,
+              "vote": 12
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "memory": {
+              "last": 26,
+              "recursive": 240,
+              "vote": 12
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 2,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 246,
+              "recursive": 164,
+              "vote": 140
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              1,
+              3
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 2
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 11,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "memory": {
+              "last": 182,
+              "recursive": 73,
+              "vote": 2
+            },
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 0,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 86,
+              "recursive": 72,
+              "vote": 2
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "memory": {
+              "last": 26,
+              "recursive": 216,
+              "vote": 18
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "vote",
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              3,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 159,
+              "recursive": 248,
+              "vote": 82
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 2,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              2,
+              2,
+              3,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              2,
+              3,
+              0
+            ],
+            "tied": [
+              "vote",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 5
+        }
+      },
+      "b": {
+        "disagreements": 11,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              3,
+              2
+            ],
+            "memory": {
+              "last": 182,
+              "recursive": 73,
+              "vote": 2
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 169,
+              "recursive": 74,
+              "vote": 10
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 1,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              0
+            ],
+            "memory": {
+              "last": 26,
+              "recursive": 133,
+              "vote": 26
+            },
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 159,
+              "recursive": 144,
+              "vote": 26
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              3,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "last",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 5
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 11,
+        "distinct_private": 4,
+        "held": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 0,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 106,
+              "recursive": 64,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 101,
+              "recursive": 133,
+              "vote": 37
+            },
+            "priority": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 3,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              0,
+              0,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 160,
+              "recursive": 143,
+              "vote": 229
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {}
+      },
+      "b": {
+        "disagreements": 11,
+        "distinct_private": 3,
+        "held": [
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 0,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 106,
+              "recursive": 64,
+              "vote": 5
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              2,
+              1
+            ],
+            "memory": {
+              "last": 101,
+              "recursive": 133,
+              "vote": 37
+            },
+            "priority": [
+              1,
+              3,
+              2,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 85,
+              "recursive": 133,
+              "vote": 101
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              1,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              2,
+              0,
+              1
+            ],
+            "tied": []
+          }
+        ],
+        "tied_fields": {}
+      }
+    },
+    {
+      "a": {
+        "disagreements": 12,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              2,
+              3,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 175,
+              "recursive": 160,
+              "vote": 1
+            },
+            "priority": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 173,
+              "recursive": 242,
+              "vote": 17
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              0,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 242,
+              "recursive": 0,
+              "vote": 145
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": [
+              "vote",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 2
+        }
+      },
+      "b": {
+        "disagreements": 12,
+        "distinct_private": 4,
+        "held": [
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 80,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 175,
+              "recursive": 160,
+              "vote": 1
+            },
+            "priority": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 3,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              3
+            ],
+            "memory": {
+              "last": 218,
+              "recursive": 112,
+              "vote": 49
+            },
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              0,
+              3,
+              3
+            ],
+            "memory": {
+              "last": 242,
+              "recursive": 40,
+              "vote": 177
+            },
+            "priority": [
+              2,
+              0,
+              1,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              2,
+              1,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 2
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 14,
+        "distinct_private": 2,
+        "held": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              3,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 240,
+              "vote": 5
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 21
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 2,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 240,
+              "vote": 149
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": []
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 2
+        }
+      },
+      "b": {
+        "disagreements": 14,
+        "distinct_private": 4,
+        "held": [
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 3,
+              "vote": 3
+            },
+            "clipped": 1,
+            "hits": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 154,
+              "recursive": 240,
+              "vote": 12
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "vote",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 240,
+              "vote": 12
+            },
+            "priority": [
+              3,
+              0,
+              2,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 2,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 240,
+              "vote": 140
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": []
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 2
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 12,
+        "distinct_private": 2,
+        "held": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 95,
+              "recursive": 160,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 174,
+              "recursive": 241,
+              "vote": 4
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 20
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              0
+            ],
+            "memory": {
+              "last": 31,
+              "recursive": 241,
+              "vote": 20
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": [
+              "vote",
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 12,
+        "distinct_private": 2,
+        "held": [
+          [
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              3,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 95,
+              "recursive": 160,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 174,
+              "recursive": 241,
+              "vote": 5
+            },
+            "priority": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 15,
+              "recursive": 241,
+              "vote": 5
+            },
+            "priority": [
+              0,
+              2,
+              1,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              1,
+              0
+            ],
+            "memory": {
+              "last": 31,
+              "recursive": 241,
+              "vote": 69
+            },
+            "priority": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "temp_c": 1
+        }
+      }
+    },
+    {
+      "a": {
+        "disagreements": 15,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              1,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 89,
+              "recursive": 81,
+              "vote": 1
+            },
+            "priority": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 161,
+              "vote": 5
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 241,
+              "vote": 21
+            },
+            "priority": [
+              2,
+              1,
+              3,
+              0
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              1,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 151,
+              "recursive": 244,
+              "vote": 21
+            },
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              3,
+              0,
+              0
+            ],
+            "memory": {},
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "pooled"
+            ]
+          }
+        ],
+        "tied_fields": {}
+      },
+      "b": {
+        "disagreements": 15,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 2,
+              "pooled": 2,
+              "recursive": 2,
+              "reset": 2,
+              "vote": 2
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              1,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 166,
+              "recursive": 4,
+              "vote": 2
+            },
+            "priority": [
+              1,
+              2,
+              3,
+              0
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 84,
+              "vote": 6
+            },
+            "priority": [
+              1,
+              2,
+              0,
+              3
+            ],
+            "tied": [
+              "vote",
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              3,
+              3,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 79,
+              "recursive": 244,
+              "vote": 22
+            },
+            "priority": [
+              1,
+              0,
+              2,
+              3
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              2,
+              2,
+              0,
+              1
+            ],
+            "memory": {
+              "last": 74,
+              "recursive": 244,
+              "vote": 86
+            },
+            "priority": [
+              2,
+              3,
+              1,
+              0
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "memory": {},
+            "priority": [
+              3,
+              1,
+              2,
+              0
+            ],
+            "tied": []
+          }
+        ],
+        "tied_fields": {}
+      }
+    },
+    {
+      "a": {
+        "disagreements": 10,
+        "distinct_private": 3,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 3,
+              "pooled": 3,
+              "recursive": 3,
+              "reset": 3,
+              "vote": 3
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 0,
+              "vote": 3
+            },
+            "priority": [
+              3,
+              1,
+              0,
+              2
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              3,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 91,
+              "recursive": 164,
+              "vote": 3
+            },
+            "priority": [
+              0,
+              3,
+              1,
+              2
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              1,
+              1
+            ],
+            "memory": {
+              "last": 90,
+              "recursive": 244,
+              "vote": 3
+            },
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 2,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 244,
+              "vote": 131
+            },
+            "priority": [
+              2,
+              0,
+              3,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              3,
+              2,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1,
+          "temp_c": 1
+        }
+      },
+      "b": {
+        "disagreements": 11,
+        "distinct_private": 2,
+        "held": [
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0
+          ]
+        ],
+        "history": [
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 0,
+              "recursive": 0,
+              "reset": 0,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {
+              "last": 170,
+              "recursive": 0,
+              "vote": 0
+            },
+            "priority": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "tied": [
+              "recursive",
+              "reset",
+              "last",
+              "pooled"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 0
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 14,
+              "recursive": 241,
+              "vote": 4
+            },
+            "priority": [
+              0,
+              1,
+              3,
+              2
+            ],
+            "tied": [
+              "vote"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 2,
+            "hits": [
+              1,
+              3,
+              0,
+              0
+            ],
+            "memory": {
+              "last": 13,
+              "recursive": 243,
+              "vote": 20
+            },
+            "priority": [
+              2,
+              3,
+              0,
+              1
+            ],
+            "tied": []
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 1,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 1,
+              "vote": 1
+            },
+            "clipped": 1,
+            "hits": [
+              2,
+              2,
+              1,
+              2
+            ],
+            "memory": {
+              "last": 154,
+              "recursive": 243,
+              "vote": 84
+            },
+            "priority": [
+              2,
+              1,
+              0,
+              3
+            ],
+            "tied": [
+              "reset"
+            ]
+          },
+          {
+            "choice": {
+              "ghi": 0,
+              "last": 0,
+              "pooled": 1,
+              "recursive": 1,
+              "reset": 0,
+              "vote": 1
+            },
+            "clipped": 0,
+            "hits": [
+              2,
+              2,
+              2,
+              2
+            ],
+            "memory": {},
+            "priority": [
+              0,
+              2,
+              3,
+              1
+            ],
+            "tied": [
+              "reset",
+              "last"
+            ]
+          }
+        ],
+        "tied_fields": {
+          "humidity_pct": 1
+        }
+      }
+    }
+  ],
+  "calendar": [
+    "2025-05-10",
+    "2025-05-11",
+    "2025-05-12",
+    "2025-05-13",
+    "2025-05-14",
+    "2025-05-15",
+    "2025-05-16",
+    "2025-05-17",
+    "2025-05-18",
+    "2025-05-19",
+    "2025-05-20",
+    "2025-05-21",
+    "2025-05-22",
+    "2025-05-23",
+    "2025-05-24",
+    "2025-05-25",
+    "2025-05-26",
+    "2025-05-27",
+    "2025-05-28",
+    "2025-05-29",
+    "2025-05-30",
+    "2025-05-31",
+    "2025-06-01",
+    "2025-06-02",
+    "2025-06-03",
+    "2025-06-04",
+    "2025-06-05",
+    "2025-06-06",
+    "2025-06-07",
+    "2025-06-08",
+    "2025-06-09",
+    "2025-06-10",
+    "2025-06-11",
+    "2025-06-12",
+    "2025-06-13",
+    "2025-06-14",
+    "2025-06-15",
+    "2025-06-16",
+    "2025-06-17",
+    "2025-06-18",
+    "2025-06-19",
+    "2025-06-20",
+    "2025-06-21",
+    "2025-06-22",
+    "2025-06-23",
+    "2025-06-24",
+    "2025-06-25",
+    "2025-06-26",
+    "2025-06-27",
+    "2025-06-28",
+    "2025-06-29",
+    "2025-06-30",
+    "2025-07-01",
+    "2025-07-02",
+    "2025-07-03",
+    "2025-07-04",
+    "2025-07-05",
+    "2025-07-06",
+    "2025-07-07",
+    "2025-07-08",
+    "2025-07-09",
+    "2025-07-10",
+    "2025-07-11",
+    "2025-07-12",
+    "2025-07-13",
+    "2025-07-14",
+    "2025-07-15",
+    "2025-07-16",
+    "2025-07-17",
+    "2025-07-18",
+    "2025-07-19",
+    "2025-07-20",
+    "2025-07-21",
+    "2025-07-22",
+    "2025-07-23",
+    "2025-07-24",
+    "2025-07-25",
+    "2025-07-26",
+    "2025-07-27",
+    "2025-07-28",
+    "2025-07-29",
+    "2025-07-30",
+    "2025-07-31",
+    "2025-08-01",
+    "2025-08-02",
+    "2025-08-03",
+    "2025-08-04",
+    "2025-08-05",
+    "2025-08-06",
+    "2025-08-07",
+    "2025-08-08",
+    "2025-08-09",
+    "2025-08-10",
+    "2025-08-11",
+    "2025-08-12",
+    "2025-08-13",
+    "2025-08-14",
+    "2025-08-15",
+    "2025-08-16",
+    "2025-08-17",
+    "2025-08-18",
+    "2025-08-19",
+    "2025-08-20",
+    "2025-08-21",
+    "2025-08-22",
+    "2025-08-23",
+    "2025-08-24",
+    "2025-08-25",
+    "2025-08-26",
+    "2025-08-27",
+    "2025-08-28",
+    "2025-08-29",
+    "2025-08-30",
+    "2025-08-31",
+    "2025-09-01",
+    "2025-09-02",
+    "2025-09-03",
+    "2025-09-04",
+    "2025-09-05",
+    "2025-09-06",
+    "2025-09-07",
+    "2025-09-08",
+    "2025-09-09",
+    "2025-09-10",
+    "2025-09-11",
+    "2025-09-12",
+    "2025-09-13",
+    "2025-09-14",
+    "2025-09-15",
+    "2025-09-16",
+    "2025-09-17",
+    "2025-09-18",
+    "2025-09-19",
+    "2025-09-20",
+    "2025-09-21",
+    "2025-09-22",
+    "2025-09-23",
+    "2025-09-24",
+    "2025-09-25",
+    "2025-09-26",
+    "2025-09-27",
+    "2025-09-28",
+    "2025-09-29",
+    "2025-09-30",
+    "2025-10-01",
+    "2025-10-02",
+    "2025-10-03",
+    "2025-10-04",
+    "2025-10-05",
+    "2025-10-06",
+    "2025-10-07",
+    "2025-10-08",
+    "2025-10-09",
+    "2025-10-10",
+    "2025-10-11",
+    "2025-10-12",
+    "2025-10-13",
+    "2025-10-14",
+    "2025-10-15",
+    "2025-10-16",
+    "2025-10-17",
+    "2025-10-18",
+    "2025-10-19",
+    "2025-10-20",
+    "2025-10-21",
+    "2025-10-22",
+    "2025-10-23",
+    "2025-10-24",
+    "2025-10-25",
+    "2025-11-01",
+    "2025-11-02",
+    "2025-11-03",
+    "2025-11-04",
+    "2025-11-05",
+    "2025-11-06",
+    "2025-11-07",
+    "2025-11-08",
+    "2025-11-09",
+    "2025-11-10",
+    "2025-11-11",
+    "2025-11-12",
+    "2025-11-13",
+    "2025-11-14",
+    "2025-11-15",
+    "2025-11-16",
+    "2025-11-17",
+    "2025-11-18",
+    "2025-11-19",
+    "2025-11-20",
+    "2025-11-21",
+    "2025-11-22",
+    "2025-11-23",
+    "2025-11-24",
+    "2025-11-25",
+    "2025-11-26",
+    "2025-11-27",
+    "2025-11-28",
+    "2025-11-29",
+    "2025-11-30",
+    "2025-12-01",
+    "2025-12-02",
+    "2025-12-03",
+    "2025-12-04",
+    "2025-12-05",
+    "2025-12-06",
+    "2025-12-07",
+    "2025-12-08",
+    "2025-12-09",
+    "2025-12-10",
+    "2025-12-11",
+    "2025-12-12",
+    "2025-12-13",
+    "2025-12-14",
+    "2025-12-15",
+    "2025-12-16",
+    "2025-12-17",
+    "2025-12-18",
+    "2025-12-19",
+    "2025-12-20",
+    "2025-12-21",
+    "2025-12-22",
+    "2025-12-23",
+    "2025-12-24",
+    "2025-12-25",
+    "2025-12-26",
+    "2025-12-27",
+    "2025-12-28",
+    "2025-12-29",
+    "2025-12-30",
+    "2025-12-31",
+    "2026-01-01",
+    "2026-01-02",
+    "2026-01-03",
+    "2026-01-04",
+    "2026-01-05",
+    "2026-01-06",
+    "2026-01-07",
+    "2026-01-08",
+    "2026-01-09",
+    "2026-01-10",
+    "2026-01-11",
+    "2026-01-12",
+    "2026-01-13",
+    "2026-01-14",
+    "2026-01-15",
+    "2026-01-16",
+    "2026-01-17",
+    "2026-01-18",
+    "2026-01-19",
+    "2026-01-20",
+    "2026-01-21",
+    "2026-01-22",
+    "2026-01-23",
+    "2026-01-24",
+    "2026-01-25",
+    "2026-01-26",
+    "2026-01-27",
+    "2026-01-28",
+    "2026-01-29",
+    "2026-01-30",
+    "2026-01-31",
+    "2026-02-01",
+    "2026-02-02",
+    "2026-02-03",
+    "2026-02-04",
+    "2026-02-05",
+    "2026-02-06",
+    "2026-02-07",
+    "2026-02-08",
+    "2026-02-09",
+    "2026-02-10",
+    "2026-02-11",
+    "2026-02-12",
+    "2026-02-13",
+    "2026-02-14",
+    "2026-02-15",
+    "2026-02-16",
+    "2026-02-17",
+    "2026-02-18",
+    "2026-02-19",
+    "2026-02-20",
+    "2026-02-21",
+    "2026-02-22",
+    "2026-02-23",
+    "2026-02-24",
+    "2026-02-25",
+    "2026-02-26",
+    "2026-02-27",
+    "2026-02-28",
+    "2026-03-01",
+    "2026-03-02",
+    "2026-03-03",
+    "2026-03-04",
+    "2026-03-05",
+    "2026-03-06",
+    "2026-03-07",
+    "2026-03-08",
+    "2026-03-09",
+    "2026-03-10",
+    "2026-03-11",
+    "2026-03-12",
+    "2026-03-13",
+    "2026-03-14",
+    "2026-03-15",
+    "2026-03-16",
+    "2026-03-17",
+    "2026-03-18",
+    "2026-03-19",
+    "2026-03-20",
+    "2026-03-21",
+    "2026-03-22",
+    "2026-03-23",
+    "2026-03-24",
+    "2026-03-25",
+    "2026-03-26",
+    "2026-03-27",
+    "2026-03-28",
+    "2026-04-01",
+    "2026-04-02",
+    "2026-04-03",
+    "2026-04-04",
+    "2026-04-05",
+    "2026-04-06",
+    "2026-04-07",
+    "2026-04-08",
+    "2026-04-09",
+    "2026-04-10",
+    "2026-04-11",
+    "2026-04-12",
+    "2026-04-13",
+    "2026-04-14",
+    "2026-04-15",
+    "2026-04-16",
+    "2026-04-17",
+    "2026-04-18",
+    "2026-04-19",
+    "2026-04-20",
+    "2026-04-21",
+    "2026-04-22",
+    "2026-04-23",
+    "2026-04-24",
+    "2026-04-25",
+    "2026-04-26",
+    "2026-04-27",
+    "2026-04-28",
+    "2026-04-29",
+    "2026-04-30",
+    "2026-05-01",
+    "2026-05-02",
+    "2026-05-03",
+    "2026-05-04",
+    "2026-05-05",
+    "2026-05-06",
+    "2026-05-07",
+    "2026-05-08",
+    "2026-05-09",
+    "2026-05-10",
+    "2026-05-11",
+    "2026-05-12",
+    "2026-05-13",
+    "2026-05-14",
+    "2026-05-15",
+    "2026-05-16",
+    "2026-05-17",
+    "2026-05-18",
+    "2026-05-19",
+    "2026-05-20",
+    "2026-05-21",
+    "2026-05-22",
+    "2026-05-23",
+    "2026-05-24",
+    "2026-05-25",
+    "2026-05-26",
+    "2026-05-27",
+    "2026-05-28",
+    "2026-05-29",
+    "2026-05-30",
+    "2026-05-31"
+  ],
+  "combined": {
+    "arms": {
+      "ghi": {
+        "distinct": 36,
+        "final_rules": [
+          36,
+          0,
+          0,
+          0
+        ],
+        "hits": [
+          164,
+          164,
+          164,
+          164,
+          164
+        ],
+        "pooled_matches": 16,
+        "repeated_errors": 208,
+        "switches": 0,
+        "tied": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "last": {
+        "distinct": 76,
+        "final_rules": [
+          19,
+          11,
+          2,
+          4
+        ],
+        "hits": [
+          153,
+          163,
+          159,
+          154,
+          160
+        ],
+        "pooled_matches": 21,
+        "repeated_errors": 165,
+        "switches": 67,
+        "tied": [
+          27,
+          19,
+          18,
+          24,
+          18
+        ]
+      },
+      "pooled": {
+        "distinct": 65,
+        "final_rules": [
+          16,
+          18,
+          2,
+          0
+        ],
+        "hits": [
+          153,
+          163,
+          162,
+          165,
+          166
+        ],
+        "pooled_matches": 36,
+        "repeated_errors": 164,
+        "switches": 48,
+        "tied": [
+          27,
+          19,
+          14,
+          12,
+          7
+        ]
+      },
+      "recursive": {
+        "distinct": 66,
+        "final_rules": [
+          16,
+          17,
+          3,
+          0
+        ],
+        "hits": [
+          153,
+          163,
+          162,
+          167,
+          164
+        ],
+        "pooled_matches": 35,
+        "repeated_errors": 159,
+        "switches": 51,
+        "tied": [
+          27,
+          19,
+          14,
+          13,
+          8
+        ]
+      },
+      "reset": {
+        "distinct": 86,
+        "final_rules": [
+          17,
+          12,
+          3,
+          4
+        ],
+        "hits": [
+          153,
+          160,
+          156,
+          142,
+          155
+        ],
+        "pooled_matches": 19,
+        "repeated_errors": 143,
+        "switches": 95,
+        "tied": [
+          27,
+          23,
+          24,
+          28,
+          21
+        ]
+      },
+      "vote": {
+        "distinct": 58,
+        "final_rules": [
+          14,
+          20,
+          1,
+          1
+        ],
+        "hits": [
+          153,
+          160,
+          161,
+          159,
+          157
+        ],
+        "pooled_matches": 21,
+        "repeated_errors": 194,
+        "switches": 40,
+        "tied": [
+          0,
+          19,
+          3,
+          7,
+          6
+        ]
+      }
+    },
+    "capacity": 216,
+    "clipped": 108,
+    "no_test_contrast": 0,
+    "oracle": 176,
+    "power_ties": 0
+  },
+  "contrasts": {
+    "ghi": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        -2,
+        -3,
+        0,
+        0,
+        -1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "gain": 0.0,
+      "headroom": 0.05555555555555555,
+      "interval": [
+        -0.046296296296296294,
+        0.046296296296296294
+      ],
+      "losses": 3,
+      "possible_wins": 5,
+      "ties": 12,
+      "wins": 3
+    },
+    "last": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        -2,
+        3,
+        -2,
+        4,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gain": 0.018518518518518517,
+      "headroom": 0.07407407407407407,
+      "interval": [
+        -0.027777777777777776,
+        0.07407407407407407
+      ],
+      "losses": 2,
+      "possible_wins": 6,
+      "ties": 13,
+      "wins": 3
+    },
+    "pooled": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gain": -0.009259259259259259,
+      "headroom": 0.046296296296296294,
+      "interval": [
+        -0.027777777777777776,
+        0.0
+      ],
+      "losses": 1,
+      "possible_wins": 5,
+      "ties": 17,
+      "wins": 0
+    },
+    "recursive": {
+      "changes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gain": 0.0,
+      "headroom": 0.05555555555555555,
+      "interval": [
+        0.0,
+        0.0
+      ],
+      "losses": 0,
+      "possible_wins": 5,
+      "ties": 18,
+      "wins": 0
+    },
+    "reset": {
+      "changes": [
+        2,
+        -1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        -2,
+        3,
+        0,
+        4,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "gain": 0.041666666666666664,
+      "headroom": 0.09722222222222222,
+      "interval": [
+        -0.009259259259259259,
+        0.09259259259259259
+      ],
+      "losses": 2,
+      "possible_wins": 8,
+      "ties": 10,
+      "wins": 6
+    },
+    "vote": {
+      "changes": [
+        0,
+        -1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "gain": 0.032407407407407406,
+      "headroom": 0.08796296296296297,
+      "interval": [
+        0.004629629629629629,
+        0.06018518518518518
+      ],
+      "losses": 1,
+      "possible_wins": 11,
+      "ties": 10,
+      "wins": 7
+    }
+  },
+  "core": {
+    "both": true,
+    "last": true,
+    "reset": true,
+    "vote": true,
+    "wins": false
+  },
+  "development": {
+    "a": {
+      "disagreements": 7,
+      "distinct_private": 3,
+      "held": [],
+      "history": [
+        {
+          "choice": {
+            "ghi": 0,
+            "last": 1,
+            "pooled": 1,
+            "recursive": 1,
+            "reset": 1,
+            "vote": 1
+          },
+          "clipped": 0,
+          "hits": [
+            3,
+            3,
+            1,
+            1
+          ],
+          "memory": {
+            "last": 95,
+            "recursive": 160,
+            "vote": 1
+          },
+          "priority": [
+            2,
+            1,
+            0,
+            3
+          ],
+          "tied": [
+            "recursive",
+            "reset",
+            "last",
+            "pooled"
+          ]
+        },
+        {
+          "choice": {
+            "ghi": 0,
+            "last": 0,
+            "pooled": 0,
+            "recursive": 0,
+            "reset": 0,
+            "vote": 0
+          },
+          "clipped": 0,
+          "hits": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "memory": {
+            "last": 86,
+            "recursive": 244,
+            "vote": 1
+          },
+          "priority": [
+            2,
+            3,
+            0,
+            1
+          ],
+          "tied": [
+            "vote"
+          ]
+        },
+        {
+          "choice": {
+            "ghi": 0,
+            "last": 3,
+            "pooled": 0,
+            "recursive": 0,
+            "reset": 3,
+            "vote": 1
+          },
+          "clipped": 0,
+          "hits": [
+            2,
+            1,
+            2,
+            3
+          ],
+          "memory": {
+            "last": 230,
+            "recursive": 184,
+            "vote": 49
+          },
+          "priority": [
+            1,
+            3,
+            0,
+            2
+          ],
+          "tied": [
+            "vote",
+            "last"
+          ]
+        }
+      ],
+      "tied_fields": {}
+    },
+    "b": {
+      "disagreements": 7,
+      "distinct_private": 1,
+      "held": [],
+      "history": [
+        {
+          "choice": {
+            "ghi": 0,
+            "last": 0,
+            "pooled": 0,
+            "recursive": 0,
+            "reset": 0,
+            "vote": 0
+          },
+          "clipped": 0,
+          "hits": [
+            2,
+            2,
+            2,
+            2
+          ],
+          "memory": {
+            "last": 170,
+            "recursive": 0,
+            "vote": 0
+          },
+          "priority": [
+            0,
+            3,
+            2,
+            1
+          ],
+          "tied": [
+            "recursive",
+            "reset",
+            "last",
+            "pooled"
+          ]
+        },
+        {
+          "choice": {
+            "ghi": 0,
+            "last": 0,
+            "pooled": 0,
+            "recursive": 0,
+            "reset": 0,
+            "vote": 0
+          },
+          "clipped": 0,
+          "hits": [
+            2,
+            1,
+            1,
+            1
+          ],
+          "memory": {
+            "last": 86,
+            "recursive": 84,
+            "vote": 0
+          },
+          "priority": [
+            0,
+            3,
+            1,
+            2
+          ],
+          "tied": []
+        },
+        {
+          "choice": {
+            "ghi": 0,
+            "last": 0,
+            "pooled": 0,
+            "recursive": 0,
+            "reset": 0,
+            "vote": 0
+          },
+          "clipped": 0,
+          "hits": [
+            2,
+            1,
+            2,
+            1
+          ],
+          "memory": {
+            "last": 102,
+            "recursive": 152,
+            "vote": 0
+          },
+          "priority": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tied": [
+            "reset"
+          ]
+        }
+      ],
+      "tied_fields": {}
+    }
+  },
+  "outcome": "negative",
+  "practical": {
+    "ghi": false,
+    "pooled": true
+  },
+  "sites": {
+    "a": {
+      "arms": {
+        "ghi": {
+          "distinct": 18,
+          "final_rules": [
+            18,
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            82,
+            82,
+            82,
+            82,
+            82
+          ],
+          "pooled_matches": 8,
+          "repeated_errors": 104,
+          "switches": 0,
+          "tied": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "last": {
+          "distinct": 38,
+          "final_rules": [
+            7,
+            8,
+            2,
+            1
+          ],
+          "hits": [
+            77,
+            82,
+            81,
+            76,
+            79
+          ],
+          "pooled_matches": 12,
+          "repeated_errors": 82,
+          "switches": 32,
+          "tied": [
+            13,
+            10,
+            8,
+            12,
+            9
+          ]
+        },
+        "pooled": {
+          "distinct": 34,
+          "final_rules": [
+            8,
+            9,
+            1,
+            0
+          ],
+          "hits": [
+            77,
+            82,
+            81,
+            84,
+            83
+          ],
+          "pooled_matches": 18,
+          "repeated_errors": 79,
+          "switches": 26,
+          "tied": [
+            13,
+            10,
+            6,
+            6,
+            4
+          ]
+        },
+        "recursive": {
+          "distinct": 34,
+          "final_rules": [
+            8,
+            8,
+            2,
+            0
+          ],
+          "hits": [
+            77,
+            82,
+            81,
+            84,
+            81
+          ],
+          "pooled_matches": 17,
+          "repeated_errors": 78,
+          "switches": 27,
+          "tied": [
+            13,
+            10,
+            6,
+            6,
+            4
+          ]
+        },
+        "reset": {
+          "distinct": 43,
+          "final_rules": [
+            8,
+            6,
+            2,
+            2
+          ],
+          "hits": [
+            77,
+            83,
+            78,
+            70,
+            78
+          ],
+          "pooled_matches": 10,
+          "repeated_errors": 71,
+          "switches": 48,
+          "tied": [
+            13,
+            11,
+            13,
+            14,
+            10
+          ]
+        },
+        "vote": {
+          "distinct": 27,
+          "final_rules": [
+            8,
+            10,
+            0,
+            0
+          ],
+          "hits": [
+            77,
+            84,
+            81,
+            83,
+            80
+          ],
+          "pooled_matches": 11,
+          "repeated_errors": 93,
+          "switches": 18,
+          "tied": [
+            0,
+            8,
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "capacity": 108,
+      "clipped": 51,
+      "no_test_contrast": 0,
+      "oracle": 88,
+      "power_ties": 0
+    },
+    "b": {
+      "arms": {
+        "ghi": {
+          "distinct": 18,
+          "final_rules": [
+            18,
+            0,
+            0,
+            0
+          ],
+          "hits": [
+            82,
+            82,
+            82,
+            82,
+            82
+          ],
+          "pooled_matches": 8,
+          "repeated_errors": 104,
+          "switches": 0,
+          "tied": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "last": {
+          "distinct": 38,
+          "final_rules": [
+            12,
+            3,
+            0,
+            3
+          ],
+          "hits": [
+            76,
+            81,
+            78,
+            78,
+            81
+          ],
+          "pooled_matches": 9,
+          "repeated_errors": 83,
+          "switches": 35,
+          "tied": [
+            14,
+            9,
+            10,
+            12,
+            9
+          ]
+        },
+        "pooled": {
+          "distinct": 31,
+          "final_rules": [
+            8,
+            9,
+            1,
+            0
+          ],
+          "hits": [
+            76,
+            81,
+            81,
+            81,
+            83
+          ],
+          "pooled_matches": 18,
+          "repeated_errors": 85,
+          "switches": 22,
+          "tied": [
+            14,
+            9,
+            8,
+            6,
+            3
+          ]
+        },
+        "recursive": {
+          "distinct": 32,
+          "final_rules": [
+            8,
+            9,
+            1,
+            0
+          ],
+          "hits": [
+            76,
+            81,
+            81,
+            83,
+            83
+          ],
+          "pooled_matches": 18,
+          "repeated_errors": 81,
+          "switches": 24,
+          "tied": [
+            14,
+            9,
+            8,
+            7,
+            4
+          ]
+        },
+        "reset": {
+          "distinct": 43,
+          "final_rules": [
+            9,
+            6,
+            1,
+            2
+          ],
+          "hits": [
+            76,
+            77,
+            78,
+            72,
+            77
+          ],
+          "pooled_matches": 9,
+          "repeated_errors": 72,
+          "switches": 47,
+          "tied": [
+            14,
+            12,
+            11,
+            14,
+            11
+          ]
+        },
+        "vote": {
+          "distinct": 31,
+          "final_rules": [
+            6,
+            10,
+            1,
+            1
+          ],
+          "hits": [
+            76,
+            76,
+            80,
+            76,
+            77
+          ],
+          "pooled_matches": 10,
+          "repeated_errors": 101,
+          "switches": 22,
+          "tied": [
+            0,
+            11,
+            1,
+            4,
+            2
+          ]
+        }
+      },
+      "capacity": 108,
+      "clipped": 57,
+      "no_test_contrast": 0,
+      "oracle": 88,
+      "power_ties": 0
+    }
+  }
+}
