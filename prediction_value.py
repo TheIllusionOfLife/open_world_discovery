@@ -187,6 +187,19 @@ def gate(stage, ask):
     return answer
 
 
+def alignment(boards, decisions):
+    """Reuse choices for the other first reading in the same device and layout."""
+    out = {t: dict(n=0, actual=0, swapped=0) for t in ("stay", "switch")}
+    for board, pair in zip(boards, decisions, strict=True):
+        totals = out["switch" if board["switch"] else "stay"]
+        for r, (x, y) in enumerate(board["scores"]):
+            correct = str(int(y > x))
+            totals["n"] += len(pair[r])
+            totals["actual"] += pair[r].count(correct)
+            totals["swapped"] += pair[1 - r].count(correct)
+    return out
+
+
 def diagnostic(screen):
     """Post hoc denominator audit. Does not alter either registered gate."""
     arms = screen["arms"]
@@ -201,6 +214,9 @@ def diagnostic(screen):
                 break
     count = len(screen["repairs"])
     return dict(
+        reading_alignment={
+            k: alignment(boards, z["decisions"]) for k, z in arms.items()
+        },
         eligible=eligible,
         repair_given_error=count / len(eligible) if eligible else None,
         repaired_over_all=count / len(boards),

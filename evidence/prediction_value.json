@@ -68,6 +68,32 @@
         6
       ]
     },
+    "reading_alignment": {
+      "procedure": {
+        "stay": {
+          "actual": 23,
+          "n": 24,
+          "swapped": 23
+        },
+        "switch": {
+          "actual": 24,
+          "n": 24,
+          "swapped": 0
+        }
+      },
+      "solo": {
+        "stay": {
+          "actual": 24,
+          "n": 24,
+          "swapped": 24
+        },
+        "switch": {
+          "actual": 24,
+          "n": 24,
+          "swapped": 0
+        }
+      }
+    },
     "repair_given_error": null,
     "repaired_over_all": 0.0
   },
