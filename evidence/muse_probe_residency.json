@@ -1,0 +1,46 @@
+{
+  "primary": {
+    "models": [
+      {
+        "name": "muse-glimmer-1.5:30b",
+        "model": "muse-glimmer-1.5:30b",
+        "size": 20747702820,
+        "digest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": "nvfp4"
+        },
+        "expires_at": "2026-12-31T10:12:44.718667+09:00",
+        "size_vram": 20747702820,
+        "context_length": 4096,
+        "runner": "mlx"
+      }
+    ]
+  },
+  "end": {
+    "models": [
+      {
+        "name": "muse-glimmer-1.5:30b",
+        "model": "muse-glimmer-1.5:30b",
+        "size": 20429355592,
+        "digest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+        "details": {
+          "parent_model": "",
+          "format": "safetensors",
+          "family": "",
+          "families": null,
+          "parameter_size": "",
+          "quantization_level": "nvfp4"
+        },
+        "expires_at": "2026-12-31T12:03:15.004325+09:00",
+        "size_vram": 20429355592,
+        "context_length": 4096,
+        "runner": "mlx"
+      }
+    ]
+  }
+}

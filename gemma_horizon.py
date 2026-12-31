@@ -470,7 +470,7 @@ class Record:
             for a in ARMS
         }
 
-    def send(self, req):
+    def send(self, req, *, port=None):
         # A crash at any point leaves evidence and disables automatic resubmission.
         with self.marker.open("x") as f:
             if (self.path.read_bytes() if self.path.exists() else b"") != self.prefix:
@@ -481,7 +481,7 @@ class Record:
             os.fsync(f.fileno())
         start = time.monotonic()
         try:
-            z = api(PORT, "chat", req["body"], 900)
+            z = api(PORT if port is None else port, "chat", req["body"], 900)
             info = dict(
                 raw=z["message"]["content"],
                 reason=z["done_reason"],
@@ -519,6 +519,9 @@ class Record:
         ) as exc:
             info = dict(raw="", reason="failed", error=type(exc).__name__)
         row = dict(request=req, elapsed=round(time.monotonic() - start, 4), **info)
+        self._record_attempt(row)
+
+    def _record_attempt(self, row):
         line = (json.dumps(row) + "\n").encode()
         with self.path.open("ab") as f:
             f.write(line)
@@ -529,7 +532,7 @@ class Record:
         self.rows.append(row)
         print(
             self.i,
-            req["arm"],
+            row["request"]["arm"],
             row["reason"],
             row["elapsed"],
             file=sys.stderr,
