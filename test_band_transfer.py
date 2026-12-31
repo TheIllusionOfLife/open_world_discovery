@@ -96,6 +96,21 @@ class Design(unittest.TestCase):
         self.assertTrue(result["pass"])
         self.assertTrue(b.gate("execution", b.panels()["execution"], scripted)["pass"])
 
+    def test_upper_bound_on_repair_is_per_instrument(self):
+        # Missing solo responses could both be wrong. A valid correct layout
+        # precludes a repeated error. Any known procedural error precludes repair.
+        u = [
+            [[None, None], [None, False]],
+            [[False, None], [True, None]],
+            [[None, True], [False, True]],
+        ]
+        v = [
+            [[None, True], [True, None]],
+            [[None, True], [False, None]],
+            [[True, True], [True, True]],
+        ]
+        self.assertEqual(b.possible_repairs(u, v), {0: [0, 1]})
+
     def test_information_sets_and_swap(self):
         for x in b.panels()["pilot"]:
             seen = set()
