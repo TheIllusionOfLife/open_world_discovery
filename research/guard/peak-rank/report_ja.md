@@ -31,6 +31,42 @@
 - **助言を買う価値**　自分の過去4週だけを使う方法と、総費用をそろえて自分で練習する方法の両方に+0.005以上勝つ条件も満たさない。8週と12週の練習は、的中数と見逃し幅で順序が異なる。ここでは事前に選んだ見逃し幅を優先する。
 - **最初の測定に応じた使い分け**　初回が平均を超えたのは1,449件。518通りの地点・曜日のうち、助言の2項目が異なるのは241通りで、実際に両方を使ったのは144通り。条件なしの助言にも、使った順位の回数を保って同じ地点・曜日の10日間で並べ替えた期待値にも、必要な+0.005の差がつかなかった。後者に対して改善する日だけを残しても+0.004408。並べ替えは評価期間全体の回数を使う事後検査である。
 
+## 順位への読み替えでどこに損失が出たか
+
+レビューを受けて、確定済みの5,180件を**受け手の過去の順位**で事後的に分けた。教えられた時刻より、読み替え後の時刻の方が自分の過去の電力が高い順に並べて上に来れば「上がる」とする。測定値が同点のときも元の順位表をそのまま使う。
+
+|受け手にとっての順位|件数|改善|悪化|同点|全体の改善幅への寄与|
+|---|---:|---:|---:|---:|---:|
+|上がる|2,527|910|807|810|+0.009637|
+|変わらない|1,445|0|0|1,445|0|
+|下がる|1,208|273|616|319|−0.017122|
+|全体|5,180|1,183|1,423|2,574|−0.007485|
+
+上位に移るときの利得を、半分以下の件数で生じた下位への移動の損失が上回った。これは同じ助言を送った場合の差の内訳で、上位だけ選べば新しい地点で勝てるという証拠にはならない。事前の予測と棄却基準は変えず、この比較を終了する。
+
+以下で集計を再現できる。記録の得点は対数値の1億倍をさらに110倍した整数で、全体への寄与の分母には全件を使う。
+
+```python
+import json
+from collections import defaultdict
+
+with open("evidence/peak_rank.json") as source:
+    result = json.load(source)
+parts = defaultdict(list)
+for r in result["records"]:
+    order = r["recipient"]["ranking"]
+    for i, hour in enumerate(r["queries"]["rank"]):
+        before = order.index(r["queries"]["clock"][i])
+        after = order.index(hour)
+        change = (after < before) - (after > before)
+        parts[change].append(r["scores"]["clock"][i][0] - r["scores"]["rank"][i][0])
+den = 110 * 10**8 * result["usage"]["days"]
+for k, values in sorted(parts.items()):
+    print(k, len(values), sum(x > 0 for x in values), sum(x < 0 for x in values),
+          values.count(0), sum(values) / den)
+assert sum(map(sum, parts.values())) / den == result["contrasts"]["clock"]["gain"]
+```
+
 ## 検証の範囲と費用
 
 [Artur Trindade, UCI 321](https://doi.org/10.24432/C58C86)（[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)）の[保存済み加工データ](../visit-reserve/report_ja.md)から2014年7月1日〜12月27日の火曜・土曜を使った。開発用の末尾2の37地点では、順位0.133104、時刻0.161596、差+0.028492だった。自分の過去4週は0.075239で、この段階でも両者より良い。開発は37地点を一つの輪にした。評価は開発地点を除き、IDの末尾3〜9の7地点で輪を作り、次の地点に伝える。9から3に戻る。設計と組み合わせが違うため、逆転を一つの原因に帰せない。
