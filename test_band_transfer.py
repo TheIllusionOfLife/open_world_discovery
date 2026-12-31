@@ -171,6 +171,8 @@ class Evidence(unittest.TestCase):
 
             self.assertEqual(replay(), "X")
             self.assertEqual(replay(reason="length"), "")
+            self.assertEqual(replay(context=None), "")
+            self.assertEqual(b.reason(row | {"context": None}), "runtime")
             self.assertEqual(replay(elapsed=900), "")
             self.assertEqual(replay(raw="X"), "")
             with self.assertRaises(ValueError):
