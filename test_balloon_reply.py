@@ -30,6 +30,22 @@ class Protocol(unittest.TestCase):
             [3, 6, 3],
         )
 
+    def test_bounds_are_absolute_and_weight_stations_equally(self):
+        # First site has two days with opposite signed errors, second has one.
+        def site(xys):
+            return dict(
+                n=len(xys),
+                gaps={
+                    a: dict(
+                        bound=sum(abs(v) for v in xys) / len(xys),
+                        gain=sum(xys) / len(xys),
+                    )
+                    for a in r.BASIS
+                },
+            )
+
+        self.assertEqual(r.bounds([site([2, -2]), site([6])]), {a: 4 for a in r.BASIS})
+
     def test_decisions_do_not_use_scores(self):
         train = [
             ((a, 0, b, 0), (int(b > a), int(b <= a)))
