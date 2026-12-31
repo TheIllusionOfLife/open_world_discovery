@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "With 5720 retained IGRA profiles across six stations, equal-site MAE 2.40435 C for both responsive and optimized parallel reporting. Versus source fixed +0.57971 C, prior action replay +0.09707 C, month permutation +0.17984 C. Zero different actions or station wins versus simultaneous, failing 0.03 C and four wins. Daily oracle 2.15661 C.",
+  "alternative": "Communication may help in other feature classes. Both protocols use only the lower bit. 784 and 28 optimal training ties respectively, with entirely unused upper reply. The information for reconstructing temperatures still includes the upper measurements.",
+  "update": "Reject expansion of responsive reporting here. The measurement choice collapses to a single transferred threshold at -18.1 C at 500 hPa. Fresh observations matter compared with replay but neither responding nor extra policy storage helped.",
+  "next": "Can a recipient use a small verification sample to decide whether to adopt or refuse an inherited simple rule under a change of environment?",
+  "counterfactual": "If the responsive code passed all margins, we would test whether the gain survives charging the extra sequential round.",
+  "cost": "1964 source days, 21952 versus 784 encoder combinations. Four anchors, two reported bits, one selected reading and three withheld levels per day. Zero LLM calls. Free broadcast, two serial steps versus one.",
+  "limits": "Exploratory historical profiles with spatial and temporal dependence and no claim about real balloon control or model learning. Prior study data reused. No threshold adjustment following the diagnostic.",
+  "credit": "#46 live versus parallel and replay. #452 equal evidence result. #402 and #406 interpolation and IGRA records.",
+  "evidence": "evidence/balloon_reply.json"
+}

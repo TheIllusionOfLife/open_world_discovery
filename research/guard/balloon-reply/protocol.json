@@ -1,0 +1,31 @@
+{
+  "alternatives": "#452 showed useful bits were used equally well regardless of source; repeating its wording cannot address joint choice. #402 used centralized archives; fixed threshold voting is weaker than allowing an optimized parallel code. #73 dialogue confounded text generation and information.",
+  "basis": "Does letting a partner choose what to measure contingent on local evidence improve prediction over a fixed division of work and replayed assignments at equal budget?",
+  "budget": "Offline deterministic CPU. 28 lower and 28 upper encoders (3 x deciles plus constant), both arms use one lower and one upper bit, 4 anchors plus one chosen measurement, 3 withheld evaluation levels. Responsive stores one extra encoder and can choose 28^3 combinations versus 28^2 in parallel. Quantify fit complexity separately. Bootstrap 3000 resamples seed 4601. No tuning or reruns for results.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_balloon_reply"
+  ],
+  "control": "Split the four anchors of #402 between two deterministic agents: 850/500 and 100/50 hPa. A selector sees exactly two bits before committing to 300 or 200 hPa. First agent thresholds one of two values or their difference at source deciles (ties to low). Other agent selects its threshold based on that bit (responsive) or uses a single shared threshold (parallel). Independently optimize both protocols on source, enumerating all rule options including constant and the optimal four-entry action table with deterministic first minimum. Post-choice decoder uses the same five true temperatures in every arm. Compare source-best constant, replay preceding available same-station assignment (fixed on first day), exact same-site month reassignment expectation, local slope and hindsight best fixed and per-day oracles. Decoder never sees replayed temperatures. Use sorted[n*k//10], k=1..9, feature order first, second, first minus second; constant last; enumerate lower then upper0 then upper1, compare training totals rounded to 9 decimals, ties first. Use first candidate 300 for tied or unused leaves. Broadcast lower bit to selector and upper operator for free, serial latency two steps vs one. Count training-optimal encoder triples or pairs. Month reassignment is diagnostic, not required.",
+  "discrimination": "With a binary lower state and an upper value in three equally likely bins, a desired probe that changes at the lower or upper cut depending on state can be encoded exactly with responsive thresholds; parallel binary reporting must pool two bins, losing at least one of six cases. If a wrong choice costs 1 C this exceeds the 0.03 margin. Running both policies on the same actual profiles asks whether such complementarity is exploitable. Descriptive out-of-site test of a controlled mechanism only.",
+  "key": "balloon_reply",
+  "kind": "hypothesis",
+  "metric": "Primary paired MAE gains in degrees Celsius at 400, 250, 150 hPa linear interpolation on log pressure. Average levels, station days then stations. Show bootstrap 95% range on station-specific mean errors resampling shared station-months together, station wins, treatment differences, action counts, switches from parallel, upper bounds on opportunity and policy. Report source-only scores. For uncertainty resample 36 month indices across stations with replacement, skip missing cells within station. Report sum of absolute loss differences where actions differ, also averaged by station then across stations.",
+  "prediction": "Prefer responsive reporting only if held six-station equal-weight mean absolute error is at least 0.03 C below optimized simultaneous reporting, 0.05 C below the source-best fixed measurement and 0.05 C below the same protocol replaying prior assignments, with strict wins over simultaneous at >=4/6 stations. All required. Practical margins exploratory relative to #402 and #405.",
+  "question": "Does adapting the second of two one-bit temperature reports to the first help an operator select the fifth level for independent reconstruction of held-out temperatures, beyond optimal parallel reports or fixed work division?",
+  "reject": "Any miss rejects adoption here. If training produces equivalent protocols or held test upper bound below a margin, report limited opportunity. Do not infer that interaction is ineffective in general.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "balloon_reply.py"
+  ],
+  "rival": "The same measurements and a joint lookup may capture all useful information without an adaptive exchange. Using a region-specific marginal or replaying common monthly choices may suffice. Extra code complexity could overfit the source.",
+  "split": "Reuse public IGRA records and verified readers from sounding_choice and local_offset. Source Oakland 72493 2010-15. Score all six other stations in igra_offset.csv 2021-23 with no target fitting or selection. Historical project data, new policy and endpoint comparison, retrospective only. No new model calls. No study of answer retention. First report a chronological source-only diagnostic (fit Oakland 2010-13, validate 2014-15), then fit on 2010-15 unchanged regardless of pilot sign. It establishes support or lack of support, never selects a variant. The six sites are exploratory pilot data, not a confirmation set.",
+  "stop": "One frozen test, no extra classifiers. On a miss separate shared compression from lack of adaptive value before deciding the next independent problem. No unqualified LLM trial.",
+  "unit": "Six station histories, same days paired within station. Equal weight per station then day within each, never count days as separate replications. Bootstrap common calendar month blocks for descriptive intervals only."
+}
