@@ -1,3 +1,5 @@
+from collections import defaultdict
+from fractions import Fraction
 import io
 import json
 from pathlib import Path
@@ -122,6 +124,40 @@ class Days(TestCase):
         self.assertAlmostEqual(dev["detail_gain"], 0.00137099097222)
         self.assertAlmostEqual(dev["matched"]["shared"]["high"][5], 0.002118, places=6)
         self.assertIsNone(dev["decision"])
+
+    def test_decision_table_from_individual_records(self):
+        raw = json.loads(Path("evidence/calibration_days.json").read_text())
+        analysis = json.loads(
+            Path("research/guard/calibration-days/analysis.json").read_text()
+        )
+        table = json.loads(analysis["day_by_day"])
+        rows = defaultdict(list)
+        for block in raw["records"]:
+            rows[block["site"]].extend(block["students"].values())
+        hours = raw["hours"]
+        means = {}
+        for arm in ("loss", "high", "mix", "winner", "at13", "at15"):
+            curve = []
+            for n in range(9):
+                site_means = []
+                for group in rows.values():
+                    total = sum(
+                        r["regret"][hours.index(r["choices"][arm][n])] for r in group
+                    )
+                    site_means.append(Fraction(total, len(group) * 10 * 10**6))
+                curve.append(sum(site_means) / len(rows))
+            means[arm] = curve
+            self.assertEqual(
+                [float(v) for v in curve], raw["evaluation"]["curves"][arm]
+            )
+            self.assertEqual([round(float(v), 8) for v in curve], table[arm])
+        target = means["loss"][8] + Fraction(2, 1000)
+        self.assertEqual(float(target), raw["evaluation"]["target"])
+        for arm, curve in means.items():
+            hits = [i for i, value in enumerate(curve) if value <= target]
+            first = hits[0] if hits else None
+            self.assertEqual(first, raw["evaluation"]["first"][arm])
+            self.assertEqual(first, json.loads(analysis["initial_days"])[arm])
 
     def test_replay(self):
         text = c.render()
