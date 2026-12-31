@@ -1,0 +1,12 @@
+{
+  "outcome": "positive",
+  "observation": "72/72 valid Muse decisions on eight fresh instruments. Refuted law 16/16, both times 8/8, repeated solo T 8/16 with 0/8 both by construction. Surviving law, raw peer U and raw local U each 16/16. All primary gates met. Eight paired wins against repetition, eight ties each versus every informative arm. Whole-table bootstrap delta intervals degenerate at +0.50 or 0.",
+  "alternative": "The bit of information is sufficient and available locally. A ceiling masks possible representation costs beyond this design. Generated tokens per actual choice were 257 for refutation, 293 for survival and 194 for raw peer.",
+  "update": "A scripted rejection can convey a useful measurement under a binding local information constraint. No observed source advantage when access is matched. Stop testing which wording wins here.",
+  "next": "Does letting a partner choose what to measure contingent on local evidence improve prediction over a fixed division of work and replayed assignments at equal budget?",
+  "counterfactual": "If explicit refutations trailed raw observations beyond the stated tolerance, prioritize decoding failures before testing responsive coordination.",
+  "cost": "72 single-turn calls. Input 21472, generated 22423 tokens, 2186.891 seconds including queue. 14 required in-flight residency checks. Scripted one-row lookup only for the peer.",
+  "limits": "One-bit public truth table, eight blocks, immediate use only, no interaction or learning after withdrawal. No equivalence claim. Repeated private observation cannot exceed 8/16.",
+  "credit": "User request for a broad pilot after #451. Issues #45, #80 and #46; previous #54 and #63 treatments differed in information.",
+  "evidence": "evidence/brief_exchange.json"
+}
