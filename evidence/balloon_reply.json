@@ -1,4 +1,9 @@
 {
+  "bounds": {
+    "fixed": 0.7277532368608162,
+    "parallel": 0.0,
+    "replay": 0.18309653370891535
+  },
   "checks": {
     "fixed": true,
     "parallel": false,

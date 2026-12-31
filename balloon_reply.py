@@ -165,6 +165,10 @@ def development():
     return dict(model=model, validation=evaluate(validation, model)[0])
 
 
+def bounds(stations):
+    return {a: fmean(s["gaps"][a]["bound"] for s in stations) for a in BASIS}
+
+
 def run():
     pilot = development()
     model = fit(training(x.load()[0]))
@@ -185,6 +189,7 @@ def run():
         pilot=pilot,
         model=model,
         mae=avg,
+        bounds=bounds(stations),
         gains=gains,
         intervals=intervals(month_stats),
         stations=dict(zip(targets.IDS, stations, strict=True)),
