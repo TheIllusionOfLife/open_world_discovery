@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import prediction_value as v
 
@@ -206,6 +207,34 @@ class Value(unittest.TestCase):
                 d["execution_result"], "positive" if correct else "negative"
             )
             self.assertTrue(d["execution_eligible"])
+
+    def test_bad_live_prefix_stops_before_any_network_access(self):
+        first = json.loads(v.LOG.read_text().splitlines()[0])
+        with (
+            TemporaryDirectory() as tmp,
+            patch.object(
+                v.b.h, "api", side_effect=AssertionError("network access")
+            ) as api,
+            patch.object(
+                v.Session, "send", side_effect=AssertionError("unexpected request")
+            ) as send,
+        ):
+            path = Path(tmp) / "prefix.jsonl"
+            for mismatch in (
+                dict(observed=[4096]),
+                dict(after=4096),
+                dict(samples=0),
+                dict(samples=-1),
+                dict(samples=0, observed=[], after=None),
+            ):
+                with self.subTest(mismatch=mismatch):
+                    data = json.dumps(first | mismatch) + "\n"
+                    path.write_text(data)
+                    with self.assertRaisesRegex(ValueError, "context evidence"):
+                        v.render(path, live=True)
+                    api.assert_not_called()
+                    send.assert_not_called()
+                    self.assertEqual(path.read_text(), data)
 
     def test_offline_evidence_and_drift(self):
         self.assertEqual(
