@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import json
+from pathlib import Path
 from random import Random
 from types import SimpleNamespace
 
@@ -97,5 +98,7 @@ def render(path=LOG, live=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("log", type=Path, nargs="?", default=LOG)
     parser.add_argument("--live", action="store_true")
-    print(render(live=parser.parse_args().live))
+    args = parser.parse_args()
+    print(render(args.log, live=args.live))
