@@ -1,0 +1,158 @@
+from collections import Counter
+from itertools import product
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+import prediction_value as v
+
+
+class Value(unittest.TestCase):
+    def test_independent_count_and_layouts(self):
+        signatures = set()
+        for stage, n in (("screen", 12), ("execution", 10), ("design", 24)):
+            panels = v.panels(stage)
+            self.assertEqual(len(panels), n)
+            self.assertEqual(sum(p.switch for p in panels), n // 2)
+            for p in panels:
+                self.assertNotIn(p.rows, signatures)
+                signatures.add(p.rows)
+                for r in (0, 1):
+                    rows = [a for a in p.rows if a[0] == r]
+                    totals = Counter(a[3] for a in rows)
+                    self.assertEqual(
+                        sorted(totals.values()), [4, 4] if p.size == 8 else [2, 4, 4]
+                    )
+                    scores = [
+                        max(
+                            sum(a[3] == guess[a[j]] for a in rows)
+                            for guess in product(totals, repeat=2)
+                        )
+                        for j in (1, 2)
+                    ]
+                    self.assertEqual(
+                        sorted(scores), [6, 8] if p.balanced(r) == p.best(r) else [4, 6]
+                    )
+                    self.assertEqual(list(p.scores(r)), scores)
+                    self.assertEqual(scores.index(max(scores)), p.best(r))
+                    for k in v.layouts(stage):
+                        view = v.view(p, r, k)
+                        self.assertEqual(view.labels[view.best], v.code(p.best(r), k))
+                        self.assertEqual(
+                            view.labels[view.balanced], v.code(p.balanced(r), k)
+                        )
+                        self.assertEqual(
+                            v.prompt(p, r, k, "procedure").replace(v.PROCEDURE, ""),
+                            v.prompt(p, r, k, "solo"),
+                        )
+                        self.assertNotIn(
+                            "Choose test " + view.labels[view.best],
+                            v.prompt(p, r, k, "procedure"),
+                        )
+                        self.assertIn(
+                            "Choose test " + view.labels[view.best],
+                            v.prompt(p, r, k, "id"),
+                        )
+                self.assertEqual(p.switch, p.best(0) != p.best(1))
+
+    def test_control_ties_and_thresholds(self):
+        for size, optimal, fixed, pure in [(8, 7, 6.5, 6.5), (10, 7, 6.5, 6)]:
+            for stage in ("screen", "design"):
+                group = [p for p in v.panels(stage) if p.size == size]
+                self.assertTrue(
+                    all(
+                        sum(p.balanced(r) == p.best(r) for p in group) * 2 == len(group)
+                        for r in (0, 1)
+                    )
+                )
+                m = v.design(group)
+                self.assertEqual(
+                    m["rates"],
+                    dict(
+                        optimal=optimal / size,
+                        fixed=fixed / size,
+                        balanced=6 / size,
+                        skew=6 / size,
+                        largest=6.5 / size,
+                        purest=pure / size,
+                        shortcut=optimal / size,
+                    ),
+                )
+                self.assertTrue(m["pass"])
+
+    def run_choices(self, policy):
+        seen = set()
+
+        def simulated(key, text, labels):
+            self.assertNotIn(key, seen)
+            seen.add(key)
+            stage, arm, i, r, k = key.split("/")
+            view = v.view(v.panels(stage)[int(i)], int(r), int(k))
+            self.assertEqual(list(labels), list(view.labels))
+            pick = policy(stage, arm, int(i), int(r), int(k), view)
+            return "" if pick is None else labels[pick]
+
+        result = v.study(simulated)
+        self.assertEqual(len(seen), 416 if result["screen"]["pass"] else 96)
+        return result
+
+    def test_ceiling_and_realizable_positive(self):
+        result = self.run_choices(lambda *args: args[-1].best)
+        self.assertFalse(result["screen"]["pass"])
+        self.assertEqual(result["screen"]["repairs"], {})
+        self.assertNotIn("execution", result)
+        self.assertEqual(result["outcome"], "negative")
+        ok = self.run_choices(
+            lambda s, a, i, r, k, w: w.balanced if a == "solo" else w.best
+        )
+        self.assertEqual(ok["screen"]["arms"]["solo"]["right"], 24)
+        self.assertGreaterEqual(len(ok["screen"]["repairs"]), 6)
+        self.assertTrue(ok["execution"]["pass"])
+        self.assertEqual(ok["outcome"], "positive")
+
+    def test_require_recurrence_full_board_coverage_and_validity(self):
+        def run(case):
+            def pick(s, a, i, r, k, w):
+                if s == "execution":
+                    return w.best ^ (
+                        case == "fail ID" and a == "id" and i < 2 and not r and not k
+                    )
+                if a == "procedure":
+                    return w.best ^ (case == "damage" and i == 2 and r == 1)
+                if case == "invalid" and i == 0 and not r and not k:
+                    return None
+                return w.best ^ (
+                    i < 4
+                    and r == (0 if case == "one" else i % 2)
+                    and (case != "once" or k == 0)
+                )
+
+            return self.run_choices(pick)
+
+        self.assertEqual(run("ok")["outcome"], "positive")
+        for case in ("one", "damage", "once", "fail ID"):
+            self.assertEqual(run(case)["outcome"], "negative")
+        bad = run("invalid")
+        self.assertEqual(bad["outcome"], "inconclusive")
+        self.assertEqual(len(bad["screen"]["repairs"]), 3)
+        self.assertEqual(len(bad["screen"]["possible"]), 4)
+        self.assertNotIn("execution", bad)
+
+    def test_offline_evidence_and_drift(self):
+        self.assertEqual(
+            v.render().strip(), v.LOG.with_suffix(".json").read_text().strip()
+        )
+        records = v.LOG.read_text().splitlines()
+        self.assertIn(len(records), (96, 416))
+        first = json.loads(records[0])
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "choices.jsonl"
+            for entries in (
+                records[:-1],
+                records + [records[-1]],
+                [json.dumps(first | {"context": 4096})] + records[1:],
+            ):
+                path.write_text("\n".join(entries) + "\n")
+                with self.assertRaises(ValueError):
+                    v.render(path)
