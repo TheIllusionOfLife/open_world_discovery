@@ -160,6 +160,24 @@ class Value(unittest.TestCase):
         self.assertIsNone(missing["repair_given_error"])
         self.assertEqual(missing["best_possible_gain"], 4)
 
+    def test_reusing_opposite_reading_preserves_each_arms_choices(self):
+        def run(s, a, i, r, k, w):
+            if a == "solo":
+                return k % 2
+            return w.best
+
+        result = self.run_choices(run)
+        d = result["diagnostic"]["reading_alignment"]
+        self.assertEqual(d["procedure"]["switch"], dict(n=24, actual=24, swapped=0))
+        self.assertEqual(d["procedure"]["stay"], dict(n=24, actual=24, swapped=24))
+        for group in ("switch", "stay"):
+            self.assertEqual(d["solo"][group]["actual"], d["solo"][group]["swapped"])
+        for arm in ("solo", "procedure"):
+            self.assertEqual(
+                sum(c["actual"] for c in d[arm].values()),
+                result["screen"]["arms"][arm]["right"],
+            )
+
     def test_offline_evidence_and_drift(self):
         self.assertEqual(
             v.render().strip(), v.LOG.with_suffix(".json").read_text().strip()
