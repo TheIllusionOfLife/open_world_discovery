@@ -1,0 +1,12 @@
+{
+  "outcome": "negative",
+  "observation": "All 96 Muse responses valid. Solo 48/48, 12/12 fully correct. Procedure 47/48, 11/12 fully correct. Zero repaired devices, neither reading represented, 47 unchanged choices and one regression. Attainable predictions under optimal readout 336 vs 334 /432. The prospective structural gains over fixed were 6.25 and 5 points.",
+  "alternative": "A template-specific shortcut gets every choice right too. The single regression on the ternary board is not repeated. A general ability to compute expected value and general harm of instructions are both unidentified.",
+  "update": "The proposed procedural bottleneck is absent in these fully public tables. Stop this format. Neither the 320 execution calls nor #450 post-contact learning is justified. This is a negative measured prediction about repeatable repair, not a test of later learning.",
+  "next": "When two room sensors disagree, does knowing which third sensor resolved previous disagreements in another room improve private prediction over receiving its marginal accuracy or spending the same measurement budget locally?",
+  "counterfactual": "Had the 12-board gate passed we would have executed the frozen 10-board submission and procedure checks. Passing both would redirect effort to a fresh #450 pilot with the teacher removed.",
+  "cost": "96 calls to Muse 30B low at temperature 1.0 on Ollama 0.40.25, context 8192 verified, 37008 input, 31715 output tokens, 1316.749 s including waiting. Scripted generic aid. No retries.",
+  "limits": "Twelve synthetic development devices, not independent displays or learners. Unidentified strategy. The forecast scores are analytical ceilings, not Muse forecasts. No dialogue, independent transfer or recursive memo estimate.",
+  "credit": "January plan in #455 after #451 and #452. #450 motivates selecting tests after seeing the first result, #381 the stable error threshold, #362 the execution and structural gates.",
+  "evidence": "evidence/prediction_value.json"
+}
