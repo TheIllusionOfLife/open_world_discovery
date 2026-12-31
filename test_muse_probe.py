@@ -127,3 +127,28 @@ class MuseProbe(unittest.TestCase):
         self.assertEqual(
             [r["reason"] for r in log.rows], ["length", "stop", "timeout", "stop"]
         )
+
+
+class RecordedComparison(unittest.TestCase):
+    def test_replay_with_the_same_public_inputs_as_448(self):
+        def inputs(path):
+            first = []
+            practice = []
+            for line in path.read_text().splitlines():
+                req = json.loads(line)["request"]
+                body = req["body"]
+                text = body["messages"][0]["content"]
+                if req["arm"] == "practice":
+                    practice.append((text, body["format"]))
+                if req["arm"] in v.ARMS and "Paid reading at " not in text:
+                    first.append(
+                        (req["arm"], text.split("\nPredict the ", 1)[1], body["format"])
+                    )
+            return practice, first
+
+        practice, first = inputs(m.LOG)
+        self.assertEqual((len(practice), len(first)), (12, 288))
+        self.assertEqual((practice, first), inputs(v.ROOT / "voluntary_probe.jsonl"))
+        with patch.object(m.h, "api", side_effect=AssertionError):
+            data = m.render()
+        self.assertEqual(data, m.LOG.with_suffix(".json").read_text().strip())
