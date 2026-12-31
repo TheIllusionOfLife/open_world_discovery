@@ -134,6 +134,7 @@ def evaluate(data, model):
         m: (
             len(ids),
             *[sum(losses[a][i] - losses["live"][i] for i in ids) for a in BASIS],
+            *[sum(losses[a][i] for i in ids) for a in ARMS],
         )
         for m, ids in blocks.items()
     }
@@ -147,15 +148,31 @@ def evaluate(data, model):
 
 def intervals(stations):
     months = sorted(set().union(*stations))
-    rows = [[s.get(m, (0, 0, 0, 0)) for m in months] for s in stations]
+    blank = (0,) * (1 + len(BASIS) + len(ARMS))
+    rows = [[s.get(m, blank) for m in months] for s in stations]
     rng = Random(4601)
-    samples = {a: [] for a in BASIS}
+    results = [[] for _ in rows]
+    pooled = []
     for _ in range(3000):
         draw = rng.choices(range(len(months)), k=len(months))
-        totals = [[sum(c) for c in zip(*(row[i] for i in draw))] for row in rows]
-        for j, a in enumerate(BASIS, 1):
-            samples[a].append(fmean(t[j] / t[0] for t in totals))
-    return {a: [sorted(ds)[74], sorted(ds)[-75]] for a, ds in samples.items()}
+        totals = [
+            [sum(c) for c in zip(*(row[i] for i in draw), strict=True)] for row in rows
+        ]
+        means = [[v / n for v in cols] for n, *cols in totals]
+        for samples, sample in zip(results, means, strict=True):
+            samples.append(sample)
+        pooled.append(list(map(fmean, zip(*means, strict=True))))
+
+    def summarize(samples):
+        intervals = [
+            [xs[74], xs[-75]] for xs in map(sorted, zip(*samples, strict=True))
+        ]
+        return dict(
+            zip(BASIS, intervals[: len(BASIS)], strict=True),
+            mae=dict(zip(ARMS, intervals[len(BASIS) :], strict=True)),
+        )
+
+    return summarize(pooled), list(map(summarize, results))
 
 
 def development():
@@ -178,6 +195,7 @@ def run():
             for data in x.read(targets.PATH, targets.SHA, targets.SITES)
         )
     )
+    pooled, by_station = intervals(month_stats)
     avg = {a: fmean(t["mae"][a] for t in stations) for a in stations[0]["mae"]}
     gains = {a: avg[a] - avg["live"] for a in BASIS}
     checks = {
@@ -191,7 +209,8 @@ def run():
         mae=avg,
         bounds=bounds(stations),
         gains=gains,
-        intervals=intervals(month_stats),
+        intervals=pooled,
+        station_intervals=dict(zip(targets.IDS, by_station, strict=True)),
         stations=dict(zip(targets.IDS, stations, strict=True)),
         checks=checks,
         outcome="positive" if all(checks.values()) else "negative",
