@@ -88,6 +88,29 @@ class Match(TestCase):
         ).items():
             self.assertAlmostEqual(r["means"][a], v, places=6)
 
+    def test_published_intervals(self):
+        result = json.loads(Path("evidence/use_match.json").read_text())
+        report = Path("research/guard/use-match/report_ja.md").read_text()
+        lines = [
+            line.split("|") for line in report.splitlines() if line.startswith("|")
+        ][3:]
+        for a, cells in zip(m.ARMS, lines, strict=True):
+            with self.subTest(a=a):
+                comparison = result["contrasts"][a]
+                low, high = comparison["interval"]
+                gain = comparison["gain"]
+                wins, ties = comparison["wins"], comparison["ties"]
+                losses = len(result["sites"]) - wins - ties
+                text = f"{gain:+.6f}［{low:+.6f}, {high:+.6f}］".replace("-", "−")
+                self.assertEqual(
+                    cells[2:5],
+                    [
+                        format(result["means"][a], ".6f"),
+                        text,
+                        f"{wins}・{ties}・{losses}",
+                    ],
+                )
+
     def test_replay(self):
         rendered = m.render()
         self.assertEqual(
