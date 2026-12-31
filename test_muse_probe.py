@@ -47,6 +47,50 @@ class MuseProbe(unittest.TestCase):
                     m.render(self.path, live=True)
         self.assertFalse(self.path.exists())
 
+    def test_refusal_stops_and_resumes_only_the_unanswered_request(self):
+        with patch.object(
+            m.h,
+            "api",
+            side_effect=[
+                reply('"A"'),
+                TimeoutError(),
+                ConnectionRefusedError(),
+                reply('"D"'),
+            ],
+        ) as send:
+            session = m.Session(self.path, True)
+            self.assertEqual(session.ask("practice", "one", v.CODES), "A")
+            self.assertEqual(session.ask("practice", "two", v.CODES), "")
+            prefix = self.path.read_bytes()
+            with self.assertRaises(ConnectionError):
+                session.ask("practice", "three", v.CODES)
+            self.assertEqual(self.path.read_bytes(), prefix)
+            self.assertEqual((session.i, len(session.rows)), (2, 2))
+            self.assertFalse(session.marker.exists())
+            fault = json.loads(self.path.with_suffix(".transport.jsonl").read_text())
+            self.assertEqual(fault["index"], 2)
+            self.assertEqual(fault["error"], "ConnectionRefusedError")
+            self.assertEqual(send.call_count, 3)
+
+            resumed = m.Session(self.path, True)
+            self.assertEqual(resumed.ask("practice", "one", v.CODES), "A")
+            self.assertEqual(resumed.ask("practice", "two", v.CODES), "")
+            with self.assertRaises(ValueError):
+                resumed.ask("practice", "changed", v.CODES)
+            self.assertEqual(send.call_count, 3)
+            self.assertEqual(resumed.ask("practice", "three", v.CODES), "D")
+            self.assertEqual(send.call_count, 4)
+            self.assertEqual(fault["request"], resumed.rows[2]["request"])
+            self.assertEqual(len(m.Session(self.path, False).rows), 3)
+
+    def test_ambiguous_disconnect_is_never_reissued(self):
+        with patch.object(m.h, "api", side_effect=ConnectionResetError()) as send:
+            for live in (True, True, False):
+                self.assertEqual(
+                    m.Session(self.path, live).ask("practice", "one", v.CODES), ""
+                )
+            self.assertEqual(send.call_count, 1)
+
     def test_short_controls_and_full_replay(self):
         def send(port, name, body=None, limit=30):
             self.assertEqual(port, 18548)
