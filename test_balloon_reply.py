@@ -46,6 +46,23 @@ class Protocol(unittest.TestCase):
 
         self.assertEqual(r.bounds([site([2, -2]), site([6])]), {a: 4 for a in r.BASIS})
 
+    def test_shared_draws_with_missing_month_keep_station_intervals(self):
+        def block(size, value):
+            return (size, 0, value * size, 0, *(size * value for _ in r.ARMS))
+
+        one = {m: block(1, 2) for m in range(36)}
+        two = {m: block(5, 6) for m in range(35)}
+        avg, individual = r.intervals([one, two])
+        self.assertEqual(avg["fixed"], [4, 4])
+        self.assertEqual(avg["mae"]["live"], [4, 4])
+        self.assertEqual(individual[0]["fixed"], [2, 2])
+        self.assertEqual(individual[1]["mae"]["live"], [6, 6])
+        up = {m: block(1, m) for m in range(36)}
+        down = {m: block(1, 35 - m) for m in range(36)}
+        avg, individual = r.intervals([up, down])
+        self.assertEqual(avg["fixed"], [17.5, 17.5])
+        self.assertLess(individual[1]["fixed"][0], 17.5)
+
     def test_decisions_do_not_use_scores(self):
         train = [
             ((a, 0, b, 0), (int(b > a), int(b <= a)))
