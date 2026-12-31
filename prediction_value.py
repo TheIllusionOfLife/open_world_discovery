@@ -187,6 +187,34 @@ def gate(stage, ask):
     return answer
 
 
+def diagnostic(screen):
+    """Post hoc denominator audit. Does not alter either registered gate."""
+    arms = screen["arms"]
+    solo = arms["solo"]
+    eligible = []
+    boards = screen["boards"]
+    for i, board in enumerate(boards):
+        for r, (x, y) in enumerate(board["scores"]):
+            wrong = str(int(x > y))
+            if solo["decisions"][i][r] == wrong * len(layouts("screen")):
+                eligible.append(i)
+                break
+    count = len(screen["repairs"])
+    return dict(
+        eligible=eligible,
+        repair_given_error=count / len(eligible) if eligible else None,
+        repaired_over_all=count / len(boards),
+        best_possible_gain=solo["n"] - solo["right"],
+        perfect_by_switch={
+            arm: [
+                sum(boards[i]["switch"] == flip for i in a["perfect"])
+                for flip in (False, True)
+            ]
+            for arm, a in arms.items()
+        },
+    )
+
+
 def study(ask):
     structure = {
         str(n): design([p for p in panels("design") if p.size == n]) for n in (8, 10)
@@ -199,6 +227,7 @@ def study(ask):
         result["outcome"] = result[stage]["outcome"]
         if not result[stage]["pass"]:
             break
+    result["diagnostic"] = diagnostic(result["screen"])
     return result
 
 

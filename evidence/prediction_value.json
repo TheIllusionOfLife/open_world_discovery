@@ -55,6 +55,22 @@
       }
     }
   },
+  "diagnostic": {
+    "best_possible_gain": 0,
+    "eligible": [],
+    "perfect_by_switch": {
+      "procedure": [
+        5,
+        6
+      ],
+      "solo": [
+        6,
+        6
+      ]
+    },
+    "repair_given_error": null,
+    "repaired_over_all": 0.0
+  },
   "during_only": 0,
   "outcome": "negative",
   "screen": {
