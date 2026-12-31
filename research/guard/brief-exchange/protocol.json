@@ -1,0 +1,31 @@
+{
+  "alternatives": "A solo replay of a fully identified system has negligible headroom (#451). Comparing positive claims giving away the answer to weak exclusions changes available information. Repeating the stopped transfer test would ignore eligibility.",
+  "basis": "#451 rejected uncertainty about a fully identified instrument as a source of recurrent mistakes. #45, #54, #63 and #80 leave open whether a failed candidate is useful compared with a surviving candidate when each identifies the SAME private measurement. This is a fresh immediate Muse knowledge-use pilot under genuinely split observations, not the stopped two-band study or any post-contact qualification.",
+  "budget": "72 fresh Muse Glimmer 1.5 30B decisions (8 x (1+2x4)), 127.0.0.1:11434 Ollama 0.40.25 digest 48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156 low temperature 1 top_p .95 top_k 64 seed 1214001 num_ctx 8192 num_predict 4096 with reasoning 900s each. Record final answers, timing, tokens, actual context by /ps during or immediately after each request, no model response retries. Scripted senders use one recorded bit and a lookup, no inference. No re-draws. Preserve errors.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_brief_exchange"
+  ],
+  "control": "Six uniform candidate laws. Local reading leaves four with two in each possible remote result. Each remaining pair has exactly one diagnostic follow-up of X,Y, differing by branch. Two other laws, one per branch, fail locally. All test columns public. Duplicate solo lab observation adds no information. Matched solo raw and scripted colleague raw differ in source only. Two further colleague conditions name a single law consistent or inconsistent with the same remote reading alone. Draw one candidate per possible branch from the three satisfying that reading; reuse it as the rejected example on the opposite branch. This is not a claim of global truth. Each message implies the same public binary result, with an incidental example code and known sign. No messages name the diagnostic probe. Hold probe mapping and prompt fixed between branches. Balance useful name and first position. Equal two pre-observations and one selection per decision; no model teacher. Same seed, caps and interface throughout.",
+  "discrimination": "In a concrete device remaining laws 1,2 predict remote zero with only X separating them; 3,4 predict one with only Y separating them. A surviving zero law and a rejected one law both uniquely disclose zero. Sixteen correct is possible for all informative conditions. Any fixed response reaches eight; even perfect reuse of a single choice never solves both. Difference from raw with the same information isolates representation limits on this interface. Only matched local raw controls the value of a peer source.",
+  "key": "brief_exchange",
+  "kind": "hypothesis",
+  "metric": "Primary diagnostic choice count under refutation. Both-branch hits and always-same count, counts and net paired differences by table versus survival, local raw, peer raw and duplicate; exact paired win/tie/loss and descriptive bootstrap intervals by whole table (seed 4514, 10000 resamples; no significance claim). Report validity and costs. Verify each informative message decodes the same observation; duplicate ceiling 8/16, zero both-branch. Explicitly separate source contrast from access.",
+  "prediction": "Refutation carries a usable bit: require at least 13/16 diagnostic choices, >=6/8 both readings correct, >=4/16 more choices than solo redundant observation, and at most one fewer correct than EACH surviving-candidate, peer-raw and matched solo-raw. Require all. Report matched peer raw minus solo raw separately, with a descriptive >=2-choice gap in either direction as source-sensitivity flag. No equivalence or population claim.",
+  "question": "When a complementary peer observation is missing locally, does a single example of a refuted law help Muse select the next diagnostic measurement as reliably as a surviving law or the reading itself?",
+  "reject": "Any missing, invalid, non-stop, over-deadline or runtime-unverified answer makes the intervention inconclusive, retaining invalids as failures. Otherwise reject practical interchangeability on any failed primary gate. Even success cannot show learning after contact, an independent peer advantage, or statistical equivalence.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "brief_exchange.py"
+  ],
+  "rival": "Information access alone determines the gain. Source may change behavior despite identical evidence, or converting a refutation back into the implied reading may cost the model accuracy. A code or position bias can look successful in one direction.",
+  "split": "Fresh, deterministic tables seed 4513, eight new instruments. Unique tables, balanced query location for each reading. Randomized collection order. No tuning, no additional variants. Different from the earlier fully identified eight-band instrument. Do not open the delayed transfer experiment from #298, #381 or #450.",
+  "stop": "Finish all eight tables once without early efficacy stopping. This is one exploratory immediate-use hypothesis. Report the new question from the outcome before considering another idea.",
+  "unit": "8 newly generated independent response tables. Each has two counterfactual readings with opposite useful probes; 16 choices per arm. One redundant choice shared across both unobserved alternatives on each table. Do not count presentations as independent learners."
+}
