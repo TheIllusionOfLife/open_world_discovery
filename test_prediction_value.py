@@ -139,6 +139,27 @@ class Value(unittest.TestCase):
         self.assertEqual(len(bad["screen"]["possible"]), 4)
         self.assertNotIn("execution", bad)
 
+    def test_no_denominator_is_not_zero_conditional_repair(self):
+        full = self.run_choices(lambda *args: args[-1].best)["diagnostic"]
+        self.assertEqual(full["eligible"], [])
+        self.assertIsNone(full["repair_given_error"])
+        self.assertEqual(full["repaired_over_all"], 0)
+        self.assertEqual(full["best_possible_gain"], 0)
+        self.assertEqual(full["perfect_by_switch"]["solo"], [6, 6])
+        fixed = self.run_choices(
+            lambda s, a, i, r, k, w: w.best ^ (a == "solo" and i < 4 and r == i % 2)
+        )["diagnostic"]
+        self.assertEqual(fixed["eligible"], list(range(4)))
+        self.assertEqual(fixed["repair_given_error"], 1)
+        self.assertEqual(fixed["repaired_over_all"], 4 / 12)
+        self.assertEqual(fixed["best_possible_gain"], 8)
+        missing = self.run_choices(
+            lambda s, a, i, r, k, w: None if i == 1 and a == "solo" else w.best
+        )["diagnostic"]
+        self.assertEqual(missing["eligible"], [])
+        self.assertIsNone(missing["repair_given_error"])
+        self.assertEqual(missing["best_possible_gain"], 4)
+
     def test_offline_evidence_and_drift(self):
         self.assertEqual(
             v.render().strip(), v.LOG.with_suffix(".json").read_text().strip()
