@@ -1,6 +1,8 @@
 import contextlib
 import io
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -130,6 +132,23 @@ class MuseProbe(unittest.TestCase):
 
 
 class RecordedComparison(unittest.TestCase):
+    def test_ci_replay_uses_the_supplied_log(self):
+        def cli(path):
+            return subprocess.run(
+                [sys.executable, "muse_probe.py", path],
+                cwd=m.LOG.parent.parent,
+                capture_output=True,
+                text=True,
+            )
+
+        run = cli("evidence/muse_probe.jsonl")
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(run.stdout, m.LOG.with_suffix(".json").read_text())
+        with tempfile.TemporaryDirectory() as folder:
+            incomplete = Path(folder) / "partial.jsonl"
+            incomplete.write_text(m.LOG.read_text().splitlines()[0] + "\n")
+            self.assertNotEqual(cli(incomplete).returncode, 0)
+
     def test_replay_with_the_same_public_inputs_as_448(self):
         def inputs(path):
             first = []
