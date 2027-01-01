@@ -1,0 +1,31 @@
+{
+  "alternatives": "Giving donors more weight risks the overrides of #459. Applying the rule only to past ties also failed retrospectively there. Using metadata recorded before sampling tests a new, actionable selection channel. Replaying more prompts without evidence of correctable mistakes is not justified.",
+  "basis": "#459 on new BDG2 sites found P=4, M=8, and sharing the same weight on every building harmed all ten sites with two private days. Its next question asks about building use before sampling, search charges and unmatched recipients. #45 and #47 separate reuse from applicability. Test donor identity, not a new weight sweep.",
+  "budget": "K donors and K recipients per site. Each private day costs 12 reads, test uses 20 per recipient of 120 scoring values. Count all donors even if nobody chooses them. Transfer cost 24 private + 24 donor reads per client vs 48 private; if archives sunk, compare to 24 local. Index all 2K building-use fields once and count K directory queries; the mixed policy sees only one vector of 11 integers per matched client. Also price each field read as one meter reading for sensitivity, so total 50 vs private 48, or 26 vs 24. No savings claim with positive lookup charges; any adoption claim conditional on free directory or sufficient budget. No experimental model calls.",
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_use_match"
+  ],
+  "control": "From #459 retain candidate tie order, rounded micro log1p, two queries of a closed day (11 plus one fixed chosen hour), maximum of 12 minus larger reading. L is recipient cumulative miss vector on days 3-4, D is a donor cumulative vector days 1-2. Select argmin(2L+D) to give the two-day donor mean one day's weight. Freeze for days 5-14 without feedback. Match samples uniformly among the same use within site, else use local loss argmin L. Random draws uniformly among K at every recipient. Coverage draws uniformly among K only on matched recipients, otherwise local loss. Permutation uniformly redistributes matched donor distributions over covered recipients, preserving expected donor reuse and abstention. Evaluate the exact expectation, no selection after scoring. Compare local loss and local high (max sum at candidate) using days 3-4 or 1-4 and fixed 15. Keep unmatched students in every mean.",
+  "discrimination": "Development 38,11,60 recipients on three excluded sites, 93.94% site-average coverage. Match .035140 vs random .045142, coverage .045144, permutation .040524, two-day local loss .038692, high .036833, four-day private .034250 and .033271. Wins vs random at two sites but gain reverses at Bear. Practical gain is at risk. If a matched school favors a different peak than offices, swapping donors can change an otherwise tied learner; if every teacher favors the same hour, all covered arms tie. Development verifies room, not held efficacy.",
+  "key": "use_match",
+  "kind": "hypothesis",
+  "metric": "Comparator minus matched log miss. Save role and use assignments, donor vectors, selected hours for each possible draw, held loss by hour, counts, site contrasts, wins ties losses, 95% descriptive paired intervals (5000 site resamples with replacement Random(4602), indices 124 and 4875), drop-one-site changes, changed recommendations versus private loss and helpful-only upper bounds by recipient vs controls. Report matching coverage, variation (at least two nonempty distinct same-use pools), assignment effects and signal apart from cost.",
+  "prediction": "Primary matching benefit requires at least .001 lower mean log miss than each of random, coverage and permutation, and strict wins over random at more than half the sites. Practical adoption additionally requires at least .001 gain each vs two-day local loss and high, four-day local loss and high and fixed 15. Require a positive primary gain over permutation after dropping each site in turn for robust attribution. Report these flags separately.",
+  "question": "Does pairing buildings by known use before calibration improve the transfer of peak-search decisions beyond random donors, mere abstention, reusing popular donors and private learning?",
+  "reject": "Any primary miss rejects matching as a portable improvement. Reject adoption on any practical miss even with a free directory. Fewer than six retained sites or fewer than three with variation in eligible donor pools is inconclusive. No general skill or LLM claim.",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "use_match.py"
+  ],
+  "rival": "Teachers with common uses might simply have good advice for everybody. Abstaining on rare uses or having a strong two-day private record may explain a gain. Metadata and donor acquisition could cost more than simply sampling locally.",
+  "split": "Reuse BDG2 raw electricity pinned by calibration_days.SOURCE and metadata.csv SHA256 992d0b29f24f96ad4332bc4dbb534b7bdd7dd2689aad093f94e93068ecddca02 from the same release. Use primaryspaceusage stripped, blank never matches. Dev Bear, Bobcat, Bull first 14 Mon-Fri dates from 2016-04-04. All other sites first 14 Mon-Fri dates from 2017-04-03. Fresh windows, prior building exposure. Use odd hours as in #459. Group IDs by prefix and sort, Random('460/'+site).shuffle. First floor(n/2) donor pool, rest clients. Within each role retain complete nonnegative finite readings only for assigned days (1-2 donor, 1-14 client), take first K=min(eligible donor and client counts) per role if K>=2, report exclusions. Availability mask assumed free. No held data used to set choices.",
+  "stop": "One held evaluation with fixed hours, weight, cohorts and criteria. Stop this matching rule even if negative. No threshold or grouping retries. Resolve mechanistic and operational questions separately.",
+  "unit": "Resample entire evaluation sites. Average scoring days per learner, learners within site, sites equally. Take exact expectations for a single donor draw. No pooling of student outcomes to learn, no treating alternative draws as additional buildings."
+}
