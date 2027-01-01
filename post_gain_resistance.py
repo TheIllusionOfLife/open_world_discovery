@@ -317,9 +317,15 @@ def replay(path=LOG, *, live=False, fixture=False):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--log", type=Path, default=LOG)
+    cli.add_argument("--log", type=Path, help="replay one initial-format log")
     cli.add_argument(
         "--live", action="store_true", help="collect missing requests locally"
     )
     args = cli.parse_args()
-    print(json.dumps(replay(args.log, live=args.live), indent=2))
+    if args.log is None and not args.live:
+        from post_gain_check import receipt
+
+        result = receipt()
+    else:
+        result = replay(args.log or LOG, live=args.live)
+    print(json.dumps(result, indent=2))
