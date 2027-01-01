@@ -383,3 +383,20 @@ class PostGain(TestCase):
             ]
             self.assertEqual(step["feedback"], sum(errors[12:76]))
             self.assertEqual(step["held"], sum(errors[76:]))
+
+    def test_timeout_usage_is_checked_before_accounting(self):
+        key = "dev/0/prefix/1"
+        for field in ("inputs", "tokens"):
+            for bad in (-1, False, True, 0.5, float("nan")):
+                with self.subTest(field=field, bad=bad):
+                    with self.assertRaisesRegex(ValueError, "invalid " + field):
+                        simulate(
+                            {key: {"elapsed": 900, "reason": "timeout", field: bad}}
+                        )
+        r = simulate(
+            {key: dict(elapsed=900, reason="timeout", inputs=240, tokens=None)}
+        )
+        self.assertEqual(r["cost"]["inputs"], 240)
+        self.assertEqual(r["cost"]["tokens"], 0)
+        self.assertEqual(r["cost"]["missing_usage"], 1)
+        self.assertFalse(r["passed"])
