@@ -213,3 +213,82 @@ class LatePlateau(TestCase):
         self.assertEqual(best, [383, 323, 297, 292, 287, 270, 113, 101])
         self.assertEqual(t.exclusion(best[:5], 0), None)
         self.assertEqual(t.exclusion(best[:6], 1), "late_progress")
+
+    def test_recorded_bounds_and_coverage(self):
+        with patch.object(t.r.f.Recorder, "send", side_effect=AssertionError):
+            x = t.replay()
+        self.assertEqual(
+            json.dumps(x, indent=2) + "\n", t.LOG.with_suffix(".json").read_text()
+        )
+        self.assertEqual((x["lower"], x["upper"], x["outcome"]), (0, 4, "inconclusive"))
+        self.assertEqual(x["early_count"], 0)
+        self.assertEqual([p["valid"] for p in x["systems"]], [0, 0, 0, 4])
+        self.assertEqual(
+            [p["steps"][-1]["status"] for p in x["systems"]], ["length"] * 4
+        )
+        self.assertEqual([(r["lower"], r["upper"]) for r in x["omit"]], [(0, 3)] * 4)
+        self.assertEqual([w["calls"] for w in x["windows"].values()], [5, 3, 0])
+        self.assertEqual(x["cost"]["tokens"], 28758)
+        for j, witness in enumerate(t.LAWS):
+            panels = t.panels(j)
+            self.assertEqual(list(map(len, panels)), [20, 64, 160])
+            self.assertEqual(len({v[:3] for p in panels for v, _ in p}), 244)
+            for panel in panels:
+                self.assertEqual(sum(v[3] for v, _ in panel), len(panel) // 2)
+                self.assertEqual(t.r.loss(witness, panel), [0, 0])
+            self.assertEqual(
+                t.r.apply_edit(dict(zip(t.r.STATES, witness)), "start", ["0", "0"]),
+                (list(witness), "ok"),
+            )
+
+    def test_posthoc_logical_extremes_of_interrupted_paths(self):
+        """Scoring witnesses only. These are not proposals attributed to the model."""
+        records = t.replay()["systems"]
+        for j, record in enumerate(records):
+            _, feedback, held = t.panels(j)
+            zero = t.LAWS[j][0]
+            # One admissible way to MISS the criterion at the first gap.
+            if j < 3:
+                self.assertEqual(
+                    t.exclusion([sum(t.r.loss(t.LAWS[j], feedback))], 0), "floor"
+                )
+            else:
+                # Repeating the fourth incumbent at turn five leaves gain 4 < 16.
+                self.assertEqual(
+                    t.exclusion([*record["best"], 221], 0), "little_progress"
+                )
+
+            # One admissible way to MEET it at the scoring level. Keep every
+            # observed valid proposal. No edits to the physical call log.
+            pairs = [
+                step["proposal"] for step in record["steps"] if step["status"] == "ok"
+            ]
+            if j < 3:
+                pairs = [["0", "0"], ["0", "0"]]
+            incumbent = pairs[0]
+            best = []
+            seen = set()
+            novel = 0
+            for k in range(1, 9):
+                if k <= len(pairs):
+                    candidate = pairs[k - 1]
+                else:
+                    expression = zero if k == len(pairs) + 1 else str(k - 3)
+                    candidate, status = t.r.apply_edit(
+                        {"zero": expression, "one": ""}, "partial", incumbent
+                    )
+                    self.assertEqual(status, "ok")
+                vector = t.predictions(candidate, feedback)
+                if k > 5 and vector not in seen:
+                    novel += 1
+                seen.add(vector)
+                loss = sum(t.r.loss(candidate, feedback))
+                if k == 1 or loss < best[-1]:
+                    incumbent = candidate
+                best.append(sum(t.r.loss(incumbent, feedback)))
+                self.assertIsNone(t.exclusion(best, novel))
+            self.assertEqual(best[: record["valid"]], record["best"])
+            self.assertEqual(best[1] - best[4], [96, 99, 132, 97][j])
+            self.assertEqual(best[4], best[7])
+            self.assertEqual(novel, 3)
+            self.assertEqual(sum(t.r.loss(incumbent, held)), [346, 258, 264, 250][j])
