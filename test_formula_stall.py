@@ -176,3 +176,17 @@ class FormulaStall(TestCase):
             for invalid in (rows[:-1], rows + rows[:1], rows[::-1]):
                 with self.assertRaises(ValueError):
                     replay(invalid)
+
+    def test_registered_replay(self):
+        with patch.object(f.Recorder, "send", side_effect=AssertionError):
+            s = f.replay()
+        self.assertEqual(
+            json.dumps(s, indent=2) + "\n", f.LOG.with_suffix(".json").read_text()
+        )
+        self.assertEqual(s["calls"], 9)
+        self.assertEqual(s["unresolved"], [])
+        self.assertEqual(s["counts"], {"low_room": 6})
+        self.assertEqual(
+            [min(e for _, e in a["start"]["trials"]) for a in s["runs"]],
+            [57, 0, 20, 46, 0, 0],
+        )
