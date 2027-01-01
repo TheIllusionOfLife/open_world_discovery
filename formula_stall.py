@@ -315,6 +315,8 @@ def study(ask, *, development=False):
 
 
 def replay(path=LOG, *, development=False, live=False):
+    if live:
+        path.parent.mkdir(parents=True, exist_ok=True)
     log = Recorder(path, live)
     answer = study(log, development=development)
     if log.i != len(log.rows):
