@@ -184,3 +184,32 @@ class LatePlateau(TestCase):
             for z in [rows[1:], rows[:-1], rows + rows[-1:]]:
                 with self.assertRaises(ValueError):
                     replay(z)
+
+    def test_separate_eight_turn_development_check(self):
+        triples = t.Random(93417).sample(list(t.product(range(-3, 4), repeat=3)), 84)
+        rows = [
+            (
+                (a, b, c, i % 2),
+                a * (b + c) - abs(c) if i % 2 == 0 else min(a * b, c - a) - b,
+            )
+            for i, (a, b, c) in enumerate(triples)
+        ]
+        log = t.r.f.Recorder(t.LOG.with_name("late_plateau_dev.jsonl"), False)
+        history = []
+        pair = ["0", "0"]
+        scores = t.r.loss(pair, rows[20:])
+        for k in range(1, 9):
+            arm = "start" if k == 1 else "partial"
+            q = t.r.make_request(0, arm, k, rows[:20], history, pair, scores)
+            q["body"]["options"]["seed"] = 3415000 + k
+            proposal, status = t.r.decode(log(q), q, pair)
+            self.assertEqual(status, "ok")
+            step, pair, scores = t.r.retain(
+                arm, proposal, status, rows[20:], pair, scores
+            )
+            history.append(step)
+        self.assertEqual(log.i, len(log.rows))
+        best = [s["retained"] for s in history]
+        self.assertEqual(best, [383, 323, 297, 292, 287, 270, 113, 101])
+        self.assertEqual(t.exclusion(best[:5], 0), None)
+        self.assertEqual(t.exclusion(best[:6], 1), "late_progress")
