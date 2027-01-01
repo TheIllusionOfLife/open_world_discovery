@@ -1,0 +1,178 @@
+from pathlib import Path
+import json
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+import formula_stall as f
+
+
+def reply(req, expr="0", **changes):
+    return (
+        dict(
+            request=req,
+            elapsed=1.0,
+            raw=json.dumps({"formula": expr}),
+            reason="stop",
+            samples=2,
+            observed=[8192],
+            after=None,
+            context=8192,
+            inputs=401,
+            tokens=113,
+        )
+        | changes
+    )
+
+
+class FormulaStall(TestCase):
+    def test_restricted_arithmetic(self):
+        x = (-2, -1, 0, 1)
+        self.assertEqual(f.evaluate("abs(a-b)*c+d", x), 1)
+        self.assertEqual(f.evaluate("max(a,b,c,d)-min(a,b,c,d)", x), 3)
+        self.assertEqual(f.evaluate("-(-a)+2*+b", x), -4)
+        for expr in [
+            "a/b",
+            "a**2",
+            "a<3",
+            "10",
+            "1.0",
+            "True",
+            "a if b else c",
+            "y=a",
+            "min(a)",
+            "abs(a,b)",
+            "a.real",
+            "a[0]",
+            "f(a)",
+            "a #a",
+            "a" * 121,
+        ]:
+            with self.subTest(expr=expr), self.assertRaises(ValueError):
+                f.evaluate(expr, x)
+
+    def test_development_witness_and_disjoint_panels(self):
+        for j in range(6):
+            w = f.world(j, development=True)
+            self.assertEqual(
+                [len(d) for d in (w.visible, w.feedback, w.held)], [24, 64, 160]
+            )
+            self.assertEqual(len({x for x, y in w.visible + w.feedback + w.held}), 248)
+            self.assertEqual(f.error(w.witness, w.visible + w.feedback + w.held), 0)
+            self.assertGreaterEqual(f.error("0", w.feedback), 64)
+
+    def test_integer_boundaries_and_earliest_tie(self):
+        self.assertEqual(f.best([("a", 71), ("b", 71)]), ("a", 71))
+        self.assertEqual(f.exclusion([90, 71, 70, 65, 64]), None)
+        self.assertEqual(f.exclusion([90, 72, 64]), "moving")
+        self.assertEqual(f.exclusion([63]), "low_room")
+        self.assertTrue(f.recovered(16, 0))
+        self.assertTrue(f.recovered(0, 40))
+        self.assertFalse(f.recovered(15, 39))
+
+    def test_record_failures_are_not_flatness(self):
+        q = f.request(1, "start", 2, [], [])
+        self.assertEqual(f.decode(reply(q), q), ("0", "ok"))
+        for change in [
+            dict(reason="length"),
+            dict(raw="bad"),
+            dict(context=None),
+            dict(observed=[4096, 8192]),
+            dict(inputs=8000, tokens=400),
+            dict(tokens=None),
+            dict(elapsed=901),
+            dict(raw='{"formula":"1/0"}'),
+        ]:
+            self.assertIsNone(f.decode(reply(q, **change), q)[0])
+        with self.assertRaises(ValueError):
+            f.decode(reply(q), q | dict(key="wrong"))
+
+    def test_full_tree_preserves_fork_history_and_budget(self):
+        sent = {}
+
+        def ask(q):
+            sent[q["key"]] = q["body"]
+            return reply(q)
+
+        s = f.study(ask, development=True)
+        self.assertEqual(s["outcome"], "positive")
+        self.assertEqual(s["persistent"], list(range(6)))
+        self.assertEqual(s["calls"], 66)
+        self.assertEqual(s["costs"]["reset"]["tokens"], 18 * 113)
+        self.assertEqual(s["drop_family"], [4, 4, 4])
+        start = sent["0/start/1"]
+        self.assertEqual(start["messages"], sent["0/reset/1"]["messages"])
+        self.assertNotEqual(start["messages"], sent["0/continue/1"]["messages"])
+        self.assertEqual(sent["0/reset/1"]["options"], sent["0/continue/1"]["options"])
+        self.assertEqual(sent["0/reset/1"]["options"]["seed"], 1214007)
+        self.assertNotIn("witness", json.dumps(start))
+        self.assertEqual(len(sent), 66)
+
+    def test_recovery_by_either_branch_excludes_the_task(self):
+        def ask(q):
+            j, arm, _ = q["key"].split("/")
+            w = f.world(int(j), development=True)
+            return reply(
+                q, w.witness if arm == ("reset" if int(j) % 2 else "continue") else "0"
+            )
+
+        s = f.study(ask, development=True)
+        self.assertEqual(s["outcome"], "negative")
+        self.assertEqual(s["persistent"], [])
+        self.assertEqual(s["local"], list(range(6)))
+        self.assertEqual(s["unresolved"], [])
+
+    def test_invalid_responses_and_known_exclusions(self):
+        def ask(q):
+            j, arm, k = q["key"].split("/")
+            if int(j) < 2:
+                return reply(q)
+            if arm == "continue" and k == "1" and j == "2":
+                return reply(q, f.world(2, development=True).witness)
+            return (
+                reply(q, reason="length")
+                if k == "2" and arm == "continue"
+                else reply(q)
+            )
+
+        s = f.study(ask, development=True)
+        self.assertEqual(s["persistent"], [0, 1])
+        self.assertEqual(s["unresolved"], [3, 4, 5])
+        self.assertEqual(s["outcome"], "inconclusive")
+        self.assertEqual(s["calls"], 62)
+        self.assertEqual(
+            f.study(lambda q: reply(q, reason="length"), development=True)[
+                "unresolved"
+            ],
+            list(range(6)),
+        )
+
+    def test_exact_first_turn_ends_task(self):
+        s = f.study(
+            lambda q: reply(q, f.world(int(q["key"][0]), development=True).witness),
+            development=True,
+        )
+        self.assertEqual(s["calls"], 6)
+        self.assertEqual(s["local"], [])
+        self.assertEqual(s["outcome"], "negative")
+
+    def test_replay_checks_completeness_and_request_identity(self):
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "log.jsonl"
+            rows = []
+
+            def ask(q):
+                rows.append(reply(q))
+                return rows[-1]
+
+            s = f.study(ask, development=True)
+
+            def replay(records):
+                path.write_text("".join(json.dumps(r) + "\n" for r in records))
+                with patch.object(f.Recorder, "send", side_effect=AssertionError):
+                    return f.replay(path, development=True)
+
+            self.assertEqual(replay(rows), s)
+            for invalid in (rows[:-1], rows + rows[:1], rows[::-1]):
+                with self.assertRaises(ValueError):
+                    replay(invalid)
