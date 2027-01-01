@@ -10,4 +10,6 @@
 
 [最初の試験](research/guard/formula-stall/report_ja.md)では、Museは6課題すべてで1〜2手のうちに停滞の対象外になりました。うち3課題は初手で誤差ゼロ。相談の効果はまだ測れていません。
 
+[式を丸ごと考え直す場合と一部だけ直す場合の比較](research/guard/revision-scope/report_ja.md)では、部分修正で未見の平均絶対誤差が2.84から1.70に下がりました。一方、4回続けて修正できた課題は全体再提案が4件中1件、部分修正が0件でした。回答が途中で途切れる問題が残っています。
+
 **[現在の計画と判定方法](research/plateau_ja.md)** ・ [これまでの実験を図で読む](OVERVIEW.ja.md) ・ [研究索引と再現手順](RESEARCH_INDEX.md)

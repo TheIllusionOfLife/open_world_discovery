@@ -180,3 +180,66 @@ class RevisionScope(TestCase):
             for other in (rows[1:], rows[:-1], rows + rows[-1:]):
                 with self.assertRaises(ValueError):
                     play(other)
+
+    def test_registered_requests_and_measures(self):
+        with patch.object(r.f.Recorder, "send", side_effect=AssertionError):
+            result = r.replay()
+        self.assertEqual(
+            json.dumps(result, indent=2) + "\n", r.LOG.with_suffix(".json").read_text()
+        )
+        self.assertEqual(result["outcome"], "negative")
+        self.assertEqual(result["completion_difference"], -1)
+        self.assertEqual(result["held_difference"], -727)
+        self.assertEqual(
+            [row["held"] for row in result["omit"]], [-236, -727, -658, -560]
+        )
+        self.assertEqual(
+            [sum(t["initial_held"]) for t in result["tasks"]], [619, 377, 712, 500]
+        )
+        for mode, valid, complete, kept, losses in (
+            ("whole", 7, 1, 3, [619, 0, 712, 485]),
+            ("partial", 11, 0, 9, [128, 0, 643, 318]),
+        ):
+            arm = result["arms"][mode]
+            self.assertEqual([sum(t[mode]["held"]) for t in result["tasks"]], losses)
+            self.assertEqual(
+                (arm["valid"], arm["complete"], arm["all_five"], arm["accepted"]),
+                (valid, complete, complete, kept),
+            )
+            self.assertEqual(arm["candidates"], [])
+        rows = [json.loads(z) for z in r.LOG.read_text().splitlines()]
+        self.assertEqual(len(rows), 36)
+        for z in rows:
+            self.assertEqual(z["context"], 8192)
+            if z["reason"] == "length":
+                self.assertEqual((z["tokens"], z["raw"]), (4096, ""))
+        for j, formula in enumerate(r.LAWS):
+            shown, feedback, held = r.panels(j)
+            self.assertEqual(len({x[:3] for x, y in shown + feedback + held}), 244)
+            self.assertEqual(r.loss(formula, shown + feedback + held), [0, 0])
+
+    def test_smoke_probe_is_separate_from_the_four_systems(self):
+        from random import Random
+        from itertools import product
+
+        # Before the protocol: 84 draws, no held panel, shorter prompt.
+        draws = Random(86001).sample(list(product(range(-3, 4), repeat=3)), 84)
+        data = [
+            ((a, b, c, i % 2), abs(a - c) + b if i % 2 else a * b - abs(c))
+            for i, (a, b, c) in enumerate(draws)
+        ]
+        table = "\n".join(" ".join(map(str, (*x, y))) for x, y in data[:20])
+        zero = ["0", "0"]
+        inc = r.describe(zero, r.loss(zero, data[20:]))
+        log = r.f.Recorder(r.LOG.with_name("revision_scope_dev.jsonl"), False)
+        self.assertEqual(len(log.rows), 3)
+        for mode in ["start", *r.ARMS]:
+            info = "" if mode == "start" else f"Incumbent {inc}.\n"
+            q = r.f.b.request(
+                f"dev/{mode}/1", r.INTRO + table + "\n" + info + r.HINT[mode], None
+            )
+            q["body"]["options"]["seed"] = 3316001 + int(mode != "start")
+            q["body"]["format"] = r.SCHEMA
+            self.assertEqual(
+                r.decode(log(q), q, zero)[1], "length" if mode == "start" else "ok"
+            )
