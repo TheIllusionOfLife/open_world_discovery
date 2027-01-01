@@ -169,8 +169,11 @@ def decode(row, req):
         raise ValueError("request drift at " + req["key"])
     if row["elapsed"] >= 900:
         return None, "timeout"
-    if row["reason"] != "stop":
-        return None, row["reason"]
+    reason = row["reason"]
+    if reason != "stop":
+        if "http_status" in row or reason in ("length", "timeout", "failed"):
+            return None, reason
+        return None, "unexpected_completion"
     if row.get("context") != 8192 or context(row["observed"], row["after"]) != 8192:
         return None, "context"
     n, m = row.get("inputs"), row.get("tokens")
@@ -227,7 +230,7 @@ def collect(w, j, arm, start, ask, cost):
             tokens=row.get("tokens") or 0,
             missing_usage=int(not row.get("inputs") or not row.get("tokens")),
         )
-        if status != "ok":
+        if src is None:
             return dict(trials=trials, status="invalid", failure=status)
         point = (src, error(src, w.feedback))
         history.append(point)
