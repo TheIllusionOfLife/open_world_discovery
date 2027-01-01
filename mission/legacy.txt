@@ -64,6 +64,7 @@ profile-cost
 rank-feedback
 reading-price
 recipient-fit
+revision-retry
 revision-scope
 rival-probe
 room-offset
