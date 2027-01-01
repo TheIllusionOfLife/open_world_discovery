@@ -1,8 +1,10 @@
 """End-to-end policy tests using only synthetic requests and saved records."""
 
 from collections import Counter
+from itertools import product
 import json
 from pathlib import Path
+from random import Random
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 from unittest.mock import patch
@@ -28,6 +30,63 @@ def adverse(q):
 
 
 class RevisionRetry(TestCase):
+    def test_separate_development_probes(self):
+        path = t.LOG.with_name("revision_retry_dev.jsonl")
+        probes = list(map(json.loads, path.read_text().splitlines()))
+        self.assertEqual(len(probes), 2)
+        for j, row in enumerate(probes):
+            # The standalone development probe sampled only 84 triples.
+            triples = Random(88210 + j).sample(
+                list(product(range(-3, 4), repeat=3)), 84
+            )
+            data = [
+                ((a, b, c, i % 2), a * c + abs(b) if i % 2 == 0 else a + max(b, c))
+                for i, (a, b, c) in enumerate(triples)
+            ]
+            pair = list(t.DEV)
+            pair[j] = ("a*c", "a+b")[j]
+            sums = t.r.loss(pair, data[20:])
+            self.assertEqual(sums, ([60, 0], [0, 41])[j])
+            request = t.brief(j, 2, data[:20], pair, sums, 3372000 + j)
+            self.assertEqual(
+                t.decode_brief(row, request, pair, sums), (list(t.DEV), "ok")
+            )
+
+    def test_targets_are_attainable_on_disjoint_panels(self):
+        for j, witness in enumerate(t.LAWS):
+            panels = t.panels(j)
+            self.assertEqual([len(p) for p in panels], [20, 64, 160])
+            self.assertEqual(len({x[:3] for p in panels for x, _ in p}), 244)
+            for panel in panels:
+                self.assertEqual(t.r.loss(witness, panel), [0, 0])
+                self.assertEqual(sum(x[-1] for x, _ in panel), len(panel) // 2)
+
+    def test_saved_records_and_decision(self):
+        with patch.object(t.r.f.Recorder, "send", side_effect=AssertionError):
+            result = t.replay()
+        self.assertEqual(
+            json.dumps(result, indent=2) + "\n", t.LOG.with_suffix(".json").read_text()
+        )
+        self.assertEqual(result["outcome"], "negative")
+        self.assertEqual(result["cost"]["calls"], 39)
+        self.assertEqual(result["cost"]["missing_usage"], 0)
+        self.assertEqual(
+            result["rescue"], dict(triggered=3, valid=0, changed=0, accepted=0)
+        )
+        self.assertEqual(result["single_late"], 2)
+        for mode, complete, held in (("single", 2, 1357), ("reserve", 0, 1317)):
+            arm = result["arms"][mode]
+            self.assertEqual(arm["complete"], complete)
+            self.assertEqual(arm["clean"], complete)
+            self.assertEqual(arm["held"], held)
+            self.assertEqual(arm["candidates"], [])
+            self.assertEqual(arm["statuses"]["scope"], 2)
+            self.assertEqual(arm["noop"], 6)
+        self.assertEqual(
+            [(d["completion"], d["held"]) for d in result["omit"]],
+            [(-2, -40), (-2, -40), (-1, -254), (-1, 214)],
+        )
+
     def test_budget_order_and_paired_first_prompts(self):
         sent = {}
 
