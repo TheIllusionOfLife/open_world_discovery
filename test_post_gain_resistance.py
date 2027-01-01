@@ -267,3 +267,37 @@ class PostGain(TestCase):
             Path(str(path) + ".pending").touch()
             with self.assertRaisesRegex(RuntimeError, "unresolved"):
                 p.replay(path, live=True, fixture=True)
+
+    def test_recorded_timeout_seals_test_and_preserves_unknown_usage(self):
+        with (
+            patch.object(p.f.Recorder, "send", side_effect=AssertionError),
+            patch.object(p, "panels", wraps=p.panels) as build,
+        ):
+            r = p.replay()
+        self.assertEqual(
+            json.dumps(r, indent=2) + "\n", p.LOG.with_suffix(".json").read_text()
+        )
+        self.assertEqual([c.args for c in build.call_args_list], [("dev", 0)])
+        self.assertEqual(
+            (r["outcome"], r["passed"], r["test"], r["test_calls"]),
+            ("inconclusive", False, None, 0),
+        )
+        self.assertEqual(
+            r["cost"],
+            dict(
+                calls=10, inputs=4046, tokens=7060, seconds=1474.3997, missing_usage=1
+            ),
+        )
+        s = r["dev"]["systems"][0]
+        self.assertEqual(s["prefix"]["best"], [211] * 8)
+        self.assertEqual((s["prefix"]["early_gain"], s["prefix"]["held"]), (0, 512))
+        self.assertEqual(list(s["probes"]), ["continue"])
+        arm = s["probes"]["continue"]
+        self.assertEqual(arm["reason"], "interrupted")
+        self.assertEqual(arm["steps"][-1], dict(status="timeout"))
+        last = json.loads(p.LOG.read_text().splitlines()[-1])
+        self.assertEqual(last["request"]["key"], "dev/0/continue/2")
+        self.assertNotIn("tokens", last)
+        self.assertNotIn("inputs", last)
+        self.assertIsNone(last["context"])
+        self.assertGreaterEqual(last["elapsed"], 900)

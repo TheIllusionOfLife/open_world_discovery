@@ -42,3 +42,5 @@
 ## 改善後に停滞が続くか
 
 [独立レビュー](../mission/proposals/post_gain_resistance_review.md)と[所有者の決定](https://github.com/TheIllusionOfLife/open_world_discovery/issues/463#issuecomment-8291776455)を受け、[新しい4問での単独探索](../mission/proposals/post_gain_resistance.md)を1件に限って再開する。前回は改善した時点で3問の観測を終えた。今回はいったん改善した後の3手を観測し、行き詰まった履歴を保存する。その状態から、同じ予算でもう少し続ける場合と白紙からやり直す場合の両方で改善しにくいかを調べる。少なくとも2問で確認できるまで、交流の比較には進まない。
+
+[この試験](guard/post-gain-resistance/report_ja.md)では、開発用の8手と追加の1手まで回答が届いた。追加の2手目で900秒を超え、再送せずに終了した。開発用14回の完答条件を満たせなかったため、本番は未実施。判定を保留し、認定件数には含めない。共有サーバーでの待ち時間と推論時間を切り分けられるかを次の提案前に点検する。
