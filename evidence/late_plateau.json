@@ -1,0 +1,263 @@
+{
+  "lower": 0,
+  "upper": 4,
+  "outcome": "inconclusive",
+  "reasons": [
+    "interrupted",
+    "interrupted",
+    "interrupted",
+    "interrupted"
+  ],
+  "early_count": 0,
+  "omit": [
+    {
+      "lower": 0,
+      "upper": 3,
+      "outcome": "inconclusive"
+    },
+    {
+      "lower": 0,
+      "upper": 3,
+      "outcome": "inconclusive"
+    },
+    {
+      "lower": 0,
+      "upper": 3,
+      "outcome": "inconclusive"
+    },
+    {
+      "lower": 0,
+      "upper": 3,
+      "outcome": "inconclusive"
+    }
+  ],
+  "cost": {
+    "calls": 8,
+    "inputs": 4590,
+    "tokens": 28758,
+    "seconds": 2090.8048,
+    "missing_usage": 0
+  },
+  "windows": {
+    "opening": {
+      "calls": 5,
+      "inputs": 2621,
+      "tokens": 19323,
+      "seconds": 1386.398,
+      "missing_usage": 0
+    },
+    "early": {
+      "calls": 3,
+      "inputs": 1969,
+      "tokens": 9435,
+      "seconds": 704.4068,
+      "missing_usage": 0
+    },
+    "late": {
+      "calls": 0,
+      "inputs": 0,
+      "tokens": 0,
+      "seconds": 0,
+      "missing_usage": 0
+    }
+  },
+  "systems": [
+    {
+      "j": 0,
+      "reason": "interrupted",
+      "valid": 0,
+      "best": [],
+      "novel": 0,
+      "early_gain": null,
+      "early": false,
+      "late_gain": null,
+      "changed": 0,
+      "accepted": 0,
+      "selected": [
+        "0",
+        "0"
+      ],
+      "feedback": [
+        96,
+        165
+      ],
+      "steps": [
+        {
+          "status": "length",
+          "accepted": false,
+          "retained": 261
+        }
+      ],
+      "held": [
+        362,
+        346
+      ]
+    },
+    {
+      "j": 1,
+      "reason": "interrupted",
+      "valid": 0,
+      "best": [],
+      "novel": 0,
+      "early_gain": null,
+      "early": false,
+      "late_gain": null,
+      "changed": 0,
+      "accepted": 0,
+      "selected": [
+        "0",
+        "0"
+      ],
+      "feedback": [
+        99,
+        100
+      ],
+      "steps": [
+        {
+          "status": "length",
+          "accepted": false,
+          "retained": 199
+        }
+      ],
+      "held": [
+        276,
+        258
+      ]
+    },
+    {
+      "j": 2,
+      "reason": "interrupted",
+      "valid": 0,
+      "best": [],
+      "novel": 0,
+      "early_gain": null,
+      "early": false,
+      "late_gain": null,
+      "changed": 0,
+      "accepted": 0,
+      "selected": [
+        "0",
+        "0"
+      ],
+      "feedback": [
+        132,
+        154
+      ],
+      "steps": [
+        {
+          "status": "length",
+          "accepted": false,
+          "retained": 286
+        }
+      ],
+      "held": [
+        315,
+        264
+      ]
+    },
+    {
+      "j": 3,
+      "reason": "interrupted",
+      "valid": 4,
+      "best": [
+        232,
+        225,
+        221,
+        221
+      ],
+      "novel": 0,
+      "early_gain": null,
+      "early": false,
+      "late_gain": null,
+      "changed": 3,
+      "accepted": 2,
+      "selected": [
+        "max(b*b, abs(b*(a+c)))",
+        "abs(b)+c"
+      ],
+      "feedback": [
+        93,
+        128
+      ],
+      "steps": [
+        {
+          "status": "ok",
+          "accepted": true,
+          "proposal": [
+            "b*b",
+            "a-b"
+          ],
+          "feedback": [
+            100,
+            132
+          ],
+          "changed": [
+            true,
+            true
+          ],
+          "retained": 232
+        },
+        {
+          "status": "ok",
+          "accepted": true,
+          "proposal": [
+            "max(b*b, abs(b*(a+c)))",
+            "a-b"
+          ],
+          "feedback": [
+            93,
+            132
+          ],
+          "changed": [
+            true,
+            false
+          ],
+          "retained": 225
+        },
+        {
+          "status": "ok",
+          "accepted": true,
+          "proposal": [
+            "max(b*b, abs(b*(a+c)))",
+            "abs(b)+c"
+          ],
+          "feedback": [
+            93,
+            128
+          ],
+          "changed": [
+            false,
+            true
+          ],
+          "retained": 221
+        },
+        {
+          "status": "ok",
+          "accepted": false,
+          "proposal": [
+            "max(b*b, abs(b*(a+c)))",
+            "abs(b)-a"
+          ],
+          "feedback": [
+            93,
+            182
+          ],
+          "changed": [
+            false,
+            true
+          ],
+          "retained": 221
+        },
+        {
+          "status": "length",
+          "accepted": false,
+          "retained": 221
+        }
+      ],
+      "held": [
+        286,
+        250
+      ]
+    }
+  ]
+}
