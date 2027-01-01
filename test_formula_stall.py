@@ -190,3 +190,36 @@ class FormulaStall(TestCase):
             [min(e for _, e in a["start"]["trials"]) for a in s["runs"]],
             [57, 0, 20, 46, 0, 0],
         )
+
+    def test_new_live_log_directory(self):
+        ids = iter(range(6))
+
+        def fixture(port, route, *args):
+            if route == "version":
+                return {"version": f.b.VERSION}
+            if route == "tags":
+                return {"models": [{"name": f.b.MODEL, "digest": f.b.DIGEST}]}
+            self.assertEqual(route, "chat")
+            expr = f.world(next(ids), development=True).witness
+            return dict(
+                message={"content": json.dumps({"formula": expr})},
+                done_reason="stop",
+                eval_count=100,
+                prompt_eval_count=400,
+            )
+
+        with (
+            TemporaryDirectory() as tmp,
+            patch("formula_stall.b.h.api", side_effect=fixture),
+            patch("brief_exchange.resident", return_value=8192),
+        ):
+            path = Path(tmp) / "runs" / "fresh" / "attempts.jsonl"
+            self.assertFalse(path.parent.exists())
+            result = f.replay(path, live=True, development=True)
+            self.assertEqual(result["calls"], 6)
+            self.assertEqual(
+                json.loads(path.read_text().splitlines()[0])["request"]["key"],
+                "0/start/1",
+            )
+            self.assertFalse(path.with_name("attempts.jsonl.pending").exists())
+            self.assertEqual(f.replay(path, development=True), result)
