@@ -1,0 +1,9 @@
+{
+  "owner": "TheIllusionOfLife",
+  "mission": "open-world.v1",
+  "previous": "single-ridge",
+  "key": "post_gain_resistance",
+  "route": "live-plateau",
+  "action": "resume",
+  "record": "https://github.com/TheIllusionOfLife/open_world_discovery/issues/463#issuecomment-8291776455"
+}
