@@ -164,18 +164,19 @@ class Recorder(Session):
         return row
 
 
-def decode(row, req):
+def completion_failure(row, req):
+    """Validate the recorded transport and budget before decoding the study schema."""
     if row["request"] != req:
         raise ValueError("request drift at " + req["key"])
     if row["elapsed"] >= 900:
-        return None, "timeout"
+        return "timeout"
     reason = row["reason"]
     if reason != "stop":
         if "http_status" in row or reason in ("length", "timeout", "failed"):
-            return None, reason
-        return None, "unexpected_completion"
+            return reason
+        return "unexpected_completion"
     if row.get("context") != 8192 or context(row["observed"], row["after"]) != 8192:
-        return None, "context"
+        return "context"
     n, m = row.get("inputs"), row.get("tokens")
     if (
         type(n) is not int
@@ -184,7 +185,14 @@ def decode(row, req):
         or m > 4096
         or n + m > 8192
     ):
-        return None, "usage"
+        return "usage"
+    return None
+
+
+def decode(row, req):
+    failure = completion_failure(row, req)
+    if failure is not None:
+        return None, failure
     try:
         obj = json.loads(row["raw"])
         if (
