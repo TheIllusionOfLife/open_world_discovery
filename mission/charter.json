@@ -1,0 +1,32 @@
+{
+  "id": "open-world.v1",
+  "repo": "open_world_discovery",
+  "owner": "TheIllusionOfLife",
+  "default": "main",
+  "source": "https://github.com/TheIllusionOfLife/open_world_discovery/issues/463",
+  "related": [
+    "https://github.com/TheIllusionOfLife/open_world_discovery/issues/298",
+    "https://github.com/TheIllusionOfLife/open_world_discovery/issues/362",
+    "https://github.com/TheIllusionOfLife/open_world_discovery/issues/381"
+  ],
+  "objective": "Issue #463. Test whether a live LLM repeatedly escapes measured solo plateaus through interaction with other agents, humans or its environment. Require headroom, matched budgets and unseen validation. Judge transfer after withdrawal separately.",
+  "success": "Freeze material improvement thresholds, stall duration and headroom. Branch identical stalled histories to real exchange vs matched solo compute, self-critique, passive information and irrelevant stimuli. Show repeated held-out gains after renewed stalls across independent tasks and seeds.",
+  "non_goals": "Independent improvement after advice withdrawal and transfer are stronger secondary claims. Fixed policies, role play, truncation and solving a ceiling task cannot establish repeated escape.",
+  "mechanisms": "Fresh observations, counterexamples and reciprocal questioning. Separate added information from dialogue. Retained skill and intergenerational transfer are secondary.",
+  "constraints": "Charge both parties, inference, observations and human time. Seal answers. Obtain permission and consent before contact. No paid or external calls by default. Stop if no real plateaus remain.",
+  "core": [
+    "live-plateau",
+    "repeated-escape"
+  ],
+  "support": [
+    "withdrawal",
+    "fixed-transfer",
+    "calibration",
+    "replication",
+    "infrastructure"
+  ],
+  "first_gap": "Can a capable model stall repeatedly despite valid outputs, sufficient context and measurable remaining headroom? Establish this before transfer.",
+  "plan": "research/plateau_ja.md",
+  "evidence": "history.json",
+  "authority": "Only the human repository owner may approve a new objective, gate, pivot or restart. Log proposals separately in mission/proposals/ and require a scoped human decision permalink. Model votes and PR counts never imply approval."
+}

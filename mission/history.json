@@ -1,0 +1,36 @@
+{
+  "commit": "0c72596f01e854003b1e4ec577905654bbae371b",
+  "scope": "Selected retrospective anchors only. No new receipts or independent confirmations.",
+  "findings": [
+    {
+      "path": "shake_review_ja.md",
+      "result": "#101–110, immediate held-out benefit in 3/5 stalls. Further improvement after withdrawal in 0/8. Shared measurements, scripted roles and unmatched cost limit inference.",
+      "drift": "Demanding autonomy erases an immediate effect.",
+      "decision": "Retain both endpoints separately. Re-establish live stalls and compare genuine exchange."
+    },
+    {
+      "path": "research/guard/balloon-reply/analysis.json",
+      "result": "5,720 profiles. Responsive and simultaneous reporting both 2.40435 C MAE, zero action differences. The 0.03 C advantage failed.",
+      "drift": "Beating replay with a fixed threshold is no live escape.",
+      "decision": "Stop this reply policy. Keep the simultaneous-information control."
+    },
+    {
+      "path": "research/2027-01-01-plan_ja.md",
+      "result": "Counterexample and own measurement both 16/16.",
+      "drift": "Another transfer menu cannot separate added information from learning at ceiling.",
+      "decision": "Require headroom before any social contrast."
+    },
+    {
+      "path": "research/guard/formula-stall/analysis.json",
+      "result": "#464 Zero of six live tasks met the sustained stall criterion. All six were below the required error floor within two proposals.",
+      "drift": "The rejected stall forecast does not measure the value of dialogue.",
+      "decision": "Establish usable stalls and attainable headroom before testing interaction."
+    },
+    {
+      "path": "research/guard/revision-scope/analysis.json",
+      "result": "#465 Partial revisions yielded 0/4 uninterrupted trajectories versus 1/4 for whole revisions. Neither yielded a stall candidate.",
+      "drift": "Lower final error with interrupted trajectories does not demonstrate escape from a measured plateau.",
+      "decision": "Keep execution failures separate and require valid trajectories before interpreting stalls."
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "contract": "<freeze-commit>:research/guard/<slug>/protocol.json",
+  "status": "completed",
+  "decision": "stop",
+  "outcome": "negative",
+  "observation": "<eligible and unresolved histories, paired effect and uncertainty>",
+  "alternative": "<remaining explanation for the absence of sustained stalls>",
+  "update": "<which prediction the data ruled out and within what scope>",
+  "next": "Stop this contrast before testing interaction.",
+  "counterfactual": "With enough qualifying stalls, compare genuine interaction with matched solo effort.",
+  "cost": "<calls, tokens, failures, time and scoring costs>",
+  "limits": "A solo test alone cannot establish the effect of interaction.",
+  "credit": "<sources and contributions>",
+  "evidence": "evidence/<slug>.json"
+}

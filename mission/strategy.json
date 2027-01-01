@@ -1,0 +1,15 @@
+{
+  "reviewer": "<independent reviewer>",
+  "record": "<review commit>:<review path>",
+  "through": "<previous slug>",
+  "next_key": "<proposed hypothesis key>",
+  "action": "continue",
+  "history": "<compare the whole record with issue #463>",
+  "gap": "<remaining uncertainty about repeated escape>",
+  "drift": "<did a fixed policy or transfer endpoint displace live interaction?>",
+  "ceiling": "<attainable headroom, score floor and execution failures>",
+  "returns": "<what did the last tests resolve?>",
+  "cost": "<remaining budget including interaction partners>",
+  "alternatives": "<strongest rival test and case for stopping>",
+  "rationale": "<why one more test would change the decision>"
+}
