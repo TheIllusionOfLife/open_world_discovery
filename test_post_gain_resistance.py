@@ -294,6 +294,28 @@ class PostGain(TestCase):
         self.assertEqual(list(s["probes"]), ["continue"])
         arm = s["probes"]["continue"]
         self.assertEqual(arm["reason"], "interrupted")
+        self.assertEqual(arm["valid"], 1)
+        self.assertEqual(
+            arm["steps"][0],
+            dict(
+                status="ok",
+                formula="abs(a*c)+b+d",
+                feedback=247,
+                held=615,
+                new_vector=True,
+            ),
+        )
+        self.assertEqual(
+            (arm["retained_turn"], arm["feedback"], arm["held"]), (0, 211, 512)
+        )
+        rows = list(map(json.loads, p.LOG.read_text().splitlines()))
+        self.assertEqual(len(rows), 10)
+        self.assertEqual(rows[8]["request"]["key"], "dev/0/continue/1")
+        self.assertEqual(rows[8]["reason"], "stop")
+        self.assertEqual(rows[8]["context"], 8192)
+        self.assertEqual(
+            json.loads(rows[8]["raw"])["formula"], arm["steps"][0]["formula"]
+        )
         self.assertEqual(arm["steps"][-1], dict(status="timeout"))
         last = json.loads(p.LOG.read_text().splitlines()[-1])
         self.assertEqual(last["request"]["key"], "dev/0/continue/2")
