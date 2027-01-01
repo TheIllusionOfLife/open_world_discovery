@@ -1,0 +1,146 @@
+{
+  "records": [
+    {
+      "route": "chat",
+      "request": {
+        "model": "muse-glimmer-1.5:30b",
+        "options": {
+          "num_ctx": 8192,
+          "num_predict": 512,
+          "seed": 1214001,
+          "temperature": 1,
+          "top_k": 64,
+          "top_p": 0.95
+        },
+        "stream": false,
+        "think": "low",
+        "format": {
+          "type": "string",
+          "enum": [
+            "OK"
+          ]
+        },
+        "messages": [
+          {
+            "role": "user",
+            "content": "Return the string OK only."
+          }
+        ]
+      },
+      "digest": "48d59e0e5f2db7772de3d77408f35ee67da3ee92d29a181ff4fed31e64c1e156",
+      "runtime": "0.40.25",
+      "verified": true,
+      "response": {
+        "model": "muse-glimmer-1.5:30b",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 158,
+        "eval_count": 39,
+        "load_duration": 456375,
+        "total_duration": 2246081042,
+        "prompt_eval_duration": 20416,
+        "eval_duration": 2244278500,
+        "message": {
+          "content": "\"OK\""
+        }
+      },
+      "actual_context": 8192,
+      "wall_seconds": 2.250061167025706,
+      "timing": {
+        "queue_ns": 3459,
+        "admission_ns": 446917,
+        "service_ns": 2247119666,
+        "total_ns": 2246081042,
+        "load_ns": 456375,
+        "prompt_ns": 20416,
+        "generation_ns": 2244278500,
+        "compute_ns": 2244298916
+      },
+      "seconds": 2.247119666
+    },
+    {
+      "route": "generate",
+      "request": {
+        "model": "gemma4:26b",
+        "options": {
+          "num_ctx": 8192,
+          "num_predict": 512,
+          "seed": 1214001,
+          "temperature": 1,
+          "top_k": 64,
+          "top_p": 0.95
+        },
+        "stream": false,
+        "think": false,
+        "format": {
+          "type": "string",
+          "enum": [
+            "OK"
+          ]
+        },
+        "prompt": "Return the string OK only."
+      },
+      "digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+      "runtime": "0.40.25",
+      "verified": true,
+      "response": {
+        "model": "gemma4:26b",
+        "done": true,
+        "done_reason": "stop",
+        "prompt_eval_count": 19,
+        "eval_count": 4,
+        "load_duration": 10875418167,
+        "total_duration": 11220097167,
+        "prompt_eval_duration": 253637000,
+        "eval_duration": 87169000,
+        "response": "\"OK\""
+      },
+      "actual_context": 8192,
+      "wall_seconds": 13.364159500022652,
+      "timing": {
+        "queue_ns": 2141720167,
+        "admission_ns": 2142215083,
+        "service_ns": 11221242542,
+        "total_ns": 11220097167,
+        "load_ns": 10875418167,
+        "prompt_ns": 253637000,
+        "generation_ns": 87169000,
+        "compute_ns": 340806000
+      },
+      "seconds": 11.221242542
+    }
+  ],
+  "observed_active_waiting_models": [
+    [
+      1,
+      0,
+      [
+        "muse-glimmer-1.5:30b"
+      ]
+    ],
+    [
+      1,
+      1,
+      [
+        "muse-glimmer-1.5:30b"
+      ]
+    ],
+    [
+      1,
+      0,
+      []
+    ],
+    [
+      1,
+      1,
+      []
+    ],
+    [
+      1,
+      1,
+      [
+        "gemma4:26b"
+      ]
+    ]
+  ]
+}
