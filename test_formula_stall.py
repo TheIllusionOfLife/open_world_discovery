@@ -191,6 +191,36 @@ class FormulaStall(TestCase):
             [57, 0, 20, 46, 0, 0],
         )
 
+    def test_failed_payload_is_redacted_but_attempt_is_counted(self):
+        payload = b'{"message":{"thinking":"MUST_BE_REDACTED"},"eval_count":7,"prompt_eval_count":12}'
+        for status, incomplete, reason in (
+            (200, True, "incomplete"),
+            (200, False, "malformed"),
+            (503, False, "http_503"),
+        ):
+            with (
+                self.subTest(reason=reason),
+                TemporaryDirectory() as tmp,
+                patch(
+                    "formula_stall.b.h.api",
+                    side_effect=f.b.h.StatusError(
+                        status, payload, incomplete=incomplete
+                    ),
+                ),
+                patch("brief_exchange.resident", return_value=8192),
+            ):
+                path = Path(tmp) / "attempt.jsonl"
+                rec = f.Recorder(path, True)
+                req = f.request(0, "start", 1, [], [])
+                rec.send(req, port=f.b.PORT)
+                self.assertFalse("MUST_BE_REDACTED" in path.read_text())
+                self.assertEqual(len(rec.rows), 1)
+                row = json.loads(path.read_text())
+                self.assertEqual(row["raw"], "")
+                self.assertEqual(row["http_status"], status)
+                self.assertEqual(f.decode(row, req), (None, reason))
+                self.assertEqual((row["tokens"], row["inputs"]), (7, 12))
+
     def test_new_live_log_directory(self):
         ids = iter(range(6))
 
