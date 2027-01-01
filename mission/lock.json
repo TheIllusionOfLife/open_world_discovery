@@ -1,0 +1,14 @@
+{
+  "mission": "open-world.v1",
+  "files": {
+    "README.md": "26667f6a3caac00ffed8e7c00bf4c5b9009eff3740992b836bee53e992aa436f",
+    "analysis.json": "3a3e66c14e7370e4a9637db9550ab115b9bb99564aaef9c975ef1332f364ad14",
+    "charter.json": "269c443e67bdbc11b9c47621a34c5bb39a476f2bdf1de7db259723ada3a0712b",
+    "gate.py": "bf2d86bb09a222f21b85928e568bdded637a014ff774afbf6588639be5dabe74",
+    "history.json": "d82af7c4a983ef4f7c6b95a7430340961936ff5d403487fa7124c706ab090376",
+    "legacy.txt": "fd60bc1b731271dd0cb69ff0fbe29fde837aa0949936b701c92be066b03d1840",
+    "plan.json": "feccddb406ca0477c0a8b0e6be21fc8dc7cd9fe380c956d6b89aca5d54f325c0",
+    "release.json": "fe9006ea19b4983d7eabbd1d2daf330718a1b88aacf03522034387073a32299e",
+    "strategy.json": "eed851b62c41d374a6b0b47427258844f42470416c6c039574bfa4b02fb19aa5"
+  }
+}
