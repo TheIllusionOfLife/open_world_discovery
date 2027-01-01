@@ -1,6 +1,6 @@
 # Open World Discovery · Research index
 
-[同じ用途の教え手を探す効果](research/guard/use-match/report_ja.md)
+[複数の教え手を平均した効果](research/guard/peer-mean/report_ja.md) ・ [同じ用途の教え手を探す効果](research/guard/use-match/report_ja.md)
 
 [他棟の経験で現地調査を短縮できるか](research/guard/calibration-days/report_ja.md) ・ [電力ピークの探し方と3件の総括](research/guard/peak-rank/report_ja.md) ・ [他室の測定経験とセンサー選択](research/guard/dispute-sensor/report_ja.md) ・ [予測に役立つ検査とMuseの改善余地](research/guard/prediction-value/report_ja.md)
 

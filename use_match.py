@@ -26,13 +26,13 @@ def dates(dev):
     return [str(start + timedelta(days=j)) for j in range(18) if j % 7 < 5]
 
 
-def assign(names):
+def assign(names, *, seed=460):
     groups = defaultdict(list)
     for i in names:
         groups[c.site(i)].append(i)
     for s in sorted(groups):
         ids = sorted(groups[s])
-        Random("460/" + s).shuffle(ids)
+        Random(f"{seed}/{s}").shuffle(ids)
         for j, i in enumerate(ids):
             yield i, "donor" if j < len(ids) // 2 else "local"
 
@@ -43,7 +43,7 @@ def verify(path, pin):
             raise ValueError("unexpected source " + path.name)
 
 
-def extract(electricity, metadata):
+def extract(electricity, metadata, *, seed=460, calendar=dates):
     verify(electricity, c.SOURCE)
     verify(metadata, META)
     with metadata.open() as f:
@@ -54,10 +54,10 @@ def extract(electricity, metadata):
         rows = csv.reader(f)
         next_header = next(rows)
         cols = {name: i for i, name in enumerate(next_header) if i}
-        roles = dict(assign(cols))
+        roles = dict(assign(cols, seed=seed))
         times = defaultdict(list)
         for name, role in roles.items():
-            for d in dates(c.site(name) in c.DEV)[: 2 if role == "donor" else 14]:
+            for d in calendar(c.site(name) in c.DEV)[: 2 if role == "donor" else 14]:
                 times[d].append(name)
         profiles = defaultdict(list)
         for row in rows:
@@ -75,7 +75,7 @@ def extract(electricity, metadata):
         )
 
 
-def cohort(rows):
+def cohort(rows, *, seed=460):
     raw = {}
     for name, label, role, *values in rows:
         if name in raw:
@@ -83,7 +83,7 @@ def cohort(rows):
         raw[name] = (label, role, values)
     stats = defaultdict(lambda: [0] * 5)
     groups = defaultdict(lambda: ({}, {}))
-    for name, role in assign(raw):
+    for name, role in assign(raw, seed=seed):
         label, actual, values = raw[name]
         if role != actual:
             raise ValueError("unexpected building role")

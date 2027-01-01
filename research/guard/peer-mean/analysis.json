@@ -1,0 +1,12 @@
+{
+ "outcome":"negative",
+ "observation":"15 sites and 482 buildings, 270 could change decisions across 10 sites. Collective .025054 vs single .024341 (gain -.000713, 6 wins, 5 ties, 4 losses), covered whole site .023996 (-.001058), use-shuffled .024562 (-.000491). All miss .001 and eight wins were required. Private 2 days loss/high .023269/.022338 and 4 days .022920/.023348. Unconditional site .024012 and fixed 15 .050807. Both collective and adoption flags false.",
+ "alternative":"Single contrast ranged from -.000897 to +.000219 after deleting any one site. Sign is sensitive to Robin but the decision is stable. Versus two-day loss, 29 buildings improved and 66 worsened. An unattainable retrospective switch choosing the better of pool and private loss per building beats four-day private high by at most .000940, below .001. This bound applies to that switch only.",
+ "update":"Reject the hypothesis of a practical benefit from aggregating same-use teachers before a fixed measurement choice. The feasibility screen passed. Comparison against the exact single-donor expectation measures a decision difference, not a causal variance mechanism. Do not tune a switch on these records.",
+ "next":"Can peers teach which alternatives to compare locally, so that a learner using its own new measurements beats both copying the recommended hour and an equally costly private search?",
+ "counterfactual":"A collective advantage over single and both pooling controls but not private learning would motivate testing a cheaper shared archive. Clearing the private threshold too would justify an independent replication with new buildings.",
+ "cost":"23136 total training readings, 48 per recipient versus 48 private full. 964 directory fields and 482 lookups raise collective cost to 51 if each costs one reading. 7026 teacher-recipient links can share per-use vectors. 9640 held queries included in 57840 scoring readings. No experimental LLM calls.",
+ "limits":"A new date period and another random pairing on existing buildings. Retrospective availability filter, shared dates and 15 sites. Sixty-four label shuffles are a finite control approximation. No conclusion about transfer in language models.",
+ "credit":"#460 and #459. Miller et al., BDG2 raw electricity and use metadata, CC BY-SA 4.0.",
+ "evidence":"evidence/peer_mean.json"
+}
