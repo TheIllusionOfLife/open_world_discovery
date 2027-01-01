@@ -104,7 +104,7 @@ class LatePlateau(TestCase):
             if int(k) < 6:
                 return example(q)
             late = [
-                ("2+0", "3+0", "2"),
+                ("2+0", "2*1", "2"),
                 ("5", "5+0", "2"),
                 ("2", "5", "6"),
                 ("1", "0", "2"),
