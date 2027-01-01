@@ -1,0 +1,166 @@
+"""Transport and cost checks on a separate synthetic panel."""
+
+from contextlib import contextmanager
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import MagicMock, patch
+
+import brief_exchange
+import post_gain_check as c
+import post_gain_resistance as p
+from test_post_gain_resistance import scripted
+
+
+def clock(**changes):
+    return (
+        dict(
+            queue_ns=1000 * 10**9,
+            admission_ns=1000 * 10**9 + 100,
+            service_ns=10**9,
+            total_ns=900000000,
+            load_ns=100000000,
+            prompt_ns=200000000,
+            generation_ns=600000000,
+            compute_ns=800000000,
+        )
+        | changes
+    )
+
+
+class Revalidation(TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.path = Path(tmp.name) / "trial.jsonl"
+
+    def test_wait_over_900_does_not_consume_the_call_deadline(self):
+        for failed in (False, True):
+            with self.subTest(failed=failed):
+                path = self.path.with_name(str(failed))
+                slot = MagicMock()
+                slot.timing = clock(
+                    service_ns=0,
+                    total_ns=None,
+                    load_ns=None,
+                    prompt_ns=None,
+                    generation_ns=None,
+                    compute_ns=None,
+                )
+                if failed:
+                    slot.call.side_effect = TimeoutError
+                else:
+                    slot.call.return_value = dict(
+                        message=dict(content='{"formula":"0"}'),
+                        done_reason="stop",
+                        eval_count=51,
+                        prompt_eval_count=201,
+                    )
+                checks = []
+
+                @contextmanager
+                def admission():
+                    self.assertFalse(Path(str(path) + ".pending").exists())
+                    checks.append("admit")
+                    yield slot
+                    checks.append("release")
+
+                def resident():
+                    checks.append("check")
+                    return 8192
+
+                req = p.ridge.request("dev", 0, 1, [], [])
+                log = c.QueuedRecorder(path, True)
+                with (
+                    patch.object(c.client, "reserve", admission),
+                    patch.object(brief_exchange, "resident", resident),
+                ):
+                    log.send(req, port=11434)
+                self.assertEqual(checks, ["admit", "check", "release"])
+                slot.call.assert_called_once_with("chat", req["body"], limit=900)
+                row = json.loads(path.read_text())
+                self.assertEqual(row["timing"], slot.timing)
+                self.assertLess(row["elapsed"], 2)
+                self.assertEqual(
+                    p.ridge.decode(row, req)[1], "timeout" if failed else "ok"
+                )
+                self.assertFalse(log.marker.exists())
+
+    def test_no_submission_no_attempt(self):
+        log = c.QueuedRecorder(self.path, True)
+        with (
+            patch.object(c.client, "reserve", side_effect=TimeoutError),
+            self.assertRaises(TimeoutError),
+        ):
+            log.send(p.ridge.request("dev", 0, 1, [], []), port=11434)
+        self.assertFalse(self.path.exists())
+        self.assertFalse(log.marker.exists())
+
+    def test_costs_are_disjoint_per_arm_and_digest_includes_timing(self):
+        rows = []
+
+        def ask(q):
+            rows.append(scripted(q) | dict(timing=clock()))
+            return rows[-1]
+
+        expected = p.study(ask, fixture=True)
+
+        def write():
+            self.path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+
+        write()
+        with patch.object(c.client, "reserve", side_effect=AssertionError):
+            x = c.replay(self.path, fixture=True)
+        times = x.pop("timing")
+        self.assertEqual(x, expected)
+        self.assertEqual(times["all"]["queue_ns"], 70000 * 10**9)
+        self.assertEqual(times["all"]["service_ns"], 70 * 10**9)
+        self.assertEqual(times["test"]["continue"]["compute_ns"], 12 * 800000000)
+        self.assertEqual(times["dev"]["prefix"]["load_ns"], 8 * 100000000)
+        rows[0]["timing"]["queue_ns"] -= 1
+        write()
+        with self.assertRaisesRegex(ValueError, "request drift"):
+            c.replay(self.path, fixture=True)
+        with self.assertRaisesRegex(RuntimeError, "existing"):
+            c.replay(self.path, live=True)
+        Path(str(self.path) + ".pending").touch()
+        with self.assertRaisesRegex(RuntimeError, "unresolved"):
+            c.replay(self.path)
+
+    def test_timeout_cost_remains_unknown_and_excludes_test(self):
+        def write(**changes):
+            row = scripted(p.ridge.request("dev", 0, 1, [], []))
+
+            def ask(q):
+                return row | dict(
+                    request=q,
+                    reason="timeout",
+                    raw="",
+                    inputs=None,
+                    tokens=None,
+                    timing=clock(prompt_ns=None, compute_ns=None) | changes,
+                )
+
+            p.study(ask, fixture=True)
+            path = p.panels("dev", 0, fixture=True)
+            q = p.ridge.request("dev", 0, 1, path.visible, [])
+            q.update(arm="prefix", key="dev/0/prefix/1")
+            q["body"]["options"]["seed"] = 3630001
+            self.path.write_text(json.dumps(ask(q)) + "\n")
+
+        write()
+        x = c.replay(self.path, fixture=True)
+        self.assertIsNone(x["test"])
+        self.assertIsNone(x["timing"]["all"]["compute_ns"])
+        self.assertEqual(x["timing"]["all"]["calls"], 1)
+        for bad in (
+            {"service_ns": 10**10},
+            {"total_ns": True},
+            {"generation_ns": -1},
+            {"compute_ns": 0},
+            {"admission_ns": 1},
+        ):
+            write(**bad)
+            with self.assertRaisesRegex(ValueError, "timing"):
+                c.replay(self.path, fixture=True)
