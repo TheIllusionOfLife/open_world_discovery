@@ -223,3 +223,32 @@ class SingleRidge(TestCase):
             Path(str(p) + ".pending").touch()
             with self.assertRaisesRegex(RuntimeError, "unresolved"):
                 s.replay(p, live=True, development=True)
+
+    def test_recorded_live_search_reproduces_exactly_without_inference(self):
+        with patch.object(s.f.Recorder, "send", side_effect=AssertionError):
+            r = s.replay()
+        self.assertEqual(
+            json.dumps(r, indent=2) + "\n", s.LOG.with_suffix(".json").read_text()
+        )
+        self.assertEqual(r["cost"]["calls"], 25)
+        self.assertEqual(r["cost"]["missing_usage"], 0)
+        t = r["test"]
+        self.assertEqual((t["lower"], t["upper"], t["outcome"]), (1, 1, "negative"))
+        self.assertEqual([x["valid"] for x in t["systems"]], [4, 5, 3, 3])
+        self.assertEqual([x["gain"] for x in t["systems"]], [11, 0, 17, 189])
+        self.assertEqual([x["held"] for x in t["systems"]], [909, 713, 592, 1643])
+        self.assertEqual([x["upper"] for x in t["omit"]], [1, 0, 1, 1])
+        p = t["systems"][1]
+        self.assertEqual((p["novel"], p["best"]), (3, [212] * 5))
+        w = s.panels("test", 1)
+        vs = []
+        for trial in p["steps"]:
+            v = [s.f.evaluate(trial["formula"], x) for x, _ in w.feedback]
+            vs.append(v)
+        self.assertEqual(
+            [
+                min(sum(a != b for a, b in zip(vs[i], v, strict=True)) for v in vs[:i])
+                for i in (2, 3, 4)
+            ],
+            [56, 26, 42],
+        )
