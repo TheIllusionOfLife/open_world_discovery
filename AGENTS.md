@@ -2,6 +2,15 @@
 
 Issue #463. Test whether a live LLM repeatedly escapes measured solo plateaus through interaction with other agents, humans or its environment. Require headroom, matched budgets and unseen validation. Judge transfer after withdrawal separately.
 
+- Read [the charter](mission/charter.json), [evidence](mission/history.json) and
+  [review checklist](mission/README.md). Run `git status -sb`,
+  `python3 mission/gate.py status` and `python3 mission/gate.py ledger`.
+  For new authorized campaigns use `python3 mission/gate.py` in place of the
+  supervisor command below. It delegates to the installed supervisor. Use
+  `init N` with the charter objective supplied automatically. Check one plan
+  before begin, verify the decision before review and publish only as authorized.
+  Keep existing campaigns on their original worktrees. Never infer approval
+  from the last study's next field.
 - Read [the current roadmap](research/plateau_ja.md) and #463 including replies.
   State in each plan, report and PR which uncertainty about repeated escape it reduces.
   Use live model proposals. Predefine a stall window, material improvement, an attainable
