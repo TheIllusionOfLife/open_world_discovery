@@ -1,6 +1,20 @@
 ## Sequential research
 
-Test whether learning from others improves independent scientific judgment after interaction ends. Separate performance on unseen problems from prompt reuse.
+Issue #463. Test whether a live LLM repeatedly escapes measured solo plateaus through interaction with other agents, humans or its environment. Require headroom, matched budgets and unseen validation. Judge transfer after withdrawal separately.
+
+- Read [the current roadmap](research/plateau_ja.md) and #463 including replies.
+  State in each plan, report and PR which uncertainty about repeated escape it reduces.
+  Use live model proposals. Predefine a stall window, material improvement, an attainable
+  better solution and execution checks. Exclude truncation, parse and server failures
+  from plateau evidence. Keep all attempts in the cost and failure record.
+- Freeze the stalled history before branching. Compare extra solo effort and fresh
+  starts first. For interaction separate actual replies from scripts, passive replay,
+  extra observations and self-critique. Seal scoring answers from all parties. Charge
+  both sides. Respect permissions and consent for outside contact.
+- If no usable stalls remain, stop that test and reassess. Test repeated rescue only
+  after a new stall, against one intervention and continued solo work. Report the
+  overall outcome and conditional gains separately. Use fixed policies only when
+  necessary for the next live test. Keep old protocols and their original decisions.
 
 - For an authorized series of experiments, read the issue and replies, then use
   `$scientific-research` and `research-guard status` before branching. Initialize

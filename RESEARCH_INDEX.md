@@ -1,5 +1,7 @@
 # Open World Discovery · Research index
 
+[現在の研究方針と判定方法（#463）](research/plateau_ja.md)
+
 [現地で測り比べる効果と3件の総括](research/guard/local-trial/report_ja.md) ・ [複数の教え手を平均した効果](research/guard/peer-mean/report_ja.md) ・ [同じ用途の教え手を探す効果](research/guard/use-match/report_ja.md)
 
 [他棟の経験で現地調査を短縮できるか](research/guard/calibration-days/report_ja.md) ・ [電力ピークの探し方と3件の総括](research/guard/peak-rank/report_ja.md) ・ [他室の測定経験とセンサー選択](research/guard/dispute-sensor/report_ja.md) ・ [予測に役立つ検査とMuseの改善余地](research/guard/prediction-value/report_ja.md)
@@ -7,6 +9,8 @@
 [探索4件の結果と次の研究計画](research/2027-01-01-plan_ja.md) ・ [現在の概要](README.md) ・ [図で読む研究レポート](OVERVIEW.ja.md) ・ [住宅の試験](research/guard/room-order/report_ja.md) ・ [大気観測の試験](research/guard/air-lessons/report_ja.md)
 
 The archive below describes earlier experiments and their original reproduction commands. Historical PR counts include diagnostic steps and controls. See the [overview](OVERVIEW.ja.md) for current conclusions and for the distinction between trainable measurement policies and fixed-weight language models.
+
+## Earlier research on independent transfer
 
 Can an AI system keep improving as a scientist by learning from people and other AI systems? We test what it can do on its own after the conversation ends.
 
