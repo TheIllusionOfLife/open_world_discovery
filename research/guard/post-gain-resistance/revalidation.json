@@ -1,0 +1,35 @@
+{
+  "scope": "The owner requested a fresh validation of the current REVISE unit after separating shared Ollama wait and inference. One additional prospective collection, same question. No independent replication claim or second unit. This is a separate execution authorized after the first development screen failed. The original result stays inconclusive. Do not continue the interrupted request or pool either run.",
+  "source": "1882a62f2cc8737ed77dd0d911e70cafc0673c2c",
+  "frozen": "3baa6966eb59dc504624f095c34cd91b8bbb28ac:research/guard/post-gain-resistance/protocol.json",
+  "original": {
+    "research/guard/post-gain-resistance/protocol.json": "346881d46b86034bd087108a1ff11a407c28852620272b1f4c206c221ca0f271",
+    "research/guard/post-gain-resistance/analysis.json": "0b4ec3331448d45e1b31d4b236cd334c8ef76872fb744c8921f156e651a23d0c",
+    "evidence/post_gain_resistance.jsonl": "fb6d8f1ef22a56ee0038dd3e198c3322b088e8d017403ecdc626ffc1c517b912",
+    "evidence/post_gain_resistance.json": "8dd1410340620bb881defc5233e8ce60c0468d9cb6b1d6792308c67f4f64d6a2",
+    "research/guard/post-gain-resistance/report_ja.md": "68ee5e91e2ed3d244c6cb798ae3ff6a5554fcc63669b6a0619decf120fab255f"
+  },
+  "change": "Use one loopback service with exclusive admission per request, also covering post-request residency verification. Measure server queue wait, client admission and issued-call elapsed time separately. Enforce the same 900s per submitted call including load and transport, after admission. Wait for admission at most 3600s before suspending without a model submission. No retries after submission. Store Ollama-reported load, prompt, evaluation and total durations when available. Missing counters remain unknown. Compute is prompt plus evaluation, not all service time. Log all attempts and both budgets.",
+  "design": "Unmodified study() and identical conditions, generators, laws, split, prompts, order, seeds, pin checks, decoding, scores, selection, novelty, missingness and decision rules. A fresh isolated log from dev turn 1. Do not select between runs. The first development path is known, never scored as test evidence. No test data were generated in the original. All 14 fresh valid dev responses required. If any invalid stop immediately and report inconclusive. Only after pass generate test panels. Maximum 70 additional calls with 286720 generated tokens. Both attempts combined at most 80 requests, with original timeout usage unknown. No more collections or other hypotheses.",
+  "reporting": "Preserve the raw data and the original report, planned protocol and decision. The supplemental result and exact replay are separate. Count at most the one current claim and only if the fresh data support an interpretable result and complete review. Label any difference from prior collection as a separate measurement. Do not infer that scheduling caused the earlier failure or that either model is more capable.",
+  "log": "evidence/post_gain_check.jsonl",
+  "result": "evidence/post_gain_check.json",
+  "replay": [
+    "uv",
+    "run",
+    "python",
+    "post_gain_check.py"
+  ],
+  "check": [
+    "uv",
+    "run",
+    "python",
+    "-m",
+    "unittest",
+    "test_post_gain_check",
+    "test_post_gain_resistance",
+    "test_research_queue"
+  ],
+  "review": "Independent plan review before this collection found the fixed criterion attainable. Judge only short-run behavior. With four fixed laws even four consistent signs give two-sided p=0.125 under fair independent signs. Check prompt and evaluation costs, contexts, novelty and rejected gains in both arms. Keep all thresholds fixed. Missingness, selection, unequal prompt lengths, retention and sparse examples remain limitations.",
+  "receipt": "Default frozen replay command will replay both logs independently, verify the individual JSON results, and emit evidence/post_gain_combined.json with their hashes, costs and decisions. For the initial execution alone pass --log evidence/post_gain_resistance.jsonl to post_gain_resistance.py. Retain the original report unchanged and the original decision at initial_analysis.json. No revision to the original outcome."
+}
