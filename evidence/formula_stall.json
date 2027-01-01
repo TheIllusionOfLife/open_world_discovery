@@ -1,0 +1,128 @@
+{
+  "outcome": "negative",
+  "local": [],
+  "persistent": [],
+  "unresolved": [],
+  "counts": {
+    "low_room": 6
+  },
+  "drop_family": [
+    0,
+    0,
+    0
+  ],
+  "calls": 9,
+  "costs": {
+    "start": {
+      "calls": 9,
+      "seconds": 1862.0241,
+      "inputs": 4878,
+      "tokens": 25365,
+      "missing_usage": 0
+    },
+    "continue": {
+      "seconds": 0
+    },
+    "reset": {
+      "seconds": 0
+    }
+  },
+  "runs": [
+    {
+      "j": 0,
+      "family": "distance_and_product",
+      "start": {
+        "trials": [
+          [
+            "a+b+c",
+            189
+          ],
+          [
+            "a*b-c*d+abs(a)",
+            57
+          ]
+        ],
+        "status": "low_room"
+      },
+      "result": "low_room"
+    },
+    {
+      "j": 1,
+      "family": "distance_and_product",
+      "start": {
+        "trials": [
+          [
+            "a*b + abs(c+d)",
+            0
+          ]
+        ],
+        "status": "low_room"
+      },
+      "result": "low_room"
+    },
+    {
+      "j": 2,
+      "family": "larger_of_two",
+      "start": {
+        "trials": [
+          [
+            "1",
+            85
+          ],
+          [
+            "max(a+c, abs(b-d)-1)",
+            20
+          ]
+        ],
+        "status": "low_room"
+      },
+      "result": "low_room"
+    },
+    {
+      "j": 3,
+      "family": "larger_of_two",
+      "start": {
+        "trials": [
+          [
+            "b+max(c,abs(d))",
+            74
+          ],
+          [
+            "max(b+c, -a*abs(d))",
+            46
+          ]
+        ],
+        "status": "low_room"
+      },
+      "result": "low_room"
+    },
+    {
+      "j": 4,
+      "family": "scaled_distance",
+      "start": {
+        "trials": [
+          [
+            "b*abs(a+c)-d",
+            0
+          ]
+        ],
+        "status": "low_room"
+      },
+      "result": "low_room"
+    },
+    {
+      "j": 5,
+      "family": "scaled_distance",
+      "start": {
+        "trials": [
+          [
+            "a*abs(c-d)-b",
+            0
+          ]
+        ],
+        "status": "low_room"
+      },
+      "result": "low_room"
+    }
+  ]
+}

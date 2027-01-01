@@ -1,5 +1,5 @@
 {
+  "objective": "Issue #463. Test whether a live LLM repeatedly escapes measured solo plateaus through interaction with other agents, humans or its environment. Require headroom, matched budgets and unseen validation. Judge transfer after withdrawal separately.",
   "repo": "open_world_discovery",
-  "workflow": "Offline checks",
-  "objective": "Test whether learning from others improves independent scientific judgment after interaction ends. Separate performance on unseen problems from prompt reuse."
+  "workflow": "Offline checks"
 }

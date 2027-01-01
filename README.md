@@ -1,20 +1,13 @@
 # Open World Discovery
 
-**AIは、他者との交流で行き詰まりを抜け出せるか？**
+**AIの探索が行き詰まるたびに、人や別のAIとの対話、新しい観測で突破できるか？**
 
-コンクリートの強度を予測する実験で、言語モデルのGemmaは同じ式を3回続けて提案しました。別のAIが誤差の表を見せ、時間がたってから効く材料に注目するよう促すと、次の式で誤差が減りました。ところが、助言を外すと、Gemmaはまた元の式を提案しました。
+コンクリートの強度を予測する実験で、Gemmaは同じ式を3回続けて提案しました。誤差表と「時間がたってから効く材料はないか」という問いを受け取ると、次の式で誤差が減りました。そこで再び行き詰まったら、もう一度相談する価値はあるでしょうか。
 
-人や他のAIとの対話を通じて、初めての問題でも自力で実験を選べるようになるのかを調べています。
+[この実験](shake_review_ja.md)では停滞した5履歴のうち3件で未知の配合の予測も改善しました。問いを書いたAIは参考式を知っていました。[あらかじめ決めた手番で刺激を繰り返す実験](pulse_review_ja.md)では、1回だけの場合を上回れませんでした。
 
-**[インフォグラフィックと研究レポートを見る](OVERVIEW.ja.md)**
+[研究方針 #463](https://github.com/TheIllusionOfLife/open_world_discovery/issues/463) を採用しました。まずMuse Glimmerが式を自由に作るとき、まだ改善できるのに追加の試行や出直しでも先へ進めない状況を調べます。その同じ地点から、単独探索と実際の交流を比較します。相談を終えた後に一人で成長できるかは、別に判定します。
 
-<details>
-<summary>研究計画・実験記録・再現手順</summary>
+[最初の試験](research/guard/formula-stall/report_ja.md)では、Museは6課題すべてで1〜2手のうちに停滞の対象外になりました。うち3課題は初手で誤差ゼロ。相談の効果はまだ測れていません。
 
-[コンクリート強度の実験](shake_review_ja.md) ・ [研究の5段階](https://github.com/TheIllusionOfLife/open_world_discovery/issues/298) ・ [今後の計画と先行研究](https://github.com/TheIllusionOfLife/open_world_discovery/issues/381#issuecomment-8100466912)
-
-## Reproduce
-
-[実験一覧・過去の報告](RESEARCH_INDEX.md) ・ [再現手順](RESEARCH_INDEX.md#reproduce)
-
-</details>
+**[現在の計画と判定方法](research/plateau_ja.md)** ・ [これまでの実験を図で読む](OVERVIEW.ja.md) ・ [研究索引と再現手順](RESEARCH_INDEX.md)
