@@ -8,4 +8,6 @@
 
 [研究方針 #463](https://github.com/TheIllusionOfLife/open_world_discovery/issues/463) を採用しました。まずMuse Glimmerが式を自由に作るとき、まだ改善できるのに追加の試行や出直しでも先へ進めない状況を調べます。その同じ地点から、単独探索と実際の交流を比較します。相談を終えた後に一人で成長できるかは、別に判定します。
 
+[最初の試験](research/guard/formula-stall/report_ja.md)では、Museは6課題すべてで1〜2手のうちに停滞の対象外になりました。うち3課題は初手で誤差ゼロ。相談の効果はまだ測れていません。
+
 **[現在の計画と判定方法](research/plateau_ja.md)** ・ [これまでの実験を図で読む](OVERVIEW.ja.md) ・ [研究索引と再現手順](RESEARCH_INDEX.md)
