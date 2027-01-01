@@ -87,6 +87,19 @@ class FormulaStall(TestCase):
         with self.assertRaises(ValueError):
             f.decode(reply(q), q | dict(key="wrong"))
 
+    def test_unexpected_stop_reason_cannot_signal_success(self):
+        def ask(q):
+            if q["key"] == "0/start/1":
+                return reply(q, reason="ok")
+            return reply(q, f.world(int(q["key"][0]), development=True).witness)
+
+        s = f.study(ask, development=True)
+        self.assertEqual(s["unresolved"], [0])
+        self.assertEqual(s["calls"], 6)
+        self.assertEqual(s["costs"]["start"]["tokens"], 6 * 113)
+        self.assertEqual(s["counts"]["low_room"], 5)
+        self.assertEqual(s["runs"][0]["start"]["failure"], "unexpected_completion")
+
     def test_full_tree_preserves_fork_history_and_budget(self):
         sent = {}
 
