@@ -470,6 +470,9 @@ class Record:
             for a in ARMS
         }
 
+    def _chat(self, port, body):
+        return api(port, "chat", body, 900)
+
     def send(self, req, *, port=None):
         # A crash at any point leaves evidence and disables automatic resubmission.
         with self.marker.open("x") as f:
@@ -481,7 +484,7 @@ class Record:
             os.fsync(f.fileno())
         start = time.monotonic()
         try:
-            z = api(PORT if port is None else port, "chat", req["body"], 900)
+            z = self._chat(PORT if port is None else port, req["body"])
             info = dict(
                 raw=z["message"]["content"],
                 reason=z["done_reason"],

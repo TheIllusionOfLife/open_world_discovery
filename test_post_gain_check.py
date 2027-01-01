@@ -130,24 +130,18 @@ class Revalidation(TestCase):
 
     def test_timeout_cost_remains_unknown_and_excludes_test(self):
         def write(**changes):
-            row = scripted(p.ridge.request("dev", 0, 1, [], []))
-
             def ask(q):
-                return row | dict(
-                    request=q,
+                row = scripted(q) | dict(
                     reason="timeout",
                     raw="",
                     inputs=None,
                     tokens=None,
                     timing=clock(prompt_ns=None, compute_ns=None) | changes,
                 )
+                self.path.write_text(json.dumps(row) + "\n")
+                return row
 
             p.study(ask, fixture=True)
-            path = p.panels("dev", 0, fixture=True)
-            q = p.ridge.request("dev", 0, 1, path.visible, [])
-            q.update(arm="prefix", key="dev/0/prefix/1")
-            q["body"]["options"]["seed"] = 3630001
-            self.path.write_text(json.dumps(ask(q)) + "\n")
 
         write()
         x = c.replay(self.path, fixture=True)
