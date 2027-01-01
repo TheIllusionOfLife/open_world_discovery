@@ -36,7 +36,9 @@ class RevisionRetry(TestCase):
             if q["arm"] == "start":
                 return response(q, t.DEV[0], "0")
             if q["arm"] == "brief":
-                return reply(q, t.DEV[1], tokens=1024)
+                # Once both errors are zero the tie goes to state zero.
+                k = int(q["key"].split("/")[-1])
+                return reply(q, t.DEV[1 if k == 2 else 0], tokens=1024)
             return capped(q)
 
         s = t.study(ask, development=True)
