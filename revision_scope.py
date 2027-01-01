@@ -102,13 +102,17 @@ def decode(row, req, incumbent):
         obj = json.loads(row["raw"], object_pairs_hook=unique_keys)
     except (ValueError, RecursionError, TypeError):
         return None, "format"
+    return apply_edit(obj, req["arm"], incumbent)
+
+
+def apply_edit(obj, arm, incumbent):
     if (
         type(obj) is not dict
         or set(obj) != set(STATES)
         or not all(type(s) is str for s in obj.values())
     ):
         return None, "format"
-    if sum(s != "" for s in obj.values()) != (1 if req["arm"] == "partial" else 2):
+    if sum(s != "" for s in obj.values()) != (1 if arm == "partial" else 2):
         return None, "scope"
     pair = list(incumbent)
     for i, name in enumerate(STATES):
@@ -148,6 +152,11 @@ def attempt(ask, j, arm, k, shown, feedback, history, pair, scores, cost):
         seconds=z["elapsed"],
         missing_usage=int(not z.get("inputs") or not z.get("tokens")),
     )
+    return retain(arm, proposed, status, feedback, pair, scores)
+
+
+def retain(arm, proposed, status, feedback, pair, scores):
+    """Compare intact pairs, retaining the incumbent on failures and ties."""
     step = dict(status=status, accepted=False)
     if proposed is not None:
         losses = loss(proposed, feedback)
@@ -198,11 +207,11 @@ def search(ask, j, shown, feedback, costs):
     return task
 
 
-def validate(task, held, witness):
+def validate(task, held, witness, *, modes=ARMS):
     if sum(loss(witness, held)):
         raise ValueError("witness drift")
     task["initial_held"] = loss(task["initial"], held)
-    for mode in ARMS:
+    for mode in modes:
         arm = task[mode]
         steps = arm["steps"]
         arm["held"] = loss(arm["selected"], held)
