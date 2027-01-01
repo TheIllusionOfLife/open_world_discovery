@@ -141,6 +141,12 @@ def request(j, arm, k, visible, history):
 
 
 class Recorder(Session):
+    def _record_attempt(self, row):
+        # Transport errors may contain an entire, unparsed chat envelope.
+        if "http_status" in row or row["reason"] not in ("stop", "length"):
+            row["raw"] = ""
+        super()._record_attempt(row)
+
     def __call__(self, req):
         if self.i == len(self.rows):
             if not self.live:
