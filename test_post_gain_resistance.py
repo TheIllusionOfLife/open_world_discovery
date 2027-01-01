@@ -323,3 +323,63 @@ class PostGain(TestCase):
         self.assertNotIn("inputs", last)
         self.assertIsNone(last["context"])
         self.assertGreaterEqual(last["elapsed"], 900)
+
+    def test_corrupted_duration_stops_replay_before_the_next_request(self):
+        for duration in (-0.1, float("nan"), float("inf"), -float("inf"), True, None):
+            with self.subTest(duration=duration):
+                sent = []
+
+                def ask(q):
+                    sent.append(q["key"])
+                    return reply(q, "1", elapsed=duration)
+
+                with self.assertRaisesRegex(ValueError, "invalid elapsed"):
+                    p.study(ask, fixture=True)
+                self.assertEqual(sent, ["dev/0/prefix/1"])
+
+    def test_frozen_grammar_keeps_the_predecessor_variadic_min_and_max(self):
+        q = p.ridge.request("dev", 0, 1, [], [])
+        for src in ["min(a,b,c)", "max(a,b,c,d)"]:
+            self.assertEqual(p.ridge.decode(reply(q, src), q), (src, "ok"))
+
+    def test_development_scores_from_explicit_formulas(self):
+        from hashlib import sha256
+        from itertools import product
+        from random import Random
+
+        rows = list(map(json.loads, p.LOG.read_text().splitlines()))
+        digest = sha256(json.dumps(rows[:8], sort_keys=True).encode()).hexdigest()
+        self.assertEqual(
+            [z["request"]["prefix_digest"] for z in rows[8:]], [digest, digest]
+        )
+        xs = Random("463/post-gain/dev/0").sample(
+            list(product(range(-3, 4), repeat=4)), 236
+        )
+        predictions = []
+        targets = []
+        for a, b, c, d in xs:
+            targets.append(abs(c - a * d) + min(b + a, d * c))
+            predictions.append(
+                (
+                    max(abs(b), abs(a)) + c - 1,
+                    abs(c - d) + b,
+                    d - a,
+                    abs(d - a) + b - c,
+                    max(c, a) - min(d, b),
+                    abs(b + a) + d,
+                    abs(b - a) + abs(d - c) - 2,
+                    abs(c + a) - b + d,
+                    abs(c * a) + b + d,
+                )
+            )
+        self.assertEqual(len(set(zip(*predictions[12:76], strict=True))), 9)
+        data = json.loads(p.LOG.with_suffix(".json").read_text())["dev"]["systems"][0]
+        steps = data["prefix"]["steps"] + data["probes"]["continue"]["steps"][:1]
+        self.assertEqual(len(steps), 9)
+        for k, step in enumerate(steps):
+            self.assertEqual(step["formula"], json.loads(rows[k]["raw"])["formula"])
+            errors = [
+                abs(pred[k] - y) for pred, y in zip(predictions, targets, strict=True)
+            ]
+            self.assertEqual(step["feedback"], sum(errors[12:76]))
+            self.assertEqual(step["held"], sum(errors[76:]))
