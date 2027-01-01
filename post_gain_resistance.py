@@ -110,11 +110,15 @@ def vector(expr, rows):
 def collect(ask, stage, j, arm, visible, feedback, cost, prefix=None):
     """Record one path using only visible examples, prior proposals and scalar scores."""
 
-    def timed_request(q):
+    def validated_request(q):
         row = ask(q)
         seconds = row.get("elapsed")
         if type(seconds) not in (int, float) or not 0 <= seconds < float("inf"):
             raise ValueError("invalid elapsed time at " + q["key"])
+        for field in ("inputs", "tokens"):
+            count = row.get(field)
+            if count is not None and (type(count) is not int or count < 0):
+                raise ValueError(f"invalid {field} at {q['key']}")
         return row
 
     prior = history(prefix) if prefix else []
@@ -137,7 +141,7 @@ def collect(ask, stage, j, arm, visible, feedback, cost, prefix=None):
         q["body"]["options"]["seed"] = (
             3630000 + 10000 * (stage == "test") + 100 * j + turn
         )
-        z = charge(timed_request, q, cost)
+        z = charge(validated_request, q, cost)
         records.append(z)
         expr, status = ridge.decode(z, q)
         if expr is None:
