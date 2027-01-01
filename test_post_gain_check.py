@@ -158,3 +158,19 @@ class Revalidation(TestCase):
             write(**bad)
             with self.assertRaisesRegex(ValueError, "timing"):
                 c.replay(self.path, fixture=True)
+
+    def test_default_cli_checks_both_saved_executions(self):
+        import runpy
+        import sys
+        from contextlib import redirect_stdout
+        from io import StringIO
+
+        with (
+            patch.object(c, "receipt", return_value={"both": True}),
+            patch.object(sys, "argv", ["post_gain_resistance.py"]),
+            redirect_stdout(StringIO()) as output,
+        ):
+            runpy.run_path("post_gain_resistance.py", run_name="__main__")
+        self.assertEqual(json.loads(output.getvalue()), {"both": True})
+        with self.assertRaisesRegex(ValueError, "replay mismatch"):
+            c.verify_result(p.LOG, {"drift": True})
