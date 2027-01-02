@@ -1,21 +1,21 @@
 """Local Ollama admission. Keep one HTTP/1.1 connection until context verification."""
 
 from contextlib import contextmanager
-from http.client import HTTPConnection, HTTPException
+from http.client import HTTPConnection, HTTPException, IncompleteRead
 import json
 import signal
 import time
 
 
 @contextmanager
-def deadline(seconds):
+def deadline(seconds, phase="inference"):
     # These local CLIs send from the main thread. Bound the whole exchange,
     # including a stalled or trickling response, not just individual reads.
     if signal.getitimer(signal.ITIMER_REAL) != (0.0, 0.0):
         raise RuntimeError("another alarm is in use")
 
     def expired(*_):
-        raise TimeoutError("inference deadline")
+        raise TimeoutError(f"{phase} deadline")
 
     previous = signal.signal(signal.SIGALRM, expired)
     try:
@@ -39,6 +39,7 @@ class Slot:
             generation_ns=None,
             compute_ns=None,
         )
+        self.counts = {}
         self.used = False
 
     def call(self, route, body, limit=900):
@@ -56,24 +57,47 @@ class Slot:
                     {"Content-Type": "application/json", "X-Research-Reserved": "1"},
                 )
                 response = self.conn.getresponse()
-                raw = response.read()
+                data = self._receive(response)
                 if (
                     response.status != 200
                     or response.getheader("X-Research-Wait-Ns")
                     != str(self.timing["queue_ns"])
                     or not getattr(response, "framed", True)
                     or response.length
-                ):
-                    raise HTTPException(f"invalid Ollama reply, HTTP {response.status}")
-                data = json.loads(raw)
-                if (
-                    not isinstance(data, dict)
                     or data.get("done") is not True
                     or "error" in data
                 ):
-                    raise HTTPException("incomplete Ollama reply")
+                    raise HTTPException(f"invalid Ollama reply, HTTP {response.status}")
+                return data
         finally:
             self.timing["service_ns"] = time.monotonic_ns() - start
+
+    def _receive(self, response):
+        raw = bytearray()
+        try:
+            while block := response.read1(65536):
+                raw.extend(block)
+        except IncompleteRead as exc:
+            # A complete JSON value can still be followed by broken HTTP framing.
+            if not response.chunked:
+                raw.extend(exc.partial)
+            raise
+        finally:
+            data = self._account(raw)
+        return data
+
+    def _account(self, raw):
+        # Charge reported usage even when this attempt will be rejected.
+        try:
+            data = json.loads(raw)
+        except (ValueError, RecursionError):
+            return {}
+        if not isinstance(data, dict):
+            return {}
+        for key in ("prompt_eval_count", "eval_count"):
+            value = data.get(key)
+            if type(value) is int and value >= 0:
+                self.counts[key] = value
         for field, key in (
             ("load_duration", "load_ns"),
             ("total_duration", "total_ns"),
@@ -94,12 +118,22 @@ def reserve(wait_limit=3600):
     start = time.monotonic_ns()
     conn = HTTPConnection("127.0.0.1", 11434, timeout=wait_limit)
     try:
-        conn.request("POST", "/_research/slot", b"", {"X-Research-Slot": "1"})
-        reply = conn.getresponse()
-        reply.read()
-        wait = reply.getheader("X-Research-Wait-Ns")
-        if reply.status != 204 or conn.sock is None or not wait or not wait.isdecimal():
-            raise HTTPException("Ollama admission unavailable")
-        yield Slot(conn, int(wait), time.monotonic_ns() - start)
+        with deadline(wait_limit, "admission"):
+            conn.request("POST", "/_research/slot", b"", {"X-Research-Slot": "1"})
+            reply = conn.getresponse()
+            reply.read()
+            wait = reply.getheader("X-Research-Wait-Ns")
+            if (
+                reply.status != 204
+                or conn.sock is None
+                or not wait
+                or not wait.isdecimal()
+            ):
+                raise HTTPException("Ollama admission unavailable")
+            wait_ns = int(wait)
+        admission_ns = time.monotonic_ns() - start
+        if admission_ns >= wait_limit * 1e9:
+            raise TimeoutError("admission deadline")
+        yield Slot(conn, wait_ns, admission_ns)
     finally:
         conn.close()

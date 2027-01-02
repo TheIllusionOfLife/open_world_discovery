@@ -15,6 +15,7 @@ def response(status=204, raw=b"", wait="250000000"):
     r.read1.side_effect = [raw, b""]
     r.length = 0
     r.framed = True
+    r.chunked = False
     return r
 
 

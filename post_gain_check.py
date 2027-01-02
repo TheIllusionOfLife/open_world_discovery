@@ -35,6 +35,9 @@ class QueuedRecorder(study.f.Recorder):
         return self.slot.call("chat", body, limit=900)
 
     def _record_attempt(self, row):
+        for key, field in (("eval_count", "tokens"), ("prompt_eval_count", "inputs")):
+            if key in self.slot.counts:
+                row[field] = self.slot.counts[key]
         row["timing"] = self.slot.timing.copy()
         super()._record_attempt(row)
 
