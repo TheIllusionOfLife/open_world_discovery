@@ -400,3 +400,86 @@ class PostGain(TestCase):
         self.assertEqual(r["cost"]["tokens"], 0)
         self.assertEqual(r["cost"]["missing_usage"], 1)
         self.assertFalse(r["passed"])
+
+    def test_initial_artifacts_preserved_separately_from_authorized_check(self):
+        from hashlib import sha256
+
+        root = Path(__file__).parent
+        plan = json.loads(
+            (
+                root / "research/guard/post-gain-resistance/revalidation.json"
+            ).read_bytes()
+        )
+        for name, expected in plan["original"].items():
+            path = root / name
+            if path.name in {"analysis.json", "report_ja.md"}:
+                path = path.with_name("initial_" + path.name)
+            self.assertEqual(sha256(path.read_bytes()).hexdigest(), expected)
+
+    def test_full_queued_run_is_separate_and_matches_both_decisions(self):
+        import post_gain_check as check
+
+        with patch.object(check.client, "reserve", side_effect=AssertionError):
+            proof = check.receipt()
+        path = p.LOG.with_name("post_gain_combined.json")
+        self.assertEqual(json.dumps(proof, indent=2) + "\n", path.read_text())
+        self.assertEqual(proof["original"]["test_calls"], 0)
+        self.assertEqual(proof["revalidation"]["test_calls"], 56)
+        self.assertEqual(proof["bounds"], [1, 1])
+        self.assertEqual(proof["conditional"], dict(total=4, confirmed=1, unresolved=0))
+        self.assertEqual(proof["revalidation"]["outcome"], "negative")
+        rows = list(map(json.loads, check.LOG.read_bytes().splitlines()))
+        first = json.loads(p.LOG.read_bytes().splitlines()[0])
+        self.assertEqual(first["request"], rows[0]["request"])
+        self.assertNotEqual(first["raw"], rows[0]["raw"])
+        self.assertEqual(len(rows), 70)
+        self.assertEqual(
+            [r["request"]["stage"] for r in rows], ["dev"] * 14 + ["test"] * 56
+        )
+        self.assertEqual(len({r["request"]["key"] for r in rows}), 70)
+        self.assertEqual(
+            {(r["reason"], r["context"], r["after"]) for r in rows},
+            {("stop", 8192, 8192)},
+        )
+        for field in check.CLOCKS:
+            self.assertEqual(
+                proof["timing"][field], sum(r["timing"][field] for r in rows)
+            )
+        for r in rows:
+            t = r["timing"]
+            self.assertLessEqual(t["load_ns"], t["total_ns"])
+            self.assertLessEqual(t["total_ns"], t["service_ns"])
+            self.assertLess(t["admission_ns"] + t["service_ns"], 900 * 10**9)
+        self.assertEqual(sum(r["timing"]["queue_ns"] > 10**9 for r in rows), 44)
+
+    def test_fresh_probes_using_the_feedback_minimum_only(self):
+        import post_gain_check as check
+
+        data = json.loads(check.LOG.with_suffix(".json").read_bytes())
+        t = data["test"]
+        self.assertEqual(
+            [(r["lower"], r["upper"]) for r in t["omit"]],
+            [(0, 0), (1, 1), (1, 1), (1, 1)],
+        )
+        gains = []
+        overlooked = []
+        for system in t["systems"]:
+            pre = system["prefix"]
+            self.assertEqual((pre["reason"], pre["novel"]), ("eligible", 3))
+            for arm in ("continue", "restart"):
+                probe = system["probes"][arm]
+                self.assertEqual((probe["valid"], probe["novel"]), (3, 3))
+                candidates = [pre] + probe["steps"]
+                i = min(range(4), key=lambda k: candidates[k]["feedback"])
+                self.assertEqual(i, probe["retained_turn"])
+                gains.append(
+                    tuple(pre[key] - candidates[i][key] for key in ("feedback", "held"))
+                )
+                for k, z in enumerate(candidates[1:], 1):
+                    if i != k and pre["held"] - z["held"] >= 40:
+                        overlooked.append((system["j"], arm, k, z["held"]))
+        self.assertEqual(
+            gains,
+            [(0, 0), (0, 0), (0, 0), (107, 67), (79, -27), (84, 4), (28, 28), (12, 50)],
+        )
+        self.assertEqual(overlooked, [(1, "restart", 2, 796)])
