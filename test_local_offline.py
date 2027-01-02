@@ -252,8 +252,37 @@ jobs:
                 local.git("commit", "--allow-empty", "-qm", "retained old workflow")
                 with self.assertRaises(ValueError):
                     local.plan(local.commit("HEAD"))
-            old.rename(old.with_name("new.yml"))
+
+    def test_alternate_action_filename_cannot_coexist_with_local_suite(self):
+        from contextlib import chdir
+
+        files = {
+            name: Path(name).read_bytes()
+            for name in (local.STEPS, "local_offline.py", "local_guard.py")
+        }
+        with (
+            tempfile.TemporaryDirectory() as path,
+            chdir(path),
+            patch.dict(
+                os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull
+            ),
+        ):
+            local.git("init", "-q")
+            for name, content in files.items():
+                Path(name).parent.mkdir(parents=True, exist_ok=True)
+                Path(name).write_bytes(content)
+            other = Path(".github/workflows/second.yaml")
+            other.parent.mkdir(parents=True)
+            other.write_text("on: push")
+            local.git("add", ".")
+            local.git(
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@example.org",
+                "commit",
+                "-qm",
+                "other action",
+            )
             with self.assertRaises(ValueError):
-                local.git("add", "-A")
-                local.git("commit", "-qm", "renamed workflow")
                 local.plan(local.commit("HEAD"))
