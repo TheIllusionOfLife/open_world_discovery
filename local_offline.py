@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time
 
 GIT = ("git", "--no-replace-objects")
 HERE = Path(__file__).resolve().parent
@@ -194,6 +195,24 @@ def collect(sha):
     folder.rename(dest)
 
 
+def with_storage(cmd):
+    """Wait only when the storage tool refused to start the child."""
+    busy = "Another large job is running. Retry when it finishes."
+    waiting = False
+    while True:
+        result = subprocess.run(
+            cmd, stdout=sys.stderr, stderr=subprocess.PIPE, text=True
+        )
+        if result.returncode != 75 or result.stderr.strip() != busy:
+            print(result.stderr, end="", file=sys.stderr)
+            result.check_returncode()
+            return
+        if not waiting:
+            print("Waiting for the shared storage slot", file=sys.stderr)
+            waiting = True
+        time.sleep(5)
+
+
 def check(sha):
     if not location(sha).exists():
         home().mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -209,8 +228,9 @@ def check(sha):
                 ]
                 storage = Path.home() / ".local/bin/agent-storage"
                 if storage.is_file():
-                    cmd = [str(storage), "run", "2", "--", *cmd]
-                subprocess.run(cmd, check=True, stdout=sys.stderr)
+                    with_storage([str(storage), "run", "2", "--", *cmd])
+                else:
+                    subprocess.run(cmd, check=True, stdout=sys.stderr)
     result = verify(sha)
     print(f"Local CI passed {result['count']} steps for {sha}", file=sys.stderr)
     return result
