@@ -12,7 +12,7 @@ def commands(raw):
     # This parser deliberately accepts only the reviewed workflow revision.
     if (
         sha256(raw).hexdigest()
-        != "0538e8268422ca9198a7721f4cc4d7e51aa2ff55bb016ea998bc1b12c0576303"
+        != "69e3471668cd49eacb1b2c2dce5171b8a87bd50457c6d87ff765777f607ab3c2"
     ):
         raise ValueError("Review workflow changes before executing them locally")
     steps = []
@@ -22,7 +22,7 @@ def commands(raw):
         command = block.split("run: ", 1)[1].strip()
         if command != "uv python install":
             steps.append(textwrap.dedent(command.removeprefix("|")).strip())
-    if len(steps) != 98:
+    if len(steps) != 99:
         raise ValueError("Unexpected workflow structure")
     return steps
 
@@ -47,7 +47,7 @@ def main():
             for task in as_completed(tasks):
                 task.result()
                 print("passed step", tasks[task], flush=True)
-        print(f"PASS {len(steps)}/98 {sha}", flush=True)
+        print(f"PASS {len(steps)}/99 {sha}", flush=True)
 
 
 if __name__ == "__main__":

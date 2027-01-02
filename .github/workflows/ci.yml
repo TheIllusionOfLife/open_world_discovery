@@ -18,8 +18,8 @@ jobs:
       - run: uvx ruff@0.14.2 check .
       - run: uvx ruff@0.14.2 format --check .
       - name: Check local Ollama admission with a mock backend
-        working-directory: runtime_queue
         run: |
+          cd runtime_queue
           go test -race .
           go vet ./...
       - name: Reproduce the original pilot from recorded choices
