@@ -282,3 +282,25 @@ class Revalidation(TestCase):
                 patch.object(module, "LOG", self.path),
             ):
                 module.replay(self.path, live=True)
+
+    def test_replay_enforces_admission_deadline_even_on_the_last_probe(self):
+        rows = []
+
+        def ask(q):
+            rows.append(scripted(q) | dict(timing=clock()))
+            return rows[-1]
+
+        p.study(ask, fixture=True)
+        self.assertEqual(rows[-1]["request"]["key"], "test/3/continue/3")
+        limit = 3600 * 10**9
+        for admission in (limit - 1, limit, limit + 1):
+            rows[-1]["timing"]["admission_ns"] = admission
+            self.path.write_text("".join(json.dumps(row) + "\n" for row in rows))
+            with self.subTest(admission=admission):
+                if admission >= limit:
+                    with self.assertRaisesRegex(ValueError, "timing"):
+                        c.replay(self.path, fixture=True)
+                else:
+                    self.assertEqual(
+                        c.replay(self.path, fixture=True)["cost"]["calls"], 70
+                    )
