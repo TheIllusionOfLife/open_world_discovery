@@ -2,7 +2,6 @@
 package main
 
 import (
-	"bytes"
 	"context"
 	"encoding/json"
 	"io"
@@ -24,10 +23,11 @@ type connection struct {
 	wait  time.Duration
 }
 type queue struct {
-	bodyTimeout time.Duration
-	backend     *httputil.ReverseProxy
-	turn        chan struct{}
-	waiting     atomic.Int64
+	bodyTimeout  time.Duration
+	writeTimeout time.Duration
+	backend      *httputil.ReverseProxy
+	turn         chan struct{}
+	waiting      atomic.Int64
 }
 
 func newQueue(address string) *queue {
@@ -45,7 +45,7 @@ func newQueue(address string) *queue {
 		Transport:     &http.Transport{MaxIdleConnsPerHost: 8, IdleConnTimeout: 30 * time.Second},
 		FlushInterval: -1,
 	}
-	return &queue{bodyTimeout: 30 * time.Second, backend: proxy, turn: make(chan struct{}, 1)}
+	return &queue{writeTimeout: 30 * time.Second, bodyTimeout: 30 * time.Second, backend: proxy, turn: make(chan struct{}, 1)}
 }
 
 // HTTP/1.1 never runs two handlers concurrently on the same connection.
@@ -152,7 +152,7 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if r.Method == "GET" || r.Method == "HEAD" || r.Method == "OPTIONS" || r.URL.Path == "/api/show" {
-		q.backend.ServeHTTP(w, r)
+		q.backend.ServeHTTP(boundedWriter{ResponseWriter: w, timeout: q.writeTimeout}, r)
 		return
 	}
 	var waited time.Duration
@@ -168,16 +168,16 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			reject(w, "lost reservation", 409)
 			return
 		}
-		// For ordinary JSON clients consume the small request before queueing,
-		// letting net/http notice disconnection while waiting. Never retry a POST.
-		if r.ContentLength > 0 && r.ContentLength <= 1<<20 {
-			raw, err := io.ReadAll(r.Body)
-			r.Body.Close()
+		// Read even chunked and large bodies before waiting so net/http can
+		// observe a disconnect. Do not enqueue abandoned uploads or retry POSTs.
+		if r.Body != nil && r.Body != http.NoBody {
+			body, err := bufferBody(r.Body)
 			if err != nil {
 				reject(w, "incomplete request", 400)
 				return
 			}
-			r.Body = io.NopCloser(bytes.NewReader(raw))
+			defer body.Close()
+			r.Body = io.NopCloser(body)
 		}
 		if !q.enter(w, r) {
 			return
@@ -190,7 +190,7 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	defer func() {
 		log.Printf("reserved=%t queue_ms=%d service_ms=%d cancelled=%t", c.used, waited.Milliseconds(), time.Since(start).Milliseconds(), r.Context().Err() != nil)
 	}()
-	q.backend.ServeHTTP(w, r)
+	q.backend.ServeHTTP(boundedWriter{ResponseWriter: w, timeout: q.writeTimeout}, r)
 }
 func main() {
 	s := &http.Server{Addr: "127.0.0.1:11434", Handler: newQueue("http://127.0.0.1:11435")}
