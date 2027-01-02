@@ -34,9 +34,9 @@ class LocalGuard(unittest.TestCase):
         self.operation = "create"
 
         def publish():
-            return self.gate.cmd(
-                "gh", "pr", self.operation, "--body", "original report"
-            )
+            url = self.gate.cmd("gh", "pr", self.operation, "--body", "original report")
+            self.gate.save(self.state, "publish")
+            return url
 
         self.gate = SimpleNamespace(
             cmd=self.gh,
@@ -75,6 +75,7 @@ class LocalGuard(unittest.TestCase):
     def test_closed_fork_moved_base_and_other_failures_block(self):
         for change in (
             dict(isDraft=False),
+            dict(state="MERGED", isDraft=False),
             dict(state="CLOSED"),
             dict(headRepository={"nameWithOwner": "other/repo"}),
             dict(baseRefOid="c" * 40),
@@ -88,6 +89,8 @@ class LocalGuard(unittest.TestCase):
                 self.passed(**change)
 
     def test_advance_and_audit_keep_local_and_remote_evidence_distinct(self):
+        self.unit["published_ci"] = deepcopy(self.proof.return_value)
+        self.pr["body"] = self.sha + " test"
         self.assertTrue(self.passed())
         self.unit.update(verified=self.sha, checks=[])
         self.state.update(active=None, records=[self.unit])
@@ -175,3 +178,41 @@ class LocalGuard(unittest.TestCase):
             check.assert_called_once_with(self.sha)
         self.assertEqual(self.unit["checks"], saved)
         self.assertEqual(self.unit["local_ci"], self.proof.return_value)
+
+    def test_merged_historical_record_can_migrate_and_be_audited(self):
+        hosted = [
+            dict(
+                workflowName="Offline checks",
+                name="verify",
+                status="COMPLETED",
+                conclusion="SUCCESS",
+            )
+        ]
+        self.unit.update(verified=self.sha, checks=hosted)
+        self.state.update(active=None, records=[self.unit])
+        with patch.object(guard.ci, "check", return_value=self.proof.return_value):
+            self.assertTrue(self.passed(state="MERGED", isDraft=False))
+            self.gate.save(self.state, "intake")
+        self.assertTrue(self.passed(state="MERGED", isDraft=False))
+        self.assertTrue(self.passed(state="OPEN", isDraft=False))
+        for change in (
+            dict(state="CLOSED"),
+            dict(state="MERGED", headRefOid="f" * 40),
+            dict(state="MERGED", baseRefOid="f" * 40),
+        ):
+            with self.assertRaises(ValueError):
+                self.passed(**change)
+
+    def test_advance_rejects_new_proof_for_the_same_published_sha(self):
+        original = dict(identity=dict(head=self.sha), count=99, receipt="c" * 64)
+        with patch.object(guard.ci, "check", return_value=original):
+            self.gate.publish()
+        body = self.gh.call_args.args[-1]
+        self.proof.return_value = dict(original, receipt="d" * 64)
+        with self.assertRaises(ValueError):
+            self.passed(body=body)
+        self.assertEqual(self.unit["published_ci"], original)
+        self.proof.return_value = original
+        with self.assertRaises(ValueError):
+            self.passed(body="removed receipt")
+        self.assertTrue(self.passed(body=body))
