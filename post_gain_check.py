@@ -78,9 +78,9 @@ def totals(rows):
 def replay(path=LOG, *, live=False, fixture=False):
     if path.with_name(path.name + ".pending").exists():
         raise RuntimeError("unresolved attempt")
-    if live and (path.exists() or fixture or path != LOG):
-        raise RuntimeError("cannot collect into existing or non-study log")
-    log = QueuedRecorder(path, live)
+    if live:
+        raise RuntimeError("collection closed, replay existing data only")
+    log = QueuedRecorder(path, False)
     result = study.study(log, fixture=fixture)
     if log.i != len(log.rows):
         raise ValueError("unexpected extra responses")
@@ -114,6 +114,7 @@ def receipt():
     first = study.replay()
     fresh = replay()
     test = fresh["test"]
+    incident = LOG.with_name("post_gain_cancelled.json").read_bytes()
     return dict(
         revalidation=verify_result(LOG, fresh),
         laws=None
@@ -131,10 +132,14 @@ def receipt():
         conditional=None if test is None else test["conditional"],
         timing=fresh["timing"]["all"],
         original=verify_result(study.LOG, first),
+        post_collection_incident_sha256=sha256(incident).hexdigest(),
+        physical_calls_including_incident=first["cost"]["calls"]
+        + fresh["cost"]["calls"]
+        + 1,
     )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true")
-    print(json.dumps(replay(live=parser.parse_args().live), indent=2))
+    parser.parse_args()
+    print(json.dumps(replay(), indent=2))

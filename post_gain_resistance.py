@@ -306,9 +306,11 @@ def study(ask, *, fixture=False):
 
 
 def replay(path=LOG, *, live=False, fixture=False):
+    if path.with_name(path.name + ".pending").exists():
+        raise RuntimeError("unresolved inference attempt")
     if live:
-        path.parent.mkdir(parents=True, exist_ok=True)
-    log = f.Recorder(path, live)
+        raise RuntimeError("initial collection closed")
+    log = f.Recorder(path, False)
     result = study(log, fixture=fixture)
     if log.i != len(log.rows):
         raise ValueError("unexpected extra responses")
@@ -318,14 +320,11 @@ def replay(path=LOG, *, live=False, fixture=False):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--log", type=Path, help="replay one initial-format log")
-    cli.add_argument(
-        "--live", action="store_true", help="collect missing requests locally"
-    )
     args = cli.parse_args()
-    if args.log is None and not args.live:
+    if args.log is None:
         from post_gain_check import receipt
 
         result = receipt()
     else:
-        result = replay(args.log or LOG, live=args.live)
+        result = replay(args.log)
     print(json.dumps(result, indent=2))

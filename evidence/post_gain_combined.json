@@ -110,5 +110,7 @@
       "seconds": 1474.3997,
       "missing_usage": 1
     }
-  }
+  },
+  "post_collection_incident_sha256": "309dc88db4bb1d0a0f81d89f03d26d743c7067f54c755780bb39c8967158bc58",
+  "physical_calls_including_incident": 81
 }
