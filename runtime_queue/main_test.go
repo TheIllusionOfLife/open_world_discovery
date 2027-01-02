@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -408,5 +409,68 @@ func TestBufferedBodiesPreserveBytes(t *testing.T) {
 		if err != nil || string(got) != "/api/chat"+data {
 			t.Fatalf("payload %d: %v", n, err)
 		}
+	}
+}
+
+func TestUnavailableBackendWithUnfinishedBody(t *testing.T) {
+	backend := httptest.NewServer(http.NotFoundHandler())
+	backend.Close()
+	q := newQueue(backend.URL)
+	q.bodyTimeout = 150 * time.Millisecond
+	s := httptest.NewUnstartedServer(q)
+	configure(s.Config)
+	s.Start()
+	defer s.Close()
+	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(s.URL, "http://"), time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	conn.SetDeadline(time.Now().Add(3 * time.Second))
+	fmt.Fprint(conn, "POST /_research/slot HTTP/1.1\r\nHost: localhost\r\nX-Research-Slot: 1\r\nContent-Length: 0\r\n\r\n")
+	r, err := http.ReadResponse(bufio.NewReader(conn), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Body.Close()
+	if r.StatusCode != 204 || len(q.turn) != 1 {
+		t.Fatal("no reservation")
+	}
+	fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nX-Research-Reserved: 1\r\nContent-Length: 100\r\n\r\npartial")
+	next := client(t)
+	next.Timeout = 2 * time.Second
+	if got := call(next, s.URL, "/_research/slot"); got != "204:" {
+		t.Fatal(got)
+	}
+}
+
+func TestIdleQueueExcludesSlowUpload(t *testing.T) {
+	url, _ := setup(t)
+	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(url, "http://"), time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	conn.SetDeadline(time.Now().Add(3 * time.Second))
+	rd := bufio.NewReader(conn)
+	fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nExpect: 100-continue\r\nContent-Length: 3\r\n\r\n")
+	interim, err := http.ReadResponse(rd, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	interim.Body.Close()
+	if interim.StatusCode != 100 {
+		t.Fatal(interim.Status)
+	}
+	time.Sleep(250 * time.Millisecond)
+	fmt.Fprint(conn, "abc")
+	r, err := http.ReadResponse(rd, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Body.Close()
+	elapsed, err := strconv.ParseInt(r.Header.Get("X-Research-Wait-Ns"), 10, 64)
+	if err != nil || r.StatusCode != 200 || elapsed < 0 || time.Duration(elapsed) > 150*time.Millisecond {
+		t.Fatalf("HTTP %s wait %d: %v", r.Status, elapsed, err)
 	}
 }
