@@ -155,3 +155,23 @@ class LocalGuard(unittest.TestCase):
         self.state.update(active=None, records=[self.unit])
         with self.assertRaises(ValueError):
             self.passed()
+
+    def test_migration_does_not_need_a_hosted_rerun_after_expiry(self):
+        saved = [
+            dict(
+                workflowName="Offline checks",
+                name="verify",
+                status="COMPLETED",
+                conclusion="SUCCESS",
+            )
+        ]
+        self.unit.update(verified=self.sha, checks=deepcopy(saved))
+        self.state.update(active=None, records=[self.unit])
+        with patch.object(
+            guard.ci, "check", return_value=self.proof.return_value
+        ) as check:
+            self.assertTrue(self.passed(statusCheckRollup=[]))
+            self.gate.save(self.state, "finish")
+            check.assert_called_once_with(self.sha)
+        self.assertEqual(self.unit["checks"], saved)
+        self.assertEqual(self.unit["local_ci"], self.proof.return_value)
