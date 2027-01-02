@@ -60,7 +60,7 @@ class QueuedRecorder(study.f.Recorder):
         compute = None if prompt is None or gen is None else prompt + gen
         if (
             t["compute_ns"] != compute
-            or t["queue_ns"] > t["admission_ns"]
+            or not t["queue_ns"] <= t["admission_ns"] < 3600 * 10**9
             or not -0.000051 <= row["elapsed"] - t["service_ns"] / 1e9 < 1
         ):
             raise ValueError("inconsistent timing at " + req["key"])
