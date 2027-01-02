@@ -474,3 +474,52 @@ func TestIdleQueueExcludesSlowUpload(t *testing.T) {
 		t.Fatalf("HTTP %s wait %d: %v", r.Status, elapsed, err)
 	}
 }
+
+func TestUpstreamFraming(t *testing.T) {
+	const data = `{"done":true,"eval_count":53,"message":{"content":"candidate"}}`
+	for _, framing := range []string{"close", "length", "chunked"} {
+		t.Run(framing, func(t *testing.T) {
+			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				conn, raw, err := w.(http.Hijacker).Hijack()
+				if err != nil {
+					t.Error(err)
+					return
+				}
+				defer conn.Close()
+				fmt.Fprint(raw, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Type: application/json\r\n")
+				switch framing {
+				case "close":
+					fmt.Fprint(raw, "\r\n", data)
+				case "length":
+					fmt.Fprintf(raw, "Content-Length: %d\r\n\r\n%s", len(data), data)
+				case "chunked":
+					fmt.Fprintf(raw, "Transfer-Encoding: chunked\r\n\r\n%x\r\n%s\r\n0\r\n\r\n", len(data), data)
+				}
+				raw.Flush()
+			}))
+			defer upstream.Close()
+			s := httptest.NewUnstartedServer(newQueue(upstream.URL))
+			configure(s.Config)
+			s.Start()
+			defer s.Close()
+			for _, reserved := range []bool{false, true} {
+				c := client(t)
+				if reserved && call(c, s.URL, "/_research/slot") != "204:" {
+					t.Fatal("no reservation")
+				}
+				route := "/api/generate"
+				if reserved {
+					route = "/api/chat"
+				}
+				expected := "200:" + data
+				if framing == "close" {
+					expected = "502:" + data
+				}
+				if got := call(c, s.URL, route); got != expected {
+					t.Fatalf("reserved %t: %s", reserved, got)
+				}
+				c.CloseIdleConnections()
+			}
+		})
+	}
+}
