@@ -13,6 +13,10 @@ import (
 )
 
 func setup(t *testing.T) (string, *queue) {
+	return setupWithTimeout(t, 30*time.Second)
+}
+
+func setupWithTimeout(t *testing.T, timeout time.Duration) (string, *queue) {
 	t.Helper()
 	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		raw, _ := io.ReadAll(r.Body)
@@ -20,6 +24,7 @@ func setup(t *testing.T) (string, *queue) {
 	}))
 	t.Cleanup(backend.Close)
 	q := newQueue(backend.URL)
+	q.bodyTimeout = timeout
 	s := httptest.NewUnstartedServer(q)
 	configure(s.Config)
 	s.Start()
@@ -168,8 +173,7 @@ func TestLegacyStreamingSerializesToEOF(t *testing.T) {
 func TestUploadDeadline(t *testing.T) {
 	for _, reserved := range []bool{true, false} {
 		t.Run(fmt.Sprint(reserved), func(t *testing.T) {
-			url, q := setup(t)
-			q.bodyTimeout = 150 * time.Millisecond
+			url, q := setupWithTimeout(t, 150*time.Millisecond)
 			conn, err := net.DialTimeout("tcp", strings.TrimPrefix(url, "http://"), time.Second)
 			if err != nil {
 				t.Fatal(err)

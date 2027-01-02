@@ -25,6 +25,8 @@ class QueuedRecorder(study.f.Recorder):
         if port != 11434 or req["limit"] != 900:
             raise ValueError("unexpected local service or deadline")
         with client.reserve() as slot:
+            # The runtime or a mutable tag can change during the wait.
+            self.check_pin()
             self.slot = slot
             slot.conn.response_class = study.f.b.h.CheckedResponse
             # Start the model monitor and the original call clock only now.

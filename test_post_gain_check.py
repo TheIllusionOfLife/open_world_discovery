@@ -74,6 +74,7 @@ class Revalidation(TestCase):
                 log = c.QueuedRecorder(path, True)
                 with (
                     patch.object(c.client, "reserve", admission),
+                    patch.object(log, "check_pin"),
                     patch.object(brief_exchange, "resident", resident),
                 ):
                     log.send(req, port=11434)
@@ -197,6 +198,7 @@ class Revalidation(TestCase):
             log = c.QueuedRecorder(self.path.with_name(f"{status}-{framed}"), True)
             with (
                 patch.object(c.client, "HTTPConnection") as conn,
+                patch.object(log, "check_pin"),
                 patch.object(brief_exchange, "resident", return_value=8192),
             ):
                 conn.return_value.getresponse.side_effect = [response(wait="0"), result]

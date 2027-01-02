@@ -147,17 +147,21 @@ class Recorder(Session):
             row["raw"] = ""
         super()._record_attempt(row)
 
+    @staticmethod
+    def check_pin():
+        if b.h.api(b.PORT, "version")["version"] != b.VERSION or not any(
+            x["name"] == b.MODEL
+            and x["digest"] == b.DIGEST
+            and not x.get("remote_host")
+            for x in b.h.api(b.PORT, "tags")["models"]
+        ):
+            raise ValueError("unexpected local model or runtime")
+
     def __call__(self, req):
         if self.i == len(self.rows):
             if not self.live:
                 raise ValueError("missing response " + req["key"])
-            if b.h.api(b.PORT, "version")["version"] != b.VERSION or not any(
-                x["name"] == b.MODEL
-                and x["digest"] == b.DIGEST
-                and not x.get("remote_host")
-                for x in b.h.api(b.PORT, "tags")["models"]
-            ):
-                raise ValueError("unexpected local model or runtime")
+            self.check_pin()
             self.send(req, port=b.PORT)
         row = self.rows[self.i]
         self.i += 1

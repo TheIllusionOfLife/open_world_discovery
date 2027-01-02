@@ -24,9 +24,10 @@ type connection struct {
 	wait  time.Duration
 }
 type queue struct {
-	backend *httputil.ReverseProxy
-	turn    chan struct{}
-	waiting atomic.Int64
+	bodyTimeout time.Duration
+	backend     *httputil.ReverseProxy
+	turn        chan struct{}
+	waiting     atomic.Int64
 }
 
 func newQueue(address string) *queue {
@@ -44,7 +45,7 @@ func newQueue(address string) *queue {
 		Transport:     &http.Transport{MaxIdleConnsPerHost: 8, IdleConnTimeout: 30 * time.Second},
 		FlushInterval: -1,
 	}
-	return &queue{backend: proxy, turn: make(chan struct{}, 1)}
+	return &queue{bodyTimeout: 30 * time.Second, backend: proxy, turn: make(chan struct{}, 1)}
 }
 
 // HTTP/1.1 never runs two handlers concurrently on the same connection.
@@ -87,9 +88,37 @@ func (q *queue) enter(w http.ResponseWriter, r *http.Request) bool {
 		return false
 	}
 }
+
+// Arm the read deadline only when the body is being consumed. Clearing it
+// at EOF keeps net/http's disconnect watcher alive during long generations.
+type upload struct {
+	io.ReadCloser
+	controller *http.ResponseController
+	timeout    time.Duration
+}
+
+func (u *upload) Read(p []byte) (int, error) {
+	if u.timeout > 0 {
+		if err := u.controller.SetReadDeadline(time.Now().Add(u.timeout)); err != nil {
+			return 0, err
+		}
+		u.timeout = 0
+	}
+	n, err := u.ReadCloser.Read(p)
+	if err == io.EOF {
+		if clearErr := u.controller.SetReadDeadline(time.Time{}); clearErr != nil {
+			return n, clearErr
+		}
+	}
+	return n, err
+}
+
 func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	t := time.Now()
 	c := r.Context().Value(key{}).(*connection)
+	if r.Body != nil && r.Body != http.NoBody {
+		r.Body = &upload{ReadCloser: r.Body, controller: http.NewResponseController(w), timeout: q.bodyTimeout}
+	}
 	switch r.URL.Path {
 	case "/_research/status":
 		w.Header().Set("Content-Type", "application/json")
