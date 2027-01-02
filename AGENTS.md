@@ -1,3 +1,20 @@
+## Local CI
+
+- Keep GitHub pushes, draft PRs, independent review and authorized merges. Run CI on
+  the Mac for this repository, without GitHub Actions or synthetic GitHub statuses.
+  See [local CI](ci/README.md) for installation, recovery and prerequisites.
+- Use `git research-ci check` on the final commit before push. The local pre-push
+  hook checks outgoing branch tips too. Reuse only an intact receipt for the exact
+  commit. Missing or failed checks block publication. Record local results in the PR.
+- Use the mission commands below for research. They select `git research-guard`
+  when the local provider is installed. Confirm both aliases before starting.
+  Match the PR head, base and independent review to the reviewed revisions.
+  Verify the local receipt with `git research-ci verify <PR-head-SHA>`. Do not wait
+  for an Actions job. Preserve unrelated checks and resolve review findings.
+- After an authorized GitHub merge, fast-forward local main and run
+  `git research-ci check <merge-SHA>` even if Git skipped the post-merge hook.
+  Verify the receipt before reporting success. Never use a PR receipt for a merge.
+
 ## Sequential research
 
 Issue #463. Test whether a live LLM repeatedly escapes measured solo plateaus through interaction with other agents, humans or its environment. Require headroom, matched budgets and unseen validation. Judge transfer after withdrawal separately.
