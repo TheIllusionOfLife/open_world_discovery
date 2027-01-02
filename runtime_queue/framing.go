@@ -91,7 +91,14 @@ func (t checkedTransport) RoundTrip(r *http.Request) (*http.Response, error) {
 		info.Conn.(*watchedConn).current.Store(h)
 	}}
 	response, err := t.base.RoundTrip(r.WithContext(httptrace.WithClientTrace(r.Context(), trace)))
-	if err == nil && r.Method != "HEAD" && (response.StatusCode == 200 || response.StatusCode == 500) && !h.valid.Load() {
+	if err != nil || r.Method == "HEAD" || (response.StatusCode != 200 && response.StatusCode != 500) {
+		return response, err
+	}
+	// A raw declaration also has to be effective. HTTP/1.0, for example,
+	// ignores a chunked encoding and would otherwise accept data until EOF.
+	sized := response.ContentLength >= 0 && len(response.TransferEncoding) == 0
+	chunked := len(response.TransferEncoding) == 1 && response.TransferEncoding[0] == "chunked"
+	if !h.valid.Load() || (!sized && !chunked) {
 		// Keep the payload for token accounting, never as a valid completion.
 		response.StatusCode = http.StatusBadGateway
 		response.Status = "502 Bad Gateway"

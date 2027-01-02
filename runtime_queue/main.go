@@ -191,12 +191,12 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		defer func() { <-q.turn }()
 		waited = time.Since(t)
 	}
-	w.Header().Set("X-Research-Wait-Ns", strconv.FormatInt(waited.Nanoseconds(), 10))
+	wait := strconv.FormatInt(waited.Nanoseconds(), 10)
 	start := time.Now()
 	defer func() {
 		log.Printf("reserved=%t queue_ms=%d service_ms=%d cancelled=%t", c.used, waited.Milliseconds(), time.Since(start).Milliseconds(), r.Context().Err() != nil)
 	}()
-	q.backend.ServeHTTP(boundedWriter{ResponseWriter: w, timeout: q.writeTimeout}, r)
+	q.backend.ServeHTTP(boundedWriter{ResponseWriter: w, timeout: q.writeTimeout, wait: wait}, r)
 }
 func main() {
 	s := &http.Server{Addr: "127.0.0.1:11434", Handler: newQueue("http://127.0.0.1:11435")}

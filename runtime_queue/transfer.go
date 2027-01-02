@@ -11,11 +11,21 @@ import (
 // Limit only a blocked downstream write. A slow model may legitimately take
 // much longer to emit its next token. ReverseProxy uses FlushError for streams.
 type boundedWriter struct {
+	wait string
 	http.ResponseWriter
 	timeout time.Duration
 }
 
 func (w boundedWriter) Unwrap() http.ResponseWriter { return w.ResponseWriter }
+
+// ReverseProxy clears the header map after forwarding an interim response.
+// Publish exactly our own wait counter on the final response.
+func (w boundedWriter) WriteHeader(code int) {
+	if code >= 200 && w.wait != "" {
+		w.Header().Set("X-Research-Wait-Ns", w.wait)
+	}
+	w.ResponseWriter.WriteHeader(code)
+}
 
 func (w boundedWriter) Write(p []byte) (int, error) {
 	c := http.NewResponseController(w.ResponseWriter)
