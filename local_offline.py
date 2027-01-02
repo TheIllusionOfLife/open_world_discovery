@@ -323,17 +323,43 @@ def check(sha):
     return result
 
 
+def verify_hook(sha):
+    """Git may supply an unreviewed tree. Never run its code from a hook."""
+    try:
+        verify(sha)
+    except FileNotFoundError as exc:
+        raise ValueError(
+            f"Missing local evidence. Inspect the revision before running git research-ci check {sha}"
+        ) from exc
+    print(f"Local CI verified for {sha}", file=sys.stderr)
+
+
 def push(lines):
     for line in lines:
         _, sha, ref, _ = line.split()
         if ref.startswith("refs/heads/") and sha.strip("0"):
-            check(sha)
+            verify_hook(sha)
 
 
 def install():
     """Use the common Git directory so branch changes never replace installed tools."""
     sha = commit("HEAD")
     plan(sha)
+    hooks = (("pre-push", "owd-ci-push"), ("post-merge", "owd-ci-main"))
+    for hook, _ in hooks:
+        # Test actual config discovery without writing any local aliases or hooks.
+        listing = git(
+            "-c",
+            "hook.owd-ci-probe.command=true",
+            "-c",
+            f"hook.owd-ci-probe.event={hook}",
+            "hook",
+            "list",
+            hook,
+        )
+        require(
+            "owd-ci-probe" in listing.splitlines(), "configurable Git hooks required"
+        )
     scripts = ("local_offline.py", "local_guard.py")
     contents = {
         name: subprocess.check_output([*GIT, "show", f"{sha}:{name}"])
@@ -366,9 +392,10 @@ def install():
         )
     for key, value in config.items():
         git("config", "--local", key, value)
-    for hook, name in (("pre-push", "owd-ci-push"), ("post-merge", "owd-ci-main")):
+    for hook, name in hooks:
         require(
-            name in git("hook", "list", hook), "Git with configurable hooks required"
+            name in git("hook", "list", hook).splitlines(),
+            "Git hook installation failed",
         )
     print("Installed repository-local CI and Research Guard aliases")
 
@@ -391,7 +418,7 @@ def main(args):
         return push(sys.stdin)
     if action == "merged":
         if git("branch", "--show-current") == "main":
-            check(commit("HEAD"))
+            verify_hook(commit("HEAD"))
         return
     require(
         len(refs) <= 1 and action in ("status", "check", "verify", "_collect"),

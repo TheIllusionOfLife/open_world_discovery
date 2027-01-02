@@ -1,5 +1,6 @@
 """Supply local CI evidence to the existing supervisor for this repository only."""
 
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -54,6 +55,10 @@ def report(sha, proof):
     )
 
 
+def body_digest(text):
+    return sha256(text.replace("\r\n", "\n").rstrip().encode()).hexdigest()
+
+
 def bind(gate):
     """Only override CI selection in this process. Preserve real PR checks in checks."""
     publish, save, hosted = gate.publish, gate.save, gate.passed
@@ -77,7 +82,7 @@ def bind(gate):
                 args = list(args)
                 index = args.index("--body") + 1
                 args[index] += summary
-                publishing[sha] = proof
+                publishing[sha] = proof, body_digest(args[index])
             return original(*args)
 
         gate.cmd = with_summary
@@ -106,6 +111,11 @@ def bind(gate):
             "wrong research revision",
         )
         validate_pr(pr, unit, historical=prior is not None)
+        if prior is None or "published_ci" in unit:
+            ci.require(
+                unit.get("published_body_sha256") == body_digest(pr.get("body", "")),
+                "published research report changed. Check the reviewed findings.",
+            )
         if prior is None:
             proof = ci.verify(sha)
             body = pr.get("body", "").replace("\r\n", "\n").rstrip()
@@ -146,7 +156,9 @@ def bind(gate):
                 row.update(verification_mode="local", local_ci=proof)
         if event == "publish":
             row = data["active"]
-            row["published_ci"] = publishing.pop(row["head"])
+            row["published_ci"], row["published_body_sha256"] = publishing.pop(
+                row["head"]
+            )
         if event == "advance":
             row = data["records"][-1]
             proof = pending.pop(row["head"])
@@ -161,6 +173,7 @@ def bind(gate):
                 "verification_mode",
                 "local_ci",
                 "published_ci",
+                "published_body_sha256",
                 "verified",
                 "checks",
             ):
