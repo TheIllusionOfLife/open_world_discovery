@@ -1,0 +1,116 @@
+{
+  "revalidation": {
+    "log": "post_gain_check.jsonl",
+    "log_sha256": "0d4a02b2748b602310cba86bc693f25ee355c2c272e534368f196a076221483d",
+    "result_sha256": "1fc9397861ff47561d78c5c2c20f3618f97182dafa82142edbd8c405c6d77c6f",
+    "outcome": "negative",
+    "dev_passed": true,
+    "test_calls": 56,
+    "cost": {
+      "calls": 70,
+      "inputs": 32018,
+      "tokens": 83720,
+      "seconds": 5009.82,
+      "missing_usage": 0
+    }
+  },
+  "laws": [
+    {
+      "j": 0,
+      "best": [
+        410,
+        205,
+        205,
+        205,
+        205,
+        205,
+        205,
+        205
+      ],
+      "held": 641,
+      "reason": "resists"
+    },
+    {
+      "j": 1,
+      "best": [
+        411,
+        411,
+        411,
+        377,
+        377,
+        376,
+        376,
+        376
+      ],
+      "held": 936,
+      "reason": "excluded"
+    },
+    {
+      "j": 2,
+      "best": [
+        411,
+        397,
+        397,
+        385,
+        385,
+        385,
+        385,
+        385
+      ],
+      "held": 840,
+      "reason": "excluded"
+    },
+    {
+      "j": 3,
+      "best": [
+        280,
+        260,
+        260,
+        260,
+        260,
+        260,
+        260,
+        257
+      ],
+      "held": 673,
+      "reason": "excluded"
+    }
+  ],
+  "bounds": [
+    1,
+    1
+  ],
+  "conditional": {
+    "confirmed": 1,
+    "unresolved": 0,
+    "total": 4
+  },
+  "timing": {
+    "calls": 70,
+    "queue_ns": 970429313839,
+    "admission_ns": 970475008375,
+    "service_ns": 5009816192038,
+    "total_ns": 5009573774665,
+    "load_ns": 386179847579,
+    "prompt_ns": 54230912546,
+    "generation_ns": 4529965283126,
+    "compute_ns": 4584196195672
+  },
+  "original": {
+    "log": "post_gain_resistance.jsonl",
+    "log_sha256": "fb6d8f1ef22a56ee0038dd3e198c3322b088e8d017403ecdc626ffc1c517b912",
+    "result_sha256": "8dd1410340620bb881defc5233e8ce60c0468d9cb6b1d6792308c67f4f64d6a2",
+    "outcome": "inconclusive",
+    "dev_passed": false,
+    "test_calls": 0,
+    "cost": {
+      "calls": 10,
+      "inputs": 4046,
+      "tokens": 7060,
+      "seconds": 1474.3997,
+      "missing_usage": 1
+    }
+  },
+  "post_collection_incident_sha256": "309dc88db4bb1d0a0f81d89f03d26d743c7067f54c755780bb39c8967158bc58",
+  "physical_calls_including_incident": 81
+}

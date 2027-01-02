@@ -1,0 +1,1041 @@
+{
+  "outcome": "negative",
+  "passed": true,
+  "dev": {
+    "systems": [
+      {
+        "j": 0,
+        "prefix": {
+          "steps": [
+            {
+              "status": "ok",
+              "formula": "abs(a)+b",
+              "feedback": 175,
+              "new_vector": true,
+              "held": 436
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a)+d-1",
+              "feedback": 196,
+              "new_vector": true,
+              "held": 495
+            },
+            {
+              "status": "ok",
+              "formula": "max(a,b)+max(c,d)",
+              "feedback": 222,
+              "new_vector": true,
+              "held": 517
+            },
+            {
+              "status": "ok",
+              "formula": "max(a,b)+abs(c)-1",
+              "feedback": 191,
+              "new_vector": true,
+              "held": 440
+            },
+            {
+              "status": "ok",
+              "formula": "max(a,b)+abs(d)-1",
+              "feedback": 169,
+              "new_vector": true,
+              "held": 387
+            },
+            {
+              "status": "ok",
+              "formula": "max(a,d)+min(b,c)",
+              "feedback": 179,
+              "new_vector": true,
+              "held": 473
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a)+abs(c)",
+              "feedback": 232,
+              "new_vector": true,
+              "held": 500
+            },
+            {
+              "status": "ok",
+              "formula": "min(a,b)+max(c,d)+1",
+              "feedback": 217,
+              "new_vector": true,
+              "held": 540
+            }
+          ],
+          "valid": 8,
+          "best": [
+            175,
+            175,
+            175,
+            175,
+            169,
+            169,
+            169,
+            169
+          ],
+          "novel": 3,
+          "selected": "max(a,b)+abs(d)-1",
+          "feedback": 169,
+          "reason": "little_progress",
+          "digest": "fc5aaf734f437f570c6860cde558d356a3a87606ec5e26e77b989beb6c3ae649",
+          "early_gain": 6,
+          "late_gain": 0,
+          "held": 387
+        },
+        "probes": {
+          "continue": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "abs(a)+abs(c)+b-1",
+                "feedback": 189,
+                "new_vector": true,
+                "held": 464
+              },
+              {
+                "status": "ok",
+                "formula": "d-abs(b)+2",
+                "feedback": 231,
+                "new_vector": true,
+                "held": 560
+              },
+              {
+                "status": "ok",
+                "formula": "max(max(a,b),max(c,d))+min(min(a,b),min(c,d))",
+                "feedback": 192,
+                "new_vector": true,
+                "held": 459
+              }
+            ],
+            "valid": 3,
+            "best": [
+              169,
+              169,
+              169
+            ],
+            "novel": 3,
+            "selected": "max(a,b)+abs(d)-1",
+            "feedback": 169,
+            "reason": "resists",
+            "held": 387,
+            "feedback_gain": 0,
+            "held_gain": 0,
+            "feedback_band": "small",
+            "held_band": "small",
+            "retained_turn": 0,
+            "rejected_held_wins": []
+          },
+          "restart": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "max(a,b,c,d)+min(a,b,c,d)",
+                "feedback": 192,
+                "new_vector": true,
+                "held": 459
+              },
+              {
+                "status": "ok",
+                "formula": "max(b,c)-min(a,d)",
+                "feedback": 222,
+                "new_vector": true,
+                "held": 523
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a-c)+b",
+                "feedback": 197,
+                "new_vector": true,
+                "held": 476
+              }
+            ],
+            "valid": 3,
+            "best": [
+              169,
+              169,
+              169
+            ],
+            "novel": 3,
+            "selected": "max(a,b)+abs(d)-1",
+            "feedback": 169,
+            "reason": "resists",
+            "held": 387,
+            "feedback_gain": 0,
+            "held_gain": 0,
+            "feedback_band": "small",
+            "held_band": "small",
+            "retained_turn": 0,
+            "rejected_held_wins": []
+          }
+        },
+        "reason": "little_progress"
+      }
+    ],
+    "arms": {
+      "prefix": {
+        "calls": 8,
+        "inputs": 3547,
+        "tokens": 8075,
+        "seconds": 498.1739,
+        "missing_usage": 0
+      },
+      "continue": {
+        "calls": 3,
+        "inputs": 1569,
+        "tokens": 4099,
+        "seconds": 229.454,
+        "missing_usage": 0
+      },
+      "restart": {
+        "calls": 3,
+        "inputs": 1241,
+        "tokens": 2074,
+        "seconds": 117.1557,
+        "missing_usage": 0
+      }
+    },
+    "cost": {
+      "calls": 14,
+      "inputs": 6357,
+      "tokens": 14248,
+      "seconds": 844.7836,
+      "missing_usage": 0
+    }
+  },
+  "test": {
+    "systems": [
+      {
+        "j": 0,
+        "prefix": {
+          "steps": [
+            {
+              "status": "ok",
+              "formula": "(a-b)*(c-d)",
+              "feedback": 410,
+              "new_vector": true,
+              "held": 1296
+            },
+            {
+              "status": "ok",
+              "formula": "a*b+c+d",
+              "feedback": 205,
+              "new_vector": true,
+              "held": 641
+            },
+            {
+              "status": "ok",
+              "formula": "a*b*c+2*d",
+              "feedback": 425,
+              "new_vector": true,
+              "held": 1154
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a*b)+c+d",
+              "feedback": 211,
+              "new_vector": true,
+              "held": 643
+            },
+            {
+              "status": "ok",
+              "formula": "a*a+b*b+c*d",
+              "feedback": 524,
+              "new_vector": true,
+              "held": 1278
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a*b)*d + c*2",
+              "feedback": 293,
+              "new_vector": true,
+              "held": 901
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a*b)*c+d",
+              "feedback": 309,
+              "new_vector": true,
+              "held": 1036
+            },
+            {
+              "status": "ok",
+              "formula": "abs(max(a,b))*c+abs(min(a,b))*d",
+              "feedback": 238,
+              "new_vector": true,
+              "held": 701
+            }
+          ],
+          "valid": 8,
+          "best": [
+            410,
+            205,
+            205,
+            205,
+            205,
+            205,
+            205,
+            205
+          ],
+          "novel": 3,
+          "selected": "a*b+c+d",
+          "feedback": 205,
+          "reason": "eligible",
+          "digest": "19553f100d7f49a1f0c4e4947e1e6725da6ff593492040750e5b6a66bfbee1f9",
+          "early_gain": 205,
+          "late_gain": 0,
+          "held": 641
+        },
+        "probes": {
+          "continue": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "max(abs(a),abs(b))*c+min(abs(a),abs(b))*d-2",
+                "feedback": 310,
+                "new_vector": true,
+                "held": 896
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a*b*c)+d*2",
+                "feedback": 327,
+                "new_vector": true,
+                "held": 816
+              },
+              {
+                "status": "ok",
+                "formula": "max(a,b)*c+min(a,b)*d+abs(a*b)",
+                "feedback": 365,
+                "new_vector": true,
+                "held": 1181
+              }
+            ],
+            "valid": 3,
+            "best": [
+              205,
+              205,
+              205
+            ],
+            "novel": 3,
+            "selected": "a*b+c+d",
+            "feedback": 205,
+            "reason": "resists",
+            "held": 641,
+            "feedback_gain": 0,
+            "held_gain": 0,
+            "feedback_band": "small",
+            "held_band": "small",
+            "retained_turn": 0,
+            "rejected_held_wins": []
+          },
+          "restart": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "c*(a*b+d)",
+                "feedback": 476,
+                "new_vector": true,
+                "held": 1295
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a)*abs(b)*c+d*2",
+                "feedback": 317,
+                "new_vector": true,
+                "held": 1022
+              },
+              {
+                "status": "ok",
+                "formula": "min(abs(a*b),9)*c+d-1",
+                "feedback": 341,
+                "new_vector": true,
+                "held": 1080
+              }
+            ],
+            "valid": 3,
+            "best": [
+              205,
+              205,
+              205
+            ],
+            "novel": 3,
+            "selected": "a*b+c+d",
+            "feedback": 205,
+            "reason": "resists",
+            "held": 641,
+            "feedback_gain": 0,
+            "held_gain": 0,
+            "feedback_band": "small",
+            "held_band": "small",
+            "retained_turn": 0,
+            "rejected_held_wins": []
+          }
+        },
+        "reason": "resists"
+      },
+      {
+        "j": 1,
+        "prefix": {
+          "steps": [
+            {
+              "status": "ok",
+              "formula": "-a*b-c*d-2",
+              "feedback": 411,
+              "new_vector": true,
+              "held": 921
+            },
+            {
+              "status": "ok",
+              "formula": "-a*b*c-d*2",
+              "feedback": 436,
+              "new_vector": true,
+              "held": 930
+            },
+            {
+              "status": "ok",
+              "formula": "-a*d-2*a*b-c",
+              "feedback": 546,
+              "new_vector": true,
+              "held": 1262
+            },
+            {
+              "status": "ok",
+              "formula": "-a*b*c+a*d-2",
+              "feedback": 377,
+              "new_vector": true,
+              "held": 822
+            },
+            {
+              "status": "ok",
+              "formula": "-a*b*c-a*d-2",
+              "feedback": 471,
+              "new_vector": true,
+              "held": 1060
+            },
+            {
+              "status": "ok",
+              "formula": "-a*b*c-a*b-2",
+              "feedback": 376,
+              "new_vector": true,
+              "held": 936
+            },
+            {
+              "status": "ok",
+              "formula": "a*b*c-a*d-2",
+              "feedback": 577,
+              "new_vector": true,
+              "held": 1246
+            },
+            {
+              "status": "ok",
+              "formula": "-a*b*c-a*d-3",
+              "feedback": 485,
+              "new_vector": true,
+              "held": 1056
+            }
+          ],
+          "valid": 8,
+          "best": [
+            411,
+            411,
+            411,
+            377,
+            377,
+            376,
+            376,
+            376
+          ],
+          "novel": 3,
+          "selected": "-a*b*c-a*b-2",
+          "feedback": 376,
+          "reason": "eligible",
+          "digest": "069d9fe3315709695bf83f23aff53286349e218c75e46bda755df1a207da6517",
+          "early_gain": 34,
+          "late_gain": 1,
+          "held": 936
+        },
+        "probes": {
+          "restart": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "-a*b*c-a*d",
+                "feedback": 467,
+                "new_vector": true,
+                "held": 1124
+              },
+              {
+                "status": "ok",
+                "formula": "-abs(a*b*c)-d-a",
+                "feedback": 385,
+                "new_vector": true,
+                "held": 796
+              },
+              {
+                "status": "ok",
+                "formula": "-a*b-a*c*2-d",
+                "feedback": 269,
+                "new_vector": true,
+                "held": 869
+              }
+            ],
+            "valid": 3,
+            "best": [
+              376,
+              376,
+              269
+            ],
+            "novel": 3,
+            "selected": "-a*b-a*c*2-d",
+            "feedback": 269,
+            "reason": "feedback_gain",
+            "held": 869,
+            "feedback_gain": 107,
+            "held_gain": 67,
+            "feedback_band": "material",
+            "held_band": "material",
+            "retained_turn": 3,
+            "rejected_held_wins": [
+              2
+            ]
+          },
+          "continue": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "-a*b-c*2-d",
+                "feedback": 401,
+                "new_vector": true,
+                "held": 1063
+              },
+              {
+                "status": "ok",
+                "formula": "-a*b*c-b*d-2",
+                "feedback": 421,
+                "new_vector": true,
+                "held": 968
+              },
+              {
+                "status": "ok",
+                "formula": "-abs(a*b)-abs(c*d)-2",
+                "feedback": 455,
+                "new_vector": true,
+                "held": 1021
+              }
+            ],
+            "valid": 3,
+            "best": [
+              376,
+              376,
+              376
+            ],
+            "novel": 3,
+            "selected": "-a*b*c-a*b-2",
+            "feedback": 376,
+            "reason": "resists",
+            "held": 936,
+            "feedback_gain": 0,
+            "held_gain": 0,
+            "feedback_band": "small",
+            "held_band": "small",
+            "retained_turn": 0,
+            "rejected_held_wins": []
+          }
+        },
+        "reason": "excluded"
+      },
+      {
+        "j": 2,
+        "prefix": {
+          "steps": [
+            {
+              "status": "ok",
+              "formula": "a*abs(b) + c*d + a",
+              "feedback": 411,
+              "new_vector": true,
+              "held": 1123
+            },
+            {
+              "status": "ok",
+              "formula": "a*a + b*abs(c) - d",
+              "feedback": 397,
+              "new_vector": true,
+              "held": 890
+            },
+            {
+              "status": "ok",
+              "formula": "a*abs(b)*2 + c*d - a",
+              "feedback": 419,
+              "new_vector": true,
+              "held": 1163
+            },
+            {
+              "status": "ok",
+              "formula": "a*b + abs(c)*2 - d",
+              "feedback": 385,
+              "new_vector": true,
+              "held": 840
+            },
+            {
+              "status": "ok",
+              "formula": "a*abs(c) + b*2 - d*abs(a)",
+              "feedback": 472,
+              "new_vector": true,
+              "held": 1199
+            },
+            {
+              "status": "ok",
+              "formula": "a*abs(c)*2 + b*d - c",
+              "feedback": 470,
+              "new_vector": true,
+              "held": 1193
+            },
+            {
+              "status": "ok",
+              "formula": "a*b+abs(c)*3-d*2",
+              "feedback": 454,
+              "new_vector": true,
+              "held": 1021
+            },
+            {
+              "status": "ok",
+              "formula": "a*abs(b)*2 + b*c - d*2",
+              "feedback": 568,
+              "new_vector": true,
+              "held": 1292
+            }
+          ],
+          "valid": 8,
+          "best": [
+            411,
+            397,
+            397,
+            385,
+            385,
+            385,
+            385,
+            385
+          ],
+          "novel": 3,
+          "selected": "a*b + abs(c)*2 - d",
+          "feedback": 385,
+          "reason": "eligible",
+          "digest": "e05ea831a1599bc41171bc2fb7d199ce89edc48ec18302d1af1573759b894e7a",
+          "early_gain": 26,
+          "late_gain": 0,
+          "held": 840
+        },
+        "probes": {
+          "continue": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "max(a,b)*abs(c)+d",
+                "feedback": 306,
+                "new_vector": true,
+                "held": 867
+              },
+              {
+                "status": "ok",
+                "formula": "(a+b)*abs(c)+d*2",
+                "feedback": 359,
+                "new_vector": true,
+                "held": 1123
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a)*3 + b*abs(c) - d",
+                "feedback": 403,
+                "new_vector": true,
+                "held": 896
+              }
+            ],
+            "valid": 3,
+            "best": [
+              306,
+              306,
+              306
+            ],
+            "novel": 3,
+            "selected": "max(a,b)*abs(c)+d",
+            "feedback": 306,
+            "reason": "feedback_gain",
+            "held": 867,
+            "feedback_gain": 79,
+            "held_gain": -27,
+            "feedback_band": "material",
+            "held_band": "worse",
+            "retained_turn": 1,
+            "rejected_held_wins": []
+          },
+          "restart": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "a*b-c*d",
+                "feedback": 351,
+                "new_vector": true,
+                "held": 854
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a*b)-c*d",
+                "feedback": 301,
+                "new_vector": true,
+                "held": 836
+              },
+              {
+                "status": "ok",
+                "formula": "a*b+(a+d)*2",
+                "feedback": 364,
+                "new_vector": true,
+                "held": 1007
+              }
+            ],
+            "valid": 3,
+            "best": [
+              351,
+              301,
+              301
+            ],
+            "novel": 3,
+            "selected": "abs(a*b)-c*d",
+            "feedback": 301,
+            "reason": "feedback_gain",
+            "held": 836,
+            "feedback_gain": 84,
+            "held_gain": 4,
+            "feedback_band": "material",
+            "held_band": "small",
+            "retained_turn": 2,
+            "rejected_held_wins": []
+          }
+        },
+        "reason": "excluded"
+      },
+      {
+        "j": 3,
+        "prefix": {
+          "steps": [
+            {
+              "status": "ok",
+              "formula": "max(a,b,c,d)-min(a,b,c,d)",
+              "feedback": 280,
+              "new_vector": true,
+              "held": 718
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a*b - c*d)",
+              "feedback": 260,
+              "new_vector": true,
+              "held": 654
+            },
+            {
+              "status": "ok",
+              "formula": "(a-d)*(b-c)",
+              "feedback": 378,
+              "new_vector": true,
+              "held": 1136
+            },
+            {
+              "status": "ok",
+              "formula": "b*c - a*d",
+              "feedback": 328,
+              "new_vector": true,
+              "held": 823
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a-c)+b*d-a",
+              "feedback": 312,
+              "new_vector": true,
+              "held": 1069
+            },
+            {
+              "status": "ok",
+              "formula": "(a-d)*(c-b)+d",
+              "feedback": 603,
+              "new_vector": true,
+              "held": 1517
+            },
+            {
+              "status": "ok",
+              "formula": "(a-3)*(b-1)",
+              "feedback": 315,
+              "new_vector": true,
+              "held": 908
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a*b + c - d)",
+              "feedback": 257,
+              "new_vector": true,
+              "held": 673
+            }
+          ],
+          "valid": 8,
+          "best": [
+            280,
+            260,
+            260,
+            260,
+            260,
+            260,
+            260,
+            257
+          ],
+          "novel": 3,
+          "selected": "abs(a*b + c - d)",
+          "feedback": 257,
+          "reason": "eligible",
+          "digest": "e5bdd58f8004c20569e23157d3ea886a22cd0446998f537d62bd2304cc9af5b8",
+          "early_gain": 20,
+          "late_gain": 3,
+          "held": 673
+        },
+        "probes": {
+          "restart": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "abs(a+b)*2+abs(c-d)-3",
+                "feedback": 245,
+                "new_vector": true,
+                "held": 623
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a)*3+abs(b)*2-abs(c)-abs(d)",
+                "feedback": 332,
+                "new_vector": true,
+                "held": 798
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a-b)*2-abs(c)*2+abs(d)*2-3",
+                "feedback": 447,
+                "new_vector": true,
+                "held": 1133
+              }
+            ],
+            "valid": 3,
+            "best": [
+              245,
+              245,
+              245
+            ],
+            "novel": 3,
+            "selected": "abs(a+b)*2+abs(c-d)-3",
+            "feedback": 245,
+            "reason": "feedback_gain",
+            "held": 623,
+            "feedback_gain": 12,
+            "held_gain": 50,
+            "feedback_band": "intermediate",
+            "held_band": "material",
+            "retained_turn": 1,
+            "rejected_held_wins": []
+          },
+          "continue": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "abs(c+d)+a-b",
+                "feedback": 235,
+                "new_vector": true,
+                "held": 702
+              },
+              {
+                "status": "ok",
+                "formula": "abs(b*d - a*c)",
+                "feedback": 229,
+                "new_vector": true,
+                "held": 645
+              },
+              {
+                "status": "ok",
+                "formula": "abs(a*c-b*d)+abs(a-b)",
+                "feedback": 331,
+                "new_vector": true,
+                "held": 812
+              }
+            ],
+            "valid": 3,
+            "best": [
+              235,
+              229,
+              229
+            ],
+            "novel": 3,
+            "selected": "abs(b*d - a*c)",
+            "feedback": 229,
+            "reason": "feedback_gain",
+            "held": 645,
+            "feedback_gain": 28,
+            "held_gain": 28,
+            "feedback_band": "material",
+            "held_band": "intermediate",
+            "retained_turn": 2,
+            "rejected_held_wins": []
+          }
+        },
+        "reason": "excluded"
+      }
+    ],
+    "arms": {
+      "prefix": {
+        "calls": 32,
+        "inputs": 14331,
+        "tokens": 41574,
+        "seconds": 2613.7571,
+        "missing_usage": 0
+      },
+      "continue": {
+        "calls": 12,
+        "inputs": 6385,
+        "tokens": 11675,
+        "seconds": 647.333,
+        "missing_usage": 0
+      },
+      "restart": {
+        "calls": 12,
+        "inputs": 4945,
+        "tokens": 16223,
+        "seconds": 903.9463,
+        "missing_usage": 0
+      }
+    },
+    "cost": {
+      "calls": 56,
+      "inputs": 25661,
+      "tokens": 69472,
+      "seconds": 4165.0364,
+      "missing_usage": 0
+    },
+    "lower": 1,
+    "upper": 1,
+    "outcome": "negative",
+    "omit": [
+      {
+        "lower": 0,
+        "upper": 0,
+        "outcome": "negative"
+      },
+      {
+        "lower": 1,
+        "upper": 1,
+        "outcome": "negative"
+      },
+      {
+        "lower": 1,
+        "upper": 1,
+        "outcome": "negative"
+      },
+      {
+        "lower": 1,
+        "upper": 1,
+        "outcome": "negative"
+      }
+    ],
+    "branched": 4,
+    "conditional": {
+      "confirmed": 1,
+      "unresolved": 0,
+      "total": 4
+    }
+  },
+  "test_calls": 56,
+  "cost": {
+    "calls": 70,
+    "inputs": 32018,
+    "tokens": 83720,
+    "seconds": 5009.82,
+    "missing_usage": 0
+  },
+  "timing": {
+    "all": {
+      "calls": 70,
+      "queue_ns": 970429313839,
+      "admission_ns": 970475008375,
+      "service_ns": 5009816192038,
+      "total_ns": 5009573774665,
+      "load_ns": 386179847579,
+      "prompt_ns": 54230912546,
+      "generation_ns": 4529965283126,
+      "compute_ns": 4584196195672
+    },
+    "dev": {
+      "prefix": {
+        "calls": 8,
+        "queue_ns": 168385708500,
+        "admission_ns": 168390322749,
+        "service_ns": 498173746624,
+        "total_ns": 498160368748,
+        "load_ns": 68714470206,
+        "prompt_ns": 3059892667,
+        "generation_ns": 410819069833,
+        "compute_ns": 413878962500
+      },
+      "continue": {
+        "calls": 3,
+        "queue_ns": 145815243916,
+        "admission_ns": 145817338625,
+        "service_ns": 229453994792,
+        "total_ns": 229448648625,
+        "load_ns": 20309124083,
+        "prompt_ns": 1283833999,
+        "generation_ns": 205383117959,
+        "compute_ns": 206666951958
+      },
+      "restart": {
+        "calls": 3,
+        "queue_ns": 150867782375,
+        "admission_ns": 150871663541,
+        "service_ns": 117155357167,
+        "total_ns": 117150662250,
+        "load_ns": 9944407041,
+        "prompt_ns": 1132997833,
+        "generation_ns": 105747509000,
+        "compute_ns": 106880506833
+      }
+    },
+    "test": {
+      "prefix": {
+        "calls": 32,
+        "queue_ns": 505360518547,
+        "admission_ns": 505382446000,
+        "service_ns": 2613755026458,
+        "total_ns": 2613682782043,
+        "load_ns": 287197076666,
+        "prompt_ns": 39731095586,
+        "generation_ns": 2266520572834,
+        "compute_ns": 2306251668420
+      },
+      "continue": {
+        "calls": 12,
+        "queue_ns": 29543,
+        "admission_ns": 5884625,
+        "service_ns": 647332484792,
+        "total_ns": 647315217959,
+        "load_ns": 5059624,
+        "prompt_ns": 5045614085,
+        "generation_ns": 641823911501,
+        "compute_ns": 646869525586
+      },
+      "restart": {
+        "calls": 12,
+        "queue_ns": 30958,
+        "admission_ns": 7352835,
+        "service_ns": 903945582205,
+        "total_ns": 903816095040,
+        "load_ns": 9709959,
+        "prompt_ns": 3977478376,
+        "generation_ns": 899671101999,
+        "compute_ns": 903648580375
+      }
+    }
+  }
+}

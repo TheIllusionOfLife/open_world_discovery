@@ -17,6 +17,11 @@ jobs:
       - run: uv run python -m unittest -v
       - run: uvx ruff@0.14.2 check .
       - run: uvx ruff@0.14.2 format --check .
+      - name: Check local Ollama admission with a mock backend
+        run: |
+          cd runtime_queue
+          go test -race .
+          go vet ./...
       - name: Reproduce the original pilot from recorded choices
         run: uv run python audit.py evidence/v1 | diff - evidence/v1/audit.json
       - name: Reproduce calibration and procedure experiments

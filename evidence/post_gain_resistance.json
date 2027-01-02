@@ -1,0 +1,161 @@
+{
+  "outcome": "inconclusive",
+  "passed": false,
+  "dev": {
+    "systems": [
+      {
+        "j": 0,
+        "prefix": {
+          "steps": [
+            {
+              "status": "ok",
+              "formula": "max(abs(a),abs(b))+c-1",
+              "feedback": 211,
+              "new_vector": true,
+              "held": 512
+            },
+            {
+              "status": "ok",
+              "formula": "abs(d-c)+b",
+              "feedback": 247,
+              "new_vector": true,
+              "held": 598
+            },
+            {
+              "status": "ok",
+              "formula": "d-a",
+              "feedback": 258,
+              "new_vector": true,
+              "held": 701
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a-d)+b-c",
+              "feedback": 211,
+              "new_vector": true,
+              "held": 571
+            },
+            {
+              "status": "ok",
+              "formula": "max(a,c)-min(b,d)",
+              "feedback": 225,
+              "new_vector": true,
+              "held": 512
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a+b)+d",
+              "feedback": 245,
+              "new_vector": true,
+              "held": 581
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a-b)+abs(c-d)-2",
+              "feedback": 273,
+              "new_vector": true,
+              "held": 599
+            },
+            {
+              "status": "ok",
+              "formula": "abs(a+c)-b+d",
+              "feedback": 307,
+              "new_vector": true,
+              "held": 669
+            }
+          ],
+          "valid": 8,
+          "best": [
+            211,
+            211,
+            211,
+            211,
+            211,
+            211,
+            211,
+            211
+          ],
+          "novel": 3,
+          "selected": "max(abs(a),abs(b))+c-1",
+          "feedback": 211,
+          "reason": "little_progress",
+          "digest": "da10934f4756f48497bef4d0007994d18c8fbc8bebda05a4654371fbbe02da28",
+          "early_gain": 0,
+          "late_gain": 0,
+          "held": 512
+        },
+        "probes": {
+          "continue": {
+            "steps": [
+              {
+                "status": "ok",
+                "formula": "abs(a*c)+b+d",
+                "feedback": 247,
+                "new_vector": true,
+                "held": 615
+              },
+              {
+                "status": "timeout"
+              }
+            ],
+            "valid": 1,
+            "best": [
+              211
+            ],
+            "novel": 1,
+            "selected": "max(abs(a),abs(b))+c-1",
+            "feedback": 211,
+            "reason": "interrupted",
+            "held": 512,
+            "feedback_gain": 0,
+            "held_gain": 0,
+            "feedback_band": "small",
+            "held_band": "small",
+            "retained_turn": 0,
+            "rejected_held_wins": []
+          }
+        },
+        "reason": "little_progress"
+      }
+    ],
+    "arms": {
+      "prefix": {
+        "calls": 8,
+        "inputs": 3543,
+        "tokens": 6203,
+        "seconds": 486.4652,
+        "missing_usage": 0
+      },
+      "continue": {
+        "calls": 2,
+        "inputs": 503,
+        "tokens": 857,
+        "seconds": 987.9345,
+        "missing_usage": 1
+      },
+      "restart": {
+        "calls": 0,
+        "inputs": 0,
+        "tokens": 0,
+        "seconds": 0,
+        "missing_usage": 0
+      }
+    },
+    "cost": {
+      "calls": 10,
+      "inputs": 4046,
+      "tokens": 7060,
+      "seconds": 1474.3997,
+      "missing_usage": 1
+    }
+  },
+  "test": null,
+  "test_calls": 0,
+  "cost": {
+    "calls": 10,
+    "inputs": 4046,
+    "tokens": 7060,
+    "seconds": 1474.3997,
+    "missing_usage": 1
+  }
+}
