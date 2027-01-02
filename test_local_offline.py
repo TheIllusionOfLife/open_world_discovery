@@ -185,7 +185,7 @@ class Offline(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     local.verify(head, historical=proof)
 
-    def test_pre_queue_manifest_from_pr_469(self):
+    def legacy_manifest(self):
         # Reconstruct the exact prior bytes without needing .git inside the export.
         header = b"""name: Offline checks
 on:
@@ -205,9 +205,13 @@ jobs:
       - run: uv python install
 """
         raw = Path("ci/steps.yml").read_bytes().removeprefix(b"steps:\n")
+        return header + raw
+
+    def test_pre_queue_manifest_from_pr_469(self):
+        raw = self.legacy_manifest()
         start = raw.index(b"      - name: Check local Ollama")
         end = raw.index(b"      - name: Reproduce the original pilot")
-        old = header + raw[:start] + raw[end:]
+        old = raw[:start] + raw[end:]
         self.assertEqual(
             sha256(old).hexdigest(),
             "0538e8268422ca9198a7721f4cc4d7e51aa2ff55bb016ea998bc1b12c0576303",
@@ -221,3 +225,35 @@ jobs:
         self.assertIn("assay_*.py", steps[-1])
         with self.assertRaises(ValueError):
             local.commands(old + b"\n")
+
+    def test_legacy_workflow_is_read_only_history(self):
+        from contextlib import chdir
+
+        manifest = self.legacy_manifest()
+        self.assertEqual(sha256(manifest).hexdigest(), local.PINS[local.LEGACY])
+        with (
+            tempfile.TemporaryDirectory() as path,
+            chdir(path),
+            patch.dict(
+                os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull
+            ),
+        ):
+            local.git("init", "-q")
+            local.git("config", "user.name", "Test")
+            local.git("config", "user.email", "test@example.org")
+            old = Path(local.LEGACY)
+            old.parent.mkdir(parents=True)
+            old.write_bytes(manifest)
+            local.git("add", ".")
+            local.git("commit", "-qm", "pre-migration main")
+            initial = local.commit("HEAD")
+            with patch.object(local, "PRE_MIGRATION", initial):
+                self.assertEqual(len(local.plan(initial)[1]), 99)
+                local.git("commit", "--allow-empty", "-qm", "retained old workflow")
+                with self.assertRaises(ValueError):
+                    local.plan(local.commit("HEAD"))
+            old.rename(old.with_name("new.yml"))
+            with self.assertRaises(ValueError):
+                local.git("add", "-A")
+                local.git("commit", "-qm", "renamed workflow")
+                local.plan(local.commit("HEAD"))
