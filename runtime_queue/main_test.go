@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -161,5 +162,79 @@ func TestLegacyStreamingSerializesToEOF(t *testing.T) {
 	rest, _ := io.ReadAll(rd)
 	if string(rest) != "done\n" || <-next != "200:done\n" {
 		t.Fatal("broken stream")
+	}
+}
+
+func TestUploadDeadline(t *testing.T) {
+	for _, reserved := range []bool{true, false} {
+		t.Run(fmt.Sprint(reserved), func(t *testing.T) {
+			url, q := setup(t)
+			q.bodyTimeout = 150 * time.Millisecond
+			conn, err := net.DialTimeout("tcp", strings.TrimPrefix(url, "http://"), time.Second)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer conn.Close()
+			conn.SetDeadline(time.Now().Add(3 * time.Second))
+			if reserved {
+				fmt.Fprint(conn, "POST /_research/slot HTTP/1.1\r\nHost: localhost\r\nX-Research-Slot: 1\r\nContent-Length: 0\r\n\r\n")
+				r, err := http.ReadResponse(bufio.NewReader(conn), nil)
+				if err != nil {
+					t.Fatal(err)
+				}
+				r.Body.Close()
+				if r.StatusCode != 204 {
+					t.Fatal(r.Status)
+				}
+				fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nX-Research-Reserved: 1\r\nContent-Length: 100\r\n\r\npartial")
+			} else {
+				fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n\r\na\r\npartial")
+			}
+			until := time.Now().Add(2 * time.Second)
+			for len(q.turn) != 1 && time.Now().Before(until) {
+				time.Sleep(time.Millisecond)
+			}
+			if len(q.turn) != 1 {
+				t.Fatal("no active upload")
+			}
+			next := client(t)
+			next.Timeout = 2 * time.Second
+			if got := call(next, url, "/_research/slot"); got != "204:" {
+				t.Fatal(got)
+			}
+		})
+	}
+}
+
+func TestFinishedUploadMayGenerateLongerThanDeadline(t *testing.T) {
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		data, err := io.ReadAll(r.Body)
+		if err != nil {
+			return
+		}
+		time.Sleep(150 * time.Millisecond)
+		w.Write(data)
+	}))
+	defer backend.Close()
+	q := newQueue(backend.URL)
+	q.bodyTimeout = 45 * time.Millisecond
+	s := httptest.NewUnstartedServer(q)
+	configure(s.Config)
+	s.Start()
+	defer s.Close()
+	c := client(t)
+	if got := call(c, s.URL, "/_research/slot"); got != "204:" {
+		t.Fatal(got)
+	}
+	req, _ := http.NewRequest("POST", s.URL+"/api/chat", strings.NewReader("input"))
+	req.Header.Set("X-Research-Reserved", "1")
+	r, err := c.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer r.Body.Close()
+	data, err := io.ReadAll(r.Body)
+	if err != nil || r.StatusCode != 200 || string(data) != "input" {
+		t.Fatalf("lost generation %s %v", data, err)
 	}
 }

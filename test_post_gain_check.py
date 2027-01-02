@@ -210,3 +210,26 @@ class Revalidation(TestCase):
                 self.assertNotIn("discard", log.path.read_text())
                 with self.assertRaisesRegex(ValueError, "generation budget"):
                     p.charge(lambda _: row, req, {})
+
+    def test_changed_tag_while_queued_cannot_submit(self):
+        model = p.f.b
+        present = dict(version=model.VERSION)
+        before = dict(models=[dict(name=model.MODEL, digest=model.DIGEST)])
+        changed = dict(models=[dict(name=model.MODEL, digest="other")])
+        slot = MagicMock()
+        slot.timing = clock()
+        log = c.QueuedRecorder(self.path, True)
+        with (
+            patch.object(
+                model.h, "api", side_effect=[present, before, present, changed]
+            ),
+            patch.object(c.client, "reserve") as reserve,
+            patch.object(brief_exchange, "resident", return_value=None),
+        ):
+            reserve.return_value.__enter__.return_value = slot
+            with self.assertRaisesRegex(ValueError, "unexpected local model"):
+                log(p.ridge.request("dev", 0, 1, [], []))
+            reserve.return_value.__exit__.assert_called_once()
+            slot.call.assert_not_called()
+            self.assertFalse(log.marker.exists())
+            self.assertFalse(self.path.exists())
