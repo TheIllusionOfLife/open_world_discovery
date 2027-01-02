@@ -174,3 +174,39 @@ class Revalidation(TestCase):
         self.assertEqual(json.loads(output.getvalue()), {"both": True})
         with self.assertRaisesRegex(ValueError, "replay mismatch"):
             c.verify_result(p.LOG, {"drift": True})
+
+    def test_failed_delivery_still_charges_tokens_and_checks_the_cap(self):
+        from test_research_queue import response
+
+        req = p.ridge.request("dev", 0, 1, [], [])
+        for status, framed, done in (
+            (500, True, True),
+            (200, False, True),
+            (200, True, False),
+        ):
+            data = json.dumps(
+                dict(
+                    done=done,
+                    prompt_eval_count=400,
+                    eval_count=4097,
+                    message=dict(content="discard"),
+                )
+            ).encode()
+            result = response(status, data, wait="0")
+            result.framed = framed
+            log = c.QueuedRecorder(self.path.with_name(f"{status}-{framed}"), True)
+            with (
+                patch.object(c.client, "HTTPConnection") as conn,
+                patch.object(brief_exchange, "resident", return_value=8192),
+            ):
+                conn.return_value.getresponse.side_effect = [response(wait="0"), result]
+                log.send(req, port=11434)
+                row = log(req)
+                self.assertNotEqual(row["reason"], "stop")
+                self.assertEqual(
+                    (row["raw"], row.get("inputs"), row.get("tokens")), ("", 400, 4097)
+                )
+                self.assertEqual(conn.return_value.request.call_count, 2)
+                self.assertNotIn("discard", log.path.read_text())
+                with self.assertRaisesRegex(ValueError, "generation budget"):
+                    p.charge(lambda _: row, req, {})

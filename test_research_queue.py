@@ -12,6 +12,7 @@ def response(status=204, raw=b"", wait="250000000"):
     r = MagicMock(status=status)
     r.getheader.return_value = wait
     r.read.return_value = raw
+    r.read1.side_effect = [raw, b""]
     r.length = 0
     r.framed = True
     return r
@@ -75,3 +76,37 @@ class QueueTest(unittest.TestCase):
                     self.assertGreaterEqual(slot.timing["service_ns"], 0)
                 self.assertEqual(conn.request.call_count, 2)
                 conn.close.assert_called_once()
+
+    def test_combined_admission_deadline_prevents_inference(self):
+        import time
+
+        # Neither the send nor the headers alone exhaust the limit.
+        with patch.object(client, "HTTPConnection") as connection:
+            conn = connection.return_value
+            conn.request.side_effect = lambda *_: time.sleep(0.075)
+            conn.getresponse.side_effect = lambda: time.sleep(0.075) or response(
+                wait="25000000"
+            )
+            with self.assertRaisesRegex(TimeoutError, "admission"):
+                with client.reserve(wait_limit=0.12):
+                    self.fail("late admission accepted")
+            conn.close.assert_called_once()
+            self.assertEqual(
+                [c.args[1] for c in conn.request.call_args_list], ["/_research/slot"]
+            )
+
+    def test_partial_envelope_keeps_only_recoverable_counts(self):
+        from http.client import IncompleteRead
+
+        data = b'{"error":"discard","eval_count":75,"prompt_eval_count":true,"eval_duration":8}'
+        with patch.object(client, "HTTPConnection") as conn:
+            result = response(200, b"")
+            result.read.side_effect = IncompleteRead(data)
+            result.read1.side_effect = IncompleteRead(data)
+            conn.return_value.getresponse.side_effect = [response(), result]
+            with client.reserve() as slot:
+                with self.assertRaises(HTTPException):
+                    slot.call("generate", {})
+                self.assertEqual(slot.counts, {"eval_count": 75})
+                self.assertEqual(slot.timing["generation_ns"], 8)
+                self.assertIsNone(slot.timing["compute_ns"])
