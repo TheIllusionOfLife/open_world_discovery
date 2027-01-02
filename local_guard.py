@@ -45,7 +45,7 @@ def validate_pr(pr, unit, *, historical):
         conclusion = item.get("conclusion", item.get("state"))
         if (
             status in ("QUEUED", "IN_PROGRESS", "PENDING", "REQUESTED", "WAITING")
-            and conclusion is None
+            and conclusion in (None, "")
         ) or item.get("state") in ("PENDING", "EXPECTED"):
             pending = True
             continue
@@ -143,7 +143,12 @@ def bind(gate):
                 prior["verified"] == sha and hosted(saved, sha, branch, base, workflow),
                 "missing prior hosted verification",
             )
-            migrations[prior["url"], sha] = ci.check(sha)
+            try:
+                migrations[prior["url"], sha] = ci.verify(sha)
+            except FileNotFoundError as exc:
+                raise ValueError(
+                    f"Inspect the historical commit before running git research-ci check {sha}"
+                ) from exc
         else:
             proof = prior.get("local_ci")
             ci.require(
