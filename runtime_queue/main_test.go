@@ -39,6 +39,10 @@ func client(t *testing.T) *http.Client {
 	return c
 }
 func call(c *http.Client, url, path string) string {
+	result, _ := reply(c, url, path)
+	return result
+}
+func reply(c *http.Client, url, path string) (string, string) {
 	req, _ := http.NewRequest("POST", url+path, strings.NewReader(""))
 	if path == "/_research/slot" {
 		req.Header.Set("X-Research-Slot", "1")
@@ -48,11 +52,11 @@ func call(c *http.Client, url, path string) string {
 	}
 	r, err := c.Do(req)
 	if err != nil {
-		return err.Error()
+		return err.Error(), ""
 	}
 	defer r.Body.Close()
 	b, _ := io.ReadAll(r.Body)
-	return fmt.Sprintf("%d:%s", r.StatusCode, b)
+	return fmt.Sprintf("%d:%s", r.StatusCode, b), r.Header.Get("X-Research-Wait-Ns")
 }
 func waitCount(t *testing.T, q *queue, count int64) {
 	t.Helper()
@@ -477,7 +481,7 @@ func TestIdleQueueExcludesSlowUpload(t *testing.T) {
 
 func TestUpstreamFraming(t *testing.T) {
 	const data = `{"done":true,"eval_count":53,"message":{"content":"candidate"}}`
-	for _, framing := range []string{"close", "length", "chunked", "ambiguous", "duplicate", "interim"} {
+	for _, framing := range []string{"close", "length", "chunked", "ambiguous", "duplicate", "interim", "ignored"} {
 		t.Run(framing, func(t *testing.T) {
 			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				conn, raw, err := w.(http.Hijacker).Hijack()
@@ -486,6 +490,11 @@ func TestUpstreamFraming(t *testing.T) {
 					return
 				}
 				defer conn.Close()
+				if framing == "ignored" {
+					fmt.Fprint(raw, "HTTP/1.0 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n", data)
+					raw.Flush()
+					return
+				}
 				if framing == "interim" {
 					fmt.Fprint(raw, "HTTP/1.1 100 Continue\r\n\r\n")
 				}
@@ -515,18 +524,27 @@ func TestUpstreamFraming(t *testing.T) {
 			defer s.Close()
 			for _, reserved := range []bool{false, true} {
 				c := client(t)
-				if reserved && call(c, s.URL, "/_research/slot") != "204:" {
-					t.Fatal("no reservation")
+				var grant string
+				if reserved {
+					var status string
+					status, grant = reply(c, s.URL, "/_research/slot")
+					if status != "204:" || grant == "" {
+						t.Fatal("no reservation")
+					}
 				}
 				route := "/api/generate"
 				if reserved {
 					route = "/api/chat"
 				}
 				expected := "200:" + data
-				if framing == "close" || framing == "ambiguous" || framing == "duplicate" {
+				if framing == "close" || framing == "ambiguous" || framing == "duplicate" || framing == "ignored" {
 					expected = "502:" + data
 				}
-				if got := call(c, s.URL, route); got != expected {
+				got, wait := reply(c, s.URL, route)
+				if wait == "" || reserved && wait != grant {
+					t.Errorf("reserved %t: granted %q, final %q", reserved, grant, wait)
+				}
+				if got != expected {
 					t.Fatalf("reserved %t: %s", reserved, got)
 				}
 				c.CloseIdleConnections()
