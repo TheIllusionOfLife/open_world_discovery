@@ -184,3 +184,40 @@ class Offline(unittest.TestCase):
                 (archive / "001.log").write_text("altered")
                 with self.assertRaises(ValueError):
                     local.verify(head, historical=proof)
+
+    def test_pre_queue_manifest_from_pr_469(self):
+        # Reconstruct the exact prior bytes without needing .git inside the export.
+        header = b"""name: Offline checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.11.7"
+      - run: uv python install
+"""
+        raw = Path("ci/steps.yml").read_bytes().removeprefix(b"steps:\n")
+        start = raw.index(b"      - name: Check local Ollama")
+        end = raw.index(b"      - name: Reproduce the original pilot")
+        old = header + raw[:start] + raw[end:]
+        self.assertEqual(
+            sha256(old).hexdigest(),
+            "0538e8268422ca9198a7721f4cc4d7e51aa2ff55bb016ea998bc1b12c0576303",
+        )
+        steps = local.commands(old)
+        self.assertEqual(len(steps), 98)
+        self.assertEqual(
+            steps[3],
+            "uv run python audit.py evidence/v1 | diff - evidence/v1/audit.json",
+        )
+        self.assertIn("assay_*.py", steps[-1])
+        with self.assertRaises(ValueError):
+            local.commands(old + b"\n")

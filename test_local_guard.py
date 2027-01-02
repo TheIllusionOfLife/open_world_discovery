@@ -52,7 +52,9 @@ class LocalGuard(unittest.TestCase):
             save=Mock(),
         )
         self.proof = self.enterContext(
-            patch.object(guard.ci, "verify", return_value={"receipt": "test"})
+            patch.object(
+                guard.ci, "verify", return_value={"receipt": "test", "count": 99}
+            )
         )
         guard.bind(self.gate)
 
@@ -90,7 +92,9 @@ class LocalGuard(unittest.TestCase):
 
     def test_advance_and_audit_keep_local_and_remote_evidence_distinct(self):
         self.unit["published_ci"] = deepcopy(self.proof.return_value)
-        self.pr["body"] = self.sha + " test"
+        self.pr["body"] = (
+            f"original report\n\n## Local CI\n\nPassed all 99 steps on `{self.sha}`. Local receipt SHA-256 `test`."
+        )
         self.assertTrue(self.passed())
         self.unit.update(verified=self.sha, checks=[])
         self.state.update(active=None, records=[self.unit])
@@ -216,3 +220,14 @@ class LocalGuard(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.passed(body="removed receipt")
         self.assertTrue(self.passed(body=body))
+
+    def test_result_and_count_must_match_the_published_block(self):
+        proof = dict(identity=dict(head=self.sha), count=99, receipt="e" * 64)
+        with patch.object(guard.ci, "check", return_value=proof):
+            self.gate.publish()
+        report = self.gh.call_args.args[-1]
+        self.proof.return_value = proof
+        self.assertTrue(self.passed(body=report))
+        for change in ("Passed all 98 steps", "Failed 20 steps"):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.passed(body=report.replace("Passed all 99 steps", change))
