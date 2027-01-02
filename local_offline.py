@@ -1,20 +1,52 @@
-"""Run the reviewed Offline checks commands against an isolated export of HEAD."""
+"""Run the pinned offline suite on a Git commit and retain verifiable local logs."""
 
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
+import fcntl
 from hashlib import sha256
+import json
+import os
 from pathlib import Path
+import shlex
 import subprocess
+import sys
 import tempfile
 import textwrap
 
+GIT = ("git", "--no-replace-objects")
+HERE = Path(__file__).resolve().parent
+RUNNER = sha256(Path(__file__).read_bytes()).hexdigest()
+STEPS = "ci/steps.yml"
+LEGACY = ".github/workflows/ci.yml"
+PINS = {
+    STEPS: "ca6695262d798d47981a2e129e0e02ecfb51fd5d494dcedfbf024824af1d4fbb",
+    # Allow the current main and outstanding PRs during migration.
+    LEGACY: "69e3471668cd49eacb1b2c2dce5171b8a87bd50457c6d87ff765777f607ab3c2",
+}
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def git(*args):
+    return subprocess.check_output([*GIT, *args], text=True).strip()
+
+
+def home():
+    return (
+        Path(git("rev-parse", "--path-format=absolute", "--git-common-dir"))
+        / "research-local-ci"
+    )
+
+
+def commit(ref):
+    return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
+
 
 def commands(raw):
-    # This parser deliberately accepts only the reviewed workflow revision.
-    if (
-        sha256(raw).hexdigest()
-        != "69e3471668cd49eacb1b2c2dce5171b8a87bd50457c6d87ff765777f607ab3c2"
-    ):
-        raise ValueError("Review workflow changes before executing them locally")
+    # Only parse the two reviewed byte sequences. Each step gets its own shell.
+    require(sha256(raw).hexdigest() in PINS.values(), "review the changed suite first")
     steps = []
     for block in raw.decode().split("      - ")[1:]:
         if "run: " not in block:
@@ -22,33 +54,254 @@ def commands(raw):
         command = block.split("run: ", 1)[1].strip()
         if command != "uv python install":
             steps.append(textwrap.dedent(command.removeprefix("|")).strip())
-    if len(steps) != 99:
-        raise ValueError("Unexpected workflow structure")
+    require(len(steps) == 99, "unexpected suite structure")
     return steps
 
 
-def execute(root, command):
-    subprocess.run(["bash", "-eo", "pipefail", "-c", command], cwd=root, check=True)
+def plan(sha):
+    path = git("ls-tree", "--name-only", sha, "--", STEPS, LEGACY)
+    require(path in PINS, "missing or ambiguous CI definition")
+    raw = subprocess.check_output([*GIT, "show", f"{sha}:{path}"])
+    require(sha256(raw).hexdigest() == PINS[path], "unexpected CI definition")
+    if path == STEPS:
+        for name in ("local_offline.py", "local_guard.py"):
+            require(
+                subprocess.check_output([*GIT, "show", f"{sha}:{name}"])
+                == (HERE / name).read_bytes(),
+                "CI implementation changed. Inspect the commit and repeat the local install.",
+            )
+    identity = dict(
+        head=sha,
+        tree=git("rev-parse", sha + "^{tree}"),
+        suite=PINS[path],
+        runner=RUNNER,
+    )
+    return identity, commands(raw)
 
 
-def main():
-    sha = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    with tempfile.TemporaryDirectory() as folder:
-        root = Path(folder)
-        with tempfile.TemporaryFile() as archive:
-            subprocess.run(["git", "archive", sha], stdout=archive, check=True)
-            archive.seek(0)
-            subprocess.run(["tar", "-xf", "-"], stdin=archive, cwd=root, check=True)
-        steps = commands((root / ".github/workflows/ci.yml").read_bytes())
-        print("Offline checks", sha, flush=True)
-        execute(root, "uv --version && uv run python -V")
-        with ThreadPoolExecutor(max_workers=4) as pool:
-            tasks = {pool.submit(execute, root, c): i for i, c in enumerate(steps, 1)}
-            for task in as_completed(tasks):
-                task.result()
-                print("passed step", tasks[task], flush=True)
-        print(f"PASS {len(steps)}/99 {sha}", flush=True)
+def export(sha, root):
+    """Write the actual tracked blobs, without checkout filters or export-ignore."""
+    root.mkdir()
+    entries = subprocess.check_output([*GIT, "ls-tree", "-rz", "--full-tree", sha])
+    with subprocess.Popen(
+        [*GIT, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+    ) as batch:
+        for entry in entries.rstrip(b"\0").split(b"\0"):
+            meta, name = entry.split(b"\t", 1)
+            mode, kind, oid = meta.split()
+            rel = Path(os.fsdecode(name))
+            require(
+                kind == b"blob"
+                and mode in (b"100644", b"100755")
+                and not rel.is_absolute()
+                and ".." not in rel.parts
+                and ".git" not in rel.parts,
+                f"unsupported Git entry: {rel}",
+            )
+            batch.stdin.write(oid + b"\n")
+            batch.stdin.flush()
+            obj, typ, size = batch.stdout.readline().split()
+            require(obj == oid and typ == kind, "wrong Git object")
+            data = batch.stdout.read(int(size))
+            require(
+                len(data) == int(size) and batch.stdout.read(1) == b"\n",
+                "incomplete Git object",
+            )
+            target = root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as output:
+                output.write(data)
+            if mode == b"100755":
+                target.chmod(0o755)
+    require(batch.returncode == 0, "Git export failed")
+
+
+def execute(root, command, output=None):
+    env = {
+        key: os.environ[key]
+        for key in ("HOME", "PATH", "LANG", "TMPDIR", "USER")
+        if key in os.environ
+    }
+    env.update(UV_OFFLINE="1", GOPROXY="off", GOTOOLCHAIN="local", GOFLAGS="-count=1")
+    subprocess.run(
+        ["bash", "-eo", "pipefail", "-c", command],
+        cwd=root,
+        check=True,
+        env=env,
+        stdin=subprocess.DEVNULL,
+        stdout=output,
+        stderr=subprocess.STDOUT,
+    )
+
+
+def task(folder, index, command):
+    log = (folder / f"{index:03}.log").read_bytes()
+    require(log, f"empty log for task {index}")
+    return dict(command=command, exit=0, sha256=sha256(log).hexdigest())
+
+
+def run_suite(root, folder, identity, steps):
+    def run(pair):
+        index, command = pair
+        path = folder / f"{index:03}.log"
+        with path.open("xb") as output:
+            output.write((command + "\n").encode())
+            output.flush()
+            execute(root, command, output)
+        return task(folder, index, command)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        tasks = list(pool.map(run, enumerate(steps, 1)))
+    receipt = dict(source="local", identity=identity, tasks=tasks)
+    (folder / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+
+
+def validate(folder, identity, steps):
+    raw = (folder / "receipt.json").read_bytes()
+    expected = [task(folder, i, cmd) for i, cmd in enumerate(steps, 1)]
+    require(
+        expected
+        and json.loads(raw) == dict(source="local", identity=identity, tasks=expected),
+        "local evidence mismatch",
+    )
+    return dict(identity=identity, count=len(steps), receipt=sha256(raw).hexdigest())
+
+
+def location(sha):
+    return home() / "receipts" / sha / RUNNER
+
+
+def verify(sha):
+    identity, steps = plan(sha)
+    return validate(location(sha), identity, steps)
+
+
+def collect(sha):
+    identity, steps = plan(sha)
+    dest = location(sha)
+    dest.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    folder = Path(tempfile.mkdtemp(prefix="attempt-", dir=dest.parent))
+    print(f"Checking {sha} in isolation. Logs: {folder}", file=sys.stderr)
+    with tempfile.TemporaryDirectory() as directory:
+        root = Path(directory) / "source"
+        export(sha, root)
+        execute(
+            root,
+            "uv --version && uv run python -V && uvx ruff@0.14.2 --version && go version",
+        )
+        run_suite(root, folder, identity, steps)
+        validate(folder, identity, steps)
+    folder.rename(dest)
+
+
+def check(sha):
+    if not location(sha).exists():
+        home().mkdir(mode=0o700, parents=True, exist_ok=True)
+        with (home() / "lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            if not location(sha).exists():
+                cmd = [
+                    sys.executable,
+                    "-I",
+                    str(Path(__file__).resolve()),
+                    "_collect",
+                    sha,
+                ]
+                storage = Path.home() / ".local/bin/agent-storage"
+                if storage.is_file():
+                    cmd = [str(storage), "run", "2", "--", *cmd]
+                subprocess.run(cmd, check=True, stdout=sys.stderr)
+    result = verify(sha)
+    print(f"Local CI passed {result['count']} steps for {sha}", file=sys.stderr)
+    return result
+
+
+def push(lines):
+    for line in lines:
+        _, sha, ref, _ = line.split()
+        if ref.startswith("refs/heads/") and sha.strip("0"):
+            check(sha)
+
+
+def install():
+    """Use the common Git directory so branch changes never replace installed tools."""
+    sha = commit("HEAD")
+    plan(sha)
+    scripts = ("local_offline.py", "local_guard.py")
+    contents = {
+        name: subprocess.check_output([*GIT, "show", f"{sha}:{name}"])
+        for name in scripts
+    }
+    folder = home() / "bin" / sha
+    folder.mkdir(mode=0o700, parents=True, exist_ok=True)
+    for name, data in contents.items():
+        path = folder / name
+        if not path.exists():
+            with path.open("xb") as f:
+                f.write(data)
+        require(path.read_bytes() == data, "installed program mismatch")
+    cli, guard = (
+        shlex.join([sys.executable, "-I", str(folder / name)]) for name in scripts
+    )
+    config = {
+        "alias.research-ci": "!" + cli,
+        "alias.research-guard": "!" + guard,
+        "hook.owd-ci-push.command": cli + " push",
+        "hook.owd-ci-push.event": "pre-push",
+        "hook.owd-ci-main.command": cli + " merged",
+        "hook.owd-ci-main.event": "post-merge",
+    }
+    for key, value in config.items():
+        old = git("config", "--local", "--default", "", "--get", key)
+        require(
+            not old or old == value or str(home() / "bin") in old,
+            f"existing Git setting: {key}",
+        )
+    for key, value in config.items():
+        git("config", "--local", key, value)
+    for hook, name in (("pre-push", "owd-ci-push"), ("post-merge", "owd-ci-main")):
+        require(
+            name in git("hook", "list", hook), "Git with configurable hooks required"
+        )
+    print("Installed repository-local CI and Research Guard aliases")
+
+
+def prepare():
+    original = git("rev-parse", "--absolute-git-dir")
+    os.chdir(git("rev-parse", "--show-toplevel"))
+    for key in git("rev-parse", "--local-env-vars").splitlines():
+        os.environ.pop(key, None)
+    os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
+    require(git("rev-parse", "--absolute-git-dir") == original, "worktree changed")
+
+
+def main(args):
+    prepare()
+    action, *refs = args or ["check"]
+    if action == "install":
+        return install()
+    if action == "push":
+        return push(sys.stdin)
+    if action == "merged":
+        if git("branch", "--show-current") == "main":
+            check(commit("HEAD"))
+        return
+    require(
+        len(refs) <= 1 and action in ("status", "check", "verify", "_collect"),
+        "expected install, status, check or verify and an optional revision",
+    )
+    sha = commit(refs[0] if refs else "HEAD")
+    if action == "_collect":
+        return collect(sha)
+    if action == "status" and not location(sha).exists():
+        print(f"No local receipt for {sha}")
+        return
+    proof = check(sha) if action == "check" else verify(sha)
+    print(json.dumps(proof | {"directory": str(location(sha))}, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main(sys.argv[1:])
+    except (ValueError, OSError, subprocess.SubprocessError, KeyError) as exc:
+        sys.exit(f"Local CI failed: {exc}")
