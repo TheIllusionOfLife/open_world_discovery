@@ -64,18 +64,30 @@ class LocalGuard(unittest.TestCase):
             dict(self.pr, **kwargs), self.sha, "codex/study", "main", "Offline checks"
         )
 
+    def publish_valid(self):
+        proof = dict(identity=dict(head=self.sha), count=99, receipt="c" * 64)
+        with patch.object(guard.ci, "check", return_value=proof):
+            self.gate.publish()
+        self.pr["body"] = self.gh.call_args.args[-1]
+        self.proof.return_value = proof
+        self.assertTrue(self.passed())
+        self.proof.reset_mock()
+
     def test_prepublish_failure_never_pushes(self):
         with patch.object(guard.ci, "check", side_effect=ValueError("failed")):
             with self.assertRaises(ValueError):
                 self.gate.publish()
 
     def test_no_hosted_check_can_replace_the_local_receipt(self):
+        self.publish_valid()
         self.proof.side_effect = ValueError("missing")
         green = dict(workflowName="Offline checks", name="verify", conclusion="SUCCESS")
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError, "^missing$"):
             self.passed(statusCheckRollup=[green])
+        self.proof.assert_called_once_with(self.sha)
 
     def test_closed_fork_moved_base_and_other_failures_block(self):
+        self.publish_valid()
         for change in (
             dict(isDraft=False),
             dict(state="MERGED", isDraft=False),
@@ -90,6 +102,28 @@ class LocalGuard(unittest.TestCase):
         ):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.passed(**change)
+        self.proof.assert_not_called()
+
+    def test_only_pending_checks_trigger_the_supervisors_polling_signal(self):
+        self.publish_valid()
+        green = dict(status="COMPLETED", conclusion="SUCCESS")
+        for pending in (
+            dict(status="QUEUED"),
+            dict(status="IN_PROGRESS", conclusion=None),
+            dict(state="PENDING"),
+            dict(state="EXPECTED"),
+        ):
+            with self.subTest(pending=pending):
+                with self.assertRaisesRegex(ValueError, "CI missing"):
+                    self.passed(statusCheckRollup=[green, pending])
+                self.assertTrue(self.passed(statusCheckRollup=[green, green]))
+        for failed in (
+            dict(state="FAILURE"),
+            dict(status="COMPLETED", conclusion="CANCELLED"),
+        ):
+            with self.subTest(failed=failed), self.assertRaises(ValueError) as failure:
+                self.passed(statusCheckRollup=[dict(status="QUEUED"), failed])
+            self.assertNotIn("CI missing", str(failure.exception))
 
     def test_advance_and_audit_keep_local_and_remote_evidence_distinct(self):
         self.unit["published_ci"] = deepcopy(self.proof.return_value)
