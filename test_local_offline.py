@@ -138,3 +138,13 @@ class Offline(unittest.TestCase):
                 with self.assertRaises(subprocess.CalledProcessError):
                     local.with_storage(["agent-storage"])
                 run.assert_called_once()
+
+    def test_small_suite_reports_space_without_blocking_heavy_writes(self):
+        listing = b"100644 blob abc 120168202\ttracked\0"
+        with patch("local_offline.subprocess.check_output", return_value=listing):
+            self.assertEqual(local.peak_gb("a" * 40), 0)
+
+    def test_larger_trees_reserve_rounded_peak_including_work_files(self):
+        listing = b"100644 blob abc 300000000\ttable\0" * 2
+        with patch("local_offline.subprocess.check_output", return_value=listing):
+            self.assertEqual(local.peak_gb("a" * 40), 3)
