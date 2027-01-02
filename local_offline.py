@@ -20,12 +20,13 @@ STEPS = "ci/steps.yml"
 LEGACY = ".github/workflows/ci.yml"
 PINS = {
     STEPS: "ca6695262d798d47981a2e129e0e02ecfb51fd5d494dcedfbf024824af1d4fbb",
-    # Allow the current main and outstanding PRs during migration.
     LEGACY: "69e3471668cd49eacb1b2c2dce5171b8a87bd50457c6d87ff765777f607ab3c2",
 }
-# All pre-queue suites in the research archive are exact prefixes of #469.
-# Allow the shorter checks only on the existing history through the merge of #471.
+# Only the history through the merge of #471 and the exact pending #472 head
+# may use a GitHub workflow. A descendant must use the local suite.
 PRE_MIGRATION = "54c19d5a69d2eea6ffb255c8477da16a4919ca1a"
+OPEN_AT_CUTOVER = "64682d06c4306e4c297487cdb14fd5a7f5305a4e"
+# All pre-queue suites in the research archive are exact prefixes of #469.
 HISTORIC = {
     "db46656304de7c5a984193d445a6c0491a49fa3b27d6fd28c8f944762e2dd4ea": 92,
     "73c55d279dfc77f6fe8d0ef4e3b8c543b1a8d73be90880dcc69e478836a2cb66": 93,
@@ -81,13 +82,28 @@ def commands(raw):
 def plan(sha):
     path = git("ls-tree", "--name-only", sha, "--", STEPS, LEGACY)
     require(path in PINS, "missing or ambiguous CI definition")
+    files = git("ls-tree", "-rz", "--name-only", sha, "--", ".github/workflows")
+    require(
+        all(
+            name == LEGACY or not name.lower().endswith((".yml", ".yaml"))
+            for name in files.split("\0")
+        ),
+        "unexpected GitHub Actions workflow",
+    )
     raw = subprocess.check_output([*GIT, "show", f"{sha}:{path}"])
     digest = sha256(raw).hexdigest()
-    if path == LEGACY and digest in HISTORIC:
-        git("merge-base", "--is-ancestor", sha, PRE_MIGRATION)
+    if path == LEGACY:
+        require(digest == PINS[LEGACY] or digest in HISTORIC, "unknown legacy suite")
+        require(
+            sha == OPEN_AT_CUTOVER
+            or subprocess.run(
+                [*GIT, "merge-base", "--is-ancestor", sha, PRE_MIGRATION]
+            ).returncode
+            == 0,
+            "new commits must use ci/steps.yml",
+        )
     else:
         require(digest == PINS[path], "unexpected CI definition")
-    if path == STEPS:
         for name in ("local_offline.py", "local_guard.py"):
             require(
                 subprocess.check_output([*GIT, "show", f"{sha}:{name}"])
