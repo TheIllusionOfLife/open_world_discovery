@@ -47,6 +47,13 @@ def validate_pr(pr, unit, *, historical):
         )
 
 
+def report(sha, proof):
+    return (
+        f"## Local CI\n\nPassed all {proof['count']} steps on `{sha}`. "
+        f"Local receipt SHA-256 `{proof['receipt']}`."
+    )
+
+
 def bind(gate):
     """Only override CI selection in this process. Preserve real PR checks in checks."""
     publish, save, hosted = gate.publish, gate.save, gate.passed
@@ -62,10 +69,7 @@ def bind(gate):
             gate.head() == sha == proof["identity"]["head"],
             "commit changed during local CI",
         )
-        summary = (
-            f"\n\n## Local CI\n\nPassed all {proof['count']} steps on `{sha}`. "
-            f"Local receipt SHA-256 `{proof['receipt']}`."
-        )
+        summary = "\n\n" + report(sha, proof)
         original = gate.cmd
 
         def with_summary(*args):
@@ -104,10 +108,11 @@ def bind(gate):
         validate_pr(pr, unit, historical=prior is not None)
         if prior is None:
             proof = ci.verify(sha)
+            body = pr.get("body", "").replace("\r\n", "\n").rstrip()
             ci.require(
                 unit.get("published_ci") == proof
-                and sha in pr.get("body", "")
-                and proof["receipt"] in pr["body"],
+                and body.splitlines().count("## Local CI") == 1
+                and body.endswith("\n\n" + report(sha, proof)),
                 "local proof or PR report changed. Repeat publish before advancing.",
             )
             pending[sha] = proof

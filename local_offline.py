@@ -23,6 +23,18 @@ PINS = {
     # Allow the current main and outstanding PRs during migration.
     LEGACY: "69e3471668cd49eacb1b2c2dce5171b8a87bd50457c6d87ff765777f607ab3c2",
 }
+# All pre-queue suites in the research archive are exact prefixes of #469.
+# Allow the shorter checks only on the existing history through the merge of #471.
+PRE_MIGRATION = "54c19d5a69d2eea6ffb255c8477da16a4919ca1a"
+HISTORIC = {
+    "db46656304de7c5a984193d445a6c0491a49fa3b27d6fd28c8f944762e2dd4ea": 92,
+    "73c55d279dfc77f6fe8d0ef4e3b8c543b1a8d73be90880dcc69e478836a2cb66": 93,
+    "2f8ba079be1e011bed3d42bf5a3b5fd6c11b381a8c29b4b686c8c95fb15d99d0": 94,
+    "b40bcf6d649cdc8a941928696eab6a1ec0c8205089470932a7893351f61a1024": 95,
+    "d73c0578d7ff69e6fb5fc887037bdaa75c82de70128a543d1ae12252b2c5f18a": 96,
+    "8f35eeaf5eb34c07646c7658075a79ba8fbd9f27fa72f0352b5dcf4a857abe4d": 97,
+    "0538e8268422ca9198a7721f4cc4d7e51aa2ff55bb016ea998bc1b12c0576303": 98,
+}
 
 
 def require(condition, reason):
@@ -57,9 +69,12 @@ def parse_steps(raw):
 
 
 def commands(raw):
-    require(sha256(raw).hexdigest() in PINS.values(), "review the changed suite first")
+    digest = sha256(raw).hexdigest()
+    require(
+        digest in PINS.values() or digest in HISTORIC, "review the changed suite first"
+    )
     steps = parse_steps(raw)
-    require(len(steps) == 99, "unexpected suite structure")
+    require(len(steps) == HISTORIC.get(digest, 99), "unexpected suite structure")
     return steps
 
 
@@ -67,7 +82,11 @@ def plan(sha):
     path = git("ls-tree", "--name-only", sha, "--", STEPS, LEGACY)
     require(path in PINS, "missing or ambiguous CI definition")
     raw = subprocess.check_output([*GIT, "show", f"{sha}:{path}"])
-    require(sha256(raw).hexdigest() == PINS[path], "unexpected CI definition")
+    digest = sha256(raw).hexdigest()
+    if path == LEGACY and digest in HISTORIC:
+        git("merge-base", "--is-ancestor", sha, PRE_MIGRATION)
+    else:
+        require(digest == PINS[path], "unexpected CI definition")
     if path == STEPS:
         for name in ("local_offline.py", "local_guard.py"):
             require(
@@ -78,7 +97,7 @@ def plan(sha):
     identity = dict(
         head=sha,
         tree=git("rev-parse", sha + "^{tree}"),
-        suite=PINS[path],
+        suite=digest,
         runner=RUNNER,
     )
     return identity, commands(raw)
