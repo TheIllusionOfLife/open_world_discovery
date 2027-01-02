@@ -111,3 +111,30 @@ class Offline(unittest.TestCase):
                     Path("test.py").write_text("uncommitted")
                     local.export(local.git("rev-parse", "HEAD"), root)
             self.assertEqual((root / "test.py").read_text(), "assert False")
+
+    @patch("local_offline.subprocess.run")
+    def test_only_storage_contention_is_retried(self, run):
+        busy = "Another large job is running. Retry when it finishes.\n"
+        run.side_effect = [
+            subprocess.CompletedProcess([], 75, stderr=busy),
+            subprocess.CompletedProcess([], 0, stderr=""),
+        ]
+        with patch("time.sleep") as wait:
+            local.with_storage(["agent-storage", "run", "2", "--", "test"])
+            self.assertEqual(run.call_count, 2)
+            wait.assert_called_once()
+
+    def test_storage_deferral_and_real_test_failure_are_final(self):
+        for status, error in [
+            (75, "Deferred: low storage"),
+            (1, "test failed"),
+            (
+                75,
+                "Starting with space\nAnother large job is running. Retry when it finishes.",
+            ),
+        ]:
+            result = subprocess.CompletedProcess([], status, stderr=error)
+            with patch("local_offline.subprocess.run", return_value=result) as run:
+                with self.assertRaises(subprocess.CalledProcessError):
+                    local.with_storage(["agent-storage"])
+                run.assert_called_once()
