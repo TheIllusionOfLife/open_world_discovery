@@ -43,7 +43,17 @@ func newQueue(address string) *queue {
 			r.Out.Header.Del("X-Research-Reserved")
 			r.Out.Header.Del("X-Research-Slot")
 		},
-		Transport:     &http.Transport{MaxIdleConnsPerHost: 8, IdleConnTimeout: 30 * time.Second},
+		ModifyResponse: func(r *http.Response) error {
+			// ReverseProxy may newly frame a close-delimited upstream reply.
+			// Mark it invalid first. Pass through the bytes for cost recovery.
+			chunked := len(r.TransferEncoding) == 1 && r.TransferEncoding[0] == "chunked"
+			if r.Request.Method != "HEAD" && (r.StatusCode == 200 || r.StatusCode == 500) && r.ContentLength < 0 && !chunked {
+				r.StatusCode = http.StatusBadGateway
+				r.Status = "502 Bad Gateway"
+			}
+			return nil
+		},
+		Transport:     &http.Transport{DisableCompression: true, MaxIdleConnsPerHost: 8, IdleConnTimeout: 30 * time.Second},
 		FlushInterval: -1,
 	}
 	return &queue{writeTimeout: 30 * time.Second, bodyTimeout: 30 * time.Second, backend: proxy, turn: make(chan struct{}, 1)}
