@@ -45,15 +45,36 @@ def validate_pr(pr, unit):
 
 def bind(gate):
     """Only override CI selection in this process. Preserve real PR checks in checks."""
-    publish, save = gate.publish, gate.save
+    publish, save, hosted = gate.publish, gate.save, gate.passed
     pending = {}
+    migrations = {}
 
     def checked_publish():
         sha = gate.approved(gate.live())["head"]
         # The supervisor's Git subprocess has a shorter timeout than the suite.
-        ci.check(sha)
-        ci.require(gate.head() == sha, "commit changed during local CI")
-        return publish()
+        proof = ci.check(sha)
+        ci.require(
+            gate.head() == sha == proof["identity"]["head"],
+            "commit changed during local CI",
+        )
+        summary = (
+            f"\n\n## Local CI\n\nPassed all {proof['count']} steps on `{sha}`. "
+            f"Local receipt SHA-256 `{proof['receipt']}`."
+        )
+        original = gate.cmd
+
+        def with_summary(*args):
+            if args[:3] in (("gh", "pr", "create"), ("gh", "pr", "edit")):
+                args = list(args)
+                index = args.index("--body") + 1
+                args[index] += summary
+            return original(*args)
+
+        gate.cmd = with_summary
+        try:
+            return publish()
+        finally:
+            gate.cmd = original
 
     def remote(url):
         valid_url(url)
@@ -74,18 +95,35 @@ def bind(gate):
             "wrong research revision",
         )
         validate_pr(pr, unit)
-        proof = ci.verify(sha)
-        if prior is not None:
+        if prior is None:
+            pending[sha] = ci.verify(sha)
+        elif "verification_mode" not in prior and "local_ci" not in prior:
+            # A previously advanced hosted unit can acquire additional evidence
+            # at the next normal save. Keep its decision and hosted checks intact.
+            saved = dict(pr, statusCheckRollup=prior["checks"])
+            ci.require(
+                prior["verified"] == sha and hosted(saved, sha, branch, base, workflow),
+                "missing prior hosted verification",
+            )
+            migrations[prior["url"], sha] = ci.check(sha)
+        else:
+            proof = prior.get("local_ci")
             ci.require(
                 prior.get("verification_mode") == "local"
-                and prior.get("local_ci") == proof,
+                and proof
+                and ci.verify(sha, historical=proof) == proof,
                 "archived local evidence changed",
             )
-        else:
-            pending[sha] = proof
         return True
 
     def record(data, event):
+        for row in data["records"]:
+            proof = migrations.pop((row["url"], row["head"]), None)
+            if proof is not None:
+                ci.require(
+                    ci.verify(row["head"]) == proof, "migration evidence changed"
+                )
+                row.update(verification_mode="local", local_ci=proof)
         if event == "advance":
             row = data["records"][-1]
             proof = pending.pop(row["head"])

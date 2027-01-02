@@ -45,9 +45,7 @@ def commit(ref):
     return git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}")
 
 
-def commands(raw):
-    # Only parse the two reviewed byte sequences. Each step gets its own shell.
-    require(sha256(raw).hexdigest() in PINS.values(), "review the changed suite first")
+def parse_steps(raw):
     steps = []
     for block in raw.decode().split("      - ")[1:]:
         if "run: " not in block:
@@ -55,6 +53,12 @@ def commands(raw):
         command = block.split("run: ", 1)[1].strip()
         if command != "uv python install":
             steps.append(textwrap.dedent(command.removeprefix("|")).strip())
+    return steps
+
+
+def commands(raw):
+    require(sha256(raw).hexdigest() in PINS.values(), "review the changed suite first")
+    steps = parse_steps(raw)
     require(len(steps) == 99, "unexpected suite structure")
     return steps
 
@@ -168,11 +172,35 @@ def validate(folder, identity, steps):
     return dict(identity=identity, count=len(steps), receipt=sha256(raw).hexdigest())
 
 
-def location(sha):
-    return home() / "receipts" / sha / RUNNER
+def location(sha, runner=RUNNER):
+    return home() / "receipts" / sha / runner
 
 
-def verify(sha):
+def verify(sha, *, historical=None):
+    if historical is not None:
+        # Only the prior ledger may select a historical runner. Never run old code
+        # or infer the expected commands from the logs under inspection.
+        identity = historical["identity"]
+        runner = identity["runner"]
+        require(
+            identity["head"] == sha
+            and identity["tree"] == git("rev-parse", sha + "^{tree}")
+            and len(runner) == 64
+            and all(c in "0123456789abcdef" for c in runner),
+            "historical revision or runner mismatch",
+        )
+        path = git("ls-tree", "--name-only", sha, "--", STEPS, LEGACY)
+        require(path in (STEPS, LEGACY), "missing historical suite")
+        raw = subprocess.check_output([*GIT, "show", f"{sha}:{path}"])
+        require(
+            sha256(raw).hexdigest() == identity["suite"], "historical suite changed"
+        )
+        if path == STEPS:
+            source = subprocess.check_output([*GIT, "show", f"{sha}:local_offline.py"])
+            require(sha256(source).hexdigest() == runner, "historical runner changed")
+        proof = validate(location(sha, runner), identity, parse_steps(raw))
+        require(proof == historical, "historical receipt changed")
+        return proof
     identity, steps = plan(sha)
     return validate(location(sha), identity, steps)
 
