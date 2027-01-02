@@ -1,13 +1,25 @@
+from hashlib import sha256
+import json
+import os
 from pathlib import Path
-import unittest
 import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
 import local_offline as local
 
 
 class Offline(unittest.TestCase):
     def test_exact_workflow(self):
-        raw = Path(".github/workflows/ci.yml").read_bytes()
+        self.assertFalse(Path(".github/workflows/ci.yml").exists())
+        raw = Path("ci/steps.yml").read_bytes()
         steps = local.commands(raw)
+        # Ordered shell commands extracted from the last hosted workflow.
+        self.assertEqual(
+            sha256("\0".join(steps).encode()).hexdigest(),
+            "9ef0beffa84180e00a8638d29333499102b825e4cca1acc20967f23d77fb5842",
+        )
         self.assertEqual(len(steps), 99)
         self.assertEqual(steps[0], "uv run python -m unittest -v")
         self.assertEqual(steps[3], "cd runtime_queue\ngo test -race .\ngo vet ./...")
@@ -18,3 +30,84 @@ class Offline(unittest.TestCase):
     def test_broken_pipeline_fails(self):
         with self.assertRaises(subprocess.CalledProcessError):
             local.execute(Path.cwd(), "false | true")
+
+    def test_proof_rechecks_every_command_and_log(self):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            identity = {"head": "a" * 40, "tree": "b" * 40}
+            steps = ["true", "echo example"]
+            local.run_suite(folder, folder, identity, steps)
+            proof = local.validate(folder, identity, steps)
+            self.assertEqual(proof["identity"], identity)
+            self.assertEqual(proof["count"], 2)
+            with self.assertRaises(ValueError):
+                local.validate(folder, dict(identity, head="c" * 40), steps)
+            with self.assertRaises(ValueError):
+                local.validate(folder, identity, list(reversed(steps)))
+            receipt = folder / "receipt.json"
+            original = receipt.read_bytes()
+            for field, value in (("exit", 1), ("command", "echo other")):
+                data = json.loads(original)
+                data["tasks"][0][field] = value
+                receipt.write_text(json.dumps(data))
+                with self.assertRaises(ValueError):
+                    local.validate(folder, identity, steps)
+            receipt.write_bytes(original)
+            next(folder.glob("*.log")).write_bytes(b"tampered")
+            with self.assertRaises(ValueError):
+                local.validate(folder, identity, steps)
+
+    def test_failed_task_cannot_issue_receipt(self):
+        with tempfile.TemporaryDirectory() as path:
+            folder = Path(path)
+            with self.assertRaises(subprocess.CalledProcessError):
+                local.run_suite(folder, folder, {}, ["true", "false | true"])
+            self.assertFalse((folder / "receipt.json").exists())
+
+    def test_git_hook_environment_cannot_select_the_source_checkout(self):
+        with patch.dict(os.environ, GIT_DIR="/unrelated", UV_OFFLINE="0"):
+            local.execute(
+                Path.cwd(),
+                'test -z "${GIT_DIR+x}" && test "$UV_OFFLINE" = 1 && test "$GOPROXY" = off',
+            )
+
+    def test_checks_outgoing_commits_not_current_checkout(self):
+        zero, a, b = "0" * 40, "a" * 40, "b" * 40
+        with patch.object(local, "check") as check:
+            local.push(
+                [
+                    f"HEAD {a} refs/heads/one {zero}",
+                    f"refs/heads/two {b} refs/heads/two {a}",
+                    f"(delete) {zero} refs/heads/old {b}",
+                    f"refs/tags/v1 {a} refs/tags/v1 {zero}",
+                ]
+            )
+            self.assertEqual([c.args[0] for c in check.call_args_list], [a, b])
+
+    def test_export_includes_files_excluded_from_git_archive(self):
+        with tempfile.TemporaryDirectory() as path:
+            repo = Path(path) / "repo"
+            repo.mkdir()
+            root = Path(path) / "export"
+            with patch.dict(
+                os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull
+            ):
+                from contextlib import chdir
+
+                with chdir(repo):
+                    local.git("init", "-q")
+                    Path(".gitattributes").write_text("test.py export-ignore\n")
+                    Path("test.py").write_text("assert False")
+                    local.git("add", ".")
+                    local.git(
+                        "-c",
+                        "user.name=Test",
+                        "-c",
+                        "user.email=test@example.org",
+                        "commit",
+                        "-qm",
+                        "Initial",
+                    )
+                    Path("test.py").write_text("uncommitted")
+                    local.export(local.git("rev-parse", "HEAD"), root)
+            self.assertEqual((root / "test.py").read_text(), "assert False")
