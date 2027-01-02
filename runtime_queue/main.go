@@ -11,6 +11,7 @@ import (
 	"net/http/httputil"
 	"net/url"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -98,21 +99,15 @@ func (q *queue) enter(w http.ResponseWriter, r *http.Request) bool {
 	}
 }
 
-// Arm the read deadline only when the body is being consumed. Clearing it
-// at EOF keeps net/http's disconnect watcher alive during long generations.
+// Arm before dispatch, even if the upstream is down and Go drains the
+// original body without calling Read. At EOF remove the upload deadline
+// so it cannot cancel a long generation.
 type upload struct {
 	io.ReadCloser
 	controller *http.ResponseController
-	timeout    time.Duration
 }
 
 func (u *upload) Read(p []byte) (int, error) {
-	if u.timeout > 0 {
-		if err := u.controller.SetReadDeadline(time.Now().Add(u.timeout)); err != nil {
-			return 0, err
-		}
-		u.timeout = 0
-	}
 	n, err := u.ReadCloser.Read(p)
 	if err == io.EOF {
 		if clearErr := u.controller.SetReadDeadline(time.Time{}); clearErr != nil {
@@ -123,10 +118,14 @@ func (u *upload) Read(p []byte) (int, error) {
 }
 
 func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
-	t := time.Now()
 	c := r.Context().Value(key{}).(*connection)
 	if r.Body != nil && r.Body != http.NoBody {
-		r.Body = &upload{ReadCloser: r.Body, controller: http.NewResponseController(w), timeout: q.bodyTimeout}
+		controller := http.NewResponseController(w)
+		if err := controller.SetReadDeadline(time.Now().Add(q.bodyTimeout)); err != nil {
+			reject(w, "unable to limit upload", 500)
+			return
+		}
+		r.Body = &upload{ReadCloser: r.Body, controller: controller}
 	}
 	switch r.URL.Path {
 	case "/_research/status":
@@ -142,6 +141,7 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			reject(w, "expected a fresh local keepalive reservation", 400)
 			return
 		}
+		t := time.Now()
 		if !q.enter(w, r) {
 			return
 		}
@@ -178,7 +178,13 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			}
 			defer body.Close()
 			r.Body = io.NopCloser(body)
+			// We already acknowledged this upload. Do not forward a second
+			// 100 Continue from Ollama once we have admitted the request.
+			if strings.EqualFold(r.Header.Get("Expect"), "100-continue") {
+				r.Header.Del("Expect")
+			}
 		}
+		t := time.Now()
 		if !q.enter(w, r) {
 			return
 		}
