@@ -53,7 +53,8 @@ func newQueue(address string) *queue {
 // timeout closes the connection and gives the slot back to the next client.
 func configure(s *http.Server) {
 	var slots sync.Map
-	s.IdleTimeout = 10 * time.Second
+	// Allow two separate 30-second pin checks and time for the durable marker.
+	s.IdleTimeout = 75 * time.Second
 	s.ReadHeaderTimeout = 10 * time.Second
 	s.ConnContext = func(ctx context.Context, c net.Conn) context.Context {
 		state := new(connection)
@@ -71,10 +72,18 @@ func configure(s *http.Server) {
 	}
 }
 
+// A rejected request may not have reached upload.Read. Prevent net/http
+// from waiting for an unfinished body while this connection owns the slot.
+func reject(w http.ResponseWriter, message string, code int) {
+	w.Header().Set("Connection", "close")
+	_ = http.NewResponseController(w).SetReadDeadline(time.Now())
+	http.Error(w, message, code)
+}
+
 func (q *queue) enter(w http.ResponseWriter, r *http.Request) bool {
 	defer q.waiting.Add(-1)
 	if q.waiting.Add(1) > 96 {
-		http.Error(w, "inference queue full", 503)
+		reject(w, "inference queue full", 503)
 		return false
 	}
 	select {
@@ -121,12 +130,16 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	}
 	switch r.URL.Path {
 	case "/_research/status":
+		if r.Method != "GET" || r.ContentLength != 0 {
+			reject(w, "expected a status GET", 400)
+			return
+		}
 		w.Header().Set("Content-Type", "application/json")
 		_ = json.NewEncoder(w).Encode(map[string]any{"version": 1, "active": len(q.turn), "waiting": q.waiting.Load()})
 		return
 	case "/_research/slot":
 		if r.Method != "POST" || r.ContentLength != 0 || r.Close || c.owner != nil || r.Header.Get("Origin") != "" || r.Header.Get("X-Research-Slot") != "1" {
-			http.Error(w, "expected a fresh local keepalive reservation", 400)
+			reject(w, "expected a fresh local keepalive reservation", 400)
 			return
 		}
 		if !q.enter(w, r) {
@@ -145,14 +158,14 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	var waited time.Duration
 	if c.owner != nil {
 		if c.used || r.Header.Get("X-Research-Reserved") != "1" {
-			http.Error(w, "one inference per reservation", 409)
+			reject(w, "one inference per reservation", 409)
 			return
 		}
 		c.used = true
 		waited = c.wait
 	} else {
 		if r.Header.Get("X-Research-Reserved") != "" {
-			http.Error(w, "lost reservation", 409)
+			reject(w, "lost reservation", 409)
 			return
 		}
 		// For ordinary JSON clients consume the small request before queueing,
@@ -161,7 +174,7 @@ func (q *queue) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			raw, err := io.ReadAll(r.Body)
 			r.Body.Close()
 			if err != nil {
-				http.Error(w, "incomplete request", 400)
+				reject(w, "incomplete request", 400)
 				return
 			}
 			r.Body = io.NopCloser(bytes.NewReader(raw))
