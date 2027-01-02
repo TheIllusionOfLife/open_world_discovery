@@ -148,3 +148,39 @@ class Offline(unittest.TestCase):
         listing = b"100644 blob abc 300000000\ttable\0" * 2
         with patch("local_offline.subprocess.check_output", return_value=listing):
             self.assertEqual(local.peak_gb("a" * 40), 3)
+
+    def test_audit_verifies_original_runner_after_upgrade(self):
+        with tempfile.TemporaryDirectory() as path:
+            head = "a" * 40
+            base = Path(path)
+            old = sha256(b"first implementation").hexdigest()
+            manifest = b"steps:\n      - run: true\n"
+            identity = dict(
+                head=head, tree="b" * 40, suite=sha256(manifest).hexdigest(), runner=old
+            )
+            archive = base / "receipts" / head / old
+            archive.mkdir(parents=True)
+            local.run_suite(archive, archive, identity, ["true"])
+            proof = local.validate(archive, identity, ["true"])
+            with (
+                patch.object(local, "home", return_value=base),
+                patch.object(
+                    local,
+                    "git",
+                    side_effect=lambda cmd, *_: local.STEPS
+                    if cmd == "ls-tree"
+                    else identity["tree"],
+                ),
+                patch(
+                    "local_offline.subprocess.check_output",
+                    side_effect=lambda argv: manifest
+                    if argv[-1].endswith(local.STEPS)
+                    else b"first implementation",
+                ),
+            ):
+                with self.assertRaises(ValueError):
+                    local.verify(head)
+                self.assertEqual(local.verify(head, historical=proof), proof)
+                (archive / "001.log").write_text("altered")
+                with self.assertRaises(ValueError):
+                    local.verify(head, historical=proof)

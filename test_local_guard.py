@@ -30,10 +30,25 @@ class LocalGuard(unittest.TestCase):
             base_sha=self.pr["baseRefOid"],
         )
         self.state = dict(active=self.unit, records=[])
+        self.gh = Mock(return_value=self.unit["url"])
+        self.operation = "create"
+
+        def publish():
+            return self.gate.cmd(
+                "gh", "pr", self.operation, "--body", "original report"
+            )
+
         self.gate = SimpleNamespace(
+            cmd=self.gh,
+            passed=lambda pr, *_: any(
+                c.get("workflowName") == "Offline checks"
+                and c.get("conclusion") == "SUCCESS"
+                for c in pr["statusCheckRollup"]
+            ),
+            head=lambda: self.sha,
             live=lambda: self.state,
             approved=lambda s: s["active"],
-            publish=Mock(),
+            publish=publish,
             save=Mock(),
         )
         self.proof = self.enterContext(
@@ -98,3 +113,45 @@ class LocalGuard(unittest.TestCase):
         self.assertNotIn("local_ci", self.unit)
         self.assertNotIn("verified", self.unit)
         self.assertIn("local_ci", original)
+
+    def test_create_and_edit_publish_fresh_local_proof(self):
+        for operation, receipt in (("create", "c" * 64), ("edit", "d" * 64)):
+            self.operation = operation
+            proof = dict(identity=dict(head=self.sha), count=99, receipt=receipt)
+            with patch.object(guard.ci, "check", return_value=proof):
+                self.assertEqual(self.gate.publish(), self.unit["url"])
+            args = self.gh.call_args.args
+            self.assertEqual(args[:3], ("gh", "pr", operation))
+            body = args[args.index("--body") + 1]
+            for expected in ("original report", "Local CI", self.sha, receipt, "99"):
+                self.assertIn(expected, body)
+            self.assertIs(self.gate.cmd, self.gh)
+
+    def test_preserve_pre_migration_checks_through_intake_and_audit(self):
+        hosted = [
+            dict(
+                workflowName="Offline checks",
+                name="verify",
+                status="COMPLETED",
+                conclusion="SUCCESS",
+            )
+        ]
+        self.unit.update(verified=self.sha, checks=deepcopy(hosted))
+        self.state.update(active=None, records=[self.unit])
+        with patch.object(
+            guard.ci, "check", return_value=self.proof.return_value
+        ) as check:
+            self.assertTrue(self.passed(statusCheckRollup=hosted))
+            self.gate.save(self.state, "intake")
+            self.assertTrue(self.passed(statusCheckRollup=hosted))
+            self.gate.save(self.state, "checkpoint")
+            check.assert_called_once_with(self.sha)
+        self.assertEqual(self.unit["checks"], hosted)
+        self.assertEqual(self.unit["local_ci"], self.proof.return_value)
+        self.proof.assert_called_with(self.sha, historical=self.unit["local_ci"])
+
+    def test_a_missing_previous_result_cannot_be_migrated(self):
+        self.unit.update(verified=self.sha, checks=[])
+        self.state.update(active=None, records=[self.unit])
+        with self.assertRaises(ValueError):
+            self.passed()
