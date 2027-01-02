@@ -477,7 +477,7 @@ func TestIdleQueueExcludesSlowUpload(t *testing.T) {
 
 func TestUpstreamFraming(t *testing.T) {
 	const data = `{"done":true,"eval_count":53,"message":{"content":"candidate"}}`
-	for _, framing := range []string{"close", "length", "chunked"} {
+	for _, framing := range []string{"close", "length", "chunked", "ambiguous", "duplicate", "interim"} {
 		t.Run(framing, func(t *testing.T) {
 			upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				conn, raw, err := w.(http.Hijacker).Hijack()
@@ -486,11 +486,22 @@ func TestUpstreamFraming(t *testing.T) {
 					return
 				}
 				defer conn.Close()
+				if framing == "interim" {
+					fmt.Fprint(raw, "HTTP/1.1 100 Continue\r\n\r\n")
+				}
 				fmt.Fprint(raw, "HTTP/1.1 200 OK\r\nConnection: close\r\nContent-Type: application/json\r\n")
 				switch framing {
 				case "close":
 					fmt.Fprint(raw, "\r\n", data)
-				case "length":
+				case "duplicate", "ambiguous":
+					fmt.Fprintf(raw, "Content-Length: %d\r\n", len(data))
+					raw.Flush()
+					if framing == "duplicate" {
+						fmt.Fprintf(raw, "Content-Length: %d\r\n\r\n%s", len(data), data)
+					} else {
+						fmt.Fprintf(raw, "Transfer-Encoding: chunked\r\n\r\n%x\r\n%s\r\n0\r\n\r\n", len(data), data)
+					}
+				case "length", "interim":
 					fmt.Fprintf(raw, "Content-Length: %d\r\n\r\n%s", len(data), data)
 				case "chunked":
 					fmt.Fprintf(raw, "Transfer-Encoding: chunked\r\n\r\n%x\r\n%s\r\n0\r\n\r\n", len(data), data)
@@ -512,7 +523,7 @@ func TestUpstreamFraming(t *testing.T) {
 					route = "/api/chat"
 				}
 				expected := "200:" + data
-				if framing == "close" {
+				if framing == "close" || framing == "ambiguous" || framing == "duplicate" {
 					expected = "502:" + data
 				}
 				if got := call(c, s.URL, route); got != expected {

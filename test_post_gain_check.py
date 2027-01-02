@@ -235,3 +235,50 @@ class Revalidation(TestCase):
             slot.call.assert_not_called()
             self.assertFalse(log.marker.exists())
             self.assertFalse(self.path.exists())
+
+    def test_completed_commands_cannot_open_a_fresh_budget(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        import sys
+        import runpy
+
+        # Block the network for the entire test, including the Python entry points.
+        self.enterContext(
+            patch(
+                "socket.socket.connect", side_effect=AssertionError("network disabled")
+            )
+        )
+        self.enterContext(
+            patch.object(
+                p.f.b.h, "api", side_effect=AssertionError("inference preflight")
+            )
+        )
+        self.enterContext(
+            patch.object(
+                p.f.Recorder, "send", side_effect=AssertionError("extra submission")
+            )
+        )
+        self.enterContext(
+            patch.object(
+                c.client, "reserve", side_effect=AssertionError("extra reservation")
+            )
+        )
+        for script in ("post_gain_resistance.py", "post_gain_check.py"):
+            args = [script, "--live"]
+            if script == "post_gain_resistance.py":
+                args += ["--log", str(self.path)]
+            with (
+                self.subTest(script=script),
+                patch.object(sys, "argv", args),
+                redirect_stderr(StringIO()),
+                self.assertRaises(SystemExit),
+            ):
+                runpy.run_path(script, run_name="__main__")
+            self.assertFalse(self.path.exists())
+        for module in (p, c):
+            with (
+                self.subTest(module=module.__name__),
+                self.assertRaisesRegex(RuntimeError, "closed"),
+                patch.object(module, "LOG", self.path),
+            ):
+                module.replay(self.path, live=True)
