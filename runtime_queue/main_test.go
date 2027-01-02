@@ -242,3 +242,72 @@ func TestFinishedUploadMayGenerateLongerThanDeadline(t *testing.T) {
 		t.Fatalf("lost generation %s %v", data, err)
 	}
 }
+
+func TestDelayedPinChecksDoNotReleaseReservedSlot(t *testing.T) {
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path == "/api/tags" {
+			time.Sleep(11 * time.Second)
+		}
+		fmt.Fprint(w, r.URL.Path)
+	}))
+	defer backend.Close()
+	q := newQueue(backend.URL)
+	s := httptest.NewUnstartedServer(q)
+	configure(s.Config)
+	s.Start()
+	defer s.Close()
+	a, b, m := client(t), client(t), client(t)
+	// Keep the client's pooled socket for the entire metadata exchange.
+	a.Transport.(*http.Transport).IdleConnTimeout = 90 * time.Second
+	b.Timeout, m.Timeout = 22*time.Second, 20*time.Second
+	if got := call(a, s.URL, "/_research/slot"); got != "204:" {
+		t.Fatal(got)
+	}
+	result := make(chan string, 1)
+	go func() { result <- call(b, s.URL, "/api/generate") }()
+	waitCount(t, q, 1)
+	r, err := m.Get(s.URL + "/api/tags")
+	if err != nil {
+		t.Fatal(err)
+	}
+	io.Copy(io.Discard, r.Body)
+	r.Body.Close()
+	if got := call(a, s.URL, "/api/chat"); got != "200:/api/chat" {
+		t.Fatal(got)
+	}
+	if q.waiting.Load() != 1 {
+		t.Fatal("released during preflight")
+	}
+	a.CloseIdleConnections()
+	if got := <-result; got != "200:/api/generate" {
+		t.Fatal(got)
+	}
+	if s.Config.IdleTimeout <= 60*time.Second {
+		t.Fatal("two bounded pin checks need 60 seconds")
+	}
+}
+
+func TestInvalidReservedUploadDoesNotHoldSlot(t *testing.T) {
+	url, q := setupWithTimeout(t, 150*time.Millisecond)
+	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(url, "http://"), time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	conn.SetDeadline(time.Now().Add(3 * time.Second))
+	fmt.Fprint(conn, "POST /_research/slot HTTP/1.1\r\nHost: localhost\r\nX-Research-Slot: 1\r\nContent-Length: 0\r\n\r\n")
+	r, err := http.ReadResponse(bufio.NewReader(conn), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Body.Close()
+	if r.StatusCode != 204 || len(q.turn) != 1 {
+		t.Fatal("no reservation")
+	}
+	fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 20\r\n\r\npartial")
+	next := client(t)
+	next.Timeout = time.Second
+	if got := call(next, url, "/_research/slot"); got != "204:" {
+		t.Fatal(got)
+	}
+}
