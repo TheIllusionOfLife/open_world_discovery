@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -194,12 +195,18 @@ func TestUploadDeadline(t *testing.T) {
 			} else {
 				fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n\r\na\r\npartial")
 			}
-			until := time.Now().Add(2 * time.Second)
-			for len(q.turn) != 1 && time.Now().Before(until) {
-				time.Sleep(time.Millisecond)
+			if !reserved {
+				// An incomplete chunked request must time out before entering the queue.
+				conn.SetReadDeadline(time.Now().Add(1500 * time.Millisecond))
+				_, err := io.ReadAll(conn)
+				if err != nil {
+					if e, ok := err.(net.Error); ok && e.Timeout() {
+						t.Fatal("upload never timed out")
+					}
+				}
 			}
-			if len(q.turn) != 1 {
-				t.Fatal("no active upload")
+			if reserved && len(q.turn) != 1 {
+				t.Fatal("missing reservation")
 			}
 			next := client(t)
 			next.Timeout = 2 * time.Second
@@ -222,6 +229,7 @@ func TestFinishedUploadMayGenerateLongerThanDeadline(t *testing.T) {
 	defer backend.Close()
 	q := newQueue(backend.URL)
 	q.bodyTimeout = 45 * time.Millisecond
+	q.writeTimeout = 45 * time.Millisecond
 	s := httptest.NewUnstartedServer(q)
 	configure(s.Config)
 	s.Start()
@@ -309,5 +317,96 @@ func TestInvalidReservedUploadDoesNotHoldSlot(t *testing.T) {
 	next.Timeout = time.Second
 	if got := call(next, url, "/_research/slot"); got != "204:" {
 		t.Fatal(got)
+	}
+}
+
+func TestDisconnectBeforeAdmission(t *testing.T) {
+	var forwarded atomic.Int64
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { forwarded.Add(1) }))
+	defer backend.Close()
+	q := newQueue(backend.URL)
+	s := httptest.NewUnstartedServer(q)
+	configure(s.Config)
+	s.Start()
+	defer s.Close()
+	defer func() {
+		if forwarded.Load() != 0 {
+			t.Error("forwarded a cancelled request")
+		}
+	}()
+	for _, chunked := range []bool{true, false} {
+		owner := client(t)
+		if got := call(owner, s.URL, "/_research/slot"); got != "204:" {
+			t.Fatal(got)
+		}
+		conn, err := net.DialTimeout("tcp", strings.TrimPrefix(s.URL, "http://"), time.Second)
+		if err != nil {
+			t.Fatal(err)
+		}
+		conn.SetDeadline(time.Now().Add(3 * time.Second))
+		if chunked {
+			fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nTransfer-Encoding: chunked\r\n\r\n3\r\nabc\r\n0\r\n\r\n")
+		} else {
+			data := strings.Repeat("x", (1<<20)+1)
+			fmt.Fprintf(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: %d\r\n\r\n%s", len(data), data)
+		}
+		waitCount(t, q, 1)
+		conn.Close()
+		waitCount(t, q, 0)
+		owner.CloseIdleConnections()
+	}
+}
+
+func TestBlockedDownstream(t *testing.T) {
+	started := make(chan bool, 1)
+	backend := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		started <- true
+		payload := make([]byte, 64<<10)
+		for range 2048 {
+			if _, err := w.Write(payload); err != nil {
+				return
+			}
+		}
+	}))
+	defer backend.Close()
+	q := newQueue(backend.URL)
+	q.writeTimeout = 120 * time.Millisecond
+	s := httptest.NewUnstartedServer(q)
+	configure(s.Config)
+	s.Start()
+	defer s.Close()
+	conn, err := net.DialTimeout("tcp", strings.TrimPrefix(s.URL, "http://"), time.Second)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer conn.Close()
+	conn.(*net.TCPConn).SetReadBuffer(4096)
+	fmt.Fprint(conn, "POST /api/chat HTTP/1.1\r\nHost: localhost\r\nContent-Length: 0\r\n\r\n")
+	select {
+	case <-started:
+	case <-time.After(time.Second):
+		t.Fatal("backend idle")
+	}
+	next := client(t)
+	next.Timeout = 2 * time.Second
+	if got := call(next, s.URL, "/_research/slot"); got != "204:" {
+		t.Fatal(got)
+	}
+}
+
+func TestBufferedBodiesPreserveBytes(t *testing.T) {
+	url, _ := setup(t)
+	for _, n := range []int{123, 1 << 20, (1 << 20) + 9} {
+		data := strings.Repeat("a", n)
+		// NopCloser hides the known length and exercises chunked input.
+		r, err := client(t).Post(url+"/api/chat", "application/octet-stream", io.NopCloser(strings.NewReader(data)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := io.ReadAll(r.Body)
+		r.Body.Close()
+		if err != nil || string(got) != "/api/chat"+data {
+			t.Fatalf("payload %d: %v", n, err)
+		}
 	}
 }
