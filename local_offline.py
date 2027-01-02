@@ -195,6 +195,19 @@ def collect(sha):
     folder.rename(dest)
 
 
+def peak_gb(sha):
+    """Reserve large writes only. Include filesystem rounding, scratch and build tools."""
+    listing = subprocess.check_output([*GIT, "ls-tree", "-rlz", "--full-tree", sha])
+    allocated = 0
+    for entry in listing.rstrip(b"\0").split(b"\0"):
+        size = int(entry.split(b"\t", 1)[0].split()[-1])
+        allocated += ((size + 4095) // 4096) * 4096
+    # One direct export, two further copies' worth of scratch, 500 MB for tools.
+    estimate = 3 * allocated + 500_000_000
+    gb = 1_000_000_000
+    return (estimate + gb - 1) // gb if estimate >= gb else 0
+
+
 def with_storage(cmd):
     """Wait only when the storage tool refused to start the child."""
     busy = "Another large job is running. Retry when it finishes."
@@ -227,10 +240,21 @@ def check(sha):
                     sha,
                 ]
                 storage = Path.home() / ".local/bin/agent-storage"
-                if storage.is_file():
-                    with_storage([str(storage), "run", "2", "--", *cmd])
+                reserve = peak_gb(sha) if storage.is_file() else 0
+                if reserve:
+                    with_storage([str(storage), "run", str(reserve), "--", *cmd])
                 else:
-                    subprocess.run(cmd, check=True, stdout=sys.stderr)
+                    if storage.is_file():
+                        subprocess.run(
+                            [storage, "status"], check=True, stdout=sys.stderr
+                        )
+                    try:
+                        subprocess.run(cmd, check=True, stdout=sys.stderr)
+                    finally:
+                        if storage.is_file():
+                            subprocess.run(
+                                [storage, "status"], check=True, stdout=sys.stderr
+                            )
     result = verify(sha)
     print(f"Local CI passed {result['count']} steps for {sha}", file=sys.stderr)
     return result
