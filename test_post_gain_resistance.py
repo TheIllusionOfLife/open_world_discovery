@@ -483,3 +483,30 @@ class PostGain(TestCase):
             [(0, 0), (0, 0), (0, 0), (107, 67), (79, -27), (84, 4), (28, 28), (12, 50)],
         )
         self.assertEqual(overlooked, [(1, "restart", 2, 796)])
+
+    def test_unintended_post_collection_request_kept_outside_both_decisions(self):
+        from hashlib import sha256
+        import post_gain_check as check
+
+        incident = p.LOG.with_name("post_gain_cancelled.json")
+        record = json.loads(incident.read_bytes())
+        first = json.loads(p.LOG.read_bytes().splitlines()[0])
+        self.assertEqual(record["request"], first["request"])
+        self.assertEqual(record["request"]["key"], "dev/0/prefix/1")
+        pending = dict(index=0, request=first["request"])
+        self.assertEqual(
+            record["pending_sha256"],
+            sha256((json.dumps(pending) + "\n").encode()).hexdigest(),
+        )
+        self.assertTrue(record["proxy"]["cancelled"])
+        self.assertFalse(record["counted_in_scoring"])
+        for field in ("inputs", "tokens", "raw", "context"):
+            self.assertIsNone(record[field])
+        value = check.receipt()
+        self.assertEqual(
+            value["post_collection_incident_sha256"],
+            sha256(incident.read_bytes()).hexdigest(),
+        )
+        self.assertEqual(value["physical_calls_including_incident"], 81)
+        self.assertEqual(value["revalidation"]["cost"]["calls"], 70)
+        self.assertEqual(value["original"]["cost"]["calls"], 10)
