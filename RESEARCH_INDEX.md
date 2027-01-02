@@ -1,6 +1,6 @@
 # Open World Discovery · Research index
 
-[現在の研究方針と判定方法（#463）](research/plateau_ja.md) ・ [改善後の停滞試験が開発段階で中断](research/guard/post-gain-resistance/report_ja.md) ・ [一つの短い式で別の予測を試しても改善しないか](research/guard/single-ridge/report_ja.md) ・ [8手の単独探索で改善が止まるか](research/guard/late-plateau/report_ja.md) ・ [部分修正の予算を短い再試行に残す効果](research/guard/revision-retry/report_ja.md) ・ [全体再提案と部分修正の比較](research/guard/revision-scope/report_ja.md) ・ [Museの自由な式探索と停滞](research/guard/formula-stall/report_ja.md)
+[現在の研究方針と判定方法（#463）](research/plateau_ja.md) ・ [改善後、単独で続けても白紙から再開しても停滞が続いたのは4問中1問](research/guard/post-gain-resistance/report_ja.md) ・ [一つの短い式で別の予測を試しても改善しないか](research/guard/single-ridge/report_ja.md) ・ [8手の単独探索で改善が止まるか](research/guard/late-plateau/report_ja.md) ・ [部分修正の予算を短い再試行に残す効果](research/guard/revision-retry/report_ja.md) ・ [全体再提案と部分修正の比較](research/guard/revision-scope/report_ja.md) ・ [Museの自由な式探索と停滞](research/guard/formula-stall/report_ja.md)
 
 [現地で測り比べる効果と3件の総括](research/guard/local-trial/report_ja.md) ・ [複数の教え手を平均した効果](research/guard/peer-mean/report_ja.md) ・ [同じ用途の教え手を探す効果](research/guard/use-match/report_ja.md)
 
