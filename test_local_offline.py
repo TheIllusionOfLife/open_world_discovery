@@ -73,7 +73,10 @@ class Offline(unittest.TestCase):
 
     def test_checks_outgoing_commits_not_current_checkout(self):
         zero, a, b = "0" * 40, "a" * 40, "b" * 40
-        with patch.object(local, "check") as check:
+        with (
+            patch.object(local, "verify") as verify,
+            patch.object(local, "check", side_effect=AssertionError("executed tests")),
+        ):
             local.push(
                 [
                     f"HEAD {a} refs/heads/one {zero}",
@@ -82,7 +85,72 @@ class Offline(unittest.TestCase):
                     f"refs/tags/v1 {a} refs/tags/v1 {zero}",
                 ]
             )
-            self.assertEqual([c.args[0] for c in check.call_args_list], [a, b])
+            self.assertEqual([c.args[0] for c in verify.call_args_list], [a, b])
+
+    def test_unchecked_push_and_merge_do_not_execute_incoming_code(self):
+        sha = "a" * 40
+        with tempfile.TemporaryDirectory() as path:
+            sentinel = Path(path) / "outside"
+            with (
+                patch.object(local, "prepare"),
+                patch.object(local, "commit", return_value=sha),
+                patch.object(local, "git", return_value="main"),
+                patch.object(local, "verify", side_effect=FileNotFoundError()),
+                patch.object(local, "check", side_effect=lambda _: sentinel.touch()),
+            ):
+                for event in ("push", "merged"):
+                    with self.subTest(event=event):
+                        try:
+                            if event == "push":
+                                local.push([f"HEAD {sha} refs/heads/test {'0' * 40}"])
+                            else:
+                                local.main(["merged"])
+                        except ValueError as exc:
+                            self.assertIn(f"git research-ci check {sha}", str(exc))
+                        else:
+                            self.fail("hook accepted an unchecked revision")
+                        self.assertFalse(sentinel.exists())
+
+    def test_missing_configurable_hook_support_never_writes_config(self):
+        from contextlib import chdir
+
+        real = local.git
+
+        def unsupported(*args):
+            if "hook" in args and "list" in args:
+                raise subprocess.CalledProcessError(129, args)
+            return real(*args)
+
+        files = {
+            name: Path(name).read_bytes()
+            for name in (local.STEPS, "local_offline.py", "local_guard.py")
+        }
+        with (
+            tempfile.TemporaryDirectory() as path,
+            chdir(path),
+            patch.dict(
+                os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull
+            ),
+        ):
+            real("init", "-q")
+            for name, content in files.items():
+                Path(name).parent.mkdir(parents=True, exist_ok=True)
+                Path(name).write_bytes(content)
+            real("add", ".")
+            real(
+                "-c",
+                "user.name=Test",
+                "-c",
+                "user.email=test@example.org",
+                "commit",
+                "-qm",
+                "local suite",
+            )
+            original = real("config", "--local", "--list")
+            with patch.object(local, "git", side_effect=unsupported):
+                with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                    local.install()
+            self.assertEqual(real("config", "--local", "--list"), original)
 
     def test_export_includes_files_excluded_from_git_archive(self):
         with tempfile.TemporaryDirectory() as path:

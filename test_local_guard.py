@@ -1,6 +1,7 @@
 """Exercise the CI provider without a GitHub connection or a live campaign."""
 
 from copy import deepcopy
+from hashlib import sha256
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
@@ -95,6 +96,9 @@ class LocalGuard(unittest.TestCase):
         self.pr["body"] = (
             f"original report\n\n## Local CI\n\nPassed all 99 steps on `{self.sha}`. Local receipt SHA-256 `test`."
         )
+        self.unit["published_body_sha256"] = sha256(
+            self.pr["body"].encode()
+        ).hexdigest()
         self.assertTrue(self.passed())
         self.unit.update(verified=self.sha, checks=[])
         self.state.update(active=None, records=[self.unit])
@@ -231,3 +235,13 @@ class LocalGuard(unittest.TestCase):
         for change in ("Passed all 98 steps", "Failed 20 steps"):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 self.passed(body=report.replace("Passed all 99 steps", change))
+
+    def test_findings_cannot_change_while_ci_block_stays_intact(self):
+        proof = dict(identity=dict(head=self.sha), count=99, receipt="e" * 64)
+        with patch.object(guard.ci, "check", return_value=proof):
+            self.gate.publish()
+        body = self.gh.call_args.args[-1]
+        self.proof.return_value = proof
+        self.assertTrue(self.passed(body=body.replace("\n", "\r\n") + "\n"))
+        with self.assertRaises(ValueError):
+            self.passed(body=body.replace("original report", "changed conclusions"))
