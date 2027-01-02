@@ -39,13 +39,22 @@ def validate_pr(pr, unit, *, historical):
         and pr["baseRefName"] == unit["base"],
         "draft, head or base changed",
     )
+    pending = False
     for item in pr["statusCheckRollup"]:
+        status = item.get("status", "COMPLETED")
+        conclusion = item.get("conclusion", item.get("state"))
+        if (
+            status in ("QUEUED", "IN_PROGRESS", "PENDING", "REQUESTED", "WAITING")
+            and conclusion is None
+        ) or item.get("state") in ("PENDING", "EXPECTED"):
+            pending = True
+            continue
         ci.require(
-            item.get("status", "COMPLETED") == "COMPLETED"
-            and item.get("conclusion", item.get("state"))
-            in ("SUCCESS", "SKIPPED", "NEUTRAL"),
-            "other GitHub check pending or failed",
+            status == "COMPLETED" and conclusion in ("SUCCESS", "SKIPPED", "NEUTRAL"),
+            "other GitHub check failed",
         )
+    # supervisor.drive retries this exact signal. Terminal failures take priority.
+    ci.require(not pending, "CI missing, another GitHub check is pending")
 
 
 def report(sha, proof):
