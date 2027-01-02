@@ -14,19 +14,23 @@ import local_offline as ci
 
 REPO = "TheIllusionOfLife/open_world_discovery"
 URL = f"https://github.com/{REPO}"
-FIELDS = "url,state,isDraft,headRepository,headRefOid,headRefName,baseRefOid,baseRefName,statusCheckRollup"
+FIELDS = "url,state,isDraft,headRepository,headRefOid,headRefName,baseRefOid,baseRefName,statusCheckRollup,body"
 
 
 def valid_url(url):
     ci.require(re.fullmatch(re.escape(URL) + r"/pull/[0-9]+", url), "unexpected PR URL")
 
 
-def validate_pr(pr, unit):
+def validate_pr(pr, unit, *, historical):
     valid_url(pr["url"])
+    eligible = (
+        pr["state"] in ("OPEN", "MERGED")
+        if historical
+        else pr["state"] == "OPEN" and pr["isDraft"] is True
+    )
     ci.require(
         pr["url"] == unit["url"]
-        and pr["state"] == "OPEN"
-        and pr["isDraft"] is True
+        and eligible
         and (pr["headRepository"] or {}).get("nameWithOwner") == REPO
         and pr["headRefOid"] == unit["head"]
         and pr["headRefName"] == unit["branch"]
@@ -48,6 +52,7 @@ def bind(gate):
     publish, save, hosted = gate.publish, gate.save, gate.passed
     pending = {}
     migrations = {}
+    publishing = {}
 
     def checked_publish():
         sha = gate.approved(gate.live())["head"]
@@ -68,6 +73,7 @@ def bind(gate):
                 args = list(args)
                 index = args.index("--body") + 1
                 args[index] += summary
+                publishing[sha] = proof
             return original(*args)
 
         gate.cmd = with_summary
@@ -75,6 +81,7 @@ def bind(gate):
             return publish()
         finally:
             gate.cmd = original
+            publishing.pop(sha, None)
 
     def remote(url):
         valid_url(url)
@@ -94,9 +101,16 @@ def bind(gate):
             ),
             "wrong research revision",
         )
-        validate_pr(pr, unit)
+        validate_pr(pr, unit, historical=prior is not None)
         if prior is None:
-            pending[sha] = ci.verify(sha)
+            proof = ci.verify(sha)
+            ci.require(
+                unit.get("published_ci") == proof
+                and sha in pr.get("body", "")
+                and proof["receipt"] in pr["body"],
+                "local proof or PR report changed. Repeat publish before advancing.",
+            )
+            pending[sha] = proof
         elif "verification_mode" not in prior and "local_ci" not in prior:
             # A previously advanced hosted unit can acquire additional evidence
             # at the next normal save. Keep its decision and hosted checks intact.
@@ -111,6 +125,7 @@ def bind(gate):
             ci.require(
                 prior.get("verification_mode") == "local"
                 and proof
+                and prior.get("published_ci", proof) == proof
                 and ci.verify(sha, historical=proof) == proof,
                 "archived local evidence changed",
             )
@@ -124,16 +139,26 @@ def bind(gate):
                     ci.verify(row["head"]) == proof, "migration evidence changed"
                 )
                 row.update(verification_mode="local", local_ci=proof)
+        if event == "publish":
+            row = data["active"]
+            row["published_ci"] = publishing.pop(row["head"])
         if event == "advance":
             row = data["records"][-1]
             proof = pending.pop(row["head"])
             ci.require(
-                ci.verify(row["head"]) == proof, "local receipt changed during advance"
+                ci.verify(row["head"]) == proof == row["published_ci"],
+                "local receipt changed during advance",
             )
             row.update(verification_mode="local", local_ci=proof)
         if event == "reopen":
             # The original receipt stays with the invalidated historical copy.
-            for key in ("verification_mode", "local_ci", "verified", "checks"):
+            for key in (
+                "verification_mode",
+                "local_ci",
+                "published_ci",
+                "verified",
+                "checks",
+            ):
                 data["active"].pop(key, None)
         save(data, event)
 
